@@ -27,7 +27,7 @@ Build a synchronized visual IDE that lets a reader experience a software project
 Use this as a conceptual schema, with equivalent names acceptable:
 
 - Project: id, name, sourceRevision, sourcePaths, excludedPaths.
-- File: id/path, domainId, sourceText, firstStep, blockIds.
+- File: id/path, domainId, technicalLayer (with classification evidence or uncertainty), sourceText, firstStep, blockIds.
 - Block: id, filePath, startLine, endLine, kind, symbol/signature (where available), domainId, comment, commentOrigin, position {x,y,z}, developmentStep.
 - Edge: fromBlockId, toBlockId, relationshipKind, evidence (file/range/symbol), confidence, extractionMethod.
 - Domain: id, label, color, fileIds.
@@ -51,6 +51,7 @@ Default screen, left to right: [coordinate canvas] [project file explorer] [sour
 
 - Match IntelliJ IDEA's dark neutral appearance on both sides, with near-black/dark-grey canvas and editor, readable syntax colors and restrained accents. No bright distracting backgrounds or oversized dashboards.
 - Functional belonging = color. Technical block type = shape. Use consistent domain colors across every view. Methods/functions can be circles, type headers diamonds, fields and other declarations squares; distinguish more kinds only where useful. A grey point means not yet introduced, not a functional domain.
+- Distinguish three independent properties: node color = functional domain, node shape = syntactic block type, file boundary color and a small label beneath the filename = technical layer/responsibility. Overview domain boundaries retain domain colors. Do not create additional points or domains for technical layers. Use evidence from file declarations/paths, project-specific architecture, and an honest Other/unknown fallback; testing takes precedence over the file's production role. Labels must remain readable without relying on color alone.
 - Domains are circular cluster boundaries; within a domain, show circular file clusters. Points are the actual code blocks. Clicking a cluster opens its constituent clusters/files, not a separate set of fabricated entities. Provide a simple way back to all domains.
 - Use a freely pannable coordinate canvas, with no panning boundaries, cursor-centered zoom, drag-to-pan, Shift/right-drag to rotate, touch pan/pinch where supported and a Reset view control. The grid may be subtle. Do not reset the camera on every step.
 - Provide a single-click domain scope selector and clickable domain titles; keep node double-click reserved for connections. Synchronize selected block and file with the scope.
@@ -108,6 +109,7 @@ Run automated checks and, where available, real browser tests with screenshots a
 | Replay bounds | At 0 no built points/files; at N exactly N introduced blocks; Previous removes one; final step includes all indexed blocks. |
 | File growth | First block introduces its file/folders; subsequent same-file blocks do not add rows; rewinding removes only future files; previews do not increment counts. |
 | Stable layout | Earlier point positions do not shift when a new point appears; same-file stepping preserves explorer DOM identity, scroll, folder expansion and row geometry. |
+| Layer classification | Files with different responsibilities in the same domain retain the same node color; file rings and labels reflect technical roles, with unknown fallback. No added coordinates or replay steps. |
 | Three-way sync | Click a point -> correct file/tab/range; click a line/file/tab -> correct point and scope. Switch across domains and check all views. |
 | Label | Only a compact black one-line type/comment label next to the selected point, moving with the camera; no detached comment panel. |
 | Trace | Single click no lines; double click direct links including future grey nodes; clear removes trace; preview leaves current step unchanged. |
