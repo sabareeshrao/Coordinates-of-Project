@@ -79,14 +79,23 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!legendPanel.hidden
 
 
 
-const blocks=[],byPath=new Map(),replay=[],firstFileStep=new Map(),legacyStepMap=[0],groupedStepMap=[0],legacyIdMap=new Map();for(const path of paths){
+const blocks=[],byPath=new Map(),replay=[],firstFileStep=new Map(),legacyIdMap=new Map(),rawEvents=[],groupedEvents=[],oldReplayEvents=[];
+for(const path of paths){
  let raw=/\.java$/.test(path)?parseJava(path,sources[path]):parseOther(path,sources[path],false);if(!raw.length&&sources[path].trim())raw=[{path,start:1,end:sources[path].split('\n').length,kind:'declaration',name:base(path)}];
  const bs=/\.sql$/.test(path)?groupSqlInserts(path,sources[path],raw):raw;
- firstFileStep.set(path,replay.length+1);replay.push({kind:'file',path});
- for(const b of bs){b.domain=domain(path);b.id=path+'#L'+b.start+'-L'+b.end;b.number=replay.length+1;blocks.push(b);replay.push({kind:'block',path,block:b});groupedStepMap.push(b.number)}
- for(const b of raw){const target=bs.find(x=>x.start<=b.start&&x.end>=b.end);if(!target)throw Error('Missing replay mapping: '+path+':'+b.start);legacyStepMap.push(target.number);legacyIdMap.set(path+'#L'+b.start+'-L'+b.end,target.id)}
+ oldReplayEvents.push('file:'+path);
+ for(const b of bs){b.domain=domain(path);b.id=path+'#L'+b.start+'-L'+b.end;b.number=0;blocks.push(b);groupedEvents.push(b.id);oldReplayEvents.push(b.id)}
+ for(const b of raw){const target=bs.find(x=>x.start<=b.start&&x.end>=b.end);if(!target)throw Error('Missing replay mapping: '+path+':'+b.start);rawEvents.push(target.id);legacyIdMap.set(path+'#L'+b.start+'-L'+b.end,target.id)}
  byPath.set(path,bs)
 }
+const replayPlan=window.PETCLINIC_REPLAY_PLAN,blockLookup=new Map(blocks.map(b=>[b.id,b])),eventNumbers=new Map();
+if(!replayPlan||replayPlan.ids.length!==blocks.length||new Set(replayPlan.ids).size!==blocks.length)throw Error('Invalid PetClinic replay plan');
+for(const id of replayPlan.ids){const b=blockLookup.get(id);if(!b)throw Error('Unknown replay block '+id);const path=b.path;
+ if(!firstFileStep.has(path)){firstFileStep.set(path,replay.length+1);eventNumbers.set('file:'+path,replay.length+1);replay.push({kind:'file',path})}
+ b.number=replay.length+1;eventNumbers.set(b.id,b.number);replay.push({kind:'block',path,block:b})
+}
+function prefixMap(events){const result=[0];for(const id of events){const n=eventNumbers.get(id);if(!n)throw Error('Missing replay event '+id);result.push(Math.max(result.at(-1),n))}return result}
+const legacyStepMap=prefixMap(rawEvents),groupedStepMap=prefixMap(groupedEvents),oldReplayMap=prefixMap(oldReplayEvents);
 const byId=new Map(blocks.map(b=>[b.id,b]));
 function excerpt(b){return sources[b.path].split('\n').slice(b.start-1,b.end).join('\n')}
 
@@ -188,7 +197,7 @@ const fileList=$('fileList'),editor=$('editor'),tabbar=$('tabs'),mapPane=$('mapP
 
 const historyTag='petclinic-code-ide-v1',resumeKey='petclinic.code-ide.resume.v1';let historyReady=false,restoringHistory=false,historyTimer=null,historyKey=null;
 function navKey(){return JSON.stringify([step,selected?.id||null,activePath,scope,connectionOrigin?.id||null])}
-function viewSnapshot(){return {tag:historyTag,replayVersion:3,step,selected:selected?.id||null,activePath,tabs:[...tabs],scope,trace:trace?.id||null,connectionOrigin:connectionOrigin?.id||null,connectionReturn:connectionReturn||null,camera:{yaw,pitch,zoom,panX,panY},editorTop:editor.scrollTop||0,editorLeft:editor.scrollLeft||0,filesTop:fileList.scrollTop||0,filesLeft:fileList.scrollLeft||0,explorerOpen,folders:[...expandedFolders],key:navKey()}}
+function viewSnapshot(){return {tag:historyTag,replayVersion:4,step,selected:selected?.id||null,activePath,tabs:[...tabs],scope,trace:trace?.id||null,connectionOrigin:connectionOrigin?.id||null,connectionReturn:connectionReturn||null,camera:{yaw,pitch,zoom,panX,panY},editorTop:editor.scrollTop||0,editorLeft:editor.scrollLeft||0,filesTop:fileList.scrollTop||0,filesLeft:fileList.scrollLeft||0,explorerOpen,folders:[...expandedFolders],key:navKey()}}
 function remember(s){try{localStorage.setItem(resumeKey,JSON.stringify(s))}catch{}}
 function writeHistory(push=false){if(!historyReady||restoringHistory)return;const s=viewSnapshot();try{if(push&&historyKey!==s.key){window.history.pushState(s,'');historyKey=s.key}else{const old=window.history.state;if(!old||JSON.stringify(old)!==JSON.stringify(s))window.history.replaceState(s,'');historyKey=s.key}}catch{}remember(s)}
 function saveCurrentView(){if(!historyReady||restoringHistory||historyKey!==navKey())return;writeHistory(false)}
@@ -196,11 +205,11 @@ function scheduleViewSave(){if(!historyReady||restoringHistory)return;clearTimeo
 function navigateHistory(){if(!historyReady||restoringHistory)return;clearTimeout(historyTimer);historyTimer=null;writeHistory(historyKey!==navKey())}
 
 function migrateReplaySnapshot(s){
- if(!s||s.replayVersion===3)return s;
- const resolve=id=>id?(legacyIdMap.get(id)|| (byId.has(id)?id:null)):null;
- const map=s.replayVersion===2?groupedStepMap:legacyStepMap;
+ if(!s||s.replayVersion===4)return s;
+ const resolve=id=>id?(legacyIdMap.get(id)||(byId.has(id)?id:null)):null;
+ const map=s.replayVersion===3?oldReplayMap:s.replayVersion===2?groupedStepMap:legacyStepMap;
  const oldStep=Math.max(0,Math.min(map.length-1,Math.trunc(Number(s.step)||0)));
- return {...s,replayVersion:3,step:map[oldStep],selected:resolve(s.selected),trace:resolve(s.trace),connectionOrigin:resolve(s.connectionOrigin),connectionReturn:s.connectionReturn?migrateReplaySnapshot(s.connectionReturn):null};
+ return {...s,replayVersion:4,step:map[oldStep],selected:resolve(s.selected),trace:resolve(s.trace),connectionOrigin:resolve(s.connectionOrigin),connectionReturn:s.connectionReturn?migrateReplaySnapshot(s.connectionReturn):null};
 }
 function restoreView(s){if(!s||s.tag!==historyTag)return false;s=migrateReplaySnapshot(s);clearTimeout(historyTimer);historyTimer=null;restoringHistory=true;try{
  step=Math.max(0,Math.min(replay.length,Math.trunc(Number(s.step)||0)));selected=byId.get(s.selected)||null;activePath=paths.includes(s.activePath)?s.activePath:selected?.path||null;tabs=Array.isArray(s.tabs)?[...new Set(s.tabs.filter(p=>paths.includes(p)))]:[];if(activePath&&!tabs.includes(activePath))tabs.push(activePath);if(selected&&selected.path!==activePath)selected=null;
@@ -217,7 +226,7 @@ function initializeHistory(){let saved=null;try{if(window.history.state?.tag===h
  window.addEventListener('pagehide',saveCurrentView);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveCurrentView()});
  editor.addEventListener('scroll',scheduleViewSave,{passive:true});fileList.addEventListener('scroll',scheduleViewSave,{passive:true})}
 
-function visibleBlocks(){return blocks.slice(0,step)}
+function visibleBlocks(){return blocks.filter(b=>b.number<=step)}
 function invalidate(){dirty=true}
 function isEmptyIntroducedFile(path){return !!path&&firstFileStep.get(path)<=step&&!(byPath.get(path)||[]).some(b=>b.number<=step)}
 function currentDomain(){return selected?.domain||(activePath?domain(activePath):null)}
@@ -229,12 +238,65 @@ function choose(b,advance=false){if(!b)return;saveCurrentView();if(advance&&b.nu
 function setStep(n){if(connectionOrigin)exitConnectionMode();saveCurrentView();trace=null;step=Math.max(0,Math.min(replay.length,Math.trunc(Number(n)||0)));if(step){const event=replay[step-1];syncSelection(event.block||null,event.path)}else{tabs=[];scope=null;syncSelection(null,null)}}
 function openFile(path,b=null){if(!sources[path])return;saveCurrentView();const target=b||((selected?.path===path)?selected:(connectionOrigin?connectionSequence().find(x=>x.path===path):null)||preferredBlock(path));syncSelection(target,path)}
 function renderTabs(){tabbar.replaceChildren();let activeTab=null;for(const p of tabs){const tab=document.createElement('div');tab.className='tab'+(p===activePath?' active':'');if(p===activePath)activeTab=tab;const button=document.createElement('button');button.textContent=base(p);button.title=p;button.onclick=()=>openFile(p);const close=document.createElement('button');close.className='tabClose';close.textContent='×';close.setAttribute('aria-label','Close '+base(p));close.onclick=()=>{saveCurrentView();tabs=tabs.filter(x=>x!==p);if(activePath===p){const next=tabs.at(-1)||null;syncSelection(next?preferredBlock(next):null,next)}else{renderTabs();refresh();invalidate()}};tab.append(button,close);tabbar.append(tab)}if(activeTab){const reveal=()=>{if(!activeTab.isConnected)return;const a=activeTab.getBoundingClientRect(),v=tabbar.getBoundingClientRect();if(a.left<v.left)tabbar.scrollLeft+=a.left-v.left;else if(a.right>v.right)tabbar.scrollLeft+=a.right-v.right};reveal();requestAnimationFrame(reveal)}}
-function renderEditor(){if(!activePath){editor.innerHTML='<div class="empty">Select a coordinate, open a file, or press → to start building.</div>';$('editorPath').textContent='';$('copyBlock').disabled=true;$('copyFile').disabled=true;lastRendered=null;return}
-$('editorPath').textContent=activePath;if(!selected&&isEmptyIntroducedFile(activePath)){if(lastRendered!==null||!editor.querySelector('.fileCreatedEmpty')){editor.innerHTML='<div class="empty fileCreatedEmpty">File created. Press Next to introduce its first code block.</div>';editorLines=[];lastRendered=null;editor.scrollTop=0;editor.scrollLeft=0}$('copyFile').disabled=true;$('copyBlock').disabled=true;return}$('copyFile').disabled=false;$('copyBlock').disabled=!selected||selected.path!==activePath;
-if(lastRendered!==activePath){const lines=highlight(sources[activePath],activePath);editor.innerHTML=lines.map((line,i)=>'<div class="line" data-line="'+(i+1)+'"><span class="gutter">'+(i+1)+'</span><span class="source">'+(line||' ')+'</span></div>').join('');editorLines=[...editor.querySelectorAll('.line')];lastRendered=activePath;editor.scrollTop=0;for(const line of editorLines)line.addEventListener('click',()=>{const n=Number(line.dataset.line),b=(byPath.get(activePath)||[]).find(x=>x.start<=n&&x.end>=n);if(b)choose(b,false)})}
-for(const line of editorLines){const n=Number(line.dataset.line);line.classList.toggle('selected',!!selected&&selected.path===activePath&&n>=selected.start&&n<=selected.end);line.classList.toggle('futureLine',!!selected&&selected.number>step&&selected.path===activePath&&n>=selected.start&&n<=selected.end)}
-if(selected&&selected.path===activePath){const line=editorLines[selected.start-1];if(line)editor.scrollTop=Math.max(0,line.offsetTop-editor.clientHeight*.22)}
+const editorBuildKey='petclinic.code-ide.build-stepwise.v1';
+let buildStepwise=true;try{buildStepwise=localStorage.getItem(editorBuildKey)!=='0'}catch{}
+// Context lines (license, Javadoc, closing braces) are not extra coordinates.
+const editorContextCache=new Map();
+function editorContextOwners(path){
+ if(editorContextCache.has(path))return editorContextCache.get(path);
+ const lines=sources[path].split('\n'),bs=byPath.get(path)||[],owners=Array(lines.length).fill(null),clean=/\.java$/.test(path)?mask(sources[path]).split('\n'):lines;
+ for(const b of bs)for(let i=b.start-1;i<b.end;i++)owners[i]=b;
+ for(let i=0;i<lines.length;i++){if(owners[i]||!lines[i].trim())continue;const next=bs.find(b=>b.start>i+1),prev=bs.filter(b=>b.end<i+1).at(-1);
+  // Closing delimiters belong to the preceding source section; documentation to the following one.
+  owners[i]=(/^\s*[};]+\s*$/.test(clean[i])?prev||next:next||prev)||null;
+ }
+ editorContextCache.set(path,owners);return owners
 }
+function editorLineMask(path,at,preview=null){
+ const text=sources[path];if(typeof text!=='string')return new Uint8Array(0);
+ const lines=text.split('\n'),visible=new Uint8Array(lines.length),bs=byPath.get(path)||[];
+ if(bs.length&&bs.every(b=>b.number<=at)){visible.fill(1);return visible}
+ const owners=editorContextOwners(path);
+ for(let i=0;i<lines.length;i++){const b=owners[i];if(b?.number<=at)visible[i]=1;else if(b&&b.id===preview?.id&&i+1>=b.start&&i+1<=b.end)visible[i]=2}
+ for(let i=0;i<lines.length;){if(visible[i]||lines[i].trim()){i++;continue}const begin=i;while(i<lines.length&&!visible[i]&&!lines[i].trim())i++;
+ if(begin>0&&i<lines.length&&visible[begin-1]&&visible[i])visible.fill(visible[begin-1]===1&&visible[i]===1?1:2,begin,i)}
+ return visible
+}
+function builtFileText(path,at=step){if(!Object.hasOwn(sources,path))return '';const mask=editorLineMask(path,at);return sources[path].split('\n').filter((_,i)=>mask[i]===1).join('\n')}
+function updateBuildToggle(){const btn=$('buildStepwiseToggle');btn.setAttribute('aria-pressed',String(buildStepwise));btn.title=buildStepwise?'Build stepwise is on: show introduced code only. Click for full source.':'Build stepwise is off: show the full source. Click to hide future code.';const copyBtn=$('copyFile');copyBtn.textContent=buildStepwise?'▣ Built':'▣ File';copyBtn.title=buildStepwise?'Copy introduced code in original source order (excludes future previews)':'Copy entire source file'}
+function setBuildStepwise(enabled){buildStepwise=!!enabled;try{localStorage.setItem(editorBuildKey,buildStepwise?'1':'0')}catch{}updateBuildToggle();renderEditor();scheduleViewSave()}
+$('buildStepwiseToggle').onclick=()=>setBuildStepwise(!buildStepwise);updateBuildToggle();
+
+const blockCopyIcons={copy:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',copied:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>',failed:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v9m0 4h.01"/></svg>'};
+const blockCopyButton=$('inlineBlockCopy'),blockCopyStatus=$('inlineBlockCopyStatus');
+let copyBlockId=null,blockCopyGeneration=0,blockCopyTimer=null;
+function resetInlineCopy(){blockCopyGeneration++;clearTimeout(blockCopyTimer);blockCopyButton.innerHTML=blockCopyIcons.copy;blockCopyButton.title='Copy highlighted code block';blockCopyButton.setAttribute('aria-label','Copy highlighted code block');blockCopyButton.removeAttribute('data-result');blockCopyStatus.textContent=''}
+function positionInlineCopy(){
+ const b=selected?.path===activePath?selected:null,first=b?editorLines[b.start-1]:null,last=b?editorLines[b.end-1]:null;
+ if(copyBlockId!==(b?.id||null)){copyBlockId=b?.id||null;resetInlineCopy()}
+ if(!first||!last||first.hidden||last.hidden){blockCopyButton.hidden=true;return}
+ const bounds=editor.getBoundingClientRect(),a=first.getBoundingClientRect(),z=last.getBoundingClientRect(),viewport=$('editorViewport').getBoundingClientRect(),top=Math.max(a.top,bounds.top),bottom=Math.min(z.bottom,bounds.top+editor.clientHeight);
+ if(bottom-top<20||editor.clientWidth<85){blockCopyButton.hidden=true;return}
+ blockCopyButton.style.top=(top-viewport.top+1)+'px';blockCopyButton.style.left=(bounds.left-viewport.left+editor.clientWidth-28)+'px';blockCopyButton.hidden=false
+}
+blockCopyButton.addEventListener('pointerdown',e=>e.stopPropagation());
+blockCopyButton.onclick=async e=>{e.stopPropagation();const b=selected?.path===activePath?selected:null;if(!b||blockCopyButton.hidden)return;const generation=++blockCopyGeneration;clearTimeout(blockCopyTimer);let ok=false;try{await navigator.clipboard.writeText(excerpt(b));ok=true}catch{}if(generation!==blockCopyGeneration||copyBlockId!==b.id)return;blockCopyButton.innerHTML=blockCopyIcons[ok?'copied':'failed'];blockCopyButton.setAttribute('data-result',ok?'copied':'failed');blockCopyButton.title=ok?'Copied':'Copy failed';blockCopyButton.setAttribute('aria-label',ok?'Copied highlighted code':'Copy failed');blockCopyStatus.textContent=ok?'Highlighted code copied.':'Unable to copy highlighted code.';blockCopyTimer=setTimeout(resetInlineCopy,1000)};
+resetInlineCopy();editor.addEventListener('scroll',positionInlineCopy,{passive:true});new ResizeObserver(positionInlineCopy).observe(editor);
+
+function renderEditor(){
+ if(!activePath){editor.innerHTML='<div class="empty">Select a coordinate, open a file, or press → to start building.</div>';$('editorPath').textContent='';$('editorPath').title='';$('copyBlock').disabled=true;$('copyFile').disabled=true;lastRendered=null;editorLines=[];positionInlineCopy();return}
+ const preview=selected?.path===activePath&&selected.number>step?selected:null,mask=editorLineMask(activePath,step,preview);
+ const builtCount=(byPath.get(activePath)||[]).filter(b=>b.number<=step).length,totalCount=(byPath.get(activePath)||[]).length;
+ $('editorPath').textContent=activePath+(buildStepwise?' · '+builtCount+'/'+totalCount+' blocks built'+(preview?' · Future preview':''):'');
+ $('editorPath').title=activePath+(buildStepwise?' — Only introduced blocks in original source order; line numbers are original. Future previews are not built.':' — Full original source');
+ if(!selected&&isEmptyIntroducedFile(activePath)){if(lastRendered!==null||!editor.querySelector('.fileCreatedEmpty')){editor.innerHTML='<div class="empty fileCreatedEmpty">File created. Press Next to introduce its first code block.</div>';editorLines=[];lastRendered=null;editor.scrollTop=0;editor.scrollLeft=0}$('copyFile').disabled=true;$('copyBlock').disabled=true;positionInlineCopy();return}
+ $('copyFile').disabled=buildStepwise&&!mask.includes(1);$('copyBlock').disabled=!selected||selected.path!==activePath;
+ if(lastRendered!==activePath){const lines=highlight(sources[activePath],activePath);editor.innerHTML=lines.map((line,i)=>'<div class="line" data-line="'+(i+1)+'"><span class="gutter">'+(i+1)+'</span><span class="source">'+(line||' ')+'</span></div>').join('');editorLines=[...editor.querySelectorAll('.line')];lastRendered=activePath;editor.scrollTop=0;for(const line of editorLines)line.addEventListener('click',()=>{if(line.hidden)return;const n=Number(line.dataset.line),b=(byPath.get(activePath)||[]).find(x=>x.start<=n&&x.end>=n);if(b)choose(b,false)})}
+ for(const line of editorLines){const n=Number(line.dataset.line),hide=buildStepwise&&!mask[n-1],isSelected=!!selected&&selected.path===activePath&&n>=selected.start&&n<=selected.end;if(line.hidden!==hide)line.hidden=hide;line.classList.toggle('selected',isSelected);line.classList.toggle('futureLine',isSelected&&selected.number>step)}
+ if(selected&&selected.path===activePath){const line=editorLines[selected.start-1];if(line&&!line.hidden)editor.scrollTop=Math.max(0,line.offsetTop-editor.clientHeight*.22)}
+ positionInlineCopy();requestAnimationFrame(positionInlineCopy);
+}
+
 let activeFileRow=null,explorerRevealToken=0,treeKey=null,treeRows=new Map(),treeFolders=new Map(),lastExplorerPath=null;
 
 let fileDomainBoundaries=false;try{fileDomainBoundaries=localStorage.getItem('petclinic.code-ide.file-domain-boundaries')==='1'}catch{}
@@ -254,7 +316,7 @@ const visibleFolders=new Set();let introduced=0,shown=0;
 for(const [path,row] of treeRows){const built=firstFileStep.get(path)<=step,isPreview=!built&&path===activePath,show=(built||isPreview)&&(!q||path.toLowerCase().includes(q)||path===activePath);if(built)introduced++;if(row.hidden===show)row.hidden=!show;row.classList.toggle('futureFile',isPreview);const label=row.querySelector('.fileLabel');if(label){const text=base(path)+(isPreview?' [future]':'');if(label.textContent!==text)label.textContent=text}if(show){shown++;const parts=path.split('/');for(let i=1;i<parts.length;i++)visibleFolders.add(parts.slice(0,i).join('/')+'/')}}
 updateFileDomainRuns();
 for(const [prefix,d] of treeFolders){const show=visibleFolders.has(prefix);if(d.hidden===show)d.hidden=!show;if(show&&q&&!d.open)d.open=true}
-$('fileProgress').textContent=introduced+' / '+paths.length+' files introduced';$('fileEmpty').hidden=shown!==0;$('fileEmpty').textContent=q?'No introduced files match your search.':'Files appear as their first code block is introduced.';
+$('fileProgress').textContent=introduced+' / '+paths.length+' files introduced';$('fileEmpty').hidden=shown!==0;$('fileEmpty').textContent=q?'No introduced files match your search.':'Files appear at their dedicated creation step.';
 if(restoreFolders){for(const [prefix,d] of treeFolders)d.open=!!q||prefix.split('/').filter(Boolean).length<=2||expandedFolders.has(prefix)||!!activePath&&activePath.startsWith(prefix)}
 const next=treeRows.get(activePath)||null;if(activeFileRow!==next){if(activeFileRow){activeFileRow.classList.remove('active');activeFileRow.removeAttribute('aria-current')}activeFileRow=next;if(next){next.classList.add('active');next.setAttribute('aria-current','true')}}
 if((changed||restoreFolders)&&activePath){for(const [prefix,d] of treeFolders){if(activePath.startsWith(prefix)&&!d.open){d.open=true;expandedFolders.add(prefix)}}}
@@ -271,7 +333,7 @@ $('connectionPrev').onclick=()=>navigateConnection(-1);$('connectionNext').oncli
 
 const domainToggle=$('domainToggle');
 function updateDomainToggle(){const name=currentDomain();domainToggle.textContent=scope?'Show all domains':name?'Show only '+name:'Show selected domain';domainToggle.disabled=!!connectionOrigin||(!scope&&!name);domainToggle.setAttribute('aria-pressed',String(!!scope));domainToggle.title=scope?'Return to all domains':name?'Isolate '+name+' without advancing replay':'Select a code block first'}
-function switchDomain(name){if(connectionOrigin)return;if((name||null)===scope)return;if(name&&!groupNames.includes(name))return;const target=name?(selected?.domain===name?selected:blocks.filter(b=>b.domain===name&&b.number<=step).at(-1)):null;const file=name&&(activePath&&domain(activePath)===name&&firstFileStep.get(activePath)<=step?activePath:introducedFileInDomain(name));if(name&&!target&&!file){updateDomainToggle();return}saveCurrentView();trace=null;scope=name||null;resetCamera();if(name&&file&&activePath===file&&!selected){syncSelection(null,file)}else if(target){syncSelection(target,target.path)}else if(name&&file){syncSelection(null,file)}else{invalidate();draw();refresh(false);revealSelectedNode();navigateHistory()}}
+function switchDomain(name){if(connectionOrigin)return;if((name||null)===scope)return;if(name&&!groupNames.includes(name))return;const target=name?(selected?.domain===name?selected:replay.slice(0,step).filter(e=>e.block?.domain===name).at(-1)?.block):null;const file=name&&(activePath&&domain(activePath)===name&&firstFileStep.get(activePath)<=step?activePath:introducedFileInDomain(name));if(name&&!target&&!file){updateDomainToggle();return}saveCurrentView();trace=null;scope=name||null;resetCamera();if(name&&file&&activePath===file&&!selected){syncSelection(null,file)}else if(target){syncSelection(target,target.path)}else if(name&&file){syncSelection(null,file)}else{invalidate();draw();refresh(false);revealSelectedNode();navigateHistory()}}
 domainToggle.onclick=()=>switchDomain(scope?null:currentDomain());
 function updateDomainChip(){
  const name=connectionOrigin?.domain||scope,chip=$('domainChip'),color=palette[name],description=domainDescriptions[name];
@@ -284,7 +346,7 @@ function refresh(record=true){$('stepNo').value=step;$('total').textContent='/ '
 function resize(){const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.clientHeight*d);ctx.setTransform(d,0,0,d,0,0);invalidate()}
 
 function nodeType(b){if(b.kind==='type'){const match=excerpt(b).match(/\b(class|interface|enum|record)\s+[\w$]+/);return match?match[1][0].toUpperCase()+match[1].slice(1):'Type'}return ({method:'Method',field:'Field',package:'Package',import:'Imports',sql:'SQL',markup:'Template',config:'Config',initializer:'Initializer',declaration:'Declaration'})[b.kind]||'Code block'}
-function drawNodeLabel(p,w,h){if(!p||p.x<0||p.x>w||p.y<0||p.y>h||w<75||h<30)return;const b=p.b,type=nodeType(b),future=b.number>step?' [future]':'',prefix=type+future+' · ';let comment=String(b.comment||'Source code block.').replace(/\s+/g,' ').trim();const sentence=comment.match(/^.*?[.!?](?=\s|$)/);if(sentence)comment=sentence[0];ctx.save();ctx.globalAlpha=1;ctx.font='600 11px system-ui';const typeWidth=ctx.measureText(prefix).width;ctx.font='11px system-ui';const maxWidth=Math.min(w-12,420),available=Math.max(0,maxWidth-typeWidth-16);if(ctx.measureText(comment).width>available){while(comment.length&&ctx.measureText(comment+'…').width>available)comment=comment.slice(0,-1);comment=comment.trimEnd()+'…'}const tw=Math.min(maxWidth,Math.ceil(typeWidth+ctx.measureText(comment).width+16)),th=24;const gap=p.r+9;let x=p.x+gap;if(x+tw>w-6)x=p.x-gap-tw;x=Math.max(6,Math.min(w-tw-6,x));let y=p.y-th/2;if(x<p.x+p.r&&x+tw>p.x-p.r)y=p.y-th-p.r-8;y=Math.max(4,Math.min(h-th-4,y));ctx.fillStyle='#080809';ctx.fillRect(x,y,tw,th);ctx.strokeStyle='#5a5c61';ctx.lineWidth=.8;ctx.strokeRect(x+.5,y+.5,tw-1,th-1);ctx.beginPath();ctx.rect(x+3,y+1,tw-6,th-2);ctx.clip();ctx.textAlign='left';ctx.textBaseline='middle';ctx.font='600 11px system-ui';ctx.fillStyle=b.number>step?'#9da0a7':'#8eafff';ctx.fillText(prefix,x+8,y+th/2);ctx.font='11px system-ui';ctx.fillStyle='#e1e1e1';ctx.fillText(comment,x+8+typeWidth,y+th/2);ctx.restore()}
+function drawNodeLabel(p,w,h){if(!p?.b||p.x<0||p.x>w||p.y<0||p.y>h||w<75||h<30)return;const b=p.b,type=nodeType(b),future=b.number>step?' [future]':'',prefix=type+future+' · ';let comment=String(b.comment||'Source code block.').replace(/\s+/g,' ').trim();const sentence=comment.match(/^.*?[.!?](?=\s|$)/);if(sentence)comment=sentence[0];ctx.save();ctx.globalAlpha=1;ctx.font='600 11px system-ui';const typeWidth=ctx.measureText(prefix).width;ctx.font='11px system-ui';const maxWidth=Math.min(w-12,420),available=Math.max(0,maxWidth-typeWidth-16);if(ctx.measureText(comment).width>available){while(comment.length&&ctx.measureText(comment+'…').width>available)comment=comment.slice(0,-1);comment=comment.trimEnd()+'…'}const tw=Math.min(maxWidth,Math.ceil(typeWidth+ctx.measureText(comment).width+16)),th=24;const gap=p.r+9;let x=p.x+gap;if(x+tw>w-6)x=p.x-gap-tw;x=Math.max(6,Math.min(w-tw-6,x));let y=p.y-th/2;if(x<p.x+p.r&&x+tw>p.x-p.r)y=p.y-th-p.r-8;y=Math.max(4,Math.min(h-th-4,y));ctx.fillStyle='#080809';ctx.fillRect(x,y,tw,th);ctx.strokeStyle='#5a5c61';ctx.lineWidth=.8;ctx.strokeRect(x+.5,y+.5,tw-1,th-1);ctx.beginPath();ctx.rect(x+3,y+1,tw-6,th-2);ctx.clip();ctx.textAlign='left';ctx.textBaseline='middle';ctx.font='600 11px system-ui';ctx.fillStyle=b.number>step?'#9da0a7':'#8eafff';ctx.fillText(prefix,x+8,y+th/2);ctx.font='11px system-ui';ctx.fillStyle='#e1e1e1';ctx.fillText(comment,x+8+typeWidth,y+th/2);ctx.restore()}
 
 
 // Connection layout is independent of the replay layout and stable across inspection.
@@ -336,9 +398,9 @@ window.addEventListener('blur',()=>{spaceDown=false;drag=null;pinch=null;pointer
 function resetCamera(){yaw=pitch=panX=panY=0;zoom=1;invalidate()}
 $('traceClear').onclick=()=>{trace=null;refresh();invalidate()};$('resetMap').onclick=()=>{resetCamera();saveCurrentView()};$('prev').onclick=()=>setStep(step-1);$('next').onclick=()=>setStep(step+1);$('restart').onclick=()=>{saveCurrentView();scope=null;resetCamera();setStep(0)};$('stepNo').onchange=e=>setStep(e.target.value);$('stepNo').onkeydown=e=>{if(e.key==='Enter')setStep(e.target.value)};$('fileSearch').oninput=()=>renderFiles(false);$('toggleFiles').onclick=()=>{explorerOpen=!explorerOpen;$('explorer').hidden=!explorerOpen;$('explorerSplitter').hidden=!explorerOpen;$('toggleFiles').setAttribute('aria-pressed',String(explorerOpen));if(explorerOpen)revealActiveFile();saveCurrentView()};
 async function copy(text,b){if(!text)return;try{await navigator.clipboard.writeText(text);const old=b.textContent;b.textContent='Copied';setTimeout(()=>b.textContent=old,900)}catch{b.textContent='Copy failed'}}
-$('copyBlock').onclick=()=>copy(selected&&excerpt(selected),$('copyBlock'));$('copyFile').onclick=()=>copy(sources[activePath],$('copyFile'));
+$('copyBlock').onclick=()=>copy(selected&&excerpt(selected),$('copyBlock'));$('copyFile').onclick=()=>copy(buildStepwise?builtFileText(activePath):sources[activePath],$('copyFile'));
 window.addEventListener('keydown',e=>{if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName||'')||e.target?.isContentEditable)return;if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();const delta=['ArrowRight','ArrowDown'].includes(e.key)?1:-1;if(connectionOrigin)navigateConnection(delta);else setStep(step+delta)}});
 const expSplit=$('explorerSplitter');let expDrag=null;expSplit.onpointerdown=e=>{expDrag={x:e.clientX,w:$('explorer').getBoundingClientRect().width};expSplit.setPointerCapture(e.pointerId);e.preventDefault()};expSplit.onpointermove=e=>{if(!expDrag)return;const max=Math.max(100,$('ideMain').clientWidth-150),size=Math.max(100,Math.min(max,expDrag.w+e.clientX-expDrag.x));document.documentElement.style.setProperty('--explorer-width',size+'px')};expSplit.onpointerup=expSplit.onpointercancel=()=>expDrag=null;expSplit.ondblclick=()=>document.documentElement.style.setProperty('--explorer-width','210px');const splitter=$('splitter');let dragging=false;splitter.onpointerdown=e=>{dragging=true;splitter.setPointerCapture(e.pointerId);e.preventDefault()};splitter.onpointermove=e=>{if(!dragging)return;const p=Math.max(15,Math.min(82,100*e.clientX/innerWidth));document.documentElement.style.setProperty('--map-width',p+'%')};splitter.onpointerup=splitter.onpointercancel=()=>dragging=false;
 new ResizeObserver(resize).observe(mapPane);resize();initializeHistory();requestAnimationFrame(tick);
-window.CODE_IDE={blocks,replay,firstFileStep,paths,byPath,fileLayers,technicalLayer,directionBetween,connectionSequence,enterConnectionMode,exitConnectionMode,navigateConnection,connectionLayout,parseJava,parseOther,related,setStep,choose,openFile,highlight,excerpt,draw,get camera(){return {panX,panY,zoom,yaw,pitch}},get hits(){return hits},get state(){return {step,selected,activePath,tabs:[...tabs],scope,trace:trace?.id||null,connectionOrigin:connectionOrigin?.id||null}}};
+window.CODE_IDE={blocks,replay,replayPlan,legacyStepMap,groupedStepMap,oldReplayMap,firstFileStep,editorLineMask,editorContextOwners,builtFileText,setBuildStepwise,get buildStepwise(){return buildStepwise},paths,byPath,fileLayers,technicalLayer,directionBetween,connectionSequence,enterConnectionMode,exitConnectionMode,navigateConnection,connectionLayout,parseJava,parseOther,related,setStep,choose,openFile,highlight,excerpt,draw,get camera(){return {panX,panY,zoom,yaw,pitch}},get hits(){return hits},get state(){return {step,selected,activePath,tabs:[...tabs],scope,trace:trace?.id||null,connectionOrigin:connectionOrigin?.id||null}}};
 })();
