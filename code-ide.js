@@ -238,7 +238,7 @@ function updateDomainChip(){
  const name=connectionOrigin?.domain||scope,chip=$('domainChip'),color=palette[name],description=domainDescriptions[name];
  if(!name||!color||!description){chip.hidden=true;return}
  const label=name+' · '+description;
- if(chip.textContent!==label){chip.textContent=label;chip.style.setProperty('--domain-chip-color',color);chip.style.setProperty('--domain-chip-border',color+'70');chip.style.setProperty('--domain-chip-bg',color+'12')}
+ if(chip.textContent!==label){chip.textContent=label;chip.title=label;chip.style.setProperty('--domain-chip-color',color);chip.style.setProperty('--domain-chip-border',color+'70');chip.style.setProperty('--domain-chip-bg',color+'12')}
  chip.hidden=false;
 }
 function refresh(record=true){$('stepNo').value=step;$('total').textContent='/ '+blocks.length;$('prev').disabled=step===0;$('next').disabled=step===blocks.length;$('status').textContent=step+' / '+blocks.length+' code blocks';$('selection').textContent=selected?base(selected.path)+' · '+selected.name+' · L'+selected.start+'–'+selected.end+(selected.number>step?' [future]':''):'No block selected';$('traceClear').hidden=!trace;$('progress').style.width=(100*step/Math.max(1,blocks.length))+'%';$('scopeLabel').textContent=connectionOrigin?connectionOrigin.domain+' · Connections':scope||'All domains';updateDomainToggle();updateConnectionControls();updateDomainChip();if(record)navigateHistory()}
