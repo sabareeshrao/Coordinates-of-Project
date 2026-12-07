@@ -1,4 +1,4 @@
-<!doctype html><meta charset="utf-8"><title>nanoGPT coverage</title><style>body{background:#1e1f22;color:#dfe1e5;font:14px/1.6 system-ui;max-width:1000px;margin:32px auto;padding:0 20px}pre{white-space:pre-wrap}a{color:#9dbbff}</style><a href="./">Back to nanoGPT IDE</a><pre># nanoGPT coordinate IDE — coverage
+<!doctype html><meta charset="utf-8"><title>nanoGPT coverage and replay</title><style>body{background:#1e1f22;color:#dfe1e5;font:14px/1.6 system-ui;max-width:1100px;margin:32px auto;padding:0 20px}pre{white-space:pre-wrap}a{color:#9dbbff}</style><a href="./">Back to nanoGPT IDE</a><pre># nanoGPT coordinate IDE — coverage
 
 Upstream: https://github.com/karpathy/nanoGPT/tree/3adf61e154c3fe3fca428ad6bc3818b27a3b8291
 
@@ -9,7 +9,7 @@ Upstream: https://github.com/karpathy/nanoGPT/tree/3adf61e154c3fe3fca428ad6bc381
 - Python extraction: reviewed, project-specific non-overlapping source ranges, not AST-based. Training loop and initialization branches split into meaningful non-overlapping logical sections. All nonblank Python/config source lines covered. Notebook coordinates map to original JSON source-array ranges of nonempty code cells, not notebook outputs or Markdown. Editor displays original notebook JSON (not a Jupyter renderer).
 - Every source snapshot is pinned; original file paths and exact line ranges retained. Descriptions are code-derived.
 - Static links use explicit imports, class definitions/containment, same-file function references, model constructor and receiver patterns; dynamic Python dispatch, external dependencies and unresolved references are not mapped exhaustively. Not a runtime call graph.
-- Replay is reconstructed file-by-file, not original authoring chronology or actual execution order.
+- Replay v2 follows a reviewed block-level dependency-informed learning plan, revisiting files when required. It is not original authoring chronology or actual execution order.
 - Files with multiple domains appear once in explorer; optional boundary groups use primary file domain and colored membership dots. Scoped canvas shows only selected domain's blocks from each relevant file.
 
 ## Domain counts
@@ -74,4 +74,195 @@ Upstream: https://github.com/karpathy/nanoGPT/tree/3adf61e154c3fe3fca428ad6bc381
 - All 140 coordinate IDs are unique and excerpts match the pinned source ranges.
 - Scoped multi-domain selection, GPT.generate → GPT.forward static evidence, independent connection navigation, origin restoration, final counts, and Python multiline string/comment termination passed.
 - Real-browser layout, clipboard and actual GitHub Pages deployment were not independently verified.
+
+## Dependency-informed replay v2
+
+| Phase | Steps |
+|---|---:|
+| Repository foundations | 1–4 |
+| Data and tokenization | 5–30 |
+| GPT architecture and forward pass | 31–51 |
+| Training settings and overrides | 52–78 |
+| Training setup, optimization and evaluation | 79–111 |
+| Inference and generation | 112–123 |
+| Benchmarking | 124–133 |
+| Research and scaling laws | 134–159 |
+
+- All 67 mapped directed references checked: 17 class-header containment relationships follow header-before-method order; 50 other static references follow prerequisite-before-consumer order. Zero violations among these mapped relationships. The misleading configurator self-link from its docstring was removed; the weight-initialization callback link was added.
+- 133 additional reviewed prerequisite and source-reading-order constraints validated. See replay-plan.js for the complete plan and reasons. These are not an exhaustive Python dependency graph.
+- GPT parameter counting is taught before the constructor that calls it, but at runtime it requires initialized transformer state; no execution-order claim. Training evaluation and checkpoint branches precede the first gradient update because that is how the actual loop is written. Presets, pretrained initialization and distributed paths are conditional, not compulsory runtime prerequisites.
+- Saved v1 progress migrates to the smallest v2 prefix containing every previously introduced event. This may reveal additional prerequisites; selection IDs stay stable. Restart begins at the new step 0.
+- Original source lines, coordinate IDs, file layout, block/domain counts and source snapshots unchanged. No changes to PetClinic.
+
+## Complete v2 replay
+
+| Step | Phase | Source | Block |
+|---:|---|---|---|
+| 1 | Repository foundations | .gitattributes | Create file |
+| 2 | Repository foundations | .gitattributes:1–3 | Repository settings |
+| 3 | Repository foundations | .gitignore | Create file |
+| 4 | Repository foundations | .gitignore:1–12 | Repository settings |
+| 5 | Data and tokenization | data/shakespeare_char/prepare.py | Create file |
+| 6 | Data and tokenization | data/shakespeare_char/prepare.py:1–10 | Imports |
+| 7 | Data and tokenization | data/shakespeare_char/prepare.py:12–17 | Download dataset |
+| 8 | Data and tokenization | data/shakespeare_char/prepare.py:19–21 | Read text |
+| 9 | Data and tokenization | data/shakespeare_char/prepare.py:23–27 | Character vocabulary |
+| 10 | Data and tokenization | data/shakespeare_char/prepare.py:29–31 | Character mappings |
+| 11 | Data and tokenization | data/shakespeare_char/prepare.py:32–33 | encode() |
+| 12 | Data and tokenization | data/shakespeare_char/prepare.py:34–35 | decode() |
+| 13 | Data and tokenization | data/shakespeare_char/prepare.py:37–40 | Split dataset |
+| 14 | Data and tokenization | data/shakespeare_char/prepare.py:42–46 | Encode splits |
+| 15 | Data and tokenization | data/shakespeare_char/prepare.py:48–52 | Export token files |
+| 16 | Data and tokenization | data/shakespeare_char/prepare.py:54–68 | Save vocabulary metadata |
+| 17 | Data and tokenization | data/shakespeare/prepare.py | Create file |
+| 18 | Data and tokenization | data/shakespeare/prepare.py:1–4 | Imports |
+| 19 | Data and tokenization | data/shakespeare/prepare.py:6–11 | Download dataset |
+| 20 | Data and tokenization | data/shakespeare/prepare.py:13–17 | Read and split text |
+| 21 | Data and tokenization | data/shakespeare/prepare.py:19–24 | BPE tokenization |
+| 22 | Data and tokenization | data/shakespeare/prepare.py:26–33 | Export token files |
+| 23 | Data and tokenization | data/openwebtext/prepare.py | Create file |
+| 24 | Data and tokenization | data/openwebtext/prepare.py:1–8 | Imports |
+| 25 | Data and tokenization | data/openwebtext/prepare.py:10–17 | Workers |
+| 26 | Data and tokenization | data/openwebtext/prepare.py:19–19 | GPT-2 encoder |
+| 27 | Data and tokenization | data/openwebtext/prepare.py:21–40 | Load and split OpenWebText |
+| 28 | Data and tokenization | data/openwebtext/prepare.py:42–48 | process() |
+| 29 | Data and tokenization | data/openwebtext/prepare.py:50–56 | Tokenize splits |
+| 30 | Data and tokenization | data/openwebtext/prepare.py:58–81 | Write token arrays |
+| 31 | GPT architecture and forward pass | model.py | Create file |
+| 32 | GPT architecture and forward pass | model.py:1–16 | Imports |
+| 33 | GPT architecture and forward pass | model.py:108–116 | GPTConfig |
+| 34 | GPT architecture and forward pass | model.py:18–19 | LayerNorm |
+| 35 | GPT architecture and forward pass | model.py:21–24 | LayerNorm.__init__() |
+| 36 | GPT architecture and forward pass | model.py:26–27 | LayerNorm.forward() |
+| 37 | GPT architecture and forward pass | model.py:29–29 | CausalSelfAttention |
+| 38 | GPT architecture and forward pass | model.py:31–50 | CausalSelfAttention.__init__() |
+| 39 | GPT architecture and forward pass | model.py:52–76 | CausalSelfAttention.forward() |
+| 40 | GPT architecture and forward pass | model.py:78–78 | MLP |
+| 41 | GPT architecture and forward pass | model.py:80–85 | MLP.__init__() |
+| 42 | GPT architecture and forward pass | model.py:87–92 | MLP.forward() |
+| 43 | GPT architecture and forward pass | model.py:94–94 | Block |
+| 44 | GPT architecture and forward pass | model.py:96–101 | Block.__init__() |
+| 45 | GPT architecture and forward pass | model.py:103–106 | Block.forward() |
+| 46 | GPT architecture and forward pass | model.py:118–118 | GPT |
+| 47 | GPT architecture and forward pass | model.py:162–168 | GPT._init_weights() |
+| 48 | GPT architecture and forward pass | model.py:150–160 | GPT.get_num_params() |
+| 49 | GPT architecture and forward pass | model.py:120–148 | GPT.__init__() |
+| 50 | GPT architecture and forward pass | model.py:170–193 | GPT.forward() |
+| 51 | GPT architecture and forward pass | model.py:195–204 | GPT.crop_block_size() |
+| 52 | Training settings and overrides | train.py | Create file |
+| 53 | Training settings and overrides | train.py:1–33 | Imports |
+| 54 | Training settings and overrides | train.py:34–41 | I/O settings |
+| 55 | Training settings and overrides | train.py:42–45 | Logging settings |
+| 56 | Training settings and overrides | train.py:46–50 | Batch settings |
+| 57 | Training settings and overrides | train.py:51–56 | Model settings |
+| 58 | Training settings and overrides | train.py:57–63 | Optimizer settings |
+| 59 | Training settings and overrides | train.py:64–68 | Learning-rate settings |
+| 60 | Training settings and overrides | train.py:69–72 | Distributed settings |
+| 61 | Training settings and overrides | train.py:73–75 | Precision and compilation |
+| 62 | Training settings and overrides | configurator.py | Create file |
+| 63 | Training settings and overrides | configurator.py:1–18 | Imports |
+| 64 | Training settings and overrides | configurator.py:20–47 | Apply configuration overrides |
+| 65 | Training settings and overrides | config/train_shakespeare_char.py | Create file |
+| 66 | Training settings and overrides | config/train_shakespeare_char.py:1–37 | Experiment preset |
+| 67 | Training settings and overrides | config/train_gpt2.py | Create file |
+| 68 | Training settings and overrides | config/train_gpt2.py:1–25 | Experiment preset |
+| 69 | Training settings and overrides | config/finetune_shakespeare.py | Create file |
+| 70 | Training settings and overrides | config/finetune_shakespeare.py:1–25 | Experiment preset |
+| 71 | Training settings and overrides | config/eval_gpt2.py | Create file |
+| 72 | Training settings and overrides | config/eval_gpt2.py:1–8 | Experiment preset |
+| 73 | Training settings and overrides | config/eval_gpt2_medium.py | Create file |
+| 74 | Training settings and overrides | config/eval_gpt2_medium.py:1–8 | Experiment preset |
+| 75 | Training settings and overrides | config/eval_gpt2_large.py | Create file |
+| 76 | Training settings and overrides | config/eval_gpt2_large.py:1–8 | Experiment preset |
+| 77 | Training settings and overrides | config/eval_gpt2_xl.py | Create file |
+| 78 | Training settings and overrides | config/eval_gpt2_xl.py:1–8 | Experiment preset |
+| 79 | Training setup, optimization and evaluation | train.py:76–79 | Apply overrides |
+| 80 | Training setup, optimization and evaluation | train.py:81–102 | Distributed initialization |
+| 81 | Training setup, optimization and evaluation | train.py:104–106 | Process and seed setup |
+| 82 | Training setup, optimization and evaluation | train.py:107–112 | Mixed precision setup |
+| 83 | Training setup, optimization and evaluation | train.py:114–115 | Dataset location |
+| 84 | Training setup, optimization and evaluation | train.py:116–131 | get_batch() |
+| 85 | Training setup, optimization and evaluation | train.py:133–135 | Training state defaults |
+| 86 | Training setup, optimization and evaluation | train.py:137–144 | Vocabulary metadata |
+| 87 | Training setup, optimization and evaluation | train.py:146–158 | Model from scratch |
+| 88 | Training setup, optimization and evaluation | train.py:159–181 | Resume model |
+| 89 | Training setup, optimization and evaluation | model.py:206–261 | GPT.from_pretrained() |
+| 90 | Training setup, optimization and evaluation | train.py:182–188 | Pretrained initialization |
+| 91 | Training setup, optimization and evaluation | train.py:189–193 | Crop and place model |
+| 92 | Training setup, optimization and evaluation | train.py:195–196 | Gradient scaler |
+| 93 | Training setup, optimization and evaluation | model.py:263–287 | GPT.configure_optimizers() |
+| 94 | Training setup, optimization and evaluation | train.py:198–202 | Optimizer initialization |
+| 95 | Training setup, optimization and evaluation | train.py:204–208 | Compile model |
+| 96 | Training setup, optimization and evaluation | train.py:210–212 | Wrap DDP |
+| 97 | Training setup, optimization and evaluation | train.py:214–228 | estimate_loss() |
+| 98 | Training setup, optimization and evaluation | train.py:230–242 | get_lr() |
+| 99 | Training setup, optimization and evaluation | model.py:289–303 | GPT.estimate_mfu() |
+| 100 | Training setup, optimization and evaluation | train.py:244–247 | Initialize logging |
+| 101 | Training setup, optimization and evaluation | train.py:249–255 | Training loop entry |
+| 102 | Training setup, optimization and evaluation | train.py:257–260 | Update learning rate |
+| 103 | Training setup, optimization and evaluation | train.py:262–265 | Evaluate losses |
+| 104 | Training setup, optimization and evaluation | train.py:266–273 | Log evaluation metrics |
+| 105 | Training setup, optimization and evaluation | train.py:274–286 | Save checkpoint |
+| 106 | Training setup, optimization and evaluation | train.py:287–288 | Evaluation-only exit |
+| 107 | Training setup, optimization and evaluation | train.py:290–305 | Forward and backward |
+| 108 | Training setup, optimization and evaluation | train.py:306–314 | Optimizer update |
+| 109 | Training setup, optimization and evaluation | train.py:316–329 | Iteration metrics |
+| 110 | Training setup, optimization and evaluation | train.py:331–333 | Training termination |
+| 111 | Training setup, optimization and evaluation | train.py:335–336 | Distributed cleanup |
+| 112 | Inference and generation | model.py:305–330 | GPT.generate() |
+| 113 | Inference and generation | sample.py | Create file |
+| 114 | Inference and generation | sample.py:1–9 | Imports |
+| 115 | Inference and generation | sample.py:11–24 | Sampling settings |
+| 116 | Inference and generation | sample.py:26–32 | Inference runtime |
+| 117 | Inference and generation | sample.py:34–46 | Load checkpoint |
+| 118 | Inference and generation | sample.py:47–49 | Load GPT-2 |
+| 119 | Inference and generation | sample.py:51–52 | Model inference setup |
+| 120 | Inference and generation | sample.py:53–54 | Compile for sampling |
+| 121 | Inference and generation | sample.py:56–74 | Tokenizer selection |
+| 122 | Inference and generation | sample.py:76–81 | Encode prompt |
+| 123 | Inference and generation | sample.py:83–89 | Generate samples |
+| 124 | Benchmarking | bench.py | Create file |
+| 125 | Benchmarking | bench.py:1–9 | Imports |
+| 126 | Benchmarking | bench.py:11–22 | Benchmark settings |
+| 127 | Benchmarking | bench.py:24–30 | Runtime setup |
+| 128 | Benchmarking | bench.py:32–48 | Benchmark batch source |
+| 129 | Benchmarking | bench.py:50–58 | Benchmark model |
+| 130 | Benchmarking | bench.py:60–60 | Benchmark optimizer |
+| 131 | Benchmarking | bench.py:62–64 | Compile benchmark model |
+| 132 | Benchmarking | bench.py:66–94 | Profile training |
+| 133 | Benchmarking | bench.py:96–117 | Measure throughput |
+| 134 | Research and scaling laws | transformer_sizing.ipynb | Create file |
+| 135 | Research and scaling laws | transformer_sizing.ipynb:18–20 | Cell 2 |
+| 136 | Research and scaling laws | transformer_sizing.ipynb:27–42 | Cell 3 |
+| 137 | Research and scaling laws | transformer_sizing.ipynb:74–117 | Cell 4 · params |
+| 138 | Research and scaling laws | transformer_sizing.ipynb:134–143 | Cell 5 |
+| 139 | Research and scaling laws | transformer_sizing.ipynb:166–169 | Cell 7 |
+| 140 | Research and scaling laws | transformer_sizing.ipynb:214–259 | Cell 10 · flops |
+| 141 | Research and scaling laws | transformer_sizing.ipynb:274–288 | Cell 11 · palm_flops |
+| 142 | Research and scaling laws | transformer_sizing.ipynb:311–323 | Cell 13 |
+| 143 | Research and scaling laws | transformer_sizing.ipynb:346–356 | Cell 15 |
+| 144 | Research and scaling laws | scaling_laws.ipynb | Create file |
+| 145 | Research and scaling laws | scaling_laws.ipynb:16–21 | Cell 2 |
+| 146 | Research and scaling laws | scaling_laws.ipynb:49–70 | Cell 4 · gpt_params |
+| 147 | Research and scaling laws | scaling_laws.ipynb:85–104 | Cell 6 · chinchilla_params |
+| 148 | Research and scaling laws | scaling_laws.ipynb:122–128 | Cell 7 |
+| 149 | Research and scaling laws | scaling_laws.ipynb:147–152 | Cell 8 |
+| 150 | Research and scaling laws | scaling_laws.ipynb:177–216 | Cell 11 · chinchilla_flops |
+| 151 | Research and scaling laws | scaling_laws.ipynb:369–415 | Cell 12 |
+| 152 | Research and scaling laws | scaling_laws.ipynb:461–495 | Cell 15 · L |
+| 153 | Research and scaling laws | scaling_laws.ipynb:539–560 | Cell 17 |
+| 154 | Research and scaling laws | scaling_laws.ipynb:588–606 | Cell 19 |
+| 155 | Research and scaling laws | scaling_laws.ipynb:625–637 | Cell 20 |
+| 156 | Research and scaling laws | scaling_laws.ipynb:662–690 | Cell 23 |
+| 157 | Research and scaling laws | scaling_laws.ipynb:705–713 | Cell 24 |
+| 158 | Research and scaling laws | scaling_laws.ipynb:731–743 | Cell 25 |
+| 159 | Research and scaling laws | scaling_laws.ipynb:758–762 | Cell 26 |
+
+## v2 verification
+
+- Simulated all 159 forward and all 159 reverse replay steps, checking selection, active file, code-block count, introduced-file count and empty-file editor state.
+- Verified multi-domain scope, directional reference, independent connection navigation and origin restoration.
+- Verified v2 saved-session restoration and all 160 v1 prefix mappings (including actual restoration of old step 32 to new step 112), and simulated browser Back/Forward.
+- All 140 coordinate IDs and exact source excerpts remain unchanged.
+- No real-browser visual verification or deployment confirmation.
 </pre>

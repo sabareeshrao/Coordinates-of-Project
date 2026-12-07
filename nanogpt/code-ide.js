@@ -29,13 +29,19 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!legendPanel.hidden
 
 
 
-const blocks=[],byPath=new Map(),replay=[],firstFileStep=new Map(),legacyStepMap=[0],groupedStepMap=[0],legacyIdMap=new Map();
+const blocks=[],byPath=new Map(),replay=[],firstFileStep=new Map(),oldReplayEvents=[];
 for(const path of paths){
- firstFileStep.set(path,replay.length+1);replay.push({kind:'file',path});
  const bs=manifest[path].blocks.map(raw=>({...raw,path,id:path+'#L'+raw.start+'-L'+raw.end,number:0,commentOrigin:'Code-derived explanation'}));
- for(const b of bs){b.number=replay.length+1;blocks.push(b);replay.push({kind:'block',path,block:b});groupedStepMap.push(b.number);legacyStepMap.push(b.number);legacyIdMap.set(b.id,b.id)}
- byPath.set(path,bs)
+ blocks.push(...bs);byPath.set(path,bs);oldReplayEvents.push('file:'+path,...bs.map(b=>b.id))
 }
+const blockLookup=new Map(blocks.map(b=>[b.id,b])),replayPhases=window.NANO_REPLAY_PLAN.phases,plannedIds=replayPhases.flatMap(p=>p.ids),eventNumbers=new Map();
+if(plannedIds.length!==blocks.length||new Set(plannedIds).size!==blocks.length)throw Error('Invalid replay plan');
+for(const phase of replayPhases)for(const bid of phase.ids){
+ const b=blockLookup.get(bid);if(!b)throw Error('Unknown replay block '+bid);const path=b.path;
+ if(!firstFileStep.has(path)){firstFileStep.set(path,replay.length+1);eventNumbers.set('file:'+path,replay.length+1);replay.push({kind:'file',path,phase:phase.name})}
+ b.number=replay.length+1;eventNumbers.set(b.id,b.number);replay.push({kind:'block',path,block:b,phase:phase.name})
+}
+const oldReplayMap=[0];for(const event of oldReplayEvents)oldReplayMap.push(Math.max(oldReplayMap.at(-1),eventNumbers.get(event)));
 const byId=new Map(blocks.map(b=>[b.id,b]));
 function excerpt(b){return sources[b.path].split('\n').slice(b.start-1,b.end).join('\n')}
 
@@ -58,13 +64,14 @@ for(const b of blocks){
  if(b.owner==='GPT'&&/\bself\s*\(/.test(s))addDirection(b,methods.get('GPT.forward'),'PyTorch module invocation self(...)');
  if(['train.py','bench.py'].includes(b.path)&&/\bmodel\s*\(/.test(s))addDirection(b,methods.get('GPT.forward'),'Inferred GPT module invocation model(...)');
  for(const m of s.matchAll(/(?<![\w.])([A-Za-z_]\w*)\s*\(/g)){const name=m[1],target=uniqueLocal(b.path,name);if(target&&target!==b)addDirection(b,target,'Same-file function reference: '+name+'()')}
- if(/exec\s*\(\s*open\s*\(\s*['"]configurator\.py['"]/.test(code))addDirection(b,(byPath.get('configurator.py')||[]).find(x=>x.kind!=='import'),'Explicit execution of configurator.py');
+ if(b.path!=='configurator.py'&&/exec\s*\(\s*open\s*\(\s*['"]configurator\.py['"]/.test(code))addDirection(b,(byPath.get('configurator.py')||[]).find(x=>x.kind!=='import'),'Explicit execution of configurator.py');
 }
 function methodLink(a,b,pattern,evidence){const from=methods.get(a),to=methods.get(b);if(from&&to&&pattern.test(pyMask(excerpt(from))))addDirection(from,to,evidence)}
 methodLink('Block.forward','CausalSelfAttention.forward',/\bself\.attn\s*\(/,'Block calls its CausalSelfAttention module');
 methodLink('Block.forward','MLP.forward',/\bself\.mlp\s*\(/,'Block calls its MLP module');
 methodLink('Block.forward','LayerNorm.forward',/\bself\.ln_[12]\s*\(/,'Block calls its LayerNorm modules');
 methodLink('GPT.forward','Block.forward',/\bblock\s*\(\s*x\s*\)/,'GPT iterates through Transformer Block modules');
+methodLink('GPT.__init__','GPT._init_weights',/\bself\.apply\(self\._init_weights\)/,'GPT passes its weight initialization callback to self.apply');
 
 
 const pyKeywords=new Set('and as assert async await break class continue def del elif else except False finally for from global if import in is lambda None nonlocal not or pass raise return True try while with yield match case'.split(' '));
@@ -81,7 +88,7 @@ const fileList=$('fileList'),editor=$('editor'),tabbar=$('tabs'),mapPane=$('mapP
 
 const historyTag='nanogpt-code-ide-3adf61e154c3',resumeKey='nanogpt.code-ide.resume.3adf61e154c3';let historyReady=false,restoringHistory=false,historyTimer=null,historyKey=null;
 function navKey(){return JSON.stringify([step,selected?.id||null,activePath,scope,connectionOrigin?.id||null])}
-function viewSnapshot(){return {tag:historyTag,replayVersion:3,step,selected:selected?.id||null,activePath,tabs:[...tabs],scope,trace:trace?.id||null,connectionOrigin:connectionOrigin?.id||null,connectionReturn:connectionReturn||null,camera:{yaw,pitch,zoom,panX,panY},editorTop:editor.scrollTop||0,editorLeft:editor.scrollLeft||0,filesTop:fileList.scrollTop||0,filesLeft:fileList.scrollLeft||0,explorerOpen,folders:[...expandedFolders],key:navKey()}}
+function viewSnapshot(){return {tag:historyTag,replayVersion:4,step,selected:selected?.id||null,activePath,tabs:[...tabs],scope,trace:trace?.id||null,connectionOrigin:connectionOrigin?.id||null,connectionReturn:connectionReturn||null,camera:{yaw,pitch,zoom,panX,panY},editorTop:editor.scrollTop||0,editorLeft:editor.scrollLeft||0,filesTop:fileList.scrollTop||0,filesLeft:fileList.scrollLeft||0,explorerOpen,folders:[...expandedFolders],key:navKey()}}
 function remember(s){try{localStorage.setItem(resumeKey,JSON.stringify(s))}catch{}}
 function writeHistory(push=false){if(!historyReady||restoringHistory)return;const s=viewSnapshot();try{if(push&&historyKey!==s.key){window.history.pushState(s,'');historyKey=s.key}else{const old=window.history.state;if(!old||JSON.stringify(old)!==JSON.stringify(s))window.history.replaceState(s,'');historyKey=s.key}}catch{}remember(s)}
 function saveCurrentView(){if(!historyReady||restoringHistory||historyKey!==navKey())return;writeHistory(false)}
@@ -89,11 +96,10 @@ function scheduleViewSave(){if(!historyReady||restoringHistory)return;clearTimeo
 function navigateHistory(){if(!historyReady||restoringHistory)return;clearTimeout(historyTimer);historyTimer=null;writeHistory(historyKey!==navKey())}
 
 function migrateReplaySnapshot(s){
- if(!s||s.replayVersion===3)return s;
- const resolve=id=>id?(legacyIdMap.get(id)|| (byId.has(id)?id:null)):null;
- const map=s.replayVersion===2?groupedStepMap:legacyStepMap;
- const oldStep=Math.max(0,Math.min(map.length-1,Math.trunc(Number(s.step)||0)));
- return {...s,replayVersion:3,step:map[oldStep],selected:resolve(s.selected),trace:resolve(s.trace),connectionOrigin:resolve(s.connectionOrigin),connectionReturn:s.connectionReturn?migrateReplaySnapshot(s.connectionReturn):null};
+ if(!s||s.replayVersion===4)return s;
+ const oldStep=Math.max(0,Math.min(oldReplayMap.length-1,Math.trunc(Number(s.step)||0)));
+ const mapped=oldReplayMap[oldStep];
+ return {...s,replayVersion:4,step:mapped,selected:byId.has(s.selected)?s.selected:null,trace:byId.has(s.trace)?s.trace:null,connectionOrigin:byId.has(s.connectionOrigin)?s.connectionOrigin:null,connectionReturn:s.connectionReturn?migrateReplaySnapshot(s.connectionReturn):null};
 }
 function restoreView(s){if(!s||s.tag!==historyTag)return false;s=migrateReplaySnapshot(s);clearTimeout(historyTimer);historyTimer=null;restoringHistory=true;try{
  step=Math.max(0,Math.min(replay.length,Math.trunc(Number(s.step)||0)));selected=byId.get(s.selected)||null;activePath=paths.includes(s.activePath)?s.activePath:selected?.path||null;tabs=Array.isArray(s.tabs)?[...new Set(s.tabs.filter(p=>paths.includes(p)))]:[];if(activePath&&!tabs.includes(activePath))tabs.push(activePath);if(selected&&selected.path!==activePath)selected=null;
@@ -164,7 +170,7 @@ $('connectionPrev').onclick=()=>navigateConnection(-1);$('connectionNext').oncli
 
 const domainToggle=$('domainToggle');
 function updateDomainToggle(){const name=currentDomain();domainToggle.textContent=scope?'Show all domains':name?'Show only '+name:'Show selected domain';domainToggle.disabled=!!connectionOrigin||(!scope&&!name);domainToggle.setAttribute('aria-pressed',String(!!scope));domainToggle.title=scope?'Return to all domains':name?'Isolate '+name+' without advancing replay':'Select a code block first'}
-function switchDomain(name){if(connectionOrigin)return;if((name||null)===scope)return;if(name&&!groupNames.includes(name))return;const target=name?(selected?.domain===name?selected:blocks.filter(b=>b.domain===name&&b.number<=step).at(-1)):null;const file=name&&(activePath&&domain(activePath)===name&&firstFileStep.get(activePath)<=step?activePath:introducedFileInDomain(name));if(name&&!target&&!file){updateDomainToggle();return}saveCurrentView();trace=null;scope=name||null;resetCamera();if(name&&file&&activePath===file&&!selected){syncSelection(null,file)}else if(target){syncSelection(target,target.path)}else if(name&&file){syncSelection(null,file)}else{invalidate();draw();refresh(false);revealSelectedNode();navigateHistory()}}
+function switchDomain(name){if(connectionOrigin)return;if((name||null)===scope)return;if(name&&!groupNames.includes(name))return;const target=name?(selected?.domain===name?selected:replay.slice(0,step).filter(e=>e.block?.domain===name).at(-1)?.block):null;const file=name&&(activePath&&domain(activePath)===name&&firstFileStep.get(activePath)<=step?activePath:introducedFileInDomain(name));if(name&&!target&&!file){updateDomainToggle();return}saveCurrentView();trace=null;scope=name||null;resetCamera();if(name&&file&&activePath===file&&!selected){syncSelection(null,file)}else if(target){syncSelection(target,target.path)}else if(name&&file){syncSelection(null,file)}else{invalidate();draw();refresh(false);revealSelectedNode();navigateHistory()}}
 domainToggle.onclick=()=>switchDomain(scope?null:currentDomain());
 function updateDomainChip(){
  const name=connectionOrigin?.domain||scope,chip=$('domainChip'),color=palette[name],description=domainDescriptions[name];
@@ -173,7 +179,7 @@ function updateDomainChip(){
  if(chip.textContent!==label){chip.textContent=label;chip.title=label;chip.style.setProperty('--domain-chip-color',color);chip.style.setProperty('--domain-chip-border',color+'70');chip.style.setProperty('--domain-chip-bg',color+'12')}
  chip.hidden=false;
 }
-function refresh(record=true){$('stepNo').value=step;$('total').textContent='/ '+replay.length;$('prev').disabled=step===0;$('next').disabled=step===replay.length;$('status').textContent=blocks.filter(b=>b.number<=step).length+' / '+blocks.length+' code blocks';$('selection').textContent=selected?base(selected.path)+' · '+selected.name+' · L'+selected.start+'–'+selected.end+(selected.number>step?' [future]':''):activePath?base(activePath)+(isEmptyIntroducedFile(activePath)?' · File created':' · File selected'):'No block selected';$('traceClear').hidden=!trace;$('progress').style.width=(100*step/Math.max(1,replay.length))+'%';$('scopeLabel').textContent=connectionOrigin?connectionOrigin.domain+' · Connections':scope||'All domains';updateDomainToggle();updateConnectionControls();updateDomainChip();if(record)navigateHistory()}
+function refresh(record=true){$('stepNo').value=step;$('stepNo').title=step?replay[step-1].phase:'Not started';$('total').textContent='/ '+replay.length;$('prev').disabled=step===0;$('next').disabled=step===replay.length;$('status').textContent=blocks.filter(b=>b.number<=step).length+' / '+blocks.length+' code blocks';$('selection').textContent=selected?base(selected.path)+' · '+selected.name+' · L'+selected.start+'–'+selected.end+(selected.number>step?' [future]':''):activePath?base(activePath)+(isEmptyIntroducedFile(activePath)?' · File created':' · File selected'):'No block selected';$('traceClear').hidden=!trace;$('progress').style.width=(100*step/Math.max(1,replay.length))+'%';$('scopeLabel').textContent=connectionOrigin?connectionOrigin.domain+' · Connections':scope||'All domains';updateDomainToggle();updateConnectionControls();updateDomainChip();if(record)navigateHistory()}
 function resize(){const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.clientHeight*d);ctx.setTransform(d,0,0,d,0,0);invalidate()}
 
 function nodeType(b){if(b.kind==='type'){const match=excerpt(b).match(/\b(class|interface|enum|record)\s+[\w$]+/);return match?match[1][0].toUpperCase()+match[1].slice(1):'Type'}return ({method:'Function / method',field:'Field',package:'Package',import:'Imports',sql:'SQL',markup:'Template',config:'Config',initializer:'Initializer',declaration:'Declaration'})[b.kind]||'Code block'}
@@ -233,5 +239,5 @@ $('copyBlock').onclick=()=>copy(selected&&excerpt(selected),$('copyBlock'));$('c
 window.addEventListener('keydown',e=>{if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName||'')||e.target?.isContentEditable)return;if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();const delta=['ArrowRight','ArrowDown'].includes(e.key)?1:-1;if(connectionOrigin)navigateConnection(delta);else setStep(step+delta)}});
 const expSplit=$('explorerSplitter');let expDrag=null;expSplit.onpointerdown=e=>{expDrag={x:e.clientX,w:$('explorer').getBoundingClientRect().width};expSplit.setPointerCapture(e.pointerId);e.preventDefault()};expSplit.onpointermove=e=>{if(!expDrag)return;const max=Math.max(100,$('ideMain').clientWidth-150),size=Math.max(100,Math.min(max,expDrag.w+e.clientX-expDrag.x));document.documentElement.style.setProperty('--explorer-width',size+'px')};expSplit.onpointerup=expSplit.onpointercancel=()=>expDrag=null;expSplit.ondblclick=()=>document.documentElement.style.setProperty('--explorer-width','210px');const splitter=$('splitter');let dragging=false;splitter.onpointerdown=e=>{dragging=true;splitter.setPointerCapture(e.pointerId);e.preventDefault()};splitter.onpointermove=e=>{if(!dragging)return;const p=Math.max(15,Math.min(82,100*e.clientX/innerWidth));document.documentElement.style.setProperty('--map-width',p+'%')};splitter.onpointerup=splitter.onpointercancel=()=>dragging=false;
 new ResizeObserver(resize).observe(mapPane);resize();initializeHistory();requestAnimationFrame(tick);
-window.CODE_IDE={blocks,replay,firstFileStep,paths,byPath,fileLayers,technicalLayer,directionBetween,connectionSequence,enterConnectionMode,exitConnectionMode,navigateConnection,connectionLayout,fileDomains,related,setStep,choose,openFile,highlight,excerpt,draw,get camera(){return {panX,panY,zoom,yaw,pitch}},get hits(){return hits},get state(){return {step,selected,activePath,tabs:[...tabs],scope,trace:trace?.id||null,connectionOrigin:connectionOrigin?.id||null}}};
+window.CODE_IDE={blocks,replay,replayPhases,oldReplayMap,firstFileStep,paths,byPath,fileLayers,technicalLayer,directionBetween,connectionSequence,enterConnectionMode,exitConnectionMode,navigateConnection,connectionLayout,fileDomains,related,setStep,choose,openFile,highlight,excerpt,draw,get camera(){return {panX,panY,zoom,yaw,pitch}},get hits(){return hits},get state(){return {step,selected,activePath,tabs:[...tabs],scope,trace:trace?.id||null,connectionOrigin:connectionOrigin?.id||null}}};
 })();
