@@ -278,3 +278,12 @@ Upstream: https://github.com/karpathy/nanoGPT/tree/3adf61e154c3fe3fca428ad6bc381
 - Verified default ON, explicit future preview without replay advancement, exact built-only clipboard content, full-source toggle and clipboard, persisted preference and stable selection/step.
 - All 17 non-notebook files match the original source exactly after completion. Notebooks show mapped code cells in build mode; full source includes metadata and outputs.
 - Live-browser layout and GitHub Pages deployment remain unverified.
+
+## Inline block copy v4
+
+- A compact icon-only copy control follows the selected block's visible top-right corner in either editor mode, including future previews. It copies the exact original excerpt, shows brief icon feedback, and never advances replay or changes selection. Empty files and offscreen selections have no inline button. No additional toolbar row or code-line spacing.
+
+### v4 verification
+
+- Simulated all 159 replay steps; all 140 selected block copy actions produced exact original excerpts without changing step or selection. All 19 creation steps hid the icon.
+- Verified scroll anchoring, offscreen hiding, both editor modes, future previews, clipboard failure feedback and restart using simulated DOM geometry and clipboard. Actual browser layout and clipboard permissions remain unverified.

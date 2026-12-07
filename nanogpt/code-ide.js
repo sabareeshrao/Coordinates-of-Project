@@ -149,17 +149,34 @@ function updateBuildToggle(){const btn=$('buildStepwiseToggle');btn.setAttribute
 function setBuildStepwise(enabled){buildStepwise=!!enabled;try{localStorage.setItem(editorBuildKey,buildStepwise?'1':'0')}catch{}updateBuildToggle();renderEditor();scheduleViewSave()}
 $('buildStepwiseToggle').onclick=()=>setBuildStepwise(!buildStepwise);updateBuildToggle();
 
+const blockCopyIcons={copy:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',copied:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>',failed:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v9m0 4h.01"/></svg>'};
+const blockCopyButton=$('inlineBlockCopy'),blockCopyStatus=$('inlineBlockCopyStatus');
+let copyBlockId=null,blockCopyGeneration=0,blockCopyTimer=null;
+function resetInlineCopy(){blockCopyGeneration++;clearTimeout(blockCopyTimer);blockCopyButton.innerHTML=blockCopyIcons.copy;blockCopyButton.title='Copy highlighted code block';blockCopyButton.setAttribute('aria-label','Copy highlighted code block');blockCopyButton.removeAttribute('data-result');blockCopyStatus.textContent=''}
+function positionInlineCopy(){
+ const b=selected?.path===activePath?selected:null,first=b?editorLines[b.start-1]:null,last=b?editorLines[b.end-1]:null;
+ if(copyBlockId!==(b?.id||null)){copyBlockId=b?.id||null;resetInlineCopy()}
+ if(!first||!last||first.hidden||last.hidden){blockCopyButton.hidden=true;return}
+ const bounds=editor.getBoundingClientRect(),a=first.getBoundingClientRect(),z=last.getBoundingClientRect(),viewport=$('editorViewport').getBoundingClientRect(),top=Math.max(a.top,bounds.top),bottom=Math.min(z.bottom,bounds.top+editor.clientHeight);
+ if(bottom-top<20||editor.clientWidth<85){blockCopyButton.hidden=true;return}
+ blockCopyButton.style.top=(top-viewport.top+1)+'px';blockCopyButton.style.left=(bounds.left-viewport.left+editor.clientWidth-28)+'px';blockCopyButton.hidden=false
+}
+blockCopyButton.addEventListener('pointerdown',e=>e.stopPropagation());
+blockCopyButton.onclick=async e=>{e.stopPropagation();const b=selected?.path===activePath?selected:null;if(!b||blockCopyButton.hidden)return;const generation=++blockCopyGeneration;clearTimeout(blockCopyTimer);let ok=false;try{await navigator.clipboard.writeText(excerpt(b));ok=true}catch{}if(generation!==blockCopyGeneration||copyBlockId!==b.id)return;blockCopyButton.innerHTML=blockCopyIcons[ok?'copied':'failed'];blockCopyButton.setAttribute('data-result',ok?'copied':'failed');blockCopyButton.title=ok?'Copied':'Copy failed';blockCopyButton.setAttribute('aria-label',ok?'Copied highlighted code':'Copy failed');blockCopyStatus.textContent=ok?'Highlighted code copied.':'Unable to copy highlighted code.';blockCopyTimer=setTimeout(resetInlineCopy,1000)};
+resetInlineCopy();editor.addEventListener('scroll',positionInlineCopy,{passive:true});new ResizeObserver(positionInlineCopy).observe(editor);
+
 function renderEditor(){
- if(!activePath){editor.innerHTML='<div class="empty">Select a coordinate, open a file, or press → to start building.</div>';$('editorPath').textContent='';$('editorPath').title='';$('copyBlock').disabled=true;$('copyFile').disabled=true;lastRendered=null;editorLines=[];return}
+ if(!activePath){editor.innerHTML='<div class="empty">Select a coordinate, open a file, or press → to start building.</div>';$('editorPath').textContent='';$('editorPath').title='';$('copyBlock').disabled=true;$('copyFile').disabled=true;lastRendered=null;editorLines=[];positionInlineCopy();return}
  const preview=selected?.path===activePath&&selected.number>step?selected:null,mask=editorLineMask(activePath,step,preview);
  const builtCount=(byPath.get(activePath)||[]).filter(b=>b.number<=step).length,totalCount=(byPath.get(activePath)||[]).length;
  $('editorPath').textContent=activePath+(buildStepwise?' · '+builtCount+'/'+totalCount+' blocks built'+(preview?' · Future preview':''):'');
  $('editorPath').title=activePath+(buildStepwise?' — Only introduced blocks in original source order; line numbers are original. Future previews are not built.':' — Full original source');
- if(!selected&&isEmptyIntroducedFile(activePath)){if(lastRendered!==null||!editor.querySelector('.fileCreatedEmpty')){editor.innerHTML='<div class="empty fileCreatedEmpty">File created. Press Next to introduce its first code block.</div>';editorLines=[];lastRendered=null;editor.scrollTop=0;editor.scrollLeft=0}$('copyFile').disabled=true;$('copyBlock').disabled=true;return}
+ if(!selected&&isEmptyIntroducedFile(activePath)){if(lastRendered!==null||!editor.querySelector('.fileCreatedEmpty')){editor.innerHTML='<div class="empty fileCreatedEmpty">File created. Press Next to introduce its first code block.</div>';editorLines=[];lastRendered=null;editor.scrollTop=0;editor.scrollLeft=0}$('copyFile').disabled=true;$('copyBlock').disabled=true;positionInlineCopy();return}
  $('copyFile').disabled=buildStepwise&&!mask.includes(1);$('copyBlock').disabled=!selected||selected.path!==activePath;
  if(lastRendered!==activePath){const lines=highlight(sources[activePath],activePath);editor.innerHTML=lines.map((line,i)=>'<div class="line" data-line="'+(i+1)+'"><span class="gutter">'+(i+1)+'</span><span class="source">'+(line||' ')+'</span></div>').join('');editorLines=[...editor.querySelectorAll('.line')];lastRendered=activePath;editor.scrollTop=0;for(const line of editorLines)line.addEventListener('click',()=>{if(line.hidden)return;const n=Number(line.dataset.line),b=(byPath.get(activePath)||[]).find(x=>x.start<=n&&x.end>=n);if(b)choose(b,false)})}
  for(const line of editorLines){const n=Number(line.dataset.line),hide=buildStepwise&&!mask[n-1],isSelected=!!selected&&selected.path===activePath&&n>=selected.start&&n<=selected.end;if(line.hidden!==hide)line.hidden=hide;line.classList.toggle('selected',isSelected);line.classList.toggle('futureLine',isSelected&&selected.number>step)}
  if(selected&&selected.path===activePath){const line=editorLines[selected.start-1];if(line&&!line.hidden)editor.scrollTop=Math.max(0,line.offsetTop-editor.clientHeight*.22)}
+ positionInlineCopy();requestAnimationFrame(positionInlineCopy);
 }
 
 let activeFileRow=null,explorerRevealToken=0,treeKey=null,treeRows=new Map(),treeFolders=new Map(),lastExplorerPath=null;
