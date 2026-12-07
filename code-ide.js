@@ -19,7 +19,17 @@ const end=braceEnd(m,i);if(end<0)break;const sig=raw.replace(/@\w+(?:\s*\([^)]*\
 if(c===';'){const raw=m.slice(start,i+1).trim();if(!raw){start=i+1;continue}if(/^package\b/.test(raw))emit(start,i,'package','Package declaration');else if(/^import\b/.test(raw))emit(start,i,'import','Imports');else {const sig=raw.replace(/@\w+(?:\s*\([^)]*\))?/g,' ').match(/([A-Za-z_$][\w$]*)\s*\([^()]*\)\s*(?:throws\s+[\w.,\s]+)?\s*;$/);const cleaned=raw.replace(/@\w+(?:\s*\([^)]*\))?/g,' ');const field=cleaned.match(/([A-Za-z_$][\w$]*)\s*(?:=|;)/);emit(start,i,sig?'method':'field',sig?sig[1]+'()':field?.[1]||'Declaration')}start=i+1;continue}
 if(c==='}'){depth=Math.max(0,depth-1);start=i+1}}
 const merged=[];for(const b of out){const prev=merged.at(-1);if(prev&&((prev.kind==='import'&&b.kind==='import')||b.start<=prev.end)){prev.end=Math.max(prev.end,b.end);if(b.kind!==prev.kind&&b.start<=prev.end){prev.name=prev.name+' / '+b.name;prev.kind='declaration'}}else merged.push(b)}return merged}
-function parseOther(path,s){const lines=s.split('\n'),out=[];const add=(a,b,k,name)=>{while(a<=b&&!lines[a-1]?.trim())a++;while(b>=a&&!lines[b-1]?.trim())b--;if(a<=b)out.push({path,start:a,end:b,kind:k,name})};if(/\.sql$/.test(path)){let a=1;for(let i=0;i<lines.length;i++)if(/;\s*(?:--.*)?$/.test(lines[i])){const chunk=lines.slice(a-1,i+1).join(' '),m=chunk.match(/\b(CREATE TABLE|CREATE INDEX|ALTER TABLE|INSERT INTO|DROP TABLE)\s+([\w.]+)/i);add(a,i+1,'sql',m?m[1]+' '+m[2]:'SQL statement');a=i+2}if(a<=lines.length)add(a,lines.length,'sql','SQL statement');return out}
+
+// One learning block per consecutive seed-data operation on the same table.
+// Retain source text and line numbers; never merge different tables or DDL.
+function groupSqlInserts(path,s,statements){
+ const lines=s.split('\n'),out=[];
+ const key=b=>{const code=lines.slice(b.start-1,b.end).join('\n').replace(/^(?:\s+|--[^\n]*(?:\n|$)|\/\*[\s\S]*?\*\/)+/,'');const m=code.match(/^INSERT\s+(?:(IGNORE)\s+)?INTO\s+([A-Za-z_][\w$]*(?:\.[A-Za-z_][\w$]*)?)(?=\s|\()/i);return m?'INSERT '+(m[1]?'IGNORE ':'')+'INTO '+m[2].toLowerCase():null};
+ for(const b of statements){const k=key(b),prev=out.at(-1);if(k&&prev&&prev.insertKey===k&&b.start>prev.end&&lines.slice(prev.end,b.start-1).every(l=>!l.trim())){prev.end=b.end;prev.statementCount++}else out.push({...b,...(k?{name:k,insertKey:k,statementCount:1}:{})})}
+ return out;
+}
+
+function parseOther(path,s,groupSql=true){const lines=s.split('\n'),out=[];const add=(a,b,k,name)=>{while(a<=b&&!lines[a-1]?.trim())a++;while(b>=a&&!lines[b-1]?.trim())b--;if(a<=b)out.push({path,start:a,end:b,kind:k,name})};if(/\.sql$/.test(path)){let a=1;for(let i=0;i<lines.length;i++)if(/;\s*(?:--.*)?$/.test(lines[i])){const chunk=lines.slice(a-1,i+1).join(' '),m=chunk.match(/\b(CREATE TABLE|CREATE INDEX|ALTER TABLE|INSERT INTO|DROP TABLE)\s+([\w.]+)/i);add(a,i+1,'sql',m?m[1]+' '+m[2]:'SQL statement');a=i+2}if(a<=lines.length)add(a,lines.length,'sql','SQL statement');return groupSql?groupSqlInserts(path,s,out):out}
 if(/\.(properties|ya?ml)$/.test(path)){let a=1;for(let i=0;i<=lines.length;i++){if(i===lines.length||!lines[i].trim()){if(a<=i){const first=lines.slice(a-1,i).find(l=>l.trim()&&!/^\s*[#!]/.test(l))||lines[a-1];add(a,i,'config',first.trim().slice(0,62))}a=i+2}}return out}
 if(/\.html$/.test(path)){let a=1;for(let i=0;i<lines.length;i++){if(i+1>a&&/^\s*<(?:form|table|script|div\b|th:block|section|nav|footer|head|body)\b/i.test(lines[i])&&i+1-a>=3){add(a,i,'markup',(lines.slice(a-1,i).find(l=>l.trim())||'Template section').trim().slice(0,65));a=i+1}}add(a,lines.length,'markup',(lines[a-1]||'Template section').trim().slice(0,65));return out}
 let a=1;for(let i=0;i<=lines.length;i++){if(i===lines.length||(!lines[i].trim()&&i+1-a>=4)||i+1-a>=30){add(a,i,'config',(lines.slice(a-1,i).find(l=>l.trim())||'Source section').trim().slice(0,62));a=i+1;if(i<lines.length&&!lines[i].trim())a=i+2}}return out}
@@ -69,7 +79,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!legendPanel.hidden
 
 
 
-const blocks=[],byPath=new Map();for(const path of paths){let bs=/\.java$/.test(path)?parseJava(path,sources[path]):parseOther(path,sources[path]);if(!bs.length&&sources[path].trim())bs=[{path,start:1,end:sources[path].split('\n').length,kind:'declaration',name:base(path)}];for(const b of bs){b.domain=domain(path);b.id=path+'#L'+b.start+'-L'+b.end;b.number=blocks.length+1;blocks.push(b)}byPath.set(path,bs)}
+const blocks=[],byPath=new Map(),legacyStepMap=[0],legacyIdMap=new Map();for(const path of paths){
+ let raw=/\.java$/.test(path)?parseJava(path,sources[path]):parseOther(path,sources[path],false);if(!raw.length&&sources[path].trim())raw=[{path,start:1,end:sources[path].split('\n').length,kind:'declaration',name:base(path)}];
+ const bs=/\.sql$/.test(path)?groupSqlInserts(path,sources[path],raw):raw;
+ for(const b of bs){b.domain=domain(path);b.id=path+'#L'+b.start+'-L'+b.end;b.number=blocks.length+1;blocks.push(b)}
+ for(const b of raw){const target=bs.find(x=>x.start<=b.start&&x.end>=b.end);if(!target)throw Error('Missing replay mapping: '+path+':'+b.start);legacyStepMap.push(target.number);legacyIdMap.set(path+'#L'+b.start+'-L'+b.end,target.id)}
+ byPath.set(path,bs)
+}
 const byId=new Map(blocks.map(b=>[b.id,b]));
 function excerpt(b){return sources[b.path].split('\n').slice(b.start-1,b.end).join('\n')}
 
@@ -94,6 +110,7 @@ else if(b.kind==='method'){
  else text='Implements '+human(name)+' in '+file+'.';
  const facts=[];if(/\b(?:saveAndFlush|save)\s*\(/.test(code))facts.push('persists data');if(/rejectValue\s*\(|hasErrors\s*\(/.test(code))facts.push('checks or reports validation errors');if(/return\s+"redirect:/.test(code))facts.push('redirects on the applicable branch');if(/throw new\s+/.test(code))facts.push('can raise an exception');if(/\.findBy\w*\s*\(/.test(code))facts.push('looks up data through a repository');if(facts.length)text+=' This block '+facts.join(', ')+'.';
 }
+else if(b.kind==='sql'&&b.statementCount>1)text='Seeds '+b.name.replace(/^INSERT (?:IGNORE )?INTO /,'')+' with '+b.statementCount+' consecutive INSERT statements.';
 else if(b.kind==='sql'){const m=code.match(/\b(CREATE TABLE|CREATE INDEX|ALTER TABLE|INSERT INTO|DROP TABLE)\s+([\w.]+)/i);if(m){const op=m[1].toUpperCase(),t=m[2];text=({'CREATE TABLE':'Defines database table ','CREATE INDEX':'Creates database index ','ALTER TABLE':'Changes constraints or structure of table ','INSERT INTO':'Inserts seed data into ','DROP TABLE':'Removes existing table '}[op]||'SQL for ')+t+'.';const fk=code.match(/FOREIGN KEY\s*\(([^)]+)\)\s*REFERENCES\s+(\w+)\s*\(([^)]+)\)/i);if(fk)text+=' Links '+fk[1]+' to '+fk[2]+'.'+fk[3]+'.'}else text='Executes the SQL statement shown in '+file+'.'}
 else if(b.kind==='markup'){const tag=code.match(/<\s*(form|table|script|div|th:block|section|nav|footer|head|body|html)\b/i),fragment=code.match(/th:fragment="([^"]+)"/);text=fragment?'Defines Thymeleaf fragment '+fragment[1]+'.':tag?'Defines the '+tag[1]+' section of '+file+'.':'Template markup in '+file+'.';if(/th:each=/.test(code))text+=' Iterates over model data.';if(/th:field=/.test(code))text+=' Binds input fields to model data.';if(/th:errors=/.test(code))text+=' Renders validation feedback.'}
 else {const keys=[...code.matchAll(/^\s*([\w.-]+)\s*[=:]/gm)].map(m=>m[1]);const xml=code.match(/<([\w:-]+)(?:\s|>)/);text=keys.length?'Configures '+keys.slice(0,3).join(', ')+(keys.length>3?' and related settings':'')+'.':xml?'Defines the '+xml[1]+' configuration section in '+file+'.':'Source configuration section in '+file+'.'}
@@ -108,7 +125,7 @@ function link(a,b){if(a.id===b.id)return;if(!referenceIndex.has(a.id))referenceI
 const common=new Set('get set save findAll toString id name type value date result model owner pet page visit logger args this super class public private protected static final return new void String Object Integer List Map Collection Boolean true false null'.split(' '));
 for(const b of blocks){const s=mask(excerpt(b)),own=b.name.replace(/\(\)$/,'');if(b.kind==='package'||b.kind==='import')continue;
 for(const word of new Set(s.match(/[A-Za-z_$][\w$]*/g)||[])){if(word===own||common.has(word))continue;const hits=symbolMap.get(word)||[];if(hits.length>5)continue;for(const x of hits){if(x.kind==='field'&&x.path!==b.path)continue;link(b,x)}}
-if(b.kind==='sql'){const refs=[...s.matchAll(/REFERENCES\s+(\w+)\s*\(/gi)].map(m=>m[1]);const table=s.match(/\b(?:ALTER TABLE|INSERT INTO|CREATE INDEX\s+\w+\s+ON)\s+(\w+)/i);if(table)refs.push(table[1]);for(const t of refs){const target=blocks.find(x=>x.path===b.path&&x.name.toLowerCase()===('CREATE TABLE '+t).toLowerCase());if(target)link(b,target)}}
+if(b.kind==='sql'){const refs=[...s.matchAll(/REFERENCES\s+(\w+)\s*\(/gi)].map(m=>m[1]);const table=s.match(/\b(?:ALTER TABLE|INSERT(?: IGNORE)? INTO|CREATE INDEX\s+\w+\s+ON)\s+(\w+)/i);if(table)refs.push(table[1]);for(const t of refs){const target=blocks.find(x=>x.path===b.path&&x.name.toLowerCase()===('CREATE TABLE '+t).toLowerCase());if(target)link(b,target)}}
 }
 function related(b){return b?[...(referenceIndex.get(b.id)||new Map()).values()].sort((a,c)=>Number(a.path!==b.path)-Number(c.path!==b.path)||a.number-c.number):[]}
 
@@ -137,7 +154,7 @@ for(const b of blocks){
   }
  }
  if(b.kind==='sql'){
-  const targets=[...s.matchAll(/\bREFERENCES\s+(\w+)\s*\(/gi)].map(m=>m[1]);const m=s.match(/\b(?:ALTER TABLE|INSERT INTO|CREATE INDEX\s+\w+\s+ON)\s+(\w+)/i);if(m)targets.push(m[1]);
+  const targets=[...s.matchAll(/\bREFERENCES\s+(\w+)\s*\(/gi)].map(m=>m[1]);const m=s.match(/\b(?:ALTER TABLE|INSERT(?: IGNORE)? INTO|CREATE INDEX\s+\w+\s+ON)\s+(\w+)/i);if(m)targets.push(m[1]);
   for(const name of targets){const matches=(byPath.get(b.path)||[]).filter(x=>x.kind==='sql'&&x.name.toLowerCase()===('CREATE TABLE '+name).toLowerCase());if(matches.length===1)addDirection(b,matches[0],'Explicit SQL table reference: '+name)}
  }
 }
@@ -170,13 +187,20 @@ const fileList=$('fileList'),editor=$('editor'),tabbar=$('tabs'),mapPane=$('mapP
 
 const historyTag='petclinic-code-ide-v1',resumeKey='petclinic.code-ide.resume.v1';let historyReady=false,restoringHistory=false,historyTimer=null,historyKey=null;
 function navKey(){return JSON.stringify([step,selected?.id||null,activePath,scope,connectionOrigin?.id||null])}
-function viewSnapshot(){return {tag:historyTag,step,selected:selected?.id||null,activePath,tabs:[...tabs],scope,trace:trace?.id||null,connectionOrigin:connectionOrigin?.id||null,connectionReturn:connectionReturn||null,camera:{yaw,pitch,zoom,panX,panY},editorTop:editor.scrollTop||0,editorLeft:editor.scrollLeft||0,filesTop:fileList.scrollTop||0,filesLeft:fileList.scrollLeft||0,explorerOpen,folders:[...expandedFolders],key:navKey()}}
+function viewSnapshot(){return {tag:historyTag,replayVersion:2,step,selected:selected?.id||null,activePath,tabs:[...tabs],scope,trace:trace?.id||null,connectionOrigin:connectionOrigin?.id||null,connectionReturn:connectionReturn||null,camera:{yaw,pitch,zoom,panX,panY},editorTop:editor.scrollTop||0,editorLeft:editor.scrollLeft||0,filesTop:fileList.scrollTop||0,filesLeft:fileList.scrollLeft||0,explorerOpen,folders:[...expandedFolders],key:navKey()}}
 function remember(s){try{localStorage.setItem(resumeKey,JSON.stringify(s))}catch{}}
 function writeHistory(push=false){if(!historyReady||restoringHistory)return;const s=viewSnapshot();try{if(push&&historyKey!==s.key){window.history.pushState(s,'');historyKey=s.key}else{const old=window.history.state;if(!old||JSON.stringify(old)!==JSON.stringify(s))window.history.replaceState(s,'');historyKey=s.key}}catch{}remember(s)}
 function saveCurrentView(){if(!historyReady||restoringHistory||historyKey!==navKey())return;writeHistory(false)}
 function scheduleViewSave(){if(!historyReady||restoringHistory)return;clearTimeout(historyTimer);historyTimer=setTimeout(()=>{historyTimer=null;saveCurrentView()},200)}
 function navigateHistory(){if(!historyReady||restoringHistory)return;clearTimeout(historyTimer);historyTimer=null;writeHistory(historyKey!==navKey())}
-function restoreView(s){if(!s||s.tag!==historyTag)return false;clearTimeout(historyTimer);historyTimer=null;restoringHistory=true;try{
+
+function migrateReplaySnapshot(s){
+ if(!s||s.replayVersion===2)return s;
+ const resolve=id=>id?(legacyIdMap.get(id)|| (byId.has(id)?id:null)):null;
+ const oldStep=Math.max(0,Math.min(legacyStepMap.length-1,Math.trunc(Number(s.step)||0)));
+ return {...s,replayVersion:2,step:legacyStepMap[oldStep],selected:resolve(s.selected),trace:resolve(s.trace),connectionOrigin:resolve(s.connectionOrigin),connectionReturn:s.connectionReturn?migrateReplaySnapshot(s.connectionReturn):null};
+}
+function restoreView(s){if(!s||s.tag!==historyTag)return false;s=migrateReplaySnapshot(s);clearTimeout(historyTimer);historyTimer=null;restoringHistory=true;try{
  step=Math.max(0,Math.min(blocks.length,Math.trunc(Number(s.step)||0)));selected=byId.get(s.selected)||null;activePath=paths.includes(s.activePath)?s.activePath:selected?.path||null;tabs=Array.isArray(s.tabs)?[...new Set(s.tabs.filter(p=>paths.includes(p)))]:[];if(activePath&&!tabs.includes(activePath))tabs.push(activePath);if(selected&&selected.path!==activePath)selected=null;
  scope=groupNames.includes(s.scope)?s.scope:null;if(activePath&&!selected)selected=preferredBlock(activePath);
  connectionOrigin=byId.get(s.connectionOrigin)||null;connectionReturn=connectionOrigin&&s.connectionReturn?.tag===historyTag&&!s.connectionReturn.connectionOrigin&&s.connectionReturn.step===step?s.connectionReturn:null;
