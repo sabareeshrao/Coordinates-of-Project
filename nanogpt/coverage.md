@@ -287,3 +287,8 @@ Upstream: https://github.com/karpathy/nanoGPT/tree/3adf61e154c3fe3fca428ad6bc381
 
 - Simulated all 159 replay steps; all 140 selected block copy actions produced exact original excerpts without changing step or selection. All 19 creation steps hid the icon.
 - Verified scroll anchoring, offscreen hiding, both editor modes, future previews, clipboard failure feedback and restart using simulated DOM geometry and clipboard. Actual browser layout and clipboard permissions remain unverified.
+
+## Latest editor refinements
+
+- Copy icon inset increased from 1px to 4px; icon height is constrained to the visible highlight so even single-line selections fit. Added Close all tabs next to the tab strip, disabled with no tabs. Closing all clears active file/selection and exits Connections mode while preserving replay step and introduced files. Back/Forward, reload and continued replay verified in simulated DOM.
+- All selected block positions checked in simulation (641 PetClinic, 140 nanoGPT); exact clipboard content checked on reopening a linked block. Live-browser geometry and deployment remain unverified.

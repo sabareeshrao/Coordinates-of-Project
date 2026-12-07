@@ -765,3 +765,8 @@ None.
 - Legacy progress resumes at the smallest new prefix containing all previously introduced events; this may reveal additional prerequisites. Coordinate identities, pinned source assets, and nanoGPT application unchanged.
 - Stepwise Java context includes license/Javadoc and closing delimiters associated with the mapped blocks; the original source is fully available with the toggle OFF. This is an educational view, not a guarantee that partial intermediate code compiles.
 - Real browser layout/clipboard and GitHub Pages deployment were not independently verified.
+
+## Latest editor refinements
+
+- Copy icon inset increased from 1px to 4px; icon height is constrained to the visible highlight so even single-line selections fit. Added Close all tabs next to the tab strip, disabled with no tabs. Closing all clears active file/selection and exits Connections mode while preserving replay step and introduced files. Back/Forward, reload and continued replay verified in simulated DOM.
+- All selected block positions checked in simulation (641 PetClinic, 140 nanoGPT); exact clipboard content checked on reopening a linked block. Live-browser geometry and deployment remain unverified.

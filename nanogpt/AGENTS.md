@@ -13,3 +13,7 @@ Default Build stepwise ON. Show only introduced source ranges in original file o
 ## Inline copy v4
 
 Place one compact icon-only copy button at the top-right of the selected code highlight, attached to the visible block and viewport (including during scroll/resize). Copy exactly the selected block's original source range, including an explicitly previewed block; show a temporary checkmark or failure icon without changing replay, selection, code layout, or highlight size. Hide when no block is selected or the selected range is offscreen. Keep accessible label and tooltip.
+
+## v5 editor controls
+
+Follow the shared rule for the 4px highlight inset and compact Close all tabs button. Closing all leaves replay unchanged and clears the active selection, with persistent navigation.
