@@ -242,7 +242,7 @@ function updateDomainChip(){
  if(chip.textContent!==label){chip.textContent=label;chip.title=label;chip.style.setProperty('--domain-chip-color',color);chip.style.setProperty('--domain-chip-border',color+'70');chip.style.setProperty('--domain-chip-bg',color+'12')}
  chip.hidden=false;
 }
-function refresh(record=true){$('stepNo').value=step;$('stepNo').title=step?domainTitle(replay[step-1].phase):'Not started';$('total').textContent='/ '+replay.length;$('prev').disabled=step===0;$('next').disabled=step===replay.length;$('status').textContent=blocks.filter(b=>b.number<=step).length+' / '+blocks.length+' code blocks';$('selection').textContent=selected?base(selected.path)+' · '+selected.name+' · L'+selected.start+'–'+selected.end+(selected.number>step?' [future]':''):activePath?base(activePath)+(isEmptyIntroducedFile(activePath)?' · File created':' · File selected'):'No block selected';$('traceClear').hidden=!trace;$('progress').style.width=(100*step/Math.max(1,replay.length))+'%';$('scopeLabel').textContent=connectionOrigin?domainTitle(connectionOrigin.domain)+' · Connections':scope?domainTitle(scope):'All domains';updateDomainToggle();updateConnectionControls();updateDomainChip();if(record)navigateHistory()}
+function refresh(record=true){$('stepNo').value=step;$('stepNo').title=step?domainTitle(replay[step-1].phase):'Not started';$('total').textContent='/ '+replay.length;$('prev').disabled=step===0;$('next').disabled=step===replay.length;$('status').textContent=blocks.filter(b=>b.number<=step).length+' / '+blocks.length+' code blocks';$('selection').textContent=selected?base(selected.path)+' · '+selected.name+' · L'+selected.start+'–'+selected.end+(selected.number>step?' [future]':''):activePath?base(activePath)+(isEmptyIntroducedFile(activePath)?' · File created':' · File selected'):'No block selected';$('traceClear').hidden=!trace;$('progress').style.width=(100*step/Math.max(1,replay.length))+'%';$('scopeLabel').textContent=connectionOrigin?domainTitle(connectionOrigin.domain)+' · Connections':scope?domainTitle(scope):'All domains';updateDomainToggle();updateConnectionControls();updateDomainChip();updateOverviewToggle();if(record)navigateHistory()}
 function resize(){const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.clientHeight*d);ctx.setTransform(d,0,0,d,0,0);invalidate()}
 
 function nodeType(b){if(b.kind==='type'){const match=excerpt(b).match(/\b(class|interface|enum|record)\s+[\w$]+/);return match?match[1][0].toUpperCase()+match[1].slice(1):'Type'}return ({method:'Function / method',field:'Field',package:'Package',import:'Imports',sql:'SQL',markup:'Template',config:'Config',initializer:'Initializer',declaration:'Declaration'})[b.kind]||'Code block'}
@@ -339,6 +339,12 @@ function drawWrappedMapLabel(lines,x,bottom,color){
 
 // All-domains view: grow incomplete domains around real file rings, collapse on completion.
 // World-space layout is independent of camera zoom and recomputed from replay state alone.
+const overviewSections=[["01 · Content Management",["Content Source Discovery and Ingestion","Manifest Schema Contracts","Content Identity and Hierarchy","Publication Lifecycle and Access Metadata"]],["02 · Validation & Safety",["Asset and File Path Validation","Simulation Code Safety","Secret Detection"]],["03 · Content Build & Packaging",["Catalog Compilation","Deterministic Builds and Hashing","Content Change Tracking","Static Bundle Generation","Resource Budget Enforcement","Artifact Integrity Verification"]],["04 · Content Delivery",["Content Worker and Request Routing","HTTP Response and Cache Management","Byte-Range Handling","Content Security, CSP and CORS"]],["05 · Testing & Deployment",["Automated Browser Appearance Validation","Pull Request Validation and Automated Merging","Staging Deployment","Health and Deployment Verification","Release Retention and Rollback"]]];
+const overviewExpandKey='gradstudio.code-ide.auto-expand-domain';
+let autoExpandDomain=true;try{autoExpandDomain=localStorage.getItem(overviewExpandKey)!=='0'}catch{}
+function updateOverviewToggle(){const btn=$('autoExpandDomainToggle');btn.hidden=!!scope||!!connectionOrigin;btn.setAttribute('aria-pressed',String(autoExpandDomain));btn.title=autoExpandDomain?'On: expand only the domain being built; minimize it on leaving or completion.':'Off: keep all domains the same compact size.'}
+function setAutoExpandDomain(value){autoExpandDomain=!!value;try{localStorage.setItem(overviewExpandKey,autoExpandDomain?'1':'0')}catch{}updateOverviewToggle();invalidate();draw();revealSelectedNode();scheduleViewSave()}
+$('autoExpandDomainToggle').onclick=()=>setAutoExpandDomain(!autoExpandDomain);
 function overviewFileLayout(path,items,empty){
  ctx.font='11px system-ui';
  const lines=wrapMapLabel(base(path),144);
@@ -363,8 +369,9 @@ function nestOverviewFiles(files){
  }
  return best;
 }
-function overviewLayout(w,h,visible,at,creation){
+function overviewLayout(w,h,visible,at,creation,expand=autoExpandDomain){
  const visibleIds=new Set(visible.map(b=>b.id)),event=replay[at-1],groups=[];
+ const activeDomain=event?.kind==='block'?event.block.domain:event?.kind==='file'?domain(event.path):null;
  for(const name of groupNames){
   const all=blocks.filter(b=>b.domain===name),items=all.filter(b=>visibleIds.has(b.id));
   const built=all.filter(b=>b.number<=at).length,complete=all.length>0&&built===all.length;
@@ -377,7 +384,7 @@ function overviewLayout(w,h,visible,at,creation){
   const files=[...filesByPath].sort((a,b)=>(firstFileStep.get(a[0])||0)-(firstFileStep.get(b[0])||0)).map(([p,bs])=>overviewFileLayout(p,bs,p===creating&&!bs.length));
   // Completion is based on the last actual block in this domain, not a phase boundary.
   // A dedicated file-creation step must still expose its empty file ring.
-  const expanded=!complete||!!creating;
+  const expanded=!!expand&&name===activeDomain&&(!complete||!!creating);
   const nested=expanded?nestOverviewFiles(files):{r:50,files:[]};
   ctx.font='600 12px system-ui';
   const title=wrapMapLabel(domainTitle(name),Math.max(144,Math.min(220,nested.r*2)));
@@ -386,17 +393,23 @@ function overviewLayout(w,h,visible,at,creation){
   const envelope=Math.max(Math.hypot(labelHalf,nested.r+labelTop),Math.hypot(78,nested.r+26),nested.r+8);
   groups.push({name,first,items,built,total:all.length,complete,creating,expanded,...nested,title,envelope});
  }
- groups.sort((a,b)=>a.first-b.first||groupNames.indexOf(a.name)-groupNames.indexOf(b.name));
- // Reserve a padded circular envelope around each domain, including titles and counts.
- // This also avoids intersections when the overview camera rotates.
- const width=Math.max(w-24,...groups.map(g=>g.envelope*2+24),260),gap=20;
- let rows=[],row=[],used=0;
- for(const g of groups){const size=g.envelope*2;if(row.length&&used+gap+size>width){rows.push(row);row=[];used=0}used+=(row.length?gap:0)+size;row.push(g)}
- if(row.length)rows.push(row);
- let top=20;
- for(const row of rows){const rh=2*Math.max(...row.map(g=>g.envelope));let left=12;for(const g of row){g.x=left+g.envelope;g.y=top+rh/2;left+=g.envelope*2+gap}top+=rh+gap}
- return {groups,width,height:top};
+ // Keep domain membership and ordering fixed by architectural section, not replay order.
+ const byName=new Map(groups.map(g=>[g.name,g]));
+ const width=Math.max(w-24,260,...groups.map(g=>g.envelope*2+24)),gap=16,sections=[];
+ let top=22;
+ for(const [title,names] of overviewSections){
+  const items=names.map(n=>byName.get(n)).filter(Boolean);if(!items.length)continue;
+  const rows=[];let row=[],used=0;
+  for(const g of items){const size=g.envelope*2;if(row.length&&(row.length>=5||used+gap+size>width)){rows.push(row);row=[];used=0}used+=(row.length?gap:0)+size;row.push(g)}
+  if(row.length)rows.push(row);
+  const section={title,x:12,y:top+14,width,rows:[]};sections.push(section);
+  top+=44;
+  for(const row of rows){const rh=2*Math.max(...row.map(g=>g.envelope));let left=12;for(const g of row){g.x=left+g.envelope;g.y=top+rh/2;g.section=title;left+=g.envelope*2+gap}section.rows.push(row.map(g=>g.name));top+=rh+gap}
+  top+=14;
+ }
+ return {groups:sections.flatMap(section=>section.rows.flatMap(row=>row.map(n=>byName.get(n)))),sections,width,height:top,activeDomain};
 }
+
 function drawOverviewRing(x,y,r,ink,outer=false){
  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=ink+(outer?'08':'06');ctx.fill();ctx.strokeStyle=ink+(outer?'a0':'bd');ctx.lineWidth=outer?1.2:1;ctx.setLineDash([]);ctx.stroke();
 }
@@ -411,6 +424,14 @@ function drawOverview(w,h,bs,traced,creation){
  const angle=yaw+pitch*.5,c=Math.cos(angle),sn=Math.sin(angle);
  const project=(x,y)=>{let dx=x-w/2,dy=y-h/2;return {x:w/2+panX+(dx*c-dy*sn)*zoom,y:h/2+panY+(dx*sn+dy*c)*zoom}};
  const labelNodes=[];
+ for(const section of layout.sections){
+  if(zoom<.38)continue;
+  const p=project(section.x,section.y);
+  ctx.save();ctx.translate(p.x,p.y);ctx.rotate(angle);
+  ctx.font='600 '+Math.max(5,Math.min(19,14*zoom))+'px system-ui';
+  ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillStyle='#c1c6d0';ctx.fillText(section.title,0,0);
+  ctx.strokeStyle='#41444a';ctx.lineWidth=1;ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(0,8*zoom);ctx.lineTo(section.width*zoom,8*zoom);ctx.stroke();ctx.restore()
+ }
  for(const g of layout.groups){
   const center=project(g.x,g.y),x=center.x,y=center.y,r=g.r*zoom,ink=palette[g.name];
   drawOverviewRing(x,y,r,ink,true);
@@ -476,5 +497,5 @@ window.addEventListener('keydown',e=>{if(e.defaultPrevented||e.ctrlKey||e.metaKe
 const expSplit=$('explorerSplitter');let expDrag=null;expSplit.onpointerdown=e=>{expDrag={x:e.clientX,w:$('explorer').getBoundingClientRect().width};expSplit.setPointerCapture(e.pointerId);e.preventDefault()};expSplit.onpointermove=e=>{if(!expDrag)return;const max=Math.max(100,$('ideMain').clientWidth-150),size=Math.max(100,Math.min(max,expDrag.w+e.clientX-expDrag.x));document.documentElement.style.setProperty('--explorer-width',size+'px')};expSplit.onpointerup=expSplit.onpointercancel=()=>{expDrag=null;try{localStorage.setItem('gradstudio.code-ide.explorer-width',document.documentElement.style.getPropertyValue('--explorer-width'))}catch{}};expSplit.ondblclick=()=>{document.documentElement.style.setProperty('--explorer-width','210px');try{localStorage.setItem('gradstudio.code-ide.explorer-width','210px')}catch{}};const splitter=$('splitter');let dragging=false;splitter.onpointerdown=e=>{dragging=true;splitter.setPointerCapture(e.pointerId);e.preventDefault()};splitter.onpointermove=e=>{if(!dragging)return;const p=Math.max(15,Math.min(82,100*e.clientX/innerWidth));document.documentElement.style.setProperty('--map-width',p+'%')};splitter.onpointerup=splitter.onpointercancel=()=>{dragging=false;try{localStorage.setItem('gradstudio.code-ide.map-width',document.documentElement.style.getPropertyValue('--map-width'))}catch{}};
 try{for(const k of ['explorer-width','map-width']){const v=localStorage.getItem('gradstudio.code-ide.'+k);if(v&&/^\d+(?:\.\d+)?(?:px|%)$/.test(v))document.documentElement.style.setProperty('--'+k,v)}}catch{}
 new ResizeObserver(resize).observe(mapPane);resize();initializeHistory();requestAnimationFrame(tick);
-window.CODE_IDE={overviewLayout,creationGroupAt,wrapMapLabel,mapLabelLayout,blocks,replay,replayPhases,oldReplayMap,v4ReplayMap,migrateReplaySnapshot,firstFileStep,editorLineMask,builtFileText,setBuildStepwise,get buildStepwise(){return buildStepwise},paths,byPath,fileLayers,technicalLayer,directionBetween,connectionSequence,enterConnectionMode,exitConnectionMode,navigateConnection,connectionLayout,fileDomains,related,setStep,choose,openFile,closeAllTabs,highlight,excerpt,draw,get camera(){return {panX,panY,zoom,yaw,pitch}},get hits(){return hits},get state(){return {step,selected,activePath,tabs:[...tabs],scope,trace:trace?.id||null,connectionOrigin:connectionOrigin?.id||null}}};
+window.CODE_IDE={overviewLayout,setAutoExpandDomain,get autoExpandDomain(){return autoExpandDomain},creationGroupAt,wrapMapLabel,mapLabelLayout,blocks,replay,replayPhases,oldReplayMap,v4ReplayMap,migrateReplaySnapshot,firstFileStep,editorLineMask,builtFileText,setBuildStepwise,get buildStepwise(){return buildStepwise},paths,byPath,fileLayers,technicalLayer,directionBetween,connectionSequence,enterConnectionMode,exitConnectionMode,navigateConnection,connectionLayout,fileDomains,related,setStep,choose,openFile,closeAllTabs,highlight,excerpt,draw,get camera(){return {panX,panY,zoom,yaw,pitch}},get hits(){return hits},get state(){return {step,selected,activePath,tabs:[...tabs],scope,trace:trace?.id||null,connectionOrigin:connectionOrigin?.id||null}}};
 })();
