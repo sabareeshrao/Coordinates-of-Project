@@ -138,7 +138,28 @@ function introducedFileInDomain(name){
 }
 function preferredBlock(path){if(isEmptyIntroducedFile(path))return null;const remembered=byId.get(lastBlockByFile.get(path));if(remembered?.path===path&&remembered.number<=step&&(!scope||remembered.domain===scope))return remembered;const list=byPath.get(path)||[],built=list.filter(b=>b.number<=step);if(scope){const scoped=built.find(b=>b.domain===scope);if(scoped)return scoped}return built.find(b=>!['package','import'].includes(b.kind))||built[0]||null}
 function syncSelection(b,path,options={}){if(connectionOrigin&&!connectionSequence().some(x=>x.id===b?.id)){exitConnectionMode();}selected=b||null;activePath=path||null;if(selected){lastBlockByFile.set(selected.path,selected.id);if(trace&&trace.id!==selected.id)trace=null;if(!connectionOrigin&&scope&&scope!==selected.domain){scope=selected.domain;resetCamera()}}else{trace=null;if(scope&&activePath&&scope!==domain(activePath)){scope=domain(activePath);resetCamera()}}tabs=tabs.filter(p=>firstFileStep.get(p)<=step||p===activePath);if(activePath&&!tabs.includes(activePath))tabs.push(activePath);renderTabs();renderEditor();renderConnections();renderFiles();invalidate();draw();refresh(false);if(options.reveal!==false)revealSelectedNode();navigateHistory()}
-function revealSelectedNode(){if((!selected&&!activePath)||connectionOrigin)return;draw();const p=selected?hits.find(x=>x.b?.id===selected.id):hits.find(x=>!x.b&&!x.label&&x.filePath===activePath)||hits.find(x=>!x.b&&!x.label&&x.group===(scope?activePath:domain(activePath)));if(!p)return;const w=cv.clientWidth,h=cv.clientHeight;if(w<40||h<40)return;const margin=Math.min(55,w*.18,h*.18);if(p.x<margin||p.x>w-margin||p.y<margin||p.y>h-margin){panX+=w/2-p.x;panY+=h/2-p.y;invalidate();draw()}}
+// Minimum-distance automatic focus; manual drag and cursor-centred zoom stay unrestricted.
+// Left alignment is a soft upper bound: selected coordinate visibility wins if necessary.
+function autoFocusDelta(p,w,h,leftEdge=null){
+ if(!p||![p.x,p.y,w,h].every(Number.isFinite)||w<40||h<40)return {dx:0,dy:0};
+ const margin=Math.min(48,w*.18,h*.18,Math.max(16,(p.r||0)+10));
+ const lowX=margin-p.x,highX=w-margin-p.x,lowY=margin-p.y,highY=h-margin-p.y;
+ const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+ let dx=clamp(0,lowX,highX),dy=clamp(0,lowY,highY);
+ // A small tolerance avoids jitter at the left gutter. Repair old saved positive pan as well.
+ if(Number.isFinite(leftEdge)&&leftEdge+dx>20)dx=clamp(Math.min(dx,12-leftEdge),lowX,highX);
+ return {dx,dy};
+}
+function revealSelectedNode(){
+ if((!selected&&!activePath)||connectionOrigin)return;
+ draw();
+ const p=selected?hits.find(x=>x.b?.id===selected.id):hits.find(x=>!x.b&&!x.label&&x.filePath===activePath&&x.newFile)||hits.find(x=>!x.b&&!x.label&&x.filePath===activePath)||hits.find(x=>!x.b&&!x.label&&x.group===(scope?activePath:domain(activePath)));
+ if(!p)return;
+ const w=cv.clientWidth,h=cv.clientHeight;
+ // Scoped view also uses minimum movement, without changing its existing fixed file slots.
+ const {dx,dy}=autoFocusDelta(p,w,h,scope?null:overviewLeftEdge);
+ if(Math.abs(dx)>.001||Math.abs(dy)>.001){panX+=dx;panY+=dy;invalidate();draw()}
+}
 function choose(b,advance=false){if(!b)return;saveCurrentView();if(advance&&b.number>step)step=b.number;syncSelection(b,b.path)}
 function setStep(n){if(connectionOrigin)exitConnectionMode();saveCurrentView();trace=null;step=Math.max(0,Math.min(replay.length,Math.trunc(Number(n)||0)));tabs=tabs.filter(p=>firstFileStep.get(p)<=step);if(step){const event=replay[step-1];syncSelection(event.block||null,event.path)}else{tabs=[];scope=null;syncSelection(null,null)}}
 function openFile(path,b=null){if(!Object.hasOwn(sources,path)||(!b&&firstFileStep.get(path)>step&&selected?.path!==path&&!connectionSequence().some(x=>x.path===path)))return;saveCurrentView();const target=b||((selected?.path===path)?selected:(connectionOrigin?connectionSequence().find(x=>x.path===path):null)||preferredBlock(path));syncSelection(target,path)}
@@ -426,10 +447,15 @@ function drawNewFileMarker(f,x,y,group){
  hits.push({x:fx,y:fy,r,group,filePath:f.path,newFile:true});
  if(zoom>=.55){const label=overviewText(f.lines,fx,fy-r-7*zoom,ink,11,13);hits.push({...label,r:0,group,filePath:f.path,label:true,newFile:true});overviewText(['New file · 0 blocks'],fx,fy+r+13*zoom,ink,10,12)}
 }
+let overviewLeftEdge=null;
 function drawOverview(w,h,bs,traced,creation){
  const layout=overviewLayout(w,h,bs,step,creation);
  const angle=yaw+pitch*.5,c=Math.cos(angle),sn=Math.sin(angle);
  const project=(x,y)=>{let dx=x-w/2,dy=y-h/2;return {x:w/2+panX+(dx*c-dy*sn)*zoom,y:h/2+panY+(dx*sn+dy*c)*zoom}};
+ // Measure the projected architectural left edge, including rotated domain rings.
+ // This is presentation-only and does not constrain pointer-driven camera movement.
+ overviewLeftEdge=Math.min(...layout.sections.map(section=>project(section.x,section.y).x),...layout.groups.map(g=>project(g.x,g.y).x-g.r*zoom));
+ if(!Number.isFinite(overviewLeftEdge))overviewLeftEdge=null;
  const labelNodes=[];
  for(const section of layout.sections){
   if(zoom<.38)continue;
@@ -473,7 +499,7 @@ function drawOverview(w,h,bs,traced,creation){
 
 
 
-function draw(){if(!dirty)return;dirty=false;const w=cv.clientWidth,h=cv.clientHeight;ctx.clearRect(0,0,w,h);ctx.fillStyle='#1e1f22';ctx.fillRect(0,0,w,h);const grid=Math.max(24,Math.min(96,48*zoom)),gx=((w/2+panX)%grid+grid)%grid,gy=((h/2+panY)%grid+grid)%grid;ctx.fillStyle='#303237';for(let x=gx;x<w;x+=grid)for(let y=gy;y<h;y+=grid)ctx.fillRect(x,y,1,1);hits=[];if(connectionOrigin){drawConnectionView(w,h);return}const traced=new Set(trace?[trace.id,...related(trace).map(b=>b.id)]:[]);let bs=blocks.filter(b=>b.number<=step||traced.has(b.id)||selected?.id===b.id);if(scope)bs=bs.filter(b=>b.domain===scope);const creationGroup=creationGroupAt(step,scope);if(!bs.length&&!creationGroup){ctx.fillStyle='#9aa8bd';ctx.font='13px system-ui';ctx.textAlign='center';ctx.fillText('Press → to reveal the next code block',w/2,h/2);return}
+function draw(){if(!dirty)return;dirty=false;const w=cv.clientWidth,h=cv.clientHeight;ctx.clearRect(0,0,w,h);ctx.fillStyle='#1e1f22';ctx.fillRect(0,0,w,h);const grid=Math.max(24,Math.min(96,48*zoom)),gx=((w/2+panX)%grid+grid)%grid,gy=((h/2+panY)%grid+grid)%grid;ctx.fillStyle='#303237';for(let x=gx;x<w;x+=grid)for(let y=gy;y<h;y+=grid)ctx.fillRect(x,y,1,1);hits=[];overviewLeftEdge=null;if(connectionOrigin){drawConnectionView(w,h);return}const traced=new Set(trace?[trace.id,...related(trace).map(b=>b.id)]:[]);let bs=blocks.filter(b=>b.number<=step||traced.has(b.id)||selected?.id===b.id);if(scope)bs=bs.filter(b=>b.domain===scope);const creationGroup=creationGroupAt(step,scope);if(!bs.length&&!creationGroup){ctx.fillStyle='#9aa8bd';ctx.font='13px system-ui';ctx.textAlign='center';ctx.fillText('Press → to reveal the next code block',w/2,h/2);return}
 if(!scope){drawOverview(w,h,bs,traced,creationGroup);return}
 const fileGroups=scope?paths.filter(p=>hasDomain(p,scope)):groupNames;const layout=mapLabelLayout(fileGroups,w,h,!!scope),{cols,cw,rowTops,rowHeights,rowCenters,titles,radius}=layout,rr=radius*zoom;
 const rot=(x,y,z)=>{const c=Math.cos(yaw),s=Math.sin(yaw),a=Math.cos(pitch),b=Math.sin(pitch),xx=x*c+z*s,zz=-x*s+z*c;return [xx,y*a-zz*b]};
@@ -507,5 +533,5 @@ $('copyBlock').onclick=()=>copy(selected&&excerpt(selected),$('copyBlock'));$('c
 window.addEventListener('keydown',e=>{if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName||'')||e.target?.isContentEditable)return;if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();const delta=['ArrowRight','ArrowDown'].includes(e.key)?1:-1;if(connectionOrigin)navigateConnection(delta);else setStep(step+delta)}});
 const expSplit=$('explorerSplitter');let expDrag=null;expSplit.onpointerdown=e=>{expDrag={x:e.clientX,w:$('explorer').getBoundingClientRect().width};expSplit.setPointerCapture(e.pointerId);e.preventDefault()};expSplit.onpointermove=e=>{if(!expDrag)return;const max=Math.max(100,$('ideMain').clientWidth-150),size=Math.max(100,Math.min(max,expDrag.w+e.clientX-expDrag.x));document.documentElement.style.setProperty('--explorer-width',size+'px')};expSplit.onpointerup=expSplit.onpointercancel=()=>expDrag=null;expSplit.ondblclick=()=>document.documentElement.style.setProperty('--explorer-width','210px');const splitter=$('splitter');let dragging=false;splitter.onpointerdown=e=>{dragging=true;splitter.setPointerCapture(e.pointerId);e.preventDefault()};splitter.onpointermove=e=>{if(!dragging)return;const p=Math.max(15,Math.min(82,100*e.clientX/innerWidth));document.documentElement.style.setProperty('--map-width',p+'%')};splitter.onpointerup=splitter.onpointercancel=()=>dragging=false;
 new ResizeObserver(resize).observe(mapPane);resize();initializeHistory();requestAnimationFrame(tick);
-window.CODE_IDE={overviewLayout,setAutoExpandDomain,get autoExpandDomain(){return autoExpandDomain},creationGroupAt,blocks,replay,replayPhases,oldReplayMap,firstFileStep,editorLineMask,builtFileText,setBuildStepwise,get buildStepwise(){return buildStepwise},paths,byPath,fileLayers,technicalLayer,directionBetween,connectionSequence,enterConnectionMode,exitConnectionMode,navigateConnection,connectionLayout,fileDomains,related,setStep,choose,openFile,closeAllTabs,highlight,excerpt,draw,get camera(){return {panX,panY,zoom,yaw,pitch}},get hits(){return hits},get state(){return {step,selected,activePath,tabs:[...tabs],scope,trace:trace?.id||null,connectionOrigin:connectionOrigin?.id||null}}};
+window.CODE_IDE={autoFocusDelta,overviewLayout,setAutoExpandDomain,get autoExpandDomain(){return autoExpandDomain},creationGroupAt,blocks,replay,replayPhases,oldReplayMap,firstFileStep,editorLineMask,builtFileText,setBuildStepwise,get buildStepwise(){return buildStepwise},paths,byPath,fileLayers,technicalLayer,directionBetween,connectionSequence,enterConnectionMode,exitConnectionMode,navigateConnection,connectionLayout,fileDomains,related,setStep,choose,openFile,closeAllTabs,highlight,excerpt,draw,get camera(){return {panX,panY,zoom,yaw,pitch}},get hits(){return hits},get state(){return {step,selected,activePath,tabs:[...tabs],scope,trace:trace?.id||null,connectionOrigin:connectionOrigin?.id||null}}};
 })();
