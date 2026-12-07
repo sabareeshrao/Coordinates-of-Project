@@ -1,4 +1,4 @@
-# PetClinic functional domains v40
+# PetClinic functional domains v42
 
 Display titles are simplified for learning; stable internal domain IDs, assignments, colors and replay data are unchanged.
 
@@ -389,3 +389,7 @@ Primary: Integration Testing
 - All 1,444 forward and reverse transitions passed simulated DOM tests. Scoped map membership checked for all 18 domains; mixed-file selection switches scope correctly; older saved scope labels migrate using the selected block.
 - Existing replay plan, exact source text, dependency ordering, technical-layer colors, and nanoGPT application unchanged. Connection navigation/restore, inline copy, and Close all tabs also passed regression checks.
 - Domain choices are reviewed educational classifications; multi-purpose blocks have a predominant domain rather than duplicate coordinates. Live-browser visual verification remains outstanding.
+
+## v42 presentation parity
+
+All 18 domain descriptions and 641 coordinate labels use plain-language explanations, combining source-specific notes and source-pattern summaries. Five architectural sections, default-on Auto-expand, compact mode and yellow empty file-creation markers match GradStudio. The 81 files, 641 coordinates and 722 replay events, IDs, source snapshot, palette, membership and dependency plan are unchanged. Geometry/replay-state checks: 4338 states, 486 creation markers and 486 first-block transitions across three viewport widths and both toggle settings. Real-browser verification remains separate.
