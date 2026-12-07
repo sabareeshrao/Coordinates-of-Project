@@ -137,5 +137,7 @@ Run automated checks and, where available, real browser tests with screenshots a
 
 ## 12. Current reference implementations
 
-- Spring PetClinic (root, v39): 81 indexed files, 641 source coordinates and 722 events. Dependency-informed plan: `petclinic-replay-plan.js`; audit: `petclinic-replay.md`. Default-on stepwise editor and inline copy icon. Existing Java/SQL extraction is conservative, not compiler-complete, and the original snapshot is partial.
+- Spring PetClinic (root, v40): 81 indexed files, 641 source coordinates, 722 events and 18 functional domains. Block-level classification: `petclinic-domains.js`; domain inventory: `petclinic-domains.md`. Dependency-informed plan: `petclinic-replay-plan.js`; audit: `petclinic-replay.md`. Default-on stepwise editor and inline copy icon. Existing Java/SQL extraction is conservative, not compiler-complete, and the original snapshot is partial.
 - nanoGPT (`nanogpt/`, v5): 19 indexed files, 140 coordinates and 159 events, 17 functional domains with mixed-domain file support. `nanogpt/replay-plan.js` and `nanogpt/coverage.md` document prerequisites and limitations. Same stepwise editor and inline copy. Do not hardcode either reference's counts, domains, or order for another project.
+
+- Multi-domain files: choose a primary responsibility for file-tree boundary grouping, and use explicit block-level classifications based on actual source behavior. Do not duplicate coordinates or alter replay when reclassifying. Scoped file rings contain only matching-domain blocks. Preserve selected IDs and migrate obsolete scope names using selected block or primary file domain. Mixed-domain membership markers do not override technical-layer filename colors.
