@@ -274,7 +274,9 @@ function drawNodeLabel(p,w,h){
  ctx.fillStyle='#080809';ctx.fillRect(x,y,tw,th);ctx.strokeStyle='#5a5c61';ctx.lineWidth=.8;ctx.strokeRect(x+.5,y+.5,tw-1,th-1);ctx.beginPath();ctx.rect(x+3,y+1,tw-6,th-2);ctx.clip();ctx.textAlign='left';ctx.textBaseline='middle';
  ctx.font='600 11px system-ui';ctx.fillStyle=b.number>step?'#9da0a7':'#8eafff';ctx.fillText(label.prefix,x+8,y+th/2);
  ctx.font='11px system-ui';ctx.fillStyle='#e1e1e1';ctx.fillText(label.comment,x+8+label.typeWidth,y+th/2);
- ctx.fillStyle=layerPalette[fileLayers.get(b.path)]||layerPalette.Other||'#9298a3';ctx.fillText(label.suffix,x+8+label.typeWidth+label.noteWidth,y+th/2);ctx.restore()
+ const separator=label.suffix.startsWith(' · ')?' · ':'',filename=label.suffix.slice(separator.length),suffixX=x+8+label.typeWidth+label.noteWidth;
+ ctx.fillStyle='#e1e1e1';if(separator)ctx.fillText(separator,suffixX,y+th/2);
+ ctx.fillStyle='#ffd54f';ctx.fillText(filename,suffixX+ctx.measureText(separator).width,y+th/2);ctx.restore()
 }
 
 
