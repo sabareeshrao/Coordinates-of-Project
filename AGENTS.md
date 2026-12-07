@@ -60,6 +60,7 @@ Default screen, left to right: [coordinate canvas] [project file explorer] [sour
 - Single-click selects a block and opens its source. The selected point is visibly highlighted.
 - Exactly one compact black rectangular label beside the selected node: "Type · short comment". The label follows the point during pan, rotation and zoom, stays within the viewport when possible, and remains one line. Truncate gracefully. Do not show a separate comment panel, step number, file path, line numbers, or long explanation in that label.
 - Double-click a block to show its directly connected points and lines. Do not show lines for ordinary single-click or replay navigation. Dim unrelated points. Include cross-domain connections. Connected future blocks are grey; their lines are dashed. Inspecting them must not advance the replay. Provide Clear lines.
+- Provide a bottom-toolbar Connections toggle with an independent previous/next/origin navigator. On entry, save the normal view and pin the selected block inside its domain ring; show only that origin and directly connected blocks grouped in solid file rings. Keep the origin and layout stable while inspection changes, including cross-domain links. On exit restore the original selection, scope, camera, tabs, scroll and unchanged replay step. Disable replay controls while active; arrow keys navigate connections. Use one selection state for the map, explorer and exact full-source editor. Persist mode, origin, and return snapshot in browser history/session. Unrelated file/code selection exits mode before normal inspection.
 - Independently resize the map/editor split and project file explorer; the file explorer can be hidden. Keep editor usable at narrow widths.
 
 ## 6. Real IDE behavior
@@ -88,6 +89,7 @@ Use one authoritative selection/replay/view state, not independent UI variables 
 
 - Resolve dependencies from actual source: method calls, type references, imports, data access, SQL foreign keys, template/controller references, tests and configuration. Distinguish directed semantic relationships when they are known; do not invent direction for heuristic matches.
 - Prefer AST/symbol analysis with qualified signatures, not bare name matching across unrelated classes. Record evidence and uncertainty. Label fallback links as inferred static references, not verified runtime calls. Do not claim a full call graph from a token scan.
+- Render dotted connection lines with arrowheads only for source-supported direction: outgoing, incoming or both; leave ambiguous references arrowless. Grey future nodes/links remain previews. The static reference inference is not a runtime trace.
 - Map incoming and outgoing direct relationships. Avoid unbounded transitive noise. Future links mean later in the learning order, not necessarily dependencies that did not exist historically.
 - Execution walkthroughs are optional context. If provided, keep them separate from replay and clearly distinguish possible static paths from runtime traces.
 
@@ -114,6 +116,7 @@ Run automated checks and, where available, real browser tests with screenshots a
 | Label | Only a compact black one-line type/comment label next to the selected point, moving with the camera; no detached comment panel. |
 | Scope toggle | One click isolates the selected domain; another returns to all domains. Label reflects current scope, selected block stays synchronized, and replay step is unchanged. |
 | Ring style | Every file/domain outer circle is solid; only relationship strokes are dashed. |
+| Connections mode | Toggle pins origin; only direct links are visible; previous/next/origin update editor and explorer without changing replay or pin; OFF restores normal view; browser history restores mode. Arrowheads require recorded directional evidence. |
 | Trace | Single click no lines; double click direct links including future grey nodes; clear removes trace; preview leaves current step unchanged. |
 | Canvas | Unbounded pan; zoom anchored to cursor; rotation; reset; selected point remains selectable; resize doesn't desynchronize. |
 | Editor | Clear syntax highlighting for all supported file types; multiline comments terminate correctly; selected text remains bright with subtle overlay; exact copy. |
