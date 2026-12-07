@@ -1,5 +1,7 @@
 # nanoGPT coordinate IDE — coverage
 
+Display titles are simplified for learning; stable internal domain IDs, assignments, colors and replay data are unchanged.
+
 Upstream: https://github.com/karpathy/nanoGPT/tree/3adf61e154c3fe3fca428ad6bc3818b27a3b8291
 
 - Tracked files: 26
@@ -16,47 +18,47 @@ Upstream: https://github.com/karpathy/nanoGPT/tree/3adf61e154c3fe3fca428ad6bc381
 
 | Domain | Blocks |
 |---|---:|
-| Model architecture | 9 |
-| Attention | 3 |
-| Neural layers | 9 |
-| Tokenization | 13 |
-| Data preparation | 13 |
-| Batch processing | 4 |
-| Configuration | 17 |
-| Training | 4 |
-| Optimization | 8 |
-| Distributed computing | 5 |
-| Checkpoints | 4 |
-| Pretrained models | 3 |
-| Inference | 4 |
-| Evaluation | 3 |
-| Performance | 13 |
-| Monitoring | 4 |
-| Research | 24 |
+| GPT Model | 9 |
+| Attention Mechanism | 3 |
+| Neural Network Layers | 9 |
+| Text Tokenization | 13 |
+| Training Data Preparation | 13 |
+| Training Batches | 4 |
+| Model & Training Settings | 17 |
+| Model Training | 4 |
+| Learning & Optimization | 8 |
+| Multi-GPU Training | 5 |
+| Save & Resume Training | 4 |
+| Pretrained Model Loading | 3 |
+| Text Generation | 4 |
+| Model Evaluation | 3 |
+| Performance Optimization | 13 |
+| Training Monitoring | 4 |
+| Model Research & Scaling | 24 |
 
 ## Source files
 
 | File | Blocks | Primary domain | Blob SHA |
 |---|---:|---|---|
-| .gitattributes | 1 | Configuration | b2d461810955a6a601f9f743cf744215da557e27 |
-| .gitignore | 1 | Configuration | cc343fe0b324ad5d784d0c47bfa3d63f324b08db |
-| configurator.py | 2 | Configuration | a8bba9599537cbb34b378399a077b525a87d497f |
-| model.py | 24 | Model architecture | c698f8b60129d793494de058b0dd4e318c0dcb5e |
-| data/shakespeare_char/prepare.py | 11 | Data preparation | 9fd1621d55b2e0fd268ca1a79cf3b056ed23d16b |
-| data/shakespeare/prepare.py | 5 | Data preparation | bda25b139f41f66ef95282337d21d820bc252636 |
-| data/openwebtext/prepare.py | 7 | Data preparation | 2a9b9752b7f4626c29cb02c83d33e591831ab1c8 |
-| config/train_shakespeare_char.py | 1 | Configuration | 41c81dfb4ea48523199e774ff1f309d9ab1a1181 |
-| config/train_gpt2.py | 1 | Configuration | 8f192732ac7a15b1696ca2f61bce7985e36efc37 |
-| config/finetune_shakespeare.py | 1 | Configuration | 148a4c4fa314f489ecd5629653cc710abd2cd795 |
-| config/eval_gpt2.py | 1 | Configuration | 53978cb9e2408c9172d4b482afbd48784c3f8b27 |
-| config/eval_gpt2_medium.py | 1 | Configuration | 9d0db116d1b5876457b286e98d02c69f12d12899 |
-| config/eval_gpt2_large.py | 1 | Configuration | 4cbeaeff29e1be57088b0baa446899b750caf224 |
-| config/eval_gpt2_xl.py | 1 | Configuration | 1bae34f9f1d752c4b13d9f8b428a104426818553 |
-| train.py | 39 | Training | de5785051050d64bbda37a4964c2c079f0739b2b |
-| sample.py | 10 | Inference | d25d6e0861388217c01c2f4284810ee39faa40a2 |
-| bench.py | 9 | Performance | 09d574a5b8e6360af60ac17449ba8f01c1abf5e1 |
-| transformer_sizing.ipynb | 9 | Research | 43262add3ba64c68b3b211a4a8adad6d183cac50 |
-| scaling_laws.ipynb | 15 | Research | 946ea831dc721647126b76f20ed2d423a6a86106 |
+| .gitattributes | 1 | Model & Training Settings | b2d461810955a6a601f9f743cf744215da557e27 |
+| .gitignore | 1 | Model & Training Settings | cc343fe0b324ad5d784d0c47bfa3d63f324b08db |
+| configurator.py | 2 | Model & Training Settings | a8bba9599537cbb34b378399a077b525a87d497f |
+| model.py | 24 | GPT Model | c698f8b60129d793494de058b0dd4e318c0dcb5e |
+| data/shakespeare_char/prepare.py | 11 | Training Data Preparation | 9fd1621d55b2e0fd268ca1a79cf3b056ed23d16b |
+| data/shakespeare/prepare.py | 5 | Training Data Preparation | bda25b139f41f66ef95282337d21d820bc252636 |
+| data/openwebtext/prepare.py | 7 | Training Data Preparation | 2a9b9752b7f4626c29cb02c83d33e591831ab1c8 |
+| config/train_shakespeare_char.py | 1 | Model & Training Settings | 41c81dfb4ea48523199e774ff1f309d9ab1a1181 |
+| config/train_gpt2.py | 1 | Model & Training Settings | 8f192732ac7a15b1696ca2f61bce7985e36efc37 |
+| config/finetune_shakespeare.py | 1 | Model & Training Settings | 148a4c4fa314f489ecd5629653cc710abd2cd795 |
+| config/eval_gpt2.py | 1 | Model & Training Settings | 53978cb9e2408c9172d4b482afbd48784c3f8b27 |
+| config/eval_gpt2_medium.py | 1 | Model & Training Settings | 9d0db116d1b5876457b286e98d02c69f12d12899 |
+| config/eval_gpt2_large.py | 1 | Model & Training Settings | 4cbeaeff29e1be57088b0baa446899b750caf224 |
+| config/eval_gpt2_xl.py | 1 | Model & Training Settings | 1bae34f9f1d752c4b13d9f8b428a104426818553 |
+| train.py | 39 | Model Training | de5785051050d64bbda37a4964c2c079f0739b2b |
+| sample.py | 10 | Text Generation | d25d6e0861388217c01c2f4284810ee39faa40a2 |
+| bench.py | 9 | Performance Optimization | 09d574a5b8e6360af60ac17449ba8f01c1abf5e1 |
+| transformer_sizing.ipynb | 9 | Model Research & Scaling | 43262add3ba64c68b3b211a4a8adad6d183cac50 |
+| scaling_laws.ipynb | 15 | Model Research & Scaling | 946ea831dc721647126b76f20ed2d423a6a86106 |
 
 ## Exclusions
 - assets/gpt2_124M_loss.png

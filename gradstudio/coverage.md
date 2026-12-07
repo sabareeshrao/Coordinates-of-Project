@@ -1,5 +1,7 @@
 # GradStudio 2.0 Code Coordinate IDE — v4
 
+Display titles are simplified for learning; stable internal domain IDs, assignments, colors and replay data are unchanged.
+
 Pinned source: https://github.com/sabareeshrao/Gradstudio-2.0/tree/9781cc63394d900dac906166fa5df15f3636f778
 
 Scope: content-delivery infrastructure only. Educational pages, subject examples and synthetic lesson fixtures are excluded. This is not the main GradStudio application or original Git chronology.
@@ -15,27 +17,27 @@ Scope: content-delivery infrastructure only. Educational pages, subject examples
 
 | Domain | Coordinates | Primary files | Member files |
 |---|---:|---:|---:|
-| Content Source Discovery and Ingestion | 5 | 0 | 1 |
-| Manifest Schema Contracts | 18 | 6 | 9 |
-| Content Identity and Hierarchy | 15 | 1 | 2 |
-| Publication Lifecycle and Access Metadata | 2 | 0 | 2 |
-| Asset and File Path Validation | 12 | 0 | 4 |
-| Simulation Code Safety | 12 | 0 | 2 |
+| Content Discovery | 5 | 0 | 1 |
+| Content Schema | 18 | 6 | 9 |
+| Content Organization | 15 | 1 | 2 |
+| Publishing & Access | 2 | 0 | 2 |
+| File Validation | 12 | 0 | 4 |
+| Simulation Safety | 12 | 0 | 2 |
 | Secret Detection | 6 | 1 | 3 |
-| Catalog Compilation | 14 | 3 | 3 |
-| Deterministic Builds and Hashing | 14 | 2 | 8 |
-| Content Change Tracking | 8 | 2 | 6 |
-| Static Bundle Generation | 14 | 3 | 5 |
-| Resource Budget Enforcement | 1 | 1 | 1 |
-| Artifact Integrity Verification | 13 | 3 | 7 |
-| Release Retention and Rollback | 9 | 1 | 5 |
-| Content Worker and Request Routing | 7 | 2 | 3 |
-| HTTP Response and Cache Management | 3 | 0 | 2 |
-| Byte-Range Handling | 3 | 0 | 2 |
-| Content Security, CSP and CORS | 7 | 0 | 3 |
-| Health and Deployment Verification | 8 | 1 | 5 |
-| Automated Browser Appearance Validation | 23 | 4 | 4 |
-| Pull Request Validation and Automated Merging | 25 | 6 | 8 |
+| Catalog Builder | 14 | 3 | 3 |
+| Build Consistency | 14 | 2 | 8 |
+| Change Tracking | 8 | 2 | 6 |
+| Content Packaging | 14 | 3 | 5 |
+| Resource Limits | 1 | 1 | 1 |
+| Package Verification | 13 | 3 | 7 |
+| Release & Rollback | 9 | 1 | 5 |
+| Content Delivery | 7 | 2 | 3 |
+| Response & Caching | 3 | 0 | 2 |
+| Partial File Delivery | 3 | 0 | 2 |
+| Content Security | 7 | 0 | 3 |
+| Deployment Health Checks | 8 | 1 | 5 |
+| Visual Testing | 23 | 4 | 4 |
+| PR Checks & Auto-Merge | 25 | 6 | 8 |
 | Staging Deployment | 18 | 3 | 7 |
 
 Member counts overlap; a file is represented once in the explorer. A zero primary-file count is valid for responsibilities implemented within mixed-domain files.
@@ -44,129 +46,129 @@ Member counts overlap; a file is represented once in the explorer. A zero primar
 
 | File | Primary domain | Coordinates | Git blob SHA |
 |---|---|---:|---|
-| `.gitignore` | Deterministic Builds and Hashing | 1 | `59063dd647575828da81efd37d02dfda5a634dca` |
-| `package.json` | Pull Request Validation and Automated Merging | 5 | `9012598bc1d453565d3c0e437a4b417c42fd3684` |
-| `config/static-assets-policy.json` | Resource Budget Enforcement | 1 | `618ddd96c6ea9ee44735faed79ec34d95b70cafa` |
+| `.gitignore` | Build Consistency | 1 | `59063dd647575828da81efd37d02dfda5a634dca` |
+| `package.json` | PR Checks & Auto-Merge | 5 | `9012598bc1d453565d3c0e437a4b417c42fd3684` |
+| `config/static-assets-policy.json` | Resource Limits | 1 | `618ddd96c6ea9ee44735faed79ec34d95b70cafa` |
 | `wrangler.jsonc` | Staging Deployment | 3 | `ca0fc765750d60065b1b300ce4db6dcfaa890d17` |
-| `schemas/asset-pack-v1.schema.json` | Manifest Schema Contracts | 2 | `b07e2480f1fad7a7ad48d0431e6ecb2a86084b23` |
-| `schemas/catalog-v1.schema.json` | Manifest Schema Contracts | 3 | `7580484d9321867c8175b017fd8c8a832987b4de` |
-| `schemas/category-v1.schema.json` | Manifest Schema Contracts | 2 | `29feee13c3efd295f927cb4f7535319b76b1192b` |
-| `schemas/course-v1.schema.json` | Manifest Schema Contracts | 2 | `0e36e129154a3ed2a2b81d1e0d9b2a64d48cadba` |
-| `schemas/section-v1.schema.json` | Manifest Schema Contracts | 2 | `970a7c41242f95f521eb117eca7bbedc06a34dcb` |
-| `schemas/simulation-v1.schema.json` | Manifest Schema Contracts | 2 | `b48d98b5cfd25b6ffa92f56ccf73e951f4d3c6ea` |
-| `scripts/lib/compiler.mjs` | Catalog Compilation | 29 | `9fbb125e7b3436c3de6748d9c743b19cb22c1bd6` |
-| `scripts/lib/static-bundle.mjs` | Static Bundle Generation | 10 | `ac36c773ea71002ddff3b95ab5854bf5228cbd58` |
-| `scripts/lib/verify-static-bundle.mjs` | Artifact Integrity Verification | 4 | `4e3b5bb7a960d0d0dd4ecc15662a5e3b9d2dd8d7` |
-| `scripts/lib/impact-summary.mjs` | Content Change Tracking | 2 | `cb53626617d7a12c5d549edb2bd47a1869e7997b` |
-| `scripts/compile-content.mjs` | Catalog Compilation | 5 | `d404bb0f41d3065f9908aa323d1f7d3ba6bd42f4` |
-| `scripts/build-static-bundle.mjs` | Static Bundle Generation | 5 | `1a30256b2d70f3823b3d2d44033fcd8a94bb23f1` |
-| `scripts/merge-routine-content-pr.mjs` | Pull Request Validation and Automated Merging | 10 | `5b4aaf6be6dcdc6bbe842f9645718b59ffe579bc` |
+| `schemas/asset-pack-v1.schema.json` | Content Schema | 2 | `b07e2480f1fad7a7ad48d0431e6ecb2a86084b23` |
+| `schemas/catalog-v1.schema.json` | Content Schema | 3 | `7580484d9321867c8175b017fd8c8a832987b4de` |
+| `schemas/category-v1.schema.json` | Content Schema | 2 | `29feee13c3efd295f927cb4f7535319b76b1192b` |
+| `schemas/course-v1.schema.json` | Content Schema | 2 | `0e36e129154a3ed2a2b81d1e0d9b2a64d48cadba` |
+| `schemas/section-v1.schema.json` | Content Schema | 2 | `970a7c41242f95f521eb117eca7bbedc06a34dcb` |
+| `schemas/simulation-v1.schema.json` | Content Schema | 2 | `b48d98b5cfd25b6ffa92f56ccf73e951f4d3c6ea` |
+| `scripts/lib/compiler.mjs` | Catalog Builder | 29 | `9fbb125e7b3436c3de6748d9c743b19cb22c1bd6` |
+| `scripts/lib/static-bundle.mjs` | Content Packaging | 10 | `ac36c773ea71002ddff3b95ab5854bf5228cbd58` |
+| `scripts/lib/verify-static-bundle.mjs` | Package Verification | 4 | `4e3b5bb7a960d0d0dd4ecc15662a5e3b9d2dd8d7` |
+| `scripts/lib/impact-summary.mjs` | Change Tracking | 2 | `cb53626617d7a12c5d549edb2bd47a1869e7997b` |
+| `scripts/compile-content.mjs` | Catalog Builder | 5 | `d404bb0f41d3065f9908aa323d1f7d3ba6bd42f4` |
+| `scripts/build-static-bundle.mjs` | Content Packaging | 5 | `1a30256b2d70f3823b3d2d44033fcd8a94bb23f1` |
+| `scripts/merge-routine-content-pr.mjs` | PR Checks & Auto-Merge | 10 | `5b4aaf6be6dcdc6bbe842f9645718b59ffe579bc` |
 | `scripts/run-wrangler-dry-run.mjs` | Staging Deployment | 2 | `a7e4120dd7ceae08cd859d1aac353c0c5a7a6b00` |
 | `scripts/scan-repository.mjs` | Secret Detection | 2 | `46633b5f33f649985074331424ada868d7216f20` |
-| `scripts/select-appearance-scope.mjs` | Automated Browser Appearance Validation | 4 | `34543c10e5ef5e1897d90d04092b06f034438040` |
-| `scripts/verify-appearance.mjs` | Automated Browser Appearance Validation | 8 | `0010332e27de97c33903e9fc1ffae2b9b118e637` |
-| `scripts/verify-deployment.mjs` | Health and Deployment Verification | 4 | `6a96cec09b57efbdbb50073be999dbead648342e` |
-| `scripts/verify-reproducible.mjs` | Deterministic Builds and Hashing | 3 | `7e1868227f1d70c2dc6ebf355b1ce769963326bb` |
-| `scripts/verify-static-bundle.mjs` | Artifact Integrity Verification | 3 | `79b9cd7623559634fab948b8ef584b90459a9eb5` |
-| `scripts/write-impact-summary.mjs` | Content Change Tracking | 2 | `6d36d10957056c01b7645ea24b11ff53b5d9387a` |
-| `worker/src/index.js` | Content Worker and Request Routing | 13 | `ea7ac073ac752c37700e3befbaced75a1840d792` |
-| `.github/workflows/content-appearance.yml` | Automated Browser Appearance Validation | 7 | `0fa431928e40f85770ca15e72b1bf75f9cd80975` |
+| `scripts/select-appearance-scope.mjs` | Visual Testing | 4 | `34543c10e5ef5e1897d90d04092b06f034438040` |
+| `scripts/verify-appearance.mjs` | Visual Testing | 8 | `0010332e27de97c33903e9fc1ffae2b9b118e637` |
+| `scripts/verify-deployment.mjs` | Deployment Health Checks | 4 | `6a96cec09b57efbdbb50073be999dbead648342e` |
+| `scripts/verify-reproducible.mjs` | Build Consistency | 3 | `7e1868227f1d70c2dc6ebf355b1ce769963326bb` |
+| `scripts/verify-static-bundle.mjs` | Package Verification | 3 | `79b9cd7623559634fab948b8ef584b90459a9eb5` |
+| `scripts/write-impact-summary.mjs` | Change Tracking | 2 | `6d36d10957056c01b7645ea24b11ff53b5d9387a` |
+| `worker/src/index.js` | Content Delivery | 13 | `ea7ac073ac752c37700e3befbaced75a1840d792` |
+| `.github/workflows/content-appearance.yml` | Visual Testing | 7 | `0fa431928e40f85770ca15e72b1bf75f9cd80975` |
 | `.github/workflows/content-staging.yml` | Staging Deployment | 13 | `1cd90b3f4b1e2b8741ef80969498ef8a1bf6cd0f` |
-| `.github/workflows/content-staging-rollback.yml` | Release Retention and Rollback | 10 | `7bc745801a3dbf486ed0740957675148fa3d76b7` |
-| `.github/workflows/content-validation.yml` | Pull Request Validation and Automated Merging | 7 | `67005c474bad9b9ddb95619e80817aabb8636268` |
-| `.github/workflows/routine-content-auto-merge.yml` | Pull Request Validation and Automated Merging | 3 | `dd30b5ae18aec52a3878c4069b8d67928ee6dac7` |
-| `tests/appearance-scope.test.mjs` | Automated Browser Appearance Validation | 4 | `77369bb454e444553e2e658c803d95f4e44d1960` |
-| `tests/bundle-verification.test.mjs` | Artifact Integrity Verification | 2 | `9a0528311f7610c74fe6d0c4538f1eb1c138af69` |
-| `tests/compiler.test.mjs` | Catalog Compilation | 8 | `ac502fe480dc3d4b85795af8798ad8b9cd0e56fa` |
-| `tests/content-worker.test.mjs` | Content Worker and Request Routing | 7 | `c1abb4cb54c02a1f3a113cf543053687b247efc5` |
-| `tests/negative.test.mjs` | Content Identity and Hierarchy | 28 | `3c84d340aeaee66267021cbde8d4c0b3877564ef` |
-| `tests/routine-merge-policy.test.mjs` | Pull Request Validation and Automated Merging | 2 | `69e9230764107f7259716ee4329f5dbc35abe9e7` |
-| `tests/static-bundle.test.mjs` | Static Bundle Generation | 10 | `d832417bcab12d400c90ddc5dee8cd3978cfbd45` |
-| `tests/workflow-policy.test.mjs` | Pull Request Validation and Automated Merging | 7 | `0e5f6821e4d51e0387b7fa2949eeb9065d2476a0` |
+| `.github/workflows/content-staging-rollback.yml` | Release & Rollback | 10 | `7bc745801a3dbf486ed0740957675148fa3d76b7` |
+| `.github/workflows/content-validation.yml` | PR Checks & Auto-Merge | 7 | `67005c474bad9b9ddb95619e80817aabb8636268` |
+| `.github/workflows/routine-content-auto-merge.yml` | PR Checks & Auto-Merge | 3 | `dd30b5ae18aec52a3878c4069b8d67928ee6dac7` |
+| `tests/appearance-scope.test.mjs` | Visual Testing | 4 | `77369bb454e444553e2e658c803d95f4e44d1960` |
+| `tests/bundle-verification.test.mjs` | Package Verification | 2 | `9a0528311f7610c74fe6d0c4538f1eb1c138af69` |
+| `tests/compiler.test.mjs` | Catalog Builder | 8 | `ac502fe480dc3d4b85795af8798ad8b9cd0e56fa` |
+| `tests/content-worker.test.mjs` | Content Delivery | 7 | `c1abb4cb54c02a1f3a113cf543053687b247efc5` |
+| `tests/negative.test.mjs` | Content Organization | 28 | `3c84d340aeaee66267021cbde8d4c0b3877564ef` |
+| `tests/routine-merge-policy.test.mjs` | PR Checks & Auto-Merge | 2 | `69e9230764107f7259716ee4329f5dbc35abe9e7` |
+| `tests/static-bundle.test.mjs` | Content Packaging | 10 | `d832417bcab12d400c90ddc5dee8cd3978cfbd45` |
+| `tests/workflow-policy.test.mjs` | PR Checks & Auto-Merge | 7 | `0e5f6821e4d51e0387b7fa2949eeb9065d2476a0` |
 
 ## Mixed-domain source ranges
 
 ### `package.json`
 
-- L1–L6: Deterministic Builds and Hashing — Package identity and module mode
-- L7–L15: Pull Request Validation and Automated Merging — Build, test and validation commands
-- L16–L18: Deterministic Builds and Hashing — Supported Node runtime
-- L19–L22: Manifest Schema Contracts — Locked schema validation dependencies
+- L1–L6: Build Consistency — Package identity and module mode
+- L7–L15: PR Checks & Auto-Merge — Build, test and validation commands
+- L16–L18: Build Consistency — Supported Node runtime
+- L19–L22: Content Schema — Locked schema validation dependencies
 - L23–L26: Staging Deployment — Wrangler development tooling
 
 ### `wrangler.jsonc`
 
-- L1–L12: Content Worker and Request Routing — Local Worker and asset routing settings
-- L13–L16: Content Security, CSP and CORS — Local frame ancestor settings
+- L1–L12: Content Delivery — Local Worker and asset routing settings
+- L13–L16: Content Security — Local frame ancestor settings
 - L17–L47: Staging Deployment — Isolated development and staging environments
 
 ### `scripts/lib/compiler.mjs`
 
-- L1–L6: Content Source Discovery and Ingestion — Compiler imports
-- L8–L9: Catalog Compilation — Catalog and compiler contract constants
-- L10–L12: Content Source Discovery and Ingestion — Manifest kinds and directory naming
+- L1–L6: Content Discovery — Compiler imports
+- L8–L9: Catalog Builder — Catalog and compiler contract constants
+- L10–L12: Content Discovery — Manifest kinds and directory naming
 - L13–L20: Secret Detection — Credential signature patterns
-- L22–L32: Content Source Discovery and Ingestion — walk()
-- L34–L40: Deterministic Builds and Hashing — canonicalize()
-- L42–L44: Deterministic Builds and Hashing — canonicalJson()
-- L46–L48: Deterministic Builds and Hashing — sha256()
-- L50–L56: Content Source Discovery and Ingestion — readJson()
-- L58–L67: Manifest Schema Contracts — validators()
-- L69–L71: Content Source Discovery and Ingestion — manifestFiles()
-- L73–L77: Asset and File Path Validation — assertSafeRelative()
+- L22–L32: Content Discovery — walk()
+- L34–L40: Build Consistency — canonicalize()
+- L42–L44: Build Consistency — canonicalJson()
+- L46–L48: Build Consistency — sha256()
+- L50–L56: Content Discovery — readJson()
+- L58–L67: Content Schema — validators()
+- L69–L71: Content Discovery — manifestFiles()
+- L73–L77: File Validation — assertSafeRelative()
 - L79–L83: Secret Detection — scanSecrets()
-- L85–L87: Manifest Schema Contracts — formatAjv()
-- L89–L95: Content Identity and Hierarchy — parentKey()
-- L97–L105: Content Identity and Hierarchy — assertUniqueSiblingValues()
-- L107–L118: Content Identity and Hierarchy — assertAcyclic()
-- L120–L124: Asset and File Path Validation — extractLocalReferences()
-- L126–L154: Simulation Code Safety — scanHtml()
-- L156–L177: Simulation Code Safety — scanJavaScript()
-- L179–L192: Simulation Code Safety — scanCss()
-- L194–L198: Simulation Code Safety — scanSvg()
-- L200–L227: Asset and File Path Validation — validateAssetPackFiles()
-- L229–L277: Asset and File Path Validation — validateSimulationFiles()
-- L279–L351: Content Identity and Hierarchy — loadAndValidateContent()
-- L353–L360: Catalog Compilation — publicRecord()
-- L362–L383: Content Change Tracking — buildImpact()
-- L385–L428: Catalog Compilation — compileContent()
+- L85–L87: Content Schema — formatAjv()
+- L89–L95: Content Organization — parentKey()
+- L97–L105: Content Organization — assertUniqueSiblingValues()
+- L107–L118: Content Organization — assertAcyclic()
+- L120–L124: File Validation — extractLocalReferences()
+- L126–L154: Simulation Safety — scanHtml()
+- L156–L177: Simulation Safety — scanJavaScript()
+- L179–L192: Simulation Safety — scanCss()
+- L194–L198: Simulation Safety — scanSvg()
+- L200–L227: File Validation — validateAssetPackFiles()
+- L229–L277: File Validation — validateSimulationFiles()
+- L279–L351: Content Organization — loadAndValidateContent()
+- L353–L360: Catalog Builder — publicRecord()
+- L362–L383: Change Tracking — buildImpact()
+- L385–L428: Catalog Builder — compileContent()
 - L430–L447: Secret Detection — scanRepositoryContent()
 
 ### `scripts/lib/static-bundle.mjs`
 
-- L1–L4: Static Bundle Generation — Bundle builder imports
-- L6–L12: Static Bundle Generation — Published schema inventory
-- L14–L16: Deterministic Builds and Hashing — sha256()
-- L18–L21: Asset and File Path Validation — safeRelative()
-- L23–L32: Asset and File Path Validation — safeOutputRoot()
-- L34–L41: Artifact Integrity Verification — copyFileVerified()
-- L43–L67: Release Retention and Rollback — readPreviousDeployment()
-- L69–L84: Release Retention and Rollback — copyRetainedReleases()
-- L86–L105: Artifact Integrity Verification — inventory()
-- L107–L209: Static Bundle Generation — buildStaticBundle()
+- L1–L4: Content Packaging — Bundle builder imports
+- L6–L12: Content Packaging — Published schema inventory
+- L14–L16: Build Consistency — sha256()
+- L18–L21: File Validation — safeRelative()
+- L23–L32: File Validation — safeOutputRoot()
+- L34–L41: Package Verification — copyFileVerified()
+- L43–L67: Release & Rollback — readPreviousDeployment()
+- L69–L84: Release & Rollback — copyRetainedReleases()
+- L86–L105: Package Verification — inventory()
+- L107–L209: Content Packaging — buildStaticBundle()
 
 ### `scripts/lib/verify-static-bundle.mjs`
 
-- L1–L4: Artifact Integrity Verification — Artifact verification imports
-- L6–L8: Deterministic Builds and Hashing — sha256()
-- L10–L27: Artifact Integrity Verification — inventory()
-- L29–L51: Artifact Integrity Verification — verifyStaticBundle()
+- L1–L4: Package Verification — Artifact verification imports
+- L6–L8: Build Consistency — sha256()
+- L10–L27: Package Verification — inventory()
+- L29–L51: Package Verification — verifyStaticBundle()
 
 ### `worker/src/index.js`
 
-- L1–L3: Content Worker and Request Routing — Worker endpoint constants
-- L5–L9: Content Worker and Request Routing — Worker fetch entrypoint
-- L11–L34: Content Worker and Request Routing — handleRequest()
-- L36–L61: Health and Deployment Verification — healthResponse()
-- L63–L91: Byte-Range Handling — applySingleRange()
-- L93–L95: Byte-Range Handling — rangeNotSatisfiable()
-- L97–L124: HTTP Response and Cache Management — secureAssetResponse()
-- L126–L145: Content Security, CSP and CORS — simulationCsp()
-- L147–L159: Content Security, CSP and CORS — parseFrameAncestors()
-- L161–L163: Content Security, CSP and CORS — isPublicJsonPath()
-- L165–L172: Content Security, CSP and CORS — corsHeaders()
-- L174–L179: HTTP Response and Cache Management — json()
-- L181–L186: Content Security, CSP and CORS — withCommonHeaders()
+- L1–L3: Content Delivery — Worker endpoint constants
+- L5–L9: Content Delivery — Worker fetch entrypoint
+- L11–L34: Content Delivery — handleRequest()
+- L36–L61: Deployment Health Checks — healthResponse()
+- L63–L91: Partial File Delivery — applySingleRange()
+- L93–L95: Partial File Delivery — rangeNotSatisfiable()
+- L97–L124: Response & Caching — secureAssetResponse()
+- L126–L145: Content Security — simulationCsp()
+- L147–L159: Content Security — parseFrameAncestors()
+- L161–L163: Content Security — isPublicJsonPath()
+- L165–L172: Content Security — corsHeaders()
+- L174–L179: Response & Caching — json()
+- L181–L186: Content Security — withCommonHeaders()
 
 ### `.github/workflows/content-staging.yml`
 
@@ -174,112 +176,112 @@ Member counts overlap; a file is represented once in the explorer. A zero primar
 - L16–L35: Staging Deployment — Resolve isolated staging gate
 - L37–L50: Staging Deployment — Gated staging deployment job
 - L51–L67: Staging Deployment — Verify exact main and isolated configuration
-- L68–L71: Pull Request Validation and Automated Merging — Install dependencies and validate source
-- L72–L93: Release Retention and Rollback — Retrieve prior verified staging bundle
-- L94–L98: Static Bundle Generation — Build exact immutable static bundle
-- L99–L101: Content Change Tracking — Publish stable-ID change impact
+- L68–L71: PR Checks & Auto-Merge — Install dependencies and validate source
+- L72–L93: Release & Rollback — Retrieve prior verified staging bundle
+- L94–L98: Content Packaging — Build exact immutable static bundle
+- L99–L101: Change Tracking — Publish stable-ID change impact
 - L102–L103: Staging Deployment — Package Worker without credentials
-- L104–L110: Artifact Integrity Verification — Preserve immutable deployment evidence
+- L104–L110: Package Verification — Preserve immutable deployment evidence
 - L111–L115: Staging Deployment — Recheck remote main before deployment
 - L116–L122: Staging Deployment — Deploy only staging Worker
-- L123–L129: Health and Deployment Verification — Verify deployed revision and catalog
+- L123–L129: Deployment Health Checks — Verify deployed revision and catalog
 
 ### `.github/workflows/content-staging-rollback.yml`
 
-- L1–L29: Release Retention and Rollback — Manual rollback inputs, permissions and serialization
+- L1–L29: Release & Rollback — Manual rollback inputs, permissions and serialization
 - L31–L50: Staging Deployment — Resolve staging environment gate
-- L52–L66: Release Retention and Rollback — Gated rollback job and exact source setup
-- L67–L85: Release Retention and Rollback — Verify source run and rollback target
-- L86–L87: Pull Request Validation and Automated Merging — Install and validate rollback source
-- L88–L95: Release Retention and Rollback — Download exact staging artifact
-- L96–L102: Artifact Integrity Verification — Verify artifact bytes and provenance
+- L52–L66: Release & Rollback — Gated rollback job and exact source setup
+- L67–L85: Release & Rollback — Verify source run and rollback target
+- L86–L87: PR Checks & Auto-Merge — Install and validate rollback source
+- L88–L95: Release & Rollback — Download exact staging artifact
+- L96–L102: Package Verification — Verify artifact bytes and provenance
 - L103–L114: Staging Deployment — Require isolated non-production configuration
 - L115–L123: Staging Deployment — Package and deploy restored staging Worker
-- L124–L133: Health and Deployment Verification — Verify restored revision and catalog
+- L124–L133: Deployment Health Checks — Verify restored revision and catalog
 
 ### `.github/workflows/content-validation.yml`
 
-- L1–L11: Pull Request Validation and Automated Merging — Credential-free PR validation triggers and permissions
-- L13–L22: Pull Request Validation and Automated Merging — Validation job and pinned checkout
-- L23–L26: Pull Request Validation and Automated Merging — Install dependencies and run validation
-- L27–L28: Static Bundle Generation — Compile actual static asset bundle
+- L1–L11: PR Checks & Auto-Merge — Credential-free PR validation triggers and permissions
+- L13–L22: PR Checks & Auto-Merge — Validation job and pinned checkout
+- L23–L26: PR Checks & Auto-Merge — Install dependencies and run validation
+- L27–L28: Content Packaging — Compile actual static asset bundle
 - L29–L30: Staging Deployment — Credential-free Worker packaging proof
-- L31–L32: Pull Request Validation and Automated Merging — Audit runtime dependencies
-- L33–L42: Artifact Integrity Verification — Preserve validation evidence
+- L31–L32: PR Checks & Auto-Merge — Audit runtime dependencies
+- L33–L42: Package Verification — Preserve validation evidence
 
 ### `tests/compiler.test.mjs`
 
-- L1–L11: Catalog Compilation — Compiler test imports and fixture setup
-- L13–L18: Catalog Compilation — workspace()
-- L20–L23: Catalog Compilation — manifest()
-- L25–L29: Catalog Compilation — mutateJson()
-- L31–L33: Catalog Compilation — compile()
-- L35–L48: Catalog Compilation — valid synthetic content compiles with immutable provenance and no legacy content
-- L50–L63: Deterministic Builds and Hashing — independent compiles are byte-identical
-- L65–L95: Content Change Tracking — impact report classifies create, update, rename, move, reorder, publish, unpublish, and retire by stable ID
+- L1–L11: Catalog Builder — Compiler test imports and fixture setup
+- L13–L18: Catalog Builder — workspace()
+- L20–L23: Catalog Builder — manifest()
+- L25–L29: Catalog Builder — mutateJson()
+- L31–L33: Catalog Builder — compile()
+- L35–L48: Catalog Builder — valid synthetic content compiles with immutable provenance and no legacy content
+- L50–L63: Build Consistency — independent compiles are byte-identical
+- L65–L95: Change Tracking — impact report classifies create, update, rename, move, reorder, publish, unpublish, and retire by stable ID
 
 ### `tests/content-worker.test.mjs`
 
-- L1–L11: Content Worker and Request Routing — Worker test imports and mock manifest
-- L13–L32: Content Worker and Request Routing — environment()
-- L34–L41: HTTP Response and Cache Management — active catalog is public JSON and cannot be cached as immutable
-- L43–L52: Content Security, CSP and CORS — immutable simulation is sandboxed and frame ancestors are origin allowlisted
-- L54–L63: Byte-Range Handling — single byte ranges return 206 and invalid ranges return 416
-- L65–L85: Health and Deployment Verification — health reports immutable deployment provenance without exposing configuration
-- L87–L97: Content Worker and Request Routing — unknown assets, unsupported methods, HEAD, and missing binding fail safely
+- L1–L11: Content Delivery — Worker test imports and mock manifest
+- L13–L32: Content Delivery — environment()
+- L34–L41: Response & Caching — active catalog is public JSON and cannot be cached as immutable
+- L43–L52: Content Security — immutable simulation is sandboxed and frame ancestors are origin allowlisted
+- L54–L63: Partial File Delivery — single byte ranges return 206 and invalid ranges return 416
+- L65–L85: Deployment Health Checks — health reports immutable deployment provenance without exposing configuration
+- L87–L97: Content Delivery — unknown assets, unsupported methods, HEAD, and missing binding fail safely
 
 ### `tests/negative.test.mjs`
 
-- L1–L11: Content Identity and Hierarchy — Negative test imports and fixture setup
-- L13–L18: Content Identity and Hierarchy — workspace()
-- L20–L20: Content Identity and Hierarchy — file()
-- L21–L26: Content Identity and Hierarchy — json()
-- L28–L38: Content Identity and Hierarchy — rejects()
-- L40–L40: Content Identity and Hierarchy — duplicate sibling slug is rejected
-- L41–L41: Content Identity and Hierarchy — duplicate global ID is rejected
-- L42–L42: Content Identity and Hierarchy — duplicate sibling order is rejected
-- L43–L43: Manifest Schema Contracts — negative order is rejected
-- L44–L44: Content Identity and Hierarchy — missing parent is rejected
-- L45–L45: Content Identity and Hierarchy — missing shared asset pack is rejected
-- L46–L46: Publication Lifecycle and Access Metadata — locked display without entitlement is rejected
-- L47–L47: Asset and File Path Validation — path traversal is rejected
-- L48–L48: Asset and File Path Validation — case-colliding assets are rejected
-- L49–L49: Manifest Schema Contracts — unsupported schema version is rejected
-- L50–L50: Asset and File Path Validation — missing declared file is rejected
-- L51–L51: Asset and File Path Validation — undeclared file is rejected
+- L1–L11: Content Organization — Negative test imports and fixture setup
+- L13–L18: Content Organization — workspace()
+- L20–L20: Content Organization — file()
+- L21–L26: Content Organization — json()
+- L28–L38: Content Organization — rejects()
+- L40–L40: Content Organization — duplicate sibling slug is rejected
+- L41–L41: Content Organization — duplicate global ID is rejected
+- L42–L42: Content Organization — duplicate sibling order is rejected
+- L43–L43: Content Schema — negative order is rejected
+- L44–L44: Content Organization — missing parent is rejected
+- L45–L45: Content Organization — missing shared asset pack is rejected
+- L46–L46: Publishing & Access — locked display without entitlement is rejected
+- L47–L47: File Validation — path traversal is rejected
+- L48–L48: File Validation — case-colliding assets are rejected
+- L49–L49: Content Schema — unsupported schema version is rejected
+- L50–L50: File Validation — missing declared file is rejected
+- L51–L51: File Validation — undeclared file is rejected
 - L52–L55: Secret Detection — credential signature is rejected
-- L56–L56: Simulation Code Safety — inline malicious script is rejected
-- L57–L57: Simulation Code Safety — external script is rejected
-- L58–L58: Simulation Code Safety — network API without capability is rejected
-- L59–L62: Simulation Code Safety — network API outside the allowlist is rejected
-- L63–L63: Simulation Code Safety — malformed CSS is rejected
-- L64–L64: Simulation Code Safety — external CSS is rejected
-- L65–L70: Simulation Code Safety — unsafe shared SVG is rejected
-- L71–L71: Simulation Code Safety — missing HTML accessibility structure is rejected
-- L73–L96: Asset and File Path Validation — symbolic-link assets cannot escape a content directory
-- L98–L110: Content Identity and Hierarchy — course parent cycle is rejected
+- L56–L56: Simulation Safety — inline malicious script is rejected
+- L57–L57: Simulation Safety — external script is rejected
+- L58–L58: Simulation Safety — network API without capability is rejected
+- L59–L62: Simulation Safety — network API outside the allowlist is rejected
+- L63–L63: Simulation Safety — malformed CSS is rejected
+- L64–L64: Simulation Safety — external CSS is rejected
+- L65–L70: Simulation Safety — unsafe shared SVG is rejected
+- L71–L71: Simulation Safety — missing HTML accessibility structure is rejected
+- L73–L96: File Validation — symbolic-link assets cannot escape a content directory
+- L98–L110: Content Organization — course parent cycle is rejected
 
 ### `tests/static-bundle.test.mjs`
 
-- L1–L12: Static Bundle Generation — Static bundle test imports and fixtures
-- L14–L16: Static Bundle Generation — temp()
-- L18–L27: Static Bundle Generation — build()
-- L29–L47: Static Bundle Generation — static bundle publishes the active and immutable catalogs with declared assets
-- L49–L67: Publication Lifecycle and Access Metadata — draft simulation assets are excluded while private deployment evidence retains source identity
-- L69–L101: Release Retention and Rollback — bundle retains prior immutable releases and can reactivate an exact known-good release
-- L103–L130: Content Change Tracking — deployment evidence reports human-readable changes by stable ID
-- L132–L153: Deterministic Builds and Hashing — retrying the same source commit with its verified prior bundle is byte-identical
-- L155–L177: Deterministic Builds and Hashing — two static bundle builds are byte-identical
-- L179–L182: Asset and File Path Validation — bundle builder refuses to replace an arbitrary output directory
+- L1–L12: Content Packaging — Static bundle test imports and fixtures
+- L14–L16: Content Packaging — temp()
+- L18–L27: Content Packaging — build()
+- L29–L47: Content Packaging — static bundle publishes the active and immutable catalogs with declared assets
+- L49–L67: Publishing & Access — draft simulation assets are excluded while private deployment evidence retains source identity
+- L69–L101: Release & Rollback — bundle retains prior immutable releases and can reactivate an exact known-good release
+- L103–L130: Change Tracking — deployment evidence reports human-readable changes by stable ID
+- L132–L153: Build Consistency — retrying the same source commit with its verified prior bundle is byte-identical
+- L155–L177: Build Consistency — two static bundle builds are byte-identical
+- L179–L182: File Validation — bundle builder refuses to replace an arbitrary output directory
 
 ### `tests/workflow-policy.test.mjs`
 
-- L1–L11: Pull Request Validation and Automated Merging — Workflow policy test imports and inputs
-- L13–L17: Pull Request Validation and Automated Merging — assertPinnedActions()
+- L1–L11: PR Checks & Auto-Merge — Workflow policy test imports and inputs
+- L13–L17: PR Checks & Auto-Merge — assertPinnedActions()
 - L19–L39: Staging Deployment — assertEnvironmentResolvedStagingGate()
-- L41–L46: Pull Request Validation and Automated Merging — pull-request validation is read-only, pinned, credential-free, and cannot deploy
+- L41–L46: PR Checks & Auto-Merge — pull-request validation is read-only, pinned, credential-free, and cannot deploy
 - L48–L64: Staging Deployment — staging deployment is trusted-main-only, serialized, disabled by default, and pinned
-- L66–L79: Release Retention and Rollback — staging rollback is manual, exact-evidence verified, serialized, and non-production
+- L66–L79: Release & Rollback — staging rollback is manual, exact-evidence verified, serialized, and non-production
 - L81–L88: Staging Deployment — Wrangler configuration contains no production environment, route, or data binding
 
 ## Replay optimization (v4 UI / version 5 replay)
