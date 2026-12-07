@@ -265,3 +265,16 @@ Upstream: https://github.com/karpathy/nanoGPT/tree/3adf61e154c3fe3fca428ad6bc381
 - Verified v2 saved-session restoration and all 160 v1 prefix mappings (including actual restoration of old step 32 to new step 112), and simulated browser Back/Forward.
 - All 140 coordinate IDs and exact source excerpts remain unchanged.
 - No real-browser visual verification or deployment confirmation.
+
+## Stepwise editor v3
+
+- Default-on Build stepwise toggle in editor toolbar. ON displays introduced ranges in original source order and preserves original line numbers, with no blank vertical space for hidden future rows; OFF restores full source and selected range highlighting.
+- Previous and step jumps recalculate visible code; file creation remains empty; explicitly selected future blocks are grey previews and do not advance replay. Copy Built excludes preview blocks. Notebook JSON metadata/outputs remain available in full-source mode, not as built coordinates.
+- The display preference is local and separate from history/replay. No changes to the 159-step order or source IDs.
+
+### v3 verification
+
+- Simulated all 159 forward and 159 reverse steps; checked actual row visibility, original line numbers, selected range and empty creation state.
+- Verified default ON, explicit future preview without replay advancement, exact built-only clipboard content, full-source toggle and clipboard, persisted preference and stable selection/step.
+- All 17 non-notebook files match the original source exactly after completion. Notebooks show mapped code cells in build mode; full source includes metadata and outputs.
+- Live-browser layout and GitHub Pages deployment remain unverified.
