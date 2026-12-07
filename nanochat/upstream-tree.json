@@ -1,0 +1,426 @@
+[
+  {
+    "path": ".claude/skills/read-arxiv-paper/SKILL.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "cebee1bb5264b64735ec9e86fd191b2e618bc43f",
+    "size": 1973,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/cebee1bb5264b64735ec9e86fd191b2e618bc43f"
+  },
+  {
+    "path": ".gitignore",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3e9282401c3b9d6d15b761abfe004f9ef486c010",
+    "size": 109,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/3e9282401c3b9d6d15b761abfe004f9ef486c010"
+  },
+  {
+    "path": ".python-version",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c8cfe3959183f8e9a50f83f54cd723f2dc9c252d",
+    "size": 5,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/c8cfe3959183f8e9a50f83f54cd723f2dc9c252d"
+  },
+  {
+    "path": "LICENSE",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "72d95c190c0d14341d5b0720e28c88fb58690821",
+    "size": 1072,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/72d95c190c0d14341d5b0720e28c88fb58690821"
+  },
+  {
+    "path": "README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d7f413ea2eebf3cbc5893220bb729f30865a2a74",
+    "size": 16570,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/d7f413ea2eebf3cbc5893220bb729f30865a2a74"
+  },
+  {
+    "path": "dev/LEADERBOARD.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3319d203316984c5b799c30b063200b9e2080276",
+    "size": 12993,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/3319d203316984c5b799c30b063200b9e2080276"
+  },
+  {
+    "path": "dev/LOG.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "fdfd21beb1ab25cc37828eb38bc77c7ee07a94fb",
+    "size": 63385,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/fdfd21beb1ab25cc37828eb38bc77c7ee07a94fb"
+  },
+  {
+    "path": "dev/estimate_gpt3_core.ipynb",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ce232e037cbda120a8640a0537028ad41038db56",
+    "size": 73112,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/ce232e037cbda120a8640a0537028ad41038db56"
+  },
+  {
+    "path": "dev/nanochat.png",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2313d271f8a7db292f8d5c80307b807e9a055ba3",
+    "size": 1305,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/2313d271f8a7db292f8d5c80307b807e9a055ba3"
+  },
+  {
+    "path": "dev/repackage_data_reference.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f2bb6c9c48e56624cf707a22034b82c646c862d7",
+    "size": 4580,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/f2bb6c9c48e56624cf707a22034b82c646c862d7"
+  },
+  {
+    "path": "dev/scaling_analysis.ipynb",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6a95448e9a083ae4897f2a7213aa797b3c3af821",
+    "size": 15187,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/6a95448e9a083ae4897f2a7213aa797b3c3af821"
+  },
+  {
+    "path": "dev/scaling_laws_jan26.png",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e8d1f727d6001e52cec56884626c84e6633c38a7",
+    "size": 93061,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/e8d1f727d6001e52cec56884626c84e6633c38a7"
+  },
+  {
+    "path": "nanochat/__init__.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "size": 0,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  },
+  {
+    "path": "nanochat/checkpoint_manager.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "bafcdeec05b7965fd194dbab5295ce7965ff8099",
+    "size": 8722,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/bafcdeec05b7965fd194dbab5295ce7965ff8099"
+  },
+  {
+    "path": "nanochat/common.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1310ddf2986f9b541b677c155603201ca61f6743",
+    "size": 13560,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/1310ddf2986f9b541b677c155603201ca61f6743"
+  },
+  {
+    "path": "nanochat/core_eval.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f3c9a9f1f0f7e99abbe83d380913d07a3c0429ad",
+    "size": 11572,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/f3c9a9f1f0f7e99abbe83d380913d07a3c0429ad"
+  },
+  {
+    "path": "nanochat/dataloader.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4cb227966c98febd72b4da27b5c1a6605ce8eb55",
+    "size": 7450,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/4cb227966c98febd72b4da27b5c1a6605ce8eb55"
+  },
+  {
+    "path": "nanochat/dataset.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "fffe722ef17ccff47d3117e69dd13a1dce9b0167",
+    "size": 7014,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/fffe722ef17ccff47d3117e69dd13a1dce9b0167"
+  },
+  {
+    "path": "nanochat/engine.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9680d830fa8ebcd5d365482dc85eaec576757997",
+    "size": 15533,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/9680d830fa8ebcd5d365482dc85eaec576757997"
+  },
+  {
+    "path": "nanochat/execution.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e6e93685b7996dfbd54ea494c2cfcf6ad44d9c2c",
+    "size": 5313,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/e6e93685b7996dfbd54ea494c2cfcf6ad44d9c2c"
+  },
+  {
+    "path": "nanochat/flash_attention.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7412b91a7bbbe4ad81bd022621459ff246bbdc86",
+    "size": 7146,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/7412b91a7bbbe4ad81bd022621459ff246bbdc86"
+  },
+  {
+    "path": "nanochat/fp8.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f9bf8d53b1aed9ec9bfc55a84c6d22c8c2c1d0de",
+    "size": 12008,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/f9bf8d53b1aed9ec9bfc55a84c6d22c8c2c1d0de"
+  },
+  {
+    "path": "nanochat/gpt.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1e89378b1ae4fcba97462960b5a11695b1fe6a8e",
+    "size": 28918,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/1e89378b1ae4fcba97462960b5a11695b1fe6a8e"
+  },
+  {
+    "path": "nanochat/loss_eval.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5a556e6c2c8f4409b04d3dba08f487d1fed176a5",
+    "size": 3124,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/5a556e6c2c8f4409b04d3dba08f487d1fed176a5"
+  },
+  {
+    "path": "nanochat/optim.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "45d8c01581f2548157c5ec2832a066da7d7cf812",
+    "size": 23314,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/45d8c01581f2548157c5ec2832a066da7d7cf812"
+  },
+  {
+    "path": "nanochat/tokenizer.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "36880f58dc168e45d947313739b697304a4e00ed",
+    "size": 12911,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/36880f58dc168e45d947313739b697304a4e00ed"
+  },
+  {
+    "path": "pyproject.toml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8ad0f8bdbca04044609160f4f4d51b178850ec72",
+    "size": 1310,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/8ad0f8bdbca04044609160f4f4d51b178850ec72"
+  },
+  {
+    "path": "runs/miniseries.sh",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "01c4459dfa3e0d288f4a954c4a0bbdc2c120e9d5",
+    "size": 4000,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/01c4459dfa3e0d288f4a954c4a0bbdc2c120e9d5"
+  },
+  {
+    "path": "runs/runcpu.sh",
+    "mode": "100755",
+    "type": "blob",
+    "sha": "c4c3f6dc1856f01c8cef600fb0b7a07238d7678e",
+    "size": 2055,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/c4c3f6dc1856f01c8cef600fb0b7a07238d7678e"
+  },
+  {
+    "path": "runs/scaling_laws.sh",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0e0b6008f78a029be8fa82208ef5c04fcf462aa7",
+    "size": 5364,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/0e0b6008f78a029be8fa82208ef5c04fcf462aa7"
+  },
+  {
+    "path": "runs/speedrun.sh",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "132b96805fc72f6617ffe8b0c120c481cb1d833f",
+    "size": 3758,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/132b96805fc72f6617ffe8b0c120c481cb1d833f"
+  },
+  {
+    "path": "scripts/base_eval.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d9bf021c3a4fcbdf9bcba06e66205109e8cd98d2",
+    "size": 10311,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/d9bf021c3a4fcbdf9bcba06e66205109e8cd98d2"
+  },
+  {
+    "path": "scripts/base_train.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d1af271a4fd70411dd844d4bc7f46a3ce068f730",
+    "size": 32313,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/d1af271a4fd70411dd844d4bc7f46a3ce068f730"
+  },
+  {
+    "path": "scripts/chat_cli.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2bcc8aad95741869be870d178202eae64467aa40",
+    "size": 3918,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/2bcc8aad95741869be870d178202eae64467aa40"
+  },
+  {
+    "path": "scripts/chat_eval.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "11181023ff005f9ef682590d293d4f8066b422dd",
+    "size": 11557,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/11181023ff005f9ef682590d293d4f8066b422dd"
+  },
+  {
+    "path": "scripts/chat_rl.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "91f17f51063598bd4570b12304a01dd3a7cd25c2",
+    "size": 16879,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/91f17f51063598bd4570b12304a01dd3a7cd25c2"
+  },
+  {
+    "path": "scripts/chat_sft.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "86a9e6fb766754513ec575e1d27c3155ba728e6c",
+    "size": 24733,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/86a9e6fb766754513ec575e1d27c3155ba728e6c"
+  },
+  {
+    "path": "scripts/infer_bench.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0d44b81f368b0131a88097325c8b8cf1fbfb7117",
+    "size": 12736,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/0d44b81f368b0131a88097325c8b8cf1fbfb7117"
+  },
+  {
+    "path": "scripts/tok_eval.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "886d939ff751488c1039ced086bbecb87dd24a82",
+    "size": 11127,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/886d939ff751488c1039ced086bbecb87dd24a82"
+  },
+  {
+    "path": "scripts/tok_train.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "13d8f85d31ccfbe95abb07c66518f7592c61cd98",
+    "size": 3730,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/13d8f85d31ccfbe95abb07c66518f7592c61cd98"
+  },
+  {
+    "path": "tasks/arc.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "71844dc493cbbb41aec69d91e240159e7db323a8",
+    "size": 2159,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/71844dc493cbbb41aec69d91e240159e7db323a8"
+  },
+  {
+    "path": "tasks/common.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5f89c7f9d8b837d36e0e6a1c687afb3a74d72019",
+    "size": 8738,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/5f89c7f9d8b837d36e0e6a1c687afb3a74d72019"
+  },
+  {
+    "path": "tasks/gsm8k.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7f80ed8294fb95059dd6d27b83e9855ed41a7575",
+    "size": 4861,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/7f80ed8294fb95059dd6d27b83e9855ed41a7575"
+  },
+  {
+    "path": "tasks/humaneval.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6c8083ec0bccda4aeea0308be1c151e0a10335e5",
+    "size": 3537,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/6c8083ec0bccda4aeea0308be1c151e0a10335e5"
+  },
+  {
+    "path": "tasks/mmlu.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f0d5cfbda732a695cd10691a875df964a1a1c81a",
+    "size": 3552,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/f0d5cfbda732a695cd10691a875df964a1a1c81a"
+  },
+  {
+    "path": "tasks/smoltalk.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9962ccdec23f4a43bbdb97bca861efe01b933711",
+    "size": 2065,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/9962ccdec23f4a43bbdb97bca861efe01b933711"
+  },
+  {
+    "path": "tests/test_attention_fallback.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "28d3c1ed17e60621e42482d51c5dd11242974491",
+    "size": 16095,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/28d3c1ed17e60621e42482d51c5dd11242974491"
+  },
+  {
+    "path": "tests/test_engine.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "784ffcb959ca1a25348dcd25efa287b6fe37aebe",
+    "size": 9241,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/784ffcb959ca1a25348dcd25efa287b6fe37aebe"
+  },
+  {
+    "path": "tests/test_execution.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1a9c47425aa6380d87b503d37f8f0d2c3d043fe7",
+    "size": 2513,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/1a9c47425aa6380d87b503d37f8f0d2c3d043fe7"
+  },
+  {
+    "path": "tests/test_optim.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7337647e4f2418267dd7365b7179aaaa20eb6d10",
+    "size": 4968,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/7337647e4f2418267dd7365b7179aaaa20eb6d10"
+  },
+  {
+    "path": "tests/test_tasks.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "bfc228f1b4e3b28468491b915a6dfa73f7b6fca3",
+    "size": 3103,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/bfc228f1b4e3b28468491b915a6dfa73f7b6fca3"
+  },
+  {
+    "path": "tests/test_tokenizer.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "be0d992292738d3a07d31e769a9a1a1aa75edd70",
+    "size": 5487,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/be0d992292738d3a07d31e769a9a1a1aa75edd70"
+  },
+  {
+    "path": "uv.lock",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c480803117db3e4299c1bffd6f31f8906396ee55",
+    "size": 473535,
+    "url": "https://api.github.com/repos/karpathy/nanochat/git/blobs/c480803117db3e4299c1bffd6f31f8906396ee55"
+  }
+]
