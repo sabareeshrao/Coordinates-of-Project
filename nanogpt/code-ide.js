@@ -226,11 +226,11 @@ $('connectionToggle').onclick=()=>connectionOrigin?exitConnectionMode():enterCon
 $('connectionPrev').onclick=()=>navigateConnection(-1);$('connectionNext').onclick=()=>navigateConnection(1);$('connectionHome').onclick=()=>{if(connectionOrigin)choose(connectionOrigin,false)};
 
 const domainToggle=$('domainToggle');
-function updateDomainToggle(){const name=currentDomain();domainToggle.textContent=scope?'Show all domains':name?'Show only '+name:'Show selected domain';domainToggle.disabled=!!connectionOrigin||(!scope&&!name);domainToggle.setAttribute('aria-pressed',String(!!scope));domainToggle.title=scope?'Return to all domains':name?'Isolate '+name+' without advancing replay':'Select a code block first'}
+function updateDomainToggle(){const name=currentDomain();domainToggle.textContent=scope?'Show all domains':'Show selected domain';domainToggle.disabled=!!connectionOrigin||(!scope&&!name);domainToggle.setAttribute('aria-pressed',String(!!scope));domainToggle.title=scope?'Return to all domains':name?'Isolate '+name+' without advancing replay':'Select a code block first'}
 function switchDomain(name){if(connectionOrigin)return;if((name||null)===scope)return;if(name&&!groupNames.includes(name))return;const target=name?(selected?.domain===name?selected:replay.slice(0,step).filter(e=>e.block?.domain===name).at(-1)?.block):null;const file=name&&introducedFileInDomain(name);if(name&&!target&&!file){updateDomainToggle();return}saveCurrentView();trace=null;scope=name||null;resetCamera();if(name&&file&&activePath===file&&!selected){syncSelection(null,file)}else if(target){syncSelection(target,target.path)}else if(name&&file){syncSelection(null,file)}else{invalidate();draw();refresh(false);revealSelectedNode();navigateHistory()}}
 domainToggle.onclick=()=>switchDomain(scope?null:currentDomain());
 function updateDomainChip(){
- const name=connectionOrigin?.domain||scope,chip=$('domainChip'),color=palette[name],description=domainDescriptions[name];
+ const name=connectionOrigin?.domain||scope||currentDomain(),chip=$('domainChip'),color=palette[name],description=domainDescriptions[name];
  if(!name||!color||!description){chip.hidden=true;return}
  const label=name+' · '+description;
  if(chip.textContent!==label){chip.textContent=label;chip.title=label;chip.style.setProperty('--domain-chip-color',color);chip.style.setProperty('--domain-chip-border',color+'70');chip.style.setProperty('--domain-chip-bg',color+'12')}
