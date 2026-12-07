@@ -48,6 +48,15 @@ function technicalLayer(path,source=sources[path]||''){
 }
 const fileLayers=new Map(paths.map(path=>[path,technicalLayer(path)]));
 
+const layerDescriptions={Model:'Defines data','Data access':'Reads and saves data',Controller:'Handles requests',Presentation:'Displays the UI',Service:'Business logic',Configuration:'Configures the app',Testing:'Verifies behavior','Database script':'Defines or seeds database','Build / tooling':'Builds and packages',Validation:'Validates or converts input',Utility:'Shared helpers',Other:'Unclassified role'};
+function renderLayerLegend(){
+ const host=$('layerLegend'),title=document.createElement('span');title.className='layerKeyTitle';title.textContent='File rings:';host.append(title);
+ for(const [layer,color] of Object.entries(layerPalette)){const item=document.createElement('span');item.className='layerKeyItem';item.style.color=color;item.title=layer+' — '+layerDescriptions[layer];item.setAttribute('aria-label',item.title);const swatch=document.createElement('span');swatch.className='layerKeySwatch';swatch.setAttribute('aria-hidden','true');const role=document.createElement('span');role.className='layerKeyRole';role.textContent=layer==='Data access'?'Repository':layer;const desc=document.createElement('span');desc.className='layerKeyDescription';desc.textContent='· '+layerDescriptions[layer];item.append(swatch,role,desc);host.append(item)}
+ const note=document.createElement('span');note.className='layerKeyNote';note.textContent='Node color = domain';host.append(note);
+}
+renderLayerLegend();
+
+
 const blocks=[],byPath=new Map();for(const path of paths){let bs=/\.java$/.test(path)?parseJava(path,sources[path]):parseOther(path,sources[path]);if(!bs.length&&sources[path].trim())bs=[{path,start:1,end:sources[path].split('\n').length,kind:'declaration',name:base(path)}];for(const b of bs){b.domain=domain(path);b.id=path+'#L'+b.start+'-L'+b.end;b.number=blocks.length+1;blocks.push(b)}byPath.set(path,bs)}
 const byId=new Map(blocks.map(b=>[b.id,b]));
 function excerpt(b){return sources[b.path].split('\n').slice(b.start-1,b.end).join('\n')}
