@@ -243,7 +243,42 @@ function refresh(record=true){$('stepNo').value=step;$('stepNo').title=step?repl
 function resize(){const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.clientHeight*d);ctx.setTransform(d,0,0,d,0,0);invalidate()}
 
 function nodeType(b){if(b.kind==='type'){const match=excerpt(b).match(/\b(class|interface|enum|record)\s+[\w$]+/);return match?match[1][0].toUpperCase()+match[1].slice(1):'Type'}return ({method:'Function / method',field:'Field',package:'Package',import:'Imports',sql:'SQL',markup:'Template',config:'Config',initializer:'Initializer',declaration:'Declaration'})[b.kind]||'Code block'}
-function drawNodeLabel(p,w,h){if(!p?.b||p.x<0||p.x>w||p.y<0||p.y>h||w<75||h<30)return;const b=p.b,type=nodeType(b),future=b.number>step?' [future]':'',prefix=type+future+' · ';let comment=String(b.comment||'Source code block.').replace(/\s+/g,' ').trim();const sentence=comment.match(/^.*?[.!?](?=\s|$)/);if(sentence)comment=sentence[0];ctx.save();ctx.globalAlpha=1;ctx.font='600 11px system-ui';const typeWidth=ctx.measureText(prefix).width;ctx.font='11px system-ui';const maxWidth=Math.min(w-12,420),available=Math.max(0,maxWidth-typeWidth-16);if(ctx.measureText(comment).width>available){while(comment.length&&ctx.measureText(comment+'…').width>available)comment=comment.slice(0,-1);comment=comment.trimEnd()+'…'}const tw=Math.min(maxWidth,Math.ceil(typeWidth+ctx.measureText(comment).width+16)),th=24;const gap=p.r+9;let x=p.x+gap;if(x+tw>w-6)x=p.x-gap-tw;x=Math.max(6,Math.min(w-tw-6,x));let y=p.y-th/2;if(x<p.x+p.r&&x+tw>p.x-p.r)y=p.y-th-p.r-8;y=Math.max(4,Math.min(h-th-4,y));ctx.fillStyle='#080809';ctx.fillRect(x,y,tw,th);ctx.strokeStyle='#5a5c61';ctx.lineWidth=.8;ctx.strokeRect(x+.5,y+.5,tw-1,th-1);ctx.beginPath();ctx.rect(x+3,y+1,tw-6,th-2);ctx.clip();ctx.textAlign='left';ctx.textBaseline='middle';ctx.font='600 11px system-ui';ctx.fillStyle=b.number>step?'#9da0a7':'#8eafff';ctx.fillText(prefix,x+8,y+th/2);ctx.font='11px system-ui';ctx.fillStyle='#e1e1e1';ctx.fillText(comment,x+8+typeWidth,y+th/2);ctx.restore()}
+function fitNodeLabelText(text,budget,middle=false){
+ if(budget<=0)return '';
+ if(ctx.measureText(text).width<=budget)return text;
+ const ellipsis='…';if(ctx.measureText(ellipsis).width>budget)return '';
+ let chars=Array.from(text);
+ while(chars.length){const n=chars.length,part=middle?chars.slice(0,Math.ceil(n/2)).join('')+ellipsis+chars.slice(Math.ceil(n/2)).join(''):chars.join('').trimEnd()+ellipsis;
+  if(ctx.measureText(part).width<=budget)return part;
+  if(middle)chars.splice(Math.floor((n-1)/2),1);else chars.pop()
+ }
+ return ellipsis
+}
+function nodeLabelParts(b,w){
+ const type=nodeType(b),future=b.number>step?' [future]':'',prefix=type+future+' · ',filename=base(b.path);
+ let comment=String(b.comment||'Source code block.').replace(/\s+/g,' ').trim();const sentence=comment.match(/^.*?[.!?](?=\s|$)/);if(sentence)comment=sentence[0];
+ const maxWidth=Math.min(w-12,640),inner=Math.max(0,maxWidth-16);
+ ctx.font='11px system-ui';const naturalFileWidth=ctx.measureText(filename).width,minimumFileWidth=Math.min(naturalFileWidth,Math.max(24,inner*.45));
+ ctx.font='600 11px system-ui';const fittedPrefix=fitNodeLabelText(prefix,Math.max(0,inner-minimumFileWidth)),typeWidth=ctx.measureText(fittedPrefix).width;
+ ctx.font='11px system-ui';const remaining=Math.max(0,inner-typeWidth),sep=' · ',sepWidth=ctx.measureText(sep).width;
+ // Reserve the filename first. Shorten the comment before shortening the filename.
+ let file=fitNodeLabelText(filename,remaining,true),fileWidth=ctx.measureText(file).width;
+ const note=fitNodeLabelText(comment,Math.max(0,remaining-fileWidth-sepWidth));
+ if(!note){return {prefix:fittedPrefix,comment:'',suffix:file,typeWidth,noteWidth:0,width:Math.min(maxWidth,Math.ceil(typeWidth+fileWidth+16))}}
+ const suffix=sep+file,noteWidth=ctx.measureText(note).width;
+ return {prefix:fittedPrefix,comment:note,suffix,typeWidth,noteWidth,width:Math.min(maxWidth,Math.ceil(typeWidth+noteWidth+ctx.measureText(suffix).width+16))}
+}
+function drawNodeLabel(p,w,h){
+ if(!p?.b||p.x<0||p.x>w||p.y<0||p.y>h||w<75||h<30)return;
+ const b=p.b;ctx.save();ctx.globalAlpha=1;
+ const label=nodeLabelParts(b,w),tw=label.width,th=24,gap=p.r+9;
+ let x=p.x+gap;if(x+tw>w-6)x=p.x-gap-tw;x=Math.max(6,Math.min(w-tw-6,x));
+ let y=p.y-th/2;if(x<p.x+p.r&&x+tw>p.x-p.r)y=p.y-th-p.r-8;y=Math.max(4,Math.min(h-th-4,y));
+ ctx.fillStyle='#080809';ctx.fillRect(x,y,tw,th);ctx.strokeStyle='#5a5c61';ctx.lineWidth=.8;ctx.strokeRect(x+.5,y+.5,tw-1,th-1);ctx.beginPath();ctx.rect(x+3,y+1,tw-6,th-2);ctx.clip();ctx.textAlign='left';ctx.textBaseline='middle';
+ ctx.font='600 11px system-ui';ctx.fillStyle=b.number>step?'#9da0a7':'#8eafff';ctx.fillText(label.prefix,x+8,y+th/2);
+ ctx.font='11px system-ui';ctx.fillStyle='#e1e1e1';ctx.fillText(label.comment,x+8+label.typeWidth,y+th/2);
+ ctx.fillStyle=layerPalette[fileLayers.get(b.path)]||layerPalette.Other||'#9298a3';ctx.fillText(label.suffix,x+8+label.typeWidth+label.noteWidth,y+th/2);ctx.restore()
+}
 
 
 // Connection layout is independent of the replay layout and stable across inspection.
