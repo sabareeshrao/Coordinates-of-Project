@@ -1,4 +1,4 @@
-# GradStudio 2.0 Code Coordinate IDE — v1
+# GradStudio 2.0 Code Coordinate IDE — v4
 
 Pinned source: https://github.com/sabareeshrao/Gradstudio-2.0/tree/9781cc63394d900dac906166fa5df15f3636f778
 
@@ -8,8 +8,8 @@ Scope: content-delivery infrastructure only. Educational pages, subject examples
 
 - 453 tracked files; 39 included; 414 excluded.
 - 22 functional domains; 237 non-overlapping coordinates; 39 file-creation events; 276 replay steps.
-- 184 directed static references; 495 mapped prerequisite constraints; 0 violations.
-- Extraction: reviewed source-line partitions for JavaScript, JSON and YAML, not AST/compiler-complete. Whole functions are kept intact, with one predominant domain; test functions follow the functionality they verify. Source blob IDs match the pinned recursive tree. Every nonblank included source line is covered. The plan is a deterministic topological learning sequence, not runtime order.
+- 187 directed static references; 538 mapped prerequisite constraints; 0 violations.
+- Extraction: reviewed source-line partitions for JavaScript, JSON and YAML, not AST/compiler-complete. Whole functions are kept intact, with one predominant domain; test functions follow the functionality they verify. Source blob IDs match the pinned recursive tree. Every nonblank included source line is covered. The plan is a reviewed dependency-checked learning sequence, not runtime order. Files are contiguous for this source revision because all mapped constraints permit it.
 
 ## Domain inventory
 
@@ -282,290 +282,337 @@ Member counts overlap; a file is represented once in the explorer. A zero primar
 - L66–L79: Release Retention and Rollback — staging rollback is manual, exact-evidence verified, serialized, and non-production
 - L81–L88: Staging Deployment — Wrangler configuration contains no production environment, route, or data binding
 
+## Replay optimization (v4 UI / version 5 replay)
+
+- 495 previous prerequisite pairs retained; 43 new reviewed prerequisites; 22 of the new constraints were violated by the previous order, zero after optimization.
+- File transitions reduced from 58 to 38. All 39 files are contiguous and introduced exactly once immediately before their first block. No coordinate IDs or source ranges changed.
+- Three previously misleading direct references were removed: the compiler's manifest validator does not load the catalog schema, and two appearance workflow path-filter mentions are not executions. Their learning-order preferences remain in the constraint list.
+- All 277 prior replay prefixes (including step 0) map to the smallest new prefix containing all previously built events. Because ordering changed substantially, migration can reveal up to 110 additional prerequisite events. Selected IDs and nested connection-return snapshots are retained where valid. Restart for the new sequence from step zero.
+
+| Phase | Step range | Coordinates |
+|---|---:|---:|
+| 01 · Repository foundations | 1–8 | 6 |
+| 02 · Source and catalog contracts | 9–27 | 13 |
+| 03 · Discovery, validation and catalog compiler | 28–70 | 39 |
+| 04 · Compiler and negative-case verification | 71–108 | 36 |
+| 05 · Immutable bundle and artifact integrity | 109–156 | 39 |
+| 06 · Content Worker and local packaging | 157–190 | 29 |
+| 07 · Browser appearance verification | 191–217 | 23 |
+| 08 · Credential-free PR validation | 218–225 | 7 |
+| 09 · Trusted staging deployment and rollback | 226–250 | 23 |
+| 10 · Routine publishing and workflow policy | 251–276 | 22 |
+
+### Corrected prior order
+
+| Consumer | Missing prior prerequisite | Evidence |
+|---|---|---|
+| `scripts/lib/compiler.mjs#L1-L6` | `package.json#L19-L22` | Declared Ajv dependencies before importing them |
+| `scripts/lib/compiler.mjs#L1-L6` | `package.json#L1-L6` | Package declares module mode before compiler source |
+| `scripts/lib/static-bundle.mjs#L1-L4` | `config/static-assets-policy.json#L1-L7` | Reviewed learning prerequisite: define deployment resource policy before bundle module |
+| `scripts/write-impact-summary.mjs#L1-L3` | `scripts/build-static-bundle.mjs#L22-L38` | Reviewed artifact flow: generate deployment evidence before reading it |
+| `scripts/lib/verify-static-bundle.mjs#L1-L4` | `scripts/build-static-bundle.mjs#L22-L38` | Reviewed artifact flow: build deployable bundle before verifying it |
+| `wrangler.jsonc#L1-L12` | `worker/src/index.js#L5-L9` | Wrangler main entry points to Worker module |
+| `scripts/run-wrangler-dry-run.mjs#L1-L4` | `wrangler.jsonc#L17-L47` | Wrangler dry-run consumes development configuration |
+| `tests/content-worker.test.mjs#L1-L11` | `worker/src/index.js#L5-L9` | Reviewed learning prerequisite: finish Worker before tests |
+| `scripts/verify-deployment.mjs#L1-L3` | `worker/src/index.js#L36-L61` | Health verifier reads the Worker health endpoint |
+| `.github/workflows/content-validation.yml#L1-L11` | `scripts/run-wrangler-dry-run.mjs#L6-L14` | Workflow invokes npm run worker:dry-run |
+| `.github/workflows/content-staging.yml#L1-L14` | `.github/workflows/content-validation.yml#L33-L42` | Reviewed learning prerequisite: credential-free validation gate before deployment orchestration |
+| `.github/workflows/content-staging.yml#L1-L14` | `wrangler.jsonc#L17-L47` | Staging workflow uses configured Wrangler staging environment |
+| `.github/workflows/content-staging.yml#L102-L103` | `scripts/run-wrangler-dry-run.mjs#L6-L14` | Workflow invokes npm run worker:dry-run |
+| `.github/workflows/content-staging-rollback.yml#L1-L29` | `.github/workflows/content-staging.yml#L123-L129` | Rollback consumes successful staging run and its retained artifact |
+| `.github/workflows/content-staging-rollback.yml#L115-L123` | `scripts/run-wrangler-dry-run.mjs#L6-L14` | Rollback workflow packages exact Worker through npm dry-run |
+| `scripts/merge-routine-content-pr.mjs#L1-L8` | `.github/workflows/content-validation.yml#L33-L42` | Routine merge checks exact Content validation workflow result |
+| `scripts/merge-routine-content-pr.mjs#L1-L8` | `.github/workflows/content-staging.yml#L123-L129` | Routine merge dispatches staging workflow after merge |
+| `.github/workflows/routine-content-auto-merge.yml#L1-L15` | `scripts/merge-routine-content-pr.mjs#L80-L96` | Trusted workflow executes merge script |
+| `tests/workflow-policy.test.mjs#L1-L11` | `.github/workflows/content-validation.yml#L33-L42` | Policy tests read exact workflow or configuration file .github/workflows/content-validation.yml |
+| `tests/workflow-policy.test.mjs#L1-L11` | `.github/workflows/content-staging.yml#L123-L129` | Policy tests read exact workflow or configuration file .github/workflows/content-staging.yml |
+| `tests/workflow-policy.test.mjs#L1-L11` | `.github/workflows/content-staging-rollback.yml#L124-L133` | Policy tests read exact workflow or configuration file .github/workflows/content-staging-rollback.yml |
+| `tests/workflow-policy.test.mjs#L1-L11` | `wrangler.jsonc#L17-L47` | Policy tests read exact workflow or configuration file wrangler.jsonc |
+
 ## Complete learning sequence
 
 | Step | Event | Source |
 |---:|---|---|
-| 1 | Create file | `scripts/lib/compiler.mjs` |
-| 2 | Introduce block | `scripts/lib/compiler.mjs#L1-L6` |
-| 3 | Introduce block | `scripts/lib/compiler.mjs#L10-L12` |
-| 4 | Introduce block | `scripts/lib/compiler.mjs#L22-L32` |
-| 5 | Introduce block | `scripts/lib/compiler.mjs#L50-L56` |
-| 6 | Introduce block | `scripts/lib/compiler.mjs#L69-L71` |
-| 7 | Create file | `schemas/asset-pack-v1.schema.json` |
-| 8 | Introduce block | `schemas/asset-pack-v1.schema.json#L1-L7` |
-| 9 | Introduce block | `schemas/asset-pack-v1.schema.json#L8-L27` |
-| 10 | Create file | `schemas/catalog-v1.schema.json` |
-| 11 | Introduce block | `schemas/catalog-v1.schema.json#L1-L21` |
-| 12 | Introduce block | `schemas/catalog-v1.schema.json#L22-L36` |
-| 13 | Introduce block | `schemas/catalog-v1.schema.json#L37-L72` |
-| 14 | Create file | `schemas/category-v1.schema.json` |
-| 15 | Introduce block | `schemas/category-v1.schema.json#L1-L7` |
-| 16 | Introduce block | `schemas/category-v1.schema.json#L8-L25` |
-| 17 | Create file | `schemas/course-v1.schema.json` |
-| 18 | Introduce block | `schemas/course-v1.schema.json#L1-L7` |
-| 19 | Introduce block | `schemas/course-v1.schema.json#L8-L37` |
-| 20 | Create file | `schemas/section-v1.schema.json` |
-| 21 | Introduce block | `schemas/section-v1.schema.json#L1-L7` |
-| 22 | Introduce block | `schemas/section-v1.schema.json#L8-L36` |
-| 23 | Create file | `schemas/simulation-v1.schema.json` |
-| 24 | Introduce block | `schemas/simulation-v1.schema.json#L1-L7` |
-| 25 | Introduce block | `schemas/simulation-v1.schema.json#L8-L63` |
-| 26 | Introduce block | `scripts/lib/compiler.mjs#L58-L67` |
-| 27 | Introduce block | `scripts/lib/compiler.mjs#L85-L87` |
-| 28 | Introduce block | `scripts/lib/compiler.mjs#L89-L95` |
-| 29 | Introduce block | `scripts/lib/compiler.mjs#L97-L105` |
-| 30 | Introduce block | `scripts/lib/compiler.mjs#L107-L118` |
-| 31 | Introduce block | `scripts/lib/compiler.mjs#L73-L77` |
-| 32 | Introduce block | `scripts/lib/compiler.mjs#L120-L124` |
-| 33 | Introduce block | `scripts/lib/compiler.mjs#L126-L154` |
-| 34 | Introduce block | `scripts/lib/compiler.mjs#L156-L177` |
-| 35 | Introduce block | `scripts/lib/compiler.mjs#L179-L192` |
-| 36 | Introduce block | `scripts/lib/compiler.mjs#L194-L198` |
-| 37 | Introduce block | `scripts/lib/compiler.mjs#L13-L20` |
-| 38 | Introduce block | `scripts/lib/compiler.mjs#L79-L83` |
-| 39 | Introduce block | `scripts/lib/compiler.mjs#L430-L447` |
-| 40 | Create file | `scripts/scan-repository.mjs` |
-| 41 | Introduce block | `scripts/scan-repository.mjs#L1-L3` |
-| 42 | Introduce block | `scripts/scan-repository.mjs#L5-L7` |
-| 43 | Introduce block | `scripts/lib/compiler.mjs#L8-L9` |
-| 44 | Introduce block | `scripts/lib/compiler.mjs#L353-L360` |
-| 45 | Create file | `.gitignore` |
-| 46 | Introduce block | `.gitignore#L1-L6` |
-| 47 | Create file | `package.json` |
-| 48 | Introduce block | `package.json#L1-L6` |
-| 49 | Introduce block | `scripts/lib/compiler.mjs#L34-L40` |
-| 50 | Introduce block | `scripts/lib/compiler.mjs#L42-L44` |
-| 51 | Introduce block | `scripts/lib/compiler.mjs#L46-L48` |
-| 52 | Introduce block | `scripts/lib/compiler.mjs#L200-L227` |
-| 53 | Introduce block | `scripts/lib/compiler.mjs#L229-L277` |
-| 54 | Introduce block | `scripts/lib/compiler.mjs#L279-L351` |
+| 1 | Create file | `.gitignore` |
+| 2 | Introduce block | `.gitignore#L1-L6` |
+| 3 | Create file | `package.json` |
+| 4 | Introduce block | `package.json#L1-L6` |
+| 5 | Introduce block | `package.json#L7-L15` |
+| 6 | Introduce block | `package.json#L16-L18` |
+| 7 | Introduce block | `package.json#L19-L22` |
+| 8 | Introduce block | `package.json#L23-L26` |
+| 9 | Create file | `schemas/category-v1.schema.json` |
+| 10 | Introduce block | `schemas/category-v1.schema.json#L1-L7` |
+| 11 | Introduce block | `schemas/category-v1.schema.json#L8-L25` |
+| 12 | Create file | `schemas/course-v1.schema.json` |
+| 13 | Introduce block | `schemas/course-v1.schema.json#L1-L7` |
+| 14 | Introduce block | `schemas/course-v1.schema.json#L8-L37` |
+| 15 | Create file | `schemas/section-v1.schema.json` |
+| 16 | Introduce block | `schemas/section-v1.schema.json#L1-L7` |
+| 17 | Introduce block | `schemas/section-v1.schema.json#L8-L36` |
+| 18 | Create file | `schemas/asset-pack-v1.schema.json` |
+| 19 | Introduce block | `schemas/asset-pack-v1.schema.json#L1-L7` |
+| 20 | Introduce block | `schemas/asset-pack-v1.schema.json#L8-L27` |
+| 21 | Create file | `schemas/simulation-v1.schema.json` |
+| 22 | Introduce block | `schemas/simulation-v1.schema.json#L1-L7` |
+| 23 | Introduce block | `schemas/simulation-v1.schema.json#L8-L63` |
+| 24 | Create file | `schemas/catalog-v1.schema.json` |
+| 25 | Introduce block | `schemas/catalog-v1.schema.json#L1-L21` |
+| 26 | Introduce block | `schemas/catalog-v1.schema.json#L22-L36` |
+| 27 | Introduce block | `schemas/catalog-v1.schema.json#L37-L72` |
+| 28 | Create file | `scripts/lib/compiler.mjs` |
+| 29 | Introduce block | `scripts/lib/compiler.mjs#L1-L6` |
+| 30 | Introduce block | `scripts/lib/compiler.mjs#L8-L9` |
+| 31 | Introduce block | `scripts/lib/compiler.mjs#L10-L12` |
+| 32 | Introduce block | `scripts/lib/compiler.mjs#L13-L20` |
+| 33 | Introduce block | `scripts/lib/compiler.mjs#L22-L32` |
+| 34 | Introduce block | `scripts/lib/compiler.mjs#L34-L40` |
+| 35 | Introduce block | `scripts/lib/compiler.mjs#L42-L44` |
+| 36 | Introduce block | `scripts/lib/compiler.mjs#L46-L48` |
+| 37 | Introduce block | `scripts/lib/compiler.mjs#L50-L56` |
+| 38 | Introduce block | `scripts/lib/compiler.mjs#L58-L67` |
+| 39 | Introduce block | `scripts/lib/compiler.mjs#L69-L71` |
+| 40 | Introduce block | `scripts/lib/compiler.mjs#L73-L77` |
+| 41 | Introduce block | `scripts/lib/compiler.mjs#L79-L83` |
+| 42 | Introduce block | `scripts/lib/compiler.mjs#L85-L87` |
+| 43 | Introduce block | `scripts/lib/compiler.mjs#L89-L95` |
+| 44 | Introduce block | `scripts/lib/compiler.mjs#L97-L105` |
+| 45 | Introduce block | `scripts/lib/compiler.mjs#L107-L118` |
+| 46 | Introduce block | `scripts/lib/compiler.mjs#L120-L124` |
+| 47 | Introduce block | `scripts/lib/compiler.mjs#L126-L154` |
+| 48 | Introduce block | `scripts/lib/compiler.mjs#L156-L177` |
+| 49 | Introduce block | `scripts/lib/compiler.mjs#L179-L192` |
+| 50 | Introduce block | `scripts/lib/compiler.mjs#L194-L198` |
+| 51 | Introduce block | `scripts/lib/compiler.mjs#L200-L227` |
+| 52 | Introduce block | `scripts/lib/compiler.mjs#L229-L277` |
+| 53 | Introduce block | `scripts/lib/compiler.mjs#L279-L351` |
+| 54 | Introduce block | `scripts/lib/compiler.mjs#L353-L360` |
 | 55 | Introduce block | `scripts/lib/compiler.mjs#L362-L383` |
 | 56 | Introduce block | `scripts/lib/compiler.mjs#L385-L428` |
-| 57 | Create file | `tests/negative.test.mjs` |
-| 58 | Introduce block | `tests/negative.test.mjs#L1-L11` |
-| 59 | Introduce block | `tests/negative.test.mjs#L13-L18` |
-| 60 | Introduce block | `tests/negative.test.mjs#L20-L20` |
-| 61 | Introduce block | `tests/negative.test.mjs#L21-L26` |
-| 62 | Introduce block | `tests/negative.test.mjs#L28-L38` |
-| 63 | Introduce block | `tests/negative.test.mjs#L40-L40` |
-| 64 | Introduce block | `tests/negative.test.mjs#L41-L41` |
-| 65 | Introduce block | `tests/negative.test.mjs#L42-L42` |
-| 66 | Introduce block | `tests/negative.test.mjs#L43-L43` |
-| 67 | Introduce block | `tests/negative.test.mjs#L44-L44` |
-| 68 | Introduce block | `tests/negative.test.mjs#L45-L45` |
-| 69 | Introduce block | `tests/negative.test.mjs#L46-L46` |
-| 70 | Introduce block | `tests/negative.test.mjs#L47-L47` |
-| 71 | Introduce block | `tests/negative.test.mjs#L48-L48` |
-| 72 | Introduce block | `tests/negative.test.mjs#L49-L49` |
-| 73 | Introduce block | `tests/negative.test.mjs#L50-L50` |
-| 74 | Introduce block | `tests/negative.test.mjs#L51-L51` |
-| 75 | Introduce block | `tests/negative.test.mjs#L52-L55` |
-| 76 | Introduce block | `tests/negative.test.mjs#L56-L56` |
-| 77 | Introduce block | `tests/negative.test.mjs#L57-L57` |
-| 78 | Introduce block | `tests/negative.test.mjs#L58-L58` |
-| 79 | Introduce block | `tests/negative.test.mjs#L59-L62` |
-| 80 | Introduce block | `tests/negative.test.mjs#L63-L63` |
-| 81 | Introduce block | `tests/negative.test.mjs#L64-L64` |
-| 82 | Introduce block | `tests/negative.test.mjs#L65-L70` |
-| 83 | Introduce block | `tests/negative.test.mjs#L71-L71` |
-| 84 | Introduce block | `tests/negative.test.mjs#L73-L96` |
-| 85 | Introduce block | `tests/negative.test.mjs#L98-L110` |
-| 86 | Create file | `scripts/compile-content.mjs` |
-| 87 | Introduce block | `scripts/compile-content.mjs#L1-L5` |
-| 88 | Introduce block | `scripts/compile-content.mjs#L7-L8` |
-| 89 | Introduce block | `scripts/compile-content.mjs#L9-L12` |
-| 90 | Introduce block | `scripts/compile-content.mjs#L14-L19` |
-| 91 | Introduce block | `scripts/compile-content.mjs#L21-L22` |
-| 92 | Create file | `tests/compiler.test.mjs` |
-| 93 | Introduce block | `tests/compiler.test.mjs#L1-L11` |
-| 94 | Introduce block | `tests/compiler.test.mjs#L13-L18` |
-| 95 | Introduce block | `tests/compiler.test.mjs#L20-L23` |
-| 96 | Introduce block | `tests/compiler.test.mjs#L25-L29` |
-| 97 | Introduce block | `tests/compiler.test.mjs#L31-L33` |
-| 98 | Introduce block | `tests/compiler.test.mjs#L35-L48` |
-| 99 | Create file | `scripts/verify-reproducible.mjs` |
-| 100 | Introduce block | `scripts/verify-reproducible.mjs#L1-L5` |
-| 101 | Introduce block | `scripts/verify-reproducible.mjs#L7-L10` |
-| 102 | Introduce block | `scripts/verify-reproducible.mjs#L11-L24` |
-| 103 | Introduce block | `tests/compiler.test.mjs#L50-L63` |
-| 104 | Create file | `scripts/lib/impact-summary.mjs` |
-| 105 | Introduce block | `scripts/lib/impact-summary.mjs#L1-L1` |
-| 106 | Introduce block | `scripts/lib/impact-summary.mjs#L3-L35` |
-| 107 | Create file | `scripts/write-impact-summary.mjs` |
-| 108 | Introduce block | `scripts/write-impact-summary.mjs#L1-L3` |
-| 109 | Introduce block | `scripts/write-impact-summary.mjs#L5-L9` |
-| 110 | Introduce block | `tests/compiler.test.mjs#L65-L95` |
+| 57 | Introduce block | `scripts/lib/compiler.mjs#L430-L447` |
+| 58 | Create file | `scripts/compile-content.mjs` |
+| 59 | Introduce block | `scripts/compile-content.mjs#L1-L5` |
+| 60 | Introduce block | `scripts/compile-content.mjs#L7-L8` |
+| 61 | Introduce block | `scripts/compile-content.mjs#L9-L12` |
+| 62 | Introduce block | `scripts/compile-content.mjs#L14-L19` |
+| 63 | Introduce block | `scripts/compile-content.mjs#L21-L22` |
+| 64 | Create file | `scripts/scan-repository.mjs` |
+| 65 | Introduce block | `scripts/scan-repository.mjs#L1-L3` |
+| 66 | Introduce block | `scripts/scan-repository.mjs#L5-L7` |
+| 67 | Create file | `scripts/verify-reproducible.mjs` |
+| 68 | Introduce block | `scripts/verify-reproducible.mjs#L1-L5` |
+| 69 | Introduce block | `scripts/verify-reproducible.mjs#L7-L10` |
+| 70 | Introduce block | `scripts/verify-reproducible.mjs#L11-L24` |
+| 71 | Create file | `tests/compiler.test.mjs` |
+| 72 | Introduce block | `tests/compiler.test.mjs#L1-L11` |
+| 73 | Introduce block | `tests/compiler.test.mjs#L13-L18` |
+| 74 | Introduce block | `tests/compiler.test.mjs#L20-L23` |
+| 75 | Introduce block | `tests/compiler.test.mjs#L25-L29` |
+| 76 | Introduce block | `tests/compiler.test.mjs#L31-L33` |
+| 77 | Introduce block | `tests/compiler.test.mjs#L35-L48` |
+| 78 | Introduce block | `tests/compiler.test.mjs#L50-L63` |
+| 79 | Introduce block | `tests/compiler.test.mjs#L65-L95` |
+| 80 | Create file | `tests/negative.test.mjs` |
+| 81 | Introduce block | `tests/negative.test.mjs#L1-L11` |
+| 82 | Introduce block | `tests/negative.test.mjs#L13-L18` |
+| 83 | Introduce block | `tests/negative.test.mjs#L20-L20` |
+| 84 | Introduce block | `tests/negative.test.mjs#L21-L26` |
+| 85 | Introduce block | `tests/negative.test.mjs#L28-L38` |
+| 86 | Introduce block | `tests/negative.test.mjs#L40-L40` |
+| 87 | Introduce block | `tests/negative.test.mjs#L41-L41` |
+| 88 | Introduce block | `tests/negative.test.mjs#L42-L42` |
+| 89 | Introduce block | `tests/negative.test.mjs#L43-L43` |
+| 90 | Introduce block | `tests/negative.test.mjs#L44-L44` |
+| 91 | Introduce block | `tests/negative.test.mjs#L45-L45` |
+| 92 | Introduce block | `tests/negative.test.mjs#L46-L46` |
+| 93 | Introduce block | `tests/negative.test.mjs#L47-L47` |
+| 94 | Introduce block | `tests/negative.test.mjs#L48-L48` |
+| 95 | Introduce block | `tests/negative.test.mjs#L49-L49` |
+| 96 | Introduce block | `tests/negative.test.mjs#L50-L50` |
+| 97 | Introduce block | `tests/negative.test.mjs#L51-L51` |
+| 98 | Introduce block | `tests/negative.test.mjs#L52-L55` |
+| 99 | Introduce block | `tests/negative.test.mjs#L56-L56` |
+| 100 | Introduce block | `tests/negative.test.mjs#L57-L57` |
+| 101 | Introduce block | `tests/negative.test.mjs#L58-L58` |
+| 102 | Introduce block | `tests/negative.test.mjs#L59-L62` |
+| 103 | Introduce block | `tests/negative.test.mjs#L63-L63` |
+| 104 | Introduce block | `tests/negative.test.mjs#L64-L64` |
+| 105 | Introduce block | `tests/negative.test.mjs#L65-L70` |
+| 106 | Introduce block | `tests/negative.test.mjs#L71-L71` |
+| 107 | Introduce block | `tests/negative.test.mjs#L73-L96` |
+| 108 | Introduce block | `tests/negative.test.mjs#L98-L110` |
+| 109 | Create file | `config/static-assets-policy.json` |
+| 110 | Introduce block | `config/static-assets-policy.json#L1-L7` |
 | 111 | Create file | `scripts/lib/static-bundle.mjs` |
 | 112 | Introduce block | `scripts/lib/static-bundle.mjs#L1-L4` |
-| 113 | Introduce block | `scripts/lib/static-bundle.mjs#L18-L21` |
-| 114 | Introduce block | `scripts/lib/static-bundle.mjs#L23-L32` |
-| 115 | Introduce block | `scripts/lib/static-bundle.mjs#L14-L16` |
-| 116 | Introduce block | `scripts/lib/static-bundle.mjs#L6-L12` |
-| 117 | Create file | `config/static-assets-policy.json` |
-| 118 | Introduce block | `config/static-assets-policy.json#L1-L7` |
-| 119 | Introduce block | `scripts/lib/static-bundle.mjs#L34-L41` |
+| 113 | Introduce block | `scripts/lib/static-bundle.mjs#L6-L12` |
+| 114 | Introduce block | `scripts/lib/static-bundle.mjs#L14-L16` |
+| 115 | Introduce block | `scripts/lib/static-bundle.mjs#L18-L21` |
+| 116 | Introduce block | `scripts/lib/static-bundle.mjs#L23-L32` |
+| 117 | Introduce block | `scripts/lib/static-bundle.mjs#L34-L41` |
+| 118 | Introduce block | `scripts/lib/static-bundle.mjs#L43-L67` |
+| 119 | Introduce block | `scripts/lib/static-bundle.mjs#L69-L84` |
 | 120 | Introduce block | `scripts/lib/static-bundle.mjs#L86-L105` |
-| 121 | Create file | `scripts/lib/verify-static-bundle.mjs` |
-| 122 | Introduce block | `scripts/lib/verify-static-bundle.mjs#L1-L4` |
-| 123 | Introduce block | `scripts/lib/verify-static-bundle.mjs#L6-L8` |
-| 124 | Introduce block | `scripts/lib/verify-static-bundle.mjs#L10-L27` |
-| 125 | Introduce block | `scripts/lib/verify-static-bundle.mjs#L29-L51` |
-| 126 | Create file | `scripts/verify-static-bundle.mjs` |
-| 127 | Introduce block | `scripts/verify-static-bundle.mjs#L1-L2` |
-| 128 | Introduce block | `scripts/verify-static-bundle.mjs#L4-L8` |
-| 129 | Introduce block | `scripts/verify-static-bundle.mjs#L10-L16` |
-| 130 | Create file | `.github/workflows/content-staging-rollback.yml` |
-| 131 | Introduce block | `.github/workflows/content-staging-rollback.yml#L1-L29` |
-| 132 | Introduce block | `scripts/lib/static-bundle.mjs#L43-L67` |
-| 133 | Introduce block | `scripts/lib/static-bundle.mjs#L69-L84` |
-| 134 | Introduce block | `scripts/lib/static-bundle.mjs#L107-L209` |
-| 135 | Create file | `scripts/build-static-bundle.mjs` |
-| 136 | Introduce block | `scripts/build-static-bundle.mjs#L1-L4` |
-| 137 | Introduce block | `scripts/build-static-bundle.mjs#L6-L7` |
-| 138 | Introduce block | `scripts/build-static-bundle.mjs#L8-L13` |
-| 139 | Introduce block | `scripts/build-static-bundle.mjs#L15-L20` |
-| 140 | Introduce block | `scripts/build-static-bundle.mjs#L22-L38` |
-| 141 | Create file | `tests/static-bundle.test.mjs` |
-| 142 | Introduce block | `tests/static-bundle.test.mjs#L1-L12` |
-| 143 | Introduce block | `tests/static-bundle.test.mjs#L14-L16` |
-| 144 | Introduce block | `tests/static-bundle.test.mjs#L18-L27` |
-| 145 | Introduce block | `tests/static-bundle.test.mjs#L29-L47` |
-| 146 | Introduce block | `tests/static-bundle.test.mjs#L49-L67` |
-| 147 | Create file | `tests/bundle-verification.test.mjs` |
-| 148 | Introduce block | `tests/bundle-verification.test.mjs#L1-L12` |
-| 149 | Introduce block | `tests/bundle-verification.test.mjs#L14-L37` |
-| 150 | Introduce block | `tests/static-bundle.test.mjs#L69-L101` |
-| 151 | Introduce block | `tests/static-bundle.test.mjs#L103-L130` |
-| 152 | Introduce block | `tests/static-bundle.test.mjs#L132-L153` |
-| 153 | Introduce block | `tests/static-bundle.test.mjs#L155-L177` |
-| 154 | Introduce block | `tests/static-bundle.test.mjs#L179-L182` |
-| 155 | Create file | `worker/src/index.js` |
-| 156 | Introduce block | `worker/src/index.js#L1-L3` |
-| 157 | Create file | `wrangler.jsonc` |
-| 158 | Introduce block | `wrangler.jsonc#L1-L12` |
-| 159 | Introduce block | `worker/src/index.js#L93-L95` |
-| 160 | Introduce block | `worker/src/index.js#L63-L91` |
-| 161 | Introduce block | `worker/src/index.js#L147-L159` |
-| 162 | Introduce block | `worker/src/index.js#L126-L145` |
-| 163 | Introduce block | `worker/src/index.js#L161-L163` |
-| 164 | Introduce block | `worker/src/index.js#L165-L172` |
-| 165 | Introduce block | `worker/src/index.js#L181-L186` |
-| 166 | Introduce block | `worker/src/index.js#L97-L124` |
-| 167 | Introduce block | `worker/src/index.js#L174-L179` |
-| 168 | Introduce block | `wrangler.jsonc#L13-L16` |
-| 169 | Create file | `scripts/verify-deployment.mjs` |
-| 170 | Introduce block | `scripts/verify-deployment.mjs#L1-L3` |
-| 171 | Introduce block | `scripts/verify-deployment.mjs#L4-L9` |
-| 172 | Introduce block | `scripts/verify-deployment.mjs#L11-L17` |
-| 173 | Introduce block | `scripts/verify-deployment.mjs#L19-L44` |
-| 174 | Introduce block | `worker/src/index.js#L36-L61` |
-| 175 | Introduce block | `worker/src/index.js#L11-L34` |
-| 176 | Create file | `tests/content-worker.test.mjs` |
-| 177 | Introduce block | `tests/content-worker.test.mjs#L1-L11` |
-| 178 | Introduce block | `tests/content-worker.test.mjs#L13-L32` |
-| 179 | Introduce block | `worker/src/index.js#L5-L9` |
-| 180 | Introduce block | `tests/content-worker.test.mjs#L34-L41` |
-| 181 | Introduce block | `tests/content-worker.test.mjs#L43-L52` |
-| 182 | Introduce block | `tests/content-worker.test.mjs#L54-L63` |
-| 183 | Introduce block | `tests/content-worker.test.mjs#L65-L85` |
-| 184 | Introduce block | `tests/content-worker.test.mjs#L87-L97` |
-| 185 | Create file | `scripts/select-appearance-scope.mjs` |
-| 186 | Introduce block | `scripts/select-appearance-scope.mjs#L1-L3` |
-| 187 | Introduce block | `scripts/select-appearance-scope.mjs#L5-L21` |
-| 188 | Introduce block | `scripts/select-appearance-scope.mjs#L23-L26` |
-| 189 | Introduce block | `scripts/select-appearance-scope.mjs#L28-L34` |
-| 190 | Create file | `scripts/verify-appearance.mjs` |
-| 191 | Introduce block | `scripts/verify-appearance.mjs#L1-L6` |
-| 192 | Introduce block | `scripts/verify-appearance.mjs#L8-L18` |
-| 193 | Introduce block | `scripts/verify-appearance.mjs#L19-L21` |
-| 194 | Introduce block | `scripts/verify-appearance.mjs#L22-L26` |
-| 195 | Introduce block | `scripts/verify-appearance.mjs#L27-L39` |
-| 196 | Introduce block | `scripts/verify-appearance.mjs#L40-L43` |
-| 197 | Introduce block | `scripts/verify-appearance.mjs#L44-L85` |
-| 198 | Introduce block | `scripts/verify-appearance.mjs#L86-L87` |
-| 199 | Create file | `.github/workflows/content-appearance.yml` |
-| 200 | Introduce block | `.github/workflows/content-appearance.yml#L1-L20` |
-| 201 | Introduce block | `.github/workflows/content-appearance.yml#L22-L30` |
-| 202 | Introduce block | `.github/workflows/content-appearance.yml#L31-L49` |
-| 203 | Introduce block | `.github/workflows/content-appearance.yml#L50-L55` |
-| 204 | Introduce block | `.github/workflows/content-appearance.yml#L56-L60` |
-| 205 | Introduce block | `.github/workflows/content-appearance.yml#L61-L65` |
-| 206 | Introduce block | `.github/workflows/content-appearance.yml#L66-L73` |
-| 207 | Create file | `tests/appearance-scope.test.mjs` |
-| 208 | Introduce block | `tests/appearance-scope.test.mjs#L1-L3` |
-| 209 | Introduce block | `tests/appearance-scope.test.mjs#L5-L11` |
-| 210 | Introduce block | `tests/appearance-scope.test.mjs#L13-L19` |
-| 211 | Introduce block | `tests/appearance-scope.test.mjs#L21-L24` |
-| 212 | Create file | `.github/workflows/content-validation.yml` |
-| 213 | Introduce block | `.github/workflows/content-validation.yml#L1-L11` |
-| 214 | Introduce block | `.github/workflows/content-validation.yml#L13-L22` |
-| 215 | Introduce block | `.github/workflows/content-validation.yml#L23-L26` |
-| 216 | Introduce block | `.github/workflows/content-validation.yml#L27-L28` |
-| 217 | Create file | `.github/workflows/routine-content-auto-merge.yml` |
-| 218 | Introduce block | `.github/workflows/routine-content-auto-merge.yml#L1-L15` |
-| 219 | Introduce block | `.github/workflows/routine-content-auto-merge.yml#L17-L29` |
-| 220 | Introduce block | `package.json#L7-L15` |
-| 221 | Introduce block | `package.json#L16-L18` |
-| 222 | Introduce block | `package.json#L19-L22` |
-| 223 | Create file | `scripts/merge-routine-content-pr.mjs` |
-| 224 | Introduce block | `scripts/merge-routine-content-pr.mjs#L1-L8` |
-| 225 | Introduce block | `scripts/merge-routine-content-pr.mjs#L10-L13` |
-| 226 | Introduce block | `scripts/merge-routine-content-pr.mjs#L15-L27` |
-| 227 | Introduce block | `scripts/merge-routine-content-pr.mjs#L29-L45` |
-| 228 | Introduce block | `scripts/merge-routine-content-pr.mjs#L47-L50` |
-| 229 | Introduce block | `scripts/merge-routine-content-pr.mjs#L52-L60` |
-| 230 | Introduce block | `scripts/merge-routine-content-pr.mjs#L62-L66` |
-| 231 | Introduce block | `scripts/merge-routine-content-pr.mjs#L67-L70` |
-| 232 | Introduce block | `scripts/merge-routine-content-pr.mjs#L72-L79` |
-| 233 | Introduce block | `scripts/merge-routine-content-pr.mjs#L80-L96` |
-| 234 | Introduce block | `.github/workflows/routine-content-auto-merge.yml#L30-L33` |
-| 235 | Create file | `tests/routine-merge-policy.test.mjs` |
-| 236 | Introduce block | `tests/routine-merge-policy.test.mjs#L1-L3` |
-| 237 | Introduce block | `tests/routine-merge-policy.test.mjs#L5-L16` |
-| 238 | Create file | `tests/workflow-policy.test.mjs` |
-| 239 | Introduce block | `tests/workflow-policy.test.mjs#L1-L11` |
-| 240 | Introduce block | `tests/workflow-policy.test.mjs#L13-L17` |
-| 241 | Introduce block | `.github/workflows/content-staging-rollback.yml#L31-L50` |
-| 242 | Introduce block | `.github/workflows/content-staging-rollback.yml#L52-L66` |
-| 243 | Introduce block | `.github/workflows/content-staging-rollback.yml#L67-L85` |
-| 244 | Introduce block | `.github/workflows/content-staging-rollback.yml#L86-L87` |
-| 245 | Introduce block | `.github/workflows/content-staging-rollback.yml#L88-L95` |
-| 246 | Introduce block | `.github/workflows/content-staging-rollback.yml#L96-L102` |
-| 247 | Introduce block | `.github/workflows/content-staging-rollback.yml#L103-L114` |
-| 248 | Introduce block | `.github/workflows/content-staging-rollback.yml#L115-L123` |
-| 249 | Introduce block | `.github/workflows/content-staging-rollback.yml#L124-L133` |
-| 250 | Create file | `.github/workflows/content-staging.yml` |
-| 251 | Introduce block | `.github/workflows/content-staging.yml#L1-L14` |
-| 252 | Introduce block | `.github/workflows/content-staging.yml#L16-L35` |
-| 253 | Introduce block | `.github/workflows/content-staging.yml#L37-L50` |
-| 254 | Introduce block | `.github/workflows/content-staging.yml#L51-L67` |
-| 255 | Introduce block | `.github/workflows/content-staging.yml#L68-L71` |
-| 256 | Introduce block | `.github/workflows/content-staging.yml#L72-L93` |
-| 257 | Introduce block | `.github/workflows/content-staging.yml#L94-L98` |
-| 258 | Introduce block | `.github/workflows/content-staging.yml#L99-L101` |
-| 259 | Introduce block | `.github/workflows/content-staging.yml#L102-L103` |
-| 260 | Introduce block | `.github/workflows/content-staging.yml#L104-L110` |
-| 261 | Introduce block | `.github/workflows/content-staging.yml#L111-L115` |
-| 262 | Introduce block | `.github/workflows/content-staging.yml#L116-L122` |
-| 263 | Introduce block | `.github/workflows/content-staging.yml#L123-L129` |
-| 264 | Introduce block | `.github/workflows/content-validation.yml#L29-L30` |
-| 265 | Introduce block | `.github/workflows/content-validation.yml#L31-L32` |
-| 266 | Introduce block | `.github/workflows/content-validation.yml#L33-L42` |
-| 267 | Introduce block | `package.json#L23-L26` |
-| 268 | Create file | `scripts/run-wrangler-dry-run.mjs` |
-| 269 | Introduce block | `scripts/run-wrangler-dry-run.mjs#L1-L4` |
-| 270 | Introduce block | `scripts/run-wrangler-dry-run.mjs#L6-L14` |
-| 271 | Introduce block | `tests/workflow-policy.test.mjs#L19-L39` |
-| 272 | Introduce block | `tests/workflow-policy.test.mjs#L41-L46` |
-| 273 | Introduce block | `tests/workflow-policy.test.mjs#L48-L64` |
-| 274 | Introduce block | `tests/workflow-policy.test.mjs#L66-L79` |
-| 275 | Introduce block | `tests/workflow-policy.test.mjs#L81-L88` |
-| 276 | Introduce block | `wrangler.jsonc#L17-L47` |
+| 121 | Introduce block | `scripts/lib/static-bundle.mjs#L107-L209` |
+| 122 | Create file | `scripts/build-static-bundle.mjs` |
+| 123 | Introduce block | `scripts/build-static-bundle.mjs#L1-L4` |
+| 124 | Introduce block | `scripts/build-static-bundle.mjs#L6-L7` |
+| 125 | Introduce block | `scripts/build-static-bundle.mjs#L8-L13` |
+| 126 | Introduce block | `scripts/build-static-bundle.mjs#L15-L20` |
+| 127 | Introduce block | `scripts/build-static-bundle.mjs#L22-L38` |
+| 128 | Create file | `scripts/lib/impact-summary.mjs` |
+| 129 | Introduce block | `scripts/lib/impact-summary.mjs#L1-L1` |
+| 130 | Introduce block | `scripts/lib/impact-summary.mjs#L3-L35` |
+| 131 | Create file | `scripts/write-impact-summary.mjs` |
+| 132 | Introduce block | `scripts/write-impact-summary.mjs#L1-L3` |
+| 133 | Introduce block | `scripts/write-impact-summary.mjs#L5-L9` |
+| 134 | Create file | `scripts/lib/verify-static-bundle.mjs` |
+| 135 | Introduce block | `scripts/lib/verify-static-bundle.mjs#L1-L4` |
+| 136 | Introduce block | `scripts/lib/verify-static-bundle.mjs#L6-L8` |
+| 137 | Introduce block | `scripts/lib/verify-static-bundle.mjs#L10-L27` |
+| 138 | Introduce block | `scripts/lib/verify-static-bundle.mjs#L29-L51` |
+| 139 | Create file | `scripts/verify-static-bundle.mjs` |
+| 140 | Introduce block | `scripts/verify-static-bundle.mjs#L1-L2` |
+| 141 | Introduce block | `scripts/verify-static-bundle.mjs#L4-L8` |
+| 142 | Introduce block | `scripts/verify-static-bundle.mjs#L10-L16` |
+| 143 | Create file | `tests/static-bundle.test.mjs` |
+| 144 | Introduce block | `tests/static-bundle.test.mjs#L1-L12` |
+| 145 | Introduce block | `tests/static-bundle.test.mjs#L14-L16` |
+| 146 | Introduce block | `tests/static-bundle.test.mjs#L18-L27` |
+| 147 | Introduce block | `tests/static-bundle.test.mjs#L29-L47` |
+| 148 | Introduce block | `tests/static-bundle.test.mjs#L49-L67` |
+| 149 | Introduce block | `tests/static-bundle.test.mjs#L69-L101` |
+| 150 | Introduce block | `tests/static-bundle.test.mjs#L103-L130` |
+| 151 | Introduce block | `tests/static-bundle.test.mjs#L132-L153` |
+| 152 | Introduce block | `tests/static-bundle.test.mjs#L155-L177` |
+| 153 | Introduce block | `tests/static-bundle.test.mjs#L179-L182` |
+| 154 | Create file | `tests/bundle-verification.test.mjs` |
+| 155 | Introduce block | `tests/bundle-verification.test.mjs#L1-L12` |
+| 156 | Introduce block | `tests/bundle-verification.test.mjs#L14-L37` |
+| 157 | Create file | `worker/src/index.js` |
+| 158 | Introduce block | `worker/src/index.js#L1-L3` |
+| 159 | Introduce block | `worker/src/index.js#L147-L159` |
+| 160 | Introduce block | `worker/src/index.js#L126-L145` |
+| 161 | Introduce block | `worker/src/index.js#L161-L163` |
+| 162 | Introduce block | `worker/src/index.js#L165-L172` |
+| 163 | Introduce block | `worker/src/index.js#L181-L186` |
+| 164 | Introduce block | `worker/src/index.js#L174-L179` |
+| 165 | Introduce block | `worker/src/index.js#L93-L95` |
+| 166 | Introduce block | `worker/src/index.js#L63-L91` |
+| 167 | Introduce block | `worker/src/index.js#L97-L124` |
+| 168 | Introduce block | `worker/src/index.js#L36-L61` |
+| 169 | Introduce block | `worker/src/index.js#L11-L34` |
+| 170 | Introduce block | `worker/src/index.js#L5-L9` |
+| 171 | Create file | `wrangler.jsonc` |
+| 172 | Introduce block | `wrangler.jsonc#L1-L12` |
+| 173 | Introduce block | `wrangler.jsonc#L13-L16` |
+| 174 | Introduce block | `wrangler.jsonc#L17-L47` |
+| 175 | Create file | `scripts/run-wrangler-dry-run.mjs` |
+| 176 | Introduce block | `scripts/run-wrangler-dry-run.mjs#L1-L4` |
+| 177 | Introduce block | `scripts/run-wrangler-dry-run.mjs#L6-L14` |
+| 178 | Create file | `tests/content-worker.test.mjs` |
+| 179 | Introduce block | `tests/content-worker.test.mjs#L1-L11` |
+| 180 | Introduce block | `tests/content-worker.test.mjs#L13-L32` |
+| 181 | Introduce block | `tests/content-worker.test.mjs#L34-L41` |
+| 182 | Introduce block | `tests/content-worker.test.mjs#L43-L52` |
+| 183 | Introduce block | `tests/content-worker.test.mjs#L54-L63` |
+| 184 | Introduce block | `tests/content-worker.test.mjs#L65-L85` |
+| 185 | Introduce block | `tests/content-worker.test.mjs#L87-L97` |
+| 186 | Create file | `scripts/verify-deployment.mjs` |
+| 187 | Introduce block | `scripts/verify-deployment.mjs#L1-L3` |
+| 188 | Introduce block | `scripts/verify-deployment.mjs#L4-L9` |
+| 189 | Introduce block | `scripts/verify-deployment.mjs#L11-L17` |
+| 190 | Introduce block | `scripts/verify-deployment.mjs#L19-L44` |
+| 191 | Create file | `scripts/select-appearance-scope.mjs` |
+| 192 | Introduce block | `scripts/select-appearance-scope.mjs#L1-L3` |
+| 193 | Introduce block | `scripts/select-appearance-scope.mjs#L5-L21` |
+| 194 | Introduce block | `scripts/select-appearance-scope.mjs#L23-L26` |
+| 195 | Introduce block | `scripts/select-appearance-scope.mjs#L28-L34` |
+| 196 | Create file | `scripts/verify-appearance.mjs` |
+| 197 | Introduce block | `scripts/verify-appearance.mjs#L1-L6` |
+| 198 | Introduce block | `scripts/verify-appearance.mjs#L8-L18` |
+| 199 | Introduce block | `scripts/verify-appearance.mjs#L19-L21` |
+| 200 | Introduce block | `scripts/verify-appearance.mjs#L22-L26` |
+| 201 | Introduce block | `scripts/verify-appearance.mjs#L27-L39` |
+| 202 | Introduce block | `scripts/verify-appearance.mjs#L40-L43` |
+| 203 | Introduce block | `scripts/verify-appearance.mjs#L44-L85` |
+| 204 | Introduce block | `scripts/verify-appearance.mjs#L86-L87` |
+| 205 | Create file | `tests/appearance-scope.test.mjs` |
+| 206 | Introduce block | `tests/appearance-scope.test.mjs#L1-L3` |
+| 207 | Introduce block | `tests/appearance-scope.test.mjs#L5-L11` |
+| 208 | Introduce block | `tests/appearance-scope.test.mjs#L13-L19` |
+| 209 | Introduce block | `tests/appearance-scope.test.mjs#L21-L24` |
+| 210 | Create file | `.github/workflows/content-appearance.yml` |
+| 211 | Introduce block | `.github/workflows/content-appearance.yml#L1-L20` |
+| 212 | Introduce block | `.github/workflows/content-appearance.yml#L22-L30` |
+| 213 | Introduce block | `.github/workflows/content-appearance.yml#L31-L49` |
+| 214 | Introduce block | `.github/workflows/content-appearance.yml#L50-L55` |
+| 215 | Introduce block | `.github/workflows/content-appearance.yml#L56-L60` |
+| 216 | Introduce block | `.github/workflows/content-appearance.yml#L61-L65` |
+| 217 | Introduce block | `.github/workflows/content-appearance.yml#L66-L73` |
+| 218 | Create file | `.github/workflows/content-validation.yml` |
+| 219 | Introduce block | `.github/workflows/content-validation.yml#L1-L11` |
+| 220 | Introduce block | `.github/workflows/content-validation.yml#L13-L22` |
+| 221 | Introduce block | `.github/workflows/content-validation.yml#L23-L26` |
+| 222 | Introduce block | `.github/workflows/content-validation.yml#L27-L28` |
+| 223 | Introduce block | `.github/workflows/content-validation.yml#L29-L30` |
+| 224 | Introduce block | `.github/workflows/content-validation.yml#L31-L32` |
+| 225 | Introduce block | `.github/workflows/content-validation.yml#L33-L42` |
+| 226 | Create file | `.github/workflows/content-staging.yml` |
+| 227 | Introduce block | `.github/workflows/content-staging.yml#L1-L14` |
+| 228 | Introduce block | `.github/workflows/content-staging.yml#L16-L35` |
+| 229 | Introduce block | `.github/workflows/content-staging.yml#L37-L50` |
+| 230 | Introduce block | `.github/workflows/content-staging.yml#L51-L67` |
+| 231 | Introduce block | `.github/workflows/content-staging.yml#L68-L71` |
+| 232 | Introduce block | `.github/workflows/content-staging.yml#L72-L93` |
+| 233 | Introduce block | `.github/workflows/content-staging.yml#L94-L98` |
+| 234 | Introduce block | `.github/workflows/content-staging.yml#L99-L101` |
+| 235 | Introduce block | `.github/workflows/content-staging.yml#L102-L103` |
+| 236 | Introduce block | `.github/workflows/content-staging.yml#L104-L110` |
+| 237 | Introduce block | `.github/workflows/content-staging.yml#L111-L115` |
+| 238 | Introduce block | `.github/workflows/content-staging.yml#L116-L122` |
+| 239 | Introduce block | `.github/workflows/content-staging.yml#L123-L129` |
+| 240 | Create file | `.github/workflows/content-staging-rollback.yml` |
+| 241 | Introduce block | `.github/workflows/content-staging-rollback.yml#L1-L29` |
+| 242 | Introduce block | `.github/workflows/content-staging-rollback.yml#L31-L50` |
+| 243 | Introduce block | `.github/workflows/content-staging-rollback.yml#L52-L66` |
+| 244 | Introduce block | `.github/workflows/content-staging-rollback.yml#L67-L85` |
+| 245 | Introduce block | `.github/workflows/content-staging-rollback.yml#L86-L87` |
+| 246 | Introduce block | `.github/workflows/content-staging-rollback.yml#L88-L95` |
+| 247 | Introduce block | `.github/workflows/content-staging-rollback.yml#L96-L102` |
+| 248 | Introduce block | `.github/workflows/content-staging-rollback.yml#L103-L114` |
+| 249 | Introduce block | `.github/workflows/content-staging-rollback.yml#L115-L123` |
+| 250 | Introduce block | `.github/workflows/content-staging-rollback.yml#L124-L133` |
+| 251 | Create file | `scripts/merge-routine-content-pr.mjs` |
+| 252 | Introduce block | `scripts/merge-routine-content-pr.mjs#L1-L8` |
+| 253 | Introduce block | `scripts/merge-routine-content-pr.mjs#L10-L13` |
+| 254 | Introduce block | `scripts/merge-routine-content-pr.mjs#L15-L27` |
+| 255 | Introduce block | `scripts/merge-routine-content-pr.mjs#L29-L45` |
+| 256 | Introduce block | `scripts/merge-routine-content-pr.mjs#L47-L50` |
+| 257 | Introduce block | `scripts/merge-routine-content-pr.mjs#L52-L60` |
+| 258 | Introduce block | `scripts/merge-routine-content-pr.mjs#L62-L66` |
+| 259 | Introduce block | `scripts/merge-routine-content-pr.mjs#L67-L70` |
+| 260 | Introduce block | `scripts/merge-routine-content-pr.mjs#L72-L79` |
+| 261 | Introduce block | `scripts/merge-routine-content-pr.mjs#L80-L96` |
+| 262 | Create file | `.github/workflows/routine-content-auto-merge.yml` |
+| 263 | Introduce block | `.github/workflows/routine-content-auto-merge.yml#L1-L15` |
+| 264 | Introduce block | `.github/workflows/routine-content-auto-merge.yml#L17-L29` |
+| 265 | Introduce block | `.github/workflows/routine-content-auto-merge.yml#L30-L33` |
+| 266 | Create file | `tests/routine-merge-policy.test.mjs` |
+| 267 | Introduce block | `tests/routine-merge-policy.test.mjs#L1-L3` |
+| 268 | Introduce block | `tests/routine-merge-policy.test.mjs#L5-L16` |
+| 269 | Create file | `tests/workflow-policy.test.mjs` |
+| 270 | Introduce block | `tests/workflow-policy.test.mjs#L1-L11` |
+| 271 | Introduce block | `tests/workflow-policy.test.mjs#L13-L17` |
+| 272 | Introduce block | `tests/workflow-policy.test.mjs#L19-L39` |
+| 273 | Introduce block | `tests/workflow-policy.test.mjs#L41-L46` |
+| 274 | Introduce block | `tests/workflow-policy.test.mjs#L48-L64` |
+| 275 | Introduce block | `tests/workflow-policy.test.mjs#L66-L79` |
+| 276 | Introduce block | `tests/workflow-policy.test.mjs#L81-L88` |
 
 ## Dependency audit
 
-The complete machine-readable prerequisites and source-supported static reference edges are in `project-data.js`. Explicit local imports, unique same-file call references, schema loading, workflow script references and source-order prerequisites are mapped conservatively. Dynamic calls, external packages and shell internals are not exhaustively resolved. No exceptions among the mapped constraints.
+The complete machine-readable prerequisites and source-supported static reference edges are in `project-data.js`. Explicit local imports, unique same-file call references, schema loading, workflow script references and source-order prerequisites are mapped conservatively. Dynamic calls, external packages and shell internals are not exhaustively resolved. No exceptions among the 538 mapped constraints. These include source-supported references and separately identified learning prerequisites; neither represents an exhaustive compiler-level dependency graph.
 
 ## Exclusions
 
@@ -579,4 +626,4 @@ Every excluded path and reason is recorded in `project-data.js`. The educational
 
 ## Validation
 
-Data-model checks passed for blob identity, unique source ranges, nonblank source coverage, 22 populated domains, creation-event uniqueness, and all mapped prerequisite constraints. Browser acceptance and deployment verification are reported separately in the release response; no live browser success is implied by this report.
+Data-model checks passed for blob identity, unique source ranges, nonblank source coverage, 22 populated domains, creation-event uniqueness, all mapped prerequisite constraints, and all 277 previous replay prefixes. Browser acceptance and deployment verification are reported separately in the release response; no live browser success is implied by this report.
