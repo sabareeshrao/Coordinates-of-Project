@@ -1,0 +1,289 @@
+(()=>{'use strict';
+const data=window.GRADSTUDIO_DATA, sources=Object.fromEntries(Object.entries(window.GRADSTUDIO_SOURCE_PARTS||{}).map(([p,v])=>[p,v.text])),ref=data.revision,manifest=data.manifest;
+const palette=data.palette,groupNames=Object.keys(palette);
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const base=p=>p.split('/').pop(),paths=Object.keys(manifest);
+function domain(p){return manifest[p].primary}
+function fileDomains(p){return [...new Set([domain(p),...manifest[p].blocks.map(b=>b.domain)])]}
+function hasDomain(p,d){return fileDomains(p).includes(d)}
+const layerPalette=data.layerPalette;
+function technicalLayer(path){return manifest[path]?.layer||'Other'}
+const fileLayers=new Map(paths.map(path=>[path,technicalLayer(path)]));
+const layerDescriptions=data.layerDescriptions;
+function legendTable(hostId,caption,heading,rows,ring=false){
+ const host=$(hostId),table=document.createElement('table'),cap=document.createElement('caption');cap.textContent=caption;table.append(cap);
+ const thead=document.createElement('thead'),header=document.createElement('tr');for(const text of ['Color',heading,'Responsibility']){const th=document.createElement('th');th.scope='col';th.textContent=text;header.append(th)}thead.append(header);table.append(thead);
+ const tbody=document.createElement('tbody');for(const [name,color,description] of rows){const tr=document.createElement('tr'),swatchCell=document.createElement('td'),swatch=document.createElement('span');swatchCell.className='colorCell';swatchCell.style.color=color;swatch.className=ring?'legendRing':'legendDot';swatch.setAttribute('aria-hidden','true');swatchCell.append(swatch);const role=document.createElement('td');role.textContent=name;role.style.color=color;const detail=document.createElement('td');detail.textContent=description;tr.append(swatchCell,role,detail);tbody.append(tr)}table.append(tbody);host.append(table)
+}
+function renderLayerLegend(){legendTable('layerLegend','File boundary colors','Technical role',Object.entries(layerPalette).map(([name,color])=>[name==='Data access'?'Repository / data access':name,color,layerDescriptions[name]]),true)}
+const domainDescriptions=data.descriptions;
+function renderDomainLegend(){legendTable('domainLegend','Coordinate colors','Functional domain',[...Object.entries(palette).map(([name,color])=>[name,color,domainDescriptions[name]||'Functional domain']),['Future','#73777f','Not yet introduced']])}
+renderLayerLegend();renderDomainLegend();
+const legendButton=$('legendToggle'),legendPanel=$('colorLegendPanel');
+function setLegendOpen(open,focus=false){legendPanel.hidden=!open;legendButton.setAttribute('aria-expanded',String(open));legendButton.querySelector('span').textContent=open?'▾':'▴';if(focus)legendButton.focus()}
+legendButton.onclick=()=>setLegendOpen(legendPanel.hidden);
+$('legendClose').onclick=()=>setLegendOpen(false,true);
+document.addEventListener('pointerdown',e=>{if(!legendPanel.hidden&&!legendPanel.contains(e.target)&&!legendButton.contains(e.target))setLegendOpen(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!legendPanel.hidden){e.preventDefault();setLegendOpen(false,true)}});
+
+
+
+
+const blocks=[],byPath=new Map(),replay=[],firstFileStep=new Map(),oldReplayEvents=[];
+for(const path of paths){
+ const bs=manifest[path].blocks.map(raw=>({...raw,path,id:path+'#L'+raw.start+'-L'+raw.end,number:0,commentOrigin:'Code-derived explanation'}));
+ blocks.push(...bs);byPath.set(path,bs);oldReplayEvents.push('file:'+path,...bs.map(b=>b.id))
+}
+const blockLookup=new Map(blocks.map(b=>[b.id,b])),replayPhases=data.phases,plannedIds=replayPhases.flatMap(p=>p.ids),eventNumbers=new Map();
+if(plannedIds.length!==blocks.length||new Set(plannedIds).size!==blocks.length)throw Error('Invalid replay plan');
+for(const phase of replayPhases)for(const bid of phase.ids){
+ const b=blockLookup.get(bid);if(!b)throw Error('Unknown replay block '+bid);const path=b.path;
+ if(!firstFileStep.has(path)){firstFileStep.set(path,replay.length+1);eventNumbers.set('file:'+path,replay.length+1);replay.push({kind:'file',path,phase:phase.name})}
+ b.number=replay.length+1;eventNumbers.set(b.id,b.number);replay.push({kind:'block',path,block:b,phase:phase.name})
+}
+const oldReplayMap=[0];for(const event of oldReplayEvents)oldReplayMap.push(Math.max(oldReplayMap.at(-1),eventNumbers.get(event)));
+const byId=new Map(blocks.map(b=>[b.id,b]));
+function excerpt(b){return sources[b.path].split('\n').slice(b.start-1,b.end).join('\n')}
+
+
+const referenceIndex=new Map(),directionIndex=new Map();
+function addDirection(from,to,evidence){if(!from||!to||from.id===to.id)return;for(const [a,b] of [[from,to],[to,from]]){if(!referenceIndex.has(a.id))referenceIndex.set(a.id,new Map());referenceIndex.get(a.id).set(b.id,b)}if(!directionIndex.has(from.id))directionIndex.set(from.id,new Map());directionIndex.get(from.id).set(to.id,evidence)}
+function directionBetween(a,b){return {out:directionIndex.get(a.id)?.get(b.id)||null,in:directionIndex.get(b.id)?.get(a.id)||null}}
+function related(b){return b?[...(referenceIndex.get(b.id)||new Map()).values()].sort((a,c)=>Number(a.path!==b.path)-Number(c.path!==b.path)||a.number-c.number):[]}
+for(const edge of data.edges){const from=byId.get(edge.from),to=byId.get(edge.to);if(!from||!to)throw Error('Invalid static reference');addDirection(from,to,edge.evidence)}
+
+
+const jsKeywords=new Set('async await break case catch class const continue debugger default delete do else export extends false finally for from function get if import in instanceof let new null of return set static super switch this throw true try typeof undefined var void while with yield'.split(' '));
+function highlight(s,path=''){
+ const yaml=path.endsWith('.yml')||path.endsWith('.yaml'),json=path.endsWith('.json')||path.endsWith('.jsonc'),plain=path==='.gitignore';let blockComment=false,template=false,yamlBlockIndent=null;
+ return String(s).split('\n').map(line=>{
+  if(plain)return line.trimStart().startsWith('#')?'<span class="comment">'+esc(line)+'</span>':esc(line);
+  if(yaml){
+    const indent=line.match(/^ */)[0].length;
+    if(yamlBlockIndent!==null&&(!line.trim()||indent>yamlBlockIndent))return '<span class="string">'+esc(line)+'</span>';
+    yamlBlockIndent=null;
+    if(line.trimStart().startsWith('#'))return '<span class="comment">'+esc(line)+'</span>';
+    const match=line.match(/^(\s*(?:-\s+)?)([\w.-]+)(\s*:)(.*)$/);
+    if(match){if(/^\s*[>|][+-]?\s*(?:#.*)?$/.test(match[4]))yamlBlockIndent=indent;
+      return esc(match[1])+'<span class="keyword">'+esc(match[2])+'</span>'+esc(match[3])+'<span class="string">'+esc(match[4])+'</span>'}
+    return esc(line)
+  }
+  let i=0,out='';const add=(v,c='')=>{out+=c?'<span class="'+c+'">'+esc(v)+'</span>':esc(v);i+=v.length};
+  while(i<line.length){const rest=line.slice(i);let m;
+   if(blockComment){let end=rest.indexOf('*/');if(end<0){add(rest,'comment');break}add(rest.slice(0,end+2),'comment');blockComment=false;continue}
+   if(template){let end=0;while(end<rest.length&&(rest[end]!=='\x60'||(end>0&&rest[end-1]==='\\')))end++;if(end===rest.length){add(rest,'string');break}add(rest.slice(0,end+1),'string');template=false;continue}
+   if(rest.startsWith('//')){add(rest,'comment');break}
+   if(rest.startsWith('/*')){let end=rest.indexOf('*/',2);if(end<0){blockComment=true;add(rest,'comment');break}add(rest.slice(0,end+2),'comment');continue}
+   if((m=rest.match(/^(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')/))){add(m[0],json&&/^\s*:/.test(rest.slice(m[0].length))?'keyword':'string');continue}
+   if(rest[0]==='\x60'){add(rest[0],'string');template=true;continue}
+   if((m=rest.match(/^\/(?:\\.|[^/\\\n])+\/[dgimsuvy]*(?=[,;)\]\s]|$)/))&&!json&&/(?:^|[=(:,!&|?;])\s*$/.test(line.slice(0,i))){add(m[0],'string');continue}
+   if((m=rest.match(/^-?(?:0[xX][\da-fA-F]+|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/))){add(m[0],'number');continue}
+   if((m=rest.match(/^[A-Za-z_$][\w$]*/))){const v=m[0];add(v,jsKeywords.has(v)?'keyword':/^\s*\(/.test(rest.slice(v.length))?'function':'');continue}
+   add(rest[0])
+  }return out
+ })
+}
+
+let connectionOrigin=null,connectionReturn=null;let trace=null,step=0,selected=null,activePath=null,tabs=[],scope=null,yaw=0,pitch=0,zoom=1,panX=0,panY=0,drag=null,hits=[],dirty=true,explorerOpen=true;const cv=$('map'),ctx=cv.getContext('2d');
+const fileList=$('fileList'),editor=$('editor'),tabbar=$('tabs'),mapPane=$('mapPane');const expandedFolders=new Set();let editorLines=[],lastRendered=null;const lastBlockByFile=new Map();
+
+const historyTag='gradstudio-code-ide-9781cc63394d',resumeKey='gradstudio.code-ide.resume.9781cc63394d';let historyReady=false,restoringHistory=false,historyTimer=null,historyKey=null;
+function navKey(){return JSON.stringify([step,selected?.id||null,activePath,scope,connectionOrigin?.id||null])}
+function viewSnapshot(){return {tag:historyTag,replayVersion:4,step,selected:selected?.id||null,activePath,tabs:[...tabs],scope,trace:trace?.id||null,connectionOrigin:connectionOrigin?.id||null,connectionReturn:connectionReturn||null,camera:{yaw,pitch,zoom,panX,panY},editorTop:editor.scrollTop||0,editorLeft:editor.scrollLeft||0,filesTop:fileList.scrollTop||0,filesLeft:fileList.scrollLeft||0,explorerOpen,folders:[...expandedFolders],key:navKey()}}
+function remember(s){try{localStorage.setItem(resumeKey,JSON.stringify(s))}catch{}}
+function writeHistory(push=false){if(!historyReady||restoringHistory)return;const s=viewSnapshot();try{if(push&&historyKey!==s.key){window.history.pushState(s,'');historyKey=s.key}else{const old=window.history.state;if(!old||JSON.stringify(old)!==JSON.stringify(s))window.history.replaceState(s,'');historyKey=s.key}}catch{}remember(s)}
+function saveCurrentView(){if(!historyReady||restoringHistory||historyKey!==navKey())return;writeHistory(false)}
+function scheduleViewSave(){if(!historyReady||restoringHistory)return;clearTimeout(historyTimer);historyTimer=setTimeout(()=>{historyTimer=null;saveCurrentView()},200)}
+function navigateHistory(){if(!historyReady||restoringHistory)return;clearTimeout(historyTimer);historyTimer=null;writeHistory(historyKey!==navKey())}
+
+function migrateReplaySnapshot(s){
+ if(!s||s.replayVersion===4)return s;
+ const oldStep=Math.max(0,Math.min(oldReplayMap.length-1,Math.trunc(Number(s.step)||0)));
+ const mapped=oldReplayMap[oldStep];
+ return {...s,replayVersion:4,step:mapped,selected:byId.has(s.selected)?s.selected:null,trace:byId.has(s.trace)?s.trace:null,connectionOrigin:byId.has(s.connectionOrigin)?s.connectionOrigin:null,connectionReturn:s.connectionReturn?migrateReplaySnapshot(s.connectionReturn):null};
+}
+function restoreView(s){if(!s||s.tag!==historyTag)return false;s=migrateReplaySnapshot(s);clearTimeout(historyTimer);historyTimer=null;restoringHistory=true;try{
+ step=Math.max(0,Math.min(replay.length,Math.trunc(Number(s.step)||0)));selected=byId.get(s.selected)||null;activePath=paths.includes(s.activePath)?s.activePath:selected?.path||null;tabs=Array.isArray(s.tabs)?[...new Set(s.tabs.filter(p=>paths.includes(p)))]:[];if(activePath&&!tabs.includes(activePath))tabs.push(activePath);if(selected&&selected.path!==activePath)selected=null;
+ scope=groupNames.includes(s.scope)?s.scope:null;if(activePath&&!selected&&!isEmptyIntroducedFile(activePath))selected=preferredBlock(activePath);
+ connectionOrigin=byId.get(s.connectionOrigin)||null;connectionReturn=connectionOrigin&&s.connectionReturn?.tag===historyTag&&!s.connectionReturn.connectionOrigin&&s.connectionReturn.step===step?s.connectionReturn:null;
+ if(!connectionReturn||!selected||!connectionSequence().some(b=>b.id===selected.id)){connectionOrigin=null;connectionReturn=null}
+ if(selected){lastBlockByFile.set(selected.path,selected.id);if(connectionOrigin)scope=connectionOrigin.domain;else if(scope&&scope!==selected.domain)scope=selected.domain}else if(scope&&activePath)scope=domain(activePath);trace=connectionOrigin?null:byId.get(s.trace)||null;if(trace?.id!==selected?.id)trace=null;
+ const c=s.camera||{},finite=(v,d)=>Number.isFinite(v)?v:d;yaw=finite(c.yaw,0);pitch=Math.max(-1.3,Math.min(1.3,finite(c.pitch,0)));zoom=Math.max(.025,Math.min(80,finite(c.zoom,1)));panX=finite(c.panX,0);panY=finite(c.panY,0);
+ explorerOpen=s.explorerOpen!==false;$('explorer').hidden=!explorerOpen;$('explorerSplitter').hidden=!explorerOpen;$('toggleFiles').setAttribute('aria-pressed',String(explorerOpen));expandedFolders.clear();if(Array.isArray(s.folders))for(const f of s.folders)if(typeof f==='string')expandedFolders.add(f);
+ renderTabs();renderEditor();renderConnections();renderFiles(true,true);if(s.selected===selected?.id)editor.scrollTop=finite(s.editorTop,0);editor.scrollLeft=finite(s.editorLeft,0);fileList.scrollTop=finite(s.filesTop,0);fileList.scrollLeft=finite(s.filesLeft,0);refresh(false);invalidate();draw();revealSelectedNode();historyKey=navKey();remember(viewSnapshot());return true
+ }finally{restoringHistory=false}}
+function initializeHistory(){let saved=null;try{if(window.history.state?.tag===historyTag)saved=window.history.state;else{const raw=localStorage.getItem(resumeKey);if(raw)saved=JSON.parse(raw)}}catch{}if(!restoreView(saved))setStep(0);historyReady=true;historyKey=navKey();try{window.history.scrollRestoration='manual'}catch{}writeHistory(false);
+ window.addEventListener('popstate',e=>{if(e.state?.tag===historyTag)restoreView(e.state)});
+ window.addEventListener('pagehide',saveCurrentView);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveCurrentView()});
+ editor.addEventListener('scroll',scheduleViewSave,{passive:true});fileList.addEventListener('scroll',scheduleViewSave,{passive:true})}
+
+function visibleBlocks(){return blocks.filter(b=>b.number<=step)}
+function invalidate(){dirty=true}
+function isEmptyIntroducedFile(path){return !!path&&firstFileStep.get(path)<=step&&!(byPath.get(path)||[]).some(b=>b.number<=step)}
+function currentDomain(){return selected?.domain||(activePath?domain(activePath):null)}
+function introducedFileInDomain(name){return paths.find(p=>domain(p)===name&&firstFileStep.get(p)<=step)||null}
+function preferredBlock(path){if(isEmptyIntroducedFile(path))return null;const remembered=byId.get(lastBlockByFile.get(path));if(remembered?.path===path&&(!scope||remembered.domain===scope))return remembered;const list=byPath.get(path)||[],built=list.filter(b=>b.number<=step);if(scope){const scoped=built.find(b=>b.domain===scope);if(scoped)return scoped}return built.find(b=>!['package','import'].includes(b.kind))||built[0]||list.find(b=>!['package','import'].includes(b.kind))||list[0]||null}
+function syncSelection(b,path,options={}){if(connectionOrigin&&!connectionSequence().some(x=>x.id===b?.id)){exitConnectionMode();}selected=b||null;activePath=path||null;if(selected){lastBlockByFile.set(selected.path,selected.id);if(trace&&trace.id!==selected.id)trace=null;if(!connectionOrigin&&scope&&scope!==selected.domain){scope=selected.domain;resetCamera()}}else{trace=null;if(scope&&activePath&&scope!==domain(activePath)){scope=domain(activePath);resetCamera()}}if(activePath&&!tabs.includes(activePath))tabs.push(activePath);renderTabs();renderEditor();renderConnections();renderFiles();invalidate();draw();refresh(false);if(options.reveal!==false)revealSelectedNode();navigateHistory()}
+function revealSelectedNode(){if((!selected&&!activePath)||connectionOrigin)return;draw();const p=selected?hits.find(x=>x.b?.id===selected.id):hits.find(x=>!x.b&&!x.label&&x.group===(scope?activePath:domain(activePath)));if(!p)return;const w=cv.clientWidth,h=cv.clientHeight;if(w<40||h<40)return;const margin=Math.min(55,w*.18,h*.18);if(p.x<margin||p.x>w-margin||p.y<margin||p.y>h-margin){panX+=w/2-p.x;panY+=h/2-p.y;invalidate();draw()}}
+function choose(b,advance=false){if(!b)return;saveCurrentView();if(advance&&b.number>step)step=b.number;syncSelection(b,b.path)}
+function setStep(n){if(connectionOrigin)exitConnectionMode();saveCurrentView();trace=null;step=Math.max(0,Math.min(replay.length,Math.trunc(Number(n)||0)));if(step){const event=replay[step-1];syncSelection(event.block||null,event.path)}else{tabs=[];scope=null;syncSelection(null,null)}}
+function openFile(path,b=null){if(!Object.hasOwn(sources,path))return;saveCurrentView();const target=b||((selected?.path===path)?selected:(connectionOrigin?connectionSequence().find(x=>x.path===path):null)||preferredBlock(path));syncSelection(target,path)}
+function closeAllTabs(){if(!tabs.length)return;if(connectionOrigin)exitConnectionMode();saveCurrentView();tabs=[];syncSelection(null,null,{reveal:false})}
+$('closeAllTabs').onclick=closeAllTabs;
+function renderTabs(){$('closeAllTabs').disabled=tabs.length===0;tabbar.replaceChildren();let activeTab=null;for(const p of tabs){const tab=document.createElement('div');tab.className='tab'+(p===activePath?' active':'');if(p===activePath)activeTab=tab;const button=document.createElement('button');button.textContent=base(p);button.title=p;button.onclick=()=>openFile(p);const close=document.createElement('button');close.className='tabClose';close.textContent='×';close.setAttribute('aria-label','Close '+base(p));close.onclick=()=>{saveCurrentView();tabs=tabs.filter(x=>x!==p);if(activePath===p){const next=tabs.at(-1)||null;syncSelection(next?preferredBlock(next):null,next)}else{renderTabs();refresh();invalidate()}};tab.append(button,close);tabbar.append(tab)}if(activeTab){const reveal=()=>{if(!activeTab.isConnected)return;const a=activeTab.getBoundingClientRect(),v=tabbar.getBoundingClientRect();if(a.left<v.left)tabbar.scrollLeft+=a.left-v.left;else if(a.right>v.right)tabbar.scrollLeft+=a.right-v.right};reveal();requestAnimationFrame(reveal)}}
+
+const editorBuildKey='gradstudio.code-ide.build-stepwise.v1';
+let buildStepwise=true;try{buildStepwise=localStorage.getItem(editorBuildKey)!=='0'}catch{}
+function editorLineMask(path,at,preview=null){
+ const text=sources[path];if(typeof text!=='string')return new Uint8Array(0);
+ const lines=text.split('\n'),mask=new Uint8Array(lines.length),bs=byPath.get(path)||[];
+ for(const b of bs){const state=b.number<=at?1:b.id===preview?.id?2:0;if(state)for(let n=b.start-1;n<b.end;n++)mask[n]=state}
+ // Keep only original blank separators between visible ranges, never future code or notebook metadata.
+ for(let i=0;i<lines.length;){if(mask[i]||lines[i].trim()){i++;continue}const begin=i;while(i<lines.length&&!mask[i]&&!lines[i].trim())i++;
+ if(begin>0&&i<lines.length&&mask[begin-1]&&mask[i])mask.fill(mask[begin-1]===1&&mask[i]===1?1:2,begin,i)}
+ if(bs.length&&bs.every(b=>b.number<=at))mask.fill(1);
+ return mask
+}
+function builtFileText(path,at=step){if(!Object.hasOwn(sources,path))return '';const mask=editorLineMask(path,at);return sources[path].split('\n').filter((_,i)=>mask[i]===1).join('\n')}
+function updateBuildToggle(){const btn=$('buildStepwiseToggle');btn.setAttribute('aria-pressed',String(buildStepwise));btn.title=buildStepwise?'Build stepwise is on: show introduced code only. Click for full source.':'Build stepwise is off: show the full source. Click to hide future code.';const copyBtn=$('copyFile');copyBtn.textContent=buildStepwise?'▣ Built':'▣ File';copyBtn.title=buildStepwise?'Copy introduced code in original source order (excludes future previews)':'Copy entire source file'}
+function setBuildStepwise(enabled){buildStepwise=!!enabled;try{localStorage.setItem(editorBuildKey,buildStepwise?'1':'0')}catch{}updateBuildToggle();renderEditor();scheduleViewSave()}
+$('buildStepwiseToggle').onclick=()=>setBuildStepwise(!buildStepwise);updateBuildToggle();
+
+const blockCopyIcons={copy:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',copied:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>',failed:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v9m0 4h.01"/></svg>'};
+const blockCopyButton=$('inlineBlockCopy'),blockCopyStatus=$('inlineBlockCopyStatus');
+let copyBlockId=null,blockCopyGeneration=0,blockCopyTimer=null;
+function resetInlineCopy(){blockCopyGeneration++;clearTimeout(blockCopyTimer);blockCopyButton.innerHTML=blockCopyIcons.copy;blockCopyButton.title='Copy highlighted code block';blockCopyButton.setAttribute('aria-label','Copy highlighted code block');blockCopyButton.removeAttribute('data-result');blockCopyStatus.textContent=''}
+function positionInlineCopy(){
+ const b=selected?.path===activePath?selected:null,first=b?editorLines[b.start-1]:null,last=b?editorLines[b.end-1]:null;
+ if(copyBlockId!==(b?.id||null)){copyBlockId=b?.id||null;resetInlineCopy()}
+ if(!first||!last||first.hidden||last.hidden){blockCopyButton.hidden=true;return}
+ const bounds=editor.getBoundingClientRect(),a=first.getBoundingClientRect(),z=last.getBoundingClientRect(),viewport=$('editorViewport').getBoundingClientRect(),top=Math.max(a.top,bounds.top),bottom=Math.min(z.bottom,bounds.top+editor.clientHeight);
+ const iconHeight=Math.min(22,Math.floor(bottom-top-4));if(iconHeight<16||editor.clientWidth<85){blockCopyButton.hidden=true;return}
+ blockCopyButton.style.height=iconHeight+'px';blockCopyButton.style.top=(top-viewport.top+4)+'px';blockCopyButton.style.left=(bounds.left-viewport.left+editor.clientWidth-28)+'px';blockCopyButton.hidden=false
+}
+blockCopyButton.addEventListener('pointerdown',e=>e.stopPropagation());
+blockCopyButton.onclick=async e=>{e.stopPropagation();const b=selected?.path===activePath?selected:null;if(!b||blockCopyButton.hidden)return;const generation=++blockCopyGeneration;clearTimeout(blockCopyTimer);let ok=false;try{await navigator.clipboard.writeText(excerpt(b));ok=true}catch{}if(generation!==blockCopyGeneration||copyBlockId!==b.id)return;blockCopyButton.innerHTML=blockCopyIcons[ok?'copied':'failed'];blockCopyButton.setAttribute('data-result',ok?'copied':'failed');blockCopyButton.title=ok?'Copied':'Copy failed';blockCopyButton.setAttribute('aria-label',ok?'Copied highlighted code':'Copy failed');blockCopyStatus.textContent=ok?'Highlighted code copied.':'Unable to copy highlighted code.';blockCopyTimer=setTimeout(resetInlineCopy,1000)};
+resetInlineCopy();editor.addEventListener('scroll',positionInlineCopy,{passive:true});new ResizeObserver(positionInlineCopy).observe(editor);
+
+function renderEditor(){
+ if(!activePath){editor.innerHTML='<div class="empty">Select a coordinate, open a file, or press → to start building.</div>';$('editorPath').textContent='';$('editorPath').title='';$('copyBlock').disabled=true;$('copyFile').disabled=true;lastRendered=null;editorLines=[];positionInlineCopy();return}
+ const preview=selected?.path===activePath&&selected.number>step?selected:null,mask=editorLineMask(activePath,step,preview);
+ const builtCount=(byPath.get(activePath)||[]).filter(b=>b.number<=step).length,totalCount=(byPath.get(activePath)||[]).length;
+ $('editorPath').textContent=activePath+(buildStepwise?' · '+builtCount+'/'+totalCount+' blocks built'+(preview?' · Future preview':''):'');
+ $('editorPath').title=activePath+(buildStepwise?' — Only introduced blocks in original source order; line numbers are original. Future previews are not built.':' — Full original source');
+ if(!selected&&isEmptyIntroducedFile(activePath)){if(lastRendered!==null||!editor.querySelector('.fileCreatedEmpty')){editor.innerHTML='<div class="empty fileCreatedEmpty">File created. Press Next to introduce its first code block.</div>';editorLines=[];lastRendered=null;editor.scrollTop=0;editor.scrollLeft=0}$('copyFile').disabled=true;$('copyBlock').disabled=true;positionInlineCopy();return}
+ $('copyFile').disabled=buildStepwise&&!mask.includes(1);$('copyBlock').disabled=!selected||selected.path!==activePath;
+ if(lastRendered!==activePath){const lines=highlight(sources[activePath],activePath);editor.innerHTML=lines.map((line,i)=>'<div class="line" data-line="'+(i+1)+'"><span class="gutter">'+(i+1)+'</span><span class="source">'+(line||' ')+'</span></div>').join('');editorLines=[...editor.querySelectorAll('.line')];lastRendered=activePath;editor.scrollTop=0;for(const line of editorLines)line.addEventListener('click',()=>{if(line.hidden)return;const n=Number(line.dataset.line),b=(byPath.get(activePath)||[]).find(x=>x.start<=n&&x.end>=n);if(b)choose(b,false)})}
+ for(const line of editorLines){const n=Number(line.dataset.line),hide=buildStepwise&&!mask[n-1],isSelected=!!selected&&selected.path===activePath&&n>=selected.start&&n<=selected.end;if(line.hidden!==hide)line.hidden=hide;line.classList.toggle('selected',isSelected);line.classList.toggle('futureLine',isSelected&&selected.number>step)}
+ if(selected&&selected.path===activePath){const line=editorLines[selected.start-1];if(line&&!line.hidden)editor.scrollTop=Math.max(0,line.offsetTop-editor.clientHeight*.22)}
+ positionInlineCopy();requestAnimationFrame(positionInlineCopy);
+}
+
+let activeFileRow=null,explorerRevealToken=0,treeKey=null,treeRows=new Map(),treeFolders=new Map(),lastExplorerPath=null;
+
+let fileDomainBoundaries=false;try{fileDomainBoundaries=localStorage.getItem('gradstudio.code-ide.file-domain-boundaries')==='1'}catch{}
+const fileDomainRuns=[];
+function updateFileDomainToggle(){fileList.classList.toggle('showDomainBoundaries',fileDomainBoundaries);$('fileDomainToggle').setAttribute('aria-pressed',String(fileDomainBoundaries))}
+function setFileDomainBoundaries(enabled){fileDomainBoundaries=!!enabled;updateFileDomainToggle();try{localStorage.setItem('gradstudio.code-ide.file-domain-boundaries',fileDomainBoundaries?'1':'0')}catch{}if(activeFileRow)revealActiveFile()}
+function createFileDomainRun(host,name,depth){const el=document.createElement('div'),label=document.createElement('div'),color=palette[name];el.className='fileDomainRun';el.style.setProperty('--domain-color',color);el.style.setProperty('--domain-outline',color+'90');el.style.setProperty('--domain-tint',color+'09');label.className='fileDomainLabel';label.textContent=name;label.title='Primary file domain; individual blocks can belong to other domains';label.style.paddingLeft=(10+depth*12)+'px';el.append(label);host.append(el);const run={name,el,rows:[]};fileDomainRuns.push(run);return run}
+function updateFileDomainRuns(){for(const run of fileDomainRuns){const hidden=!run.rows.some(row=>!row.hidden);if(run.el.hidden!==hidden)run.el.hidden=hidden}}
+$('fileDomainToggle').onclick=()=>setFileDomainBoundaries(!fileDomainBoundaries);updateFileDomainToggle();
+
+function revealActiveFile(){const row=activeFileRow,token=++explorerRevealToken;if(!row||!explorerOpen)return;requestAnimationFrame(()=>{if(token!==explorerRevealToken||row!==activeFileRow||!explorerOpen)return;const bounds=fileList.getBoundingClientRect(),r=row.getBoundingClientRect();if(r.top<bounds.top+4)fileList.scrollTop+=r.top-bounds.top-4;else if(r.bottom>bounds.bottom-4)fileList.scrollTop+=r.bottom-bounds.bottom+4;const label=row.querySelector('.fileLabel');if(label){const l=label.getBoundingClientRect();if(l.left<bounds.left+4)fileList.scrollLeft+=l.left-bounds.left-8;else if(l.right>bounds.right-4){const delta=Math.min(l.right-bounds.right+8,Math.max(0,l.left-bounds.left-8));if(delta>0)fileList.scrollLeft+=delta}}})}
+function renderFiles(reveal=true,restoreFolders=false){const q=$('fileSearch').value.toLowerCase().trim(),list=paths,key='complete-tree',changed=activePath!==lastExplorerPath;
+if(key!==treeKey){treeKey=key;const tree={};for(const p of list){let node=tree;const parts=p.split('/');for(const name of parts.slice(0,-1)){node[name]??={};node=node[name]}node[parts.at(-1)]=p}
+const top=fileList.scrollTop,left=fileList.scrollLeft;treeRows=new Map();treeFolders=new Map();activeFileRow=null;fileDomainRuns.length=0;fileList.replaceChildren();
+function walk(node,host,depth,parent=''){let run=null;for(const [name,value] of Object.entries(node).sort(([a,x],[b,y])=>Number(typeof x==='string')-Number(typeof y==='string')||a.localeCompare(b))){if(typeof value==='string'){const nameOfDomain=domain(value);if(!run||run.name!==nameOfDomain)run=createFileDomainRun(host,nameOfDomain,depth);const row=document.createElement('button');row.className='file';row.style.paddingLeft=(10+depth*12)+'px';const layer=fileLayers.get(value)||'Other';row.style.setProperty('--file-layer-color',layerPalette[layer]||layerPalette.Other);const icon=document.createElement('span');icon.textContent='▤ ';const label=document.createElement('span');label.className='fileLabel';label.textContent=name;row.append(icon,label);if(fileDomains(value).length>1){const mark=document.createElement('span');mark.className='multiDomainMark';mark.title='Multiple functional domains: '+fileDomains(value).join(', ');for(const d of fileDomains(value)){const dot=document.createElement('i');dot.style.background=palette[d];mark.append(dot)}row.append(mark)}row.title=value+' · '+layer+' · Domains: '+fileDomains(value).join(', ');row.onclick=()=>openFile(value);treeRows.set(value,row);run.rows.push(row);run.el.append(row)}else{run=null;const d=document.createElement('details'),full=parent+name+'/';d.open=!!q||depth<2||expandedFolders.has(full)||!!activePath&&activePath.startsWith(full);treeFolders.set(full,d);d.addEventListener('toggle',()=>{if(treeFolders.get(full)!==d)return;if(d.open)expandedFolders.add(full);else expandedFolders.delete(full)});const sum=document.createElement('summary');sum.style.paddingLeft=(10+depth*12)+'px';sum.textContent=name;d.append(sum);walk(value,d,depth+1,full);host.append(d)}}}walk(tree,fileList,0);fileList.scrollTop=top;fileList.scrollLeft=left}
+const visibleFolders=new Set();let introduced=0,shown=0;
+for(const [path,row] of treeRows){const built=firstFileStep.get(path)<=step,isPreview=!built&&path===activePath,show=(built||isPreview)&&(!q||path.toLowerCase().includes(q)||path===activePath);if(built)introduced++;if(row.hidden===show)row.hidden=!show;row.classList.toggle('futureFile',isPreview);const label=row.querySelector('.fileLabel');if(label){const text=base(path)+(isPreview?' [future]':'');if(label.textContent!==text)label.textContent=text}if(show){shown++;const parts=path.split('/');for(let i=1;i<parts.length;i++)visibleFolders.add(parts.slice(0,i).join('/')+'/')}}
+updateFileDomainRuns();
+for(const [prefix,d] of treeFolders){const show=visibleFolders.has(prefix);if(d.hidden===show)d.hidden=!show;if(show&&q&&!d.open)d.open=true}
+$('fileProgress').textContent=introduced+' / '+paths.length+' files introduced';$('fileEmpty').hidden=shown!==0;$('fileEmpty').textContent=q?'No introduced files match your search.':'Files appear at their dedicated creation step.';
+if(restoreFolders){for(const [prefix,d] of treeFolders)d.open=!!q||prefix.split('/').filter(Boolean).length<=2||expandedFolders.has(prefix)||!!activePath&&activePath.startsWith(prefix)}
+const next=treeRows.get(activePath)||null;if(activeFileRow!==next){if(activeFileRow){activeFileRow.classList.remove('active');activeFileRow.removeAttribute('aria-current')}activeFileRow=next;if(next){next.classList.add('active');next.setAttribute('aria-current','true')}}
+if((changed||restoreFolders)&&activePath){for(const [prefix,d] of treeFolders){if(activePath.startsWith(prefix)&&!d.open){d.open=true;expandedFolders.add(prefix)}}}
+lastExplorerPath=activePath;if(reveal&&(changed||restoreFolders))revealActiveFile()}
+function renderConnections(){const el=$('connections');el.replaceChildren();if(!selected)return;const rows=related(connectionOrigin||selected);if(!rows.length){el.textContent='No direct symbol references mapped.';return}for(const b of rows){const btn=document.createElement('button');btn.textContent=base(b.path)+' · '+b.name+' · L'+b.start+(b.number>step?' [future]':'');if(b.number>step)btn.classList.add('futureLink');if(connectionOrigin){const d=directionBetween(connectionOrigin,b);btn.title=[d.out,d.in].filter(Boolean).join(' | ')||'Direction unverified';btn.classList.toggle('activeConnection',b.id===selected.id)}else btn.title='Open connected block';btn.onclick=()=>choose(b,false);el.append(btn)}}
+
+function connectionSequence(){return connectionOrigin?[connectionOrigin,...related(connectionOrigin)]:[]}
+function enterConnectionMode(){if(connectionOrigin||!selected)return;saveCurrentView();connectionReturn=viewSnapshot();connectionOrigin=selected;trace=null;scope=selected.domain;resetCamera();renderConnections();invalidate();draw();refresh(false);navigateHistory()}
+function exitConnectionMode(){if(!connectionOrigin)return;saveCurrentView();const normal=connectionReturn,oldKey=historyKey;connectionOrigin=null;connectionReturn=null;if(normal&&restoreView(normal)){historyKey=oldKey;navigateHistory();return}trace=null;invalidate();draw();refresh(false);navigateHistory()}
+function navigateConnection(delta){if(!connectionOrigin)return;const seq=connectionSequence(),index=seq.findIndex(b=>b.id===selected?.id),target=seq[Math.max(0,Math.min(seq.length-1,index+delta))];if(target&&target.id!==selected?.id)choose(target,false)}
+function updateConnectionControls(){const active=!!connectionOrigin,seq=connectionSequence(),i=seq.findIndex(b=>b.id===selected?.id),toggle=$('connectionToggle');toggle.setAttribute('aria-pressed',String(active));toggle.disabled=!selected&&!active;$('connectionNav').hidden=!active;$('connectionLegend').hidden=!active;$('connectionPosition').textContent=i<=0?'Origin'+(seq.length===1?' · No links':''):'Connection '+i+' / '+(seq.length-1);$('connectionPrev').disabled=i<=0;$('connectionNext').disabled=i<0||i>=seq.length-1;$('connectionHome').disabled=i<=0;$('stepNo').disabled=active;$('restart').disabled=active;if(active){$('prev').disabled=true;$('next').disabled=true}}
+$('connectionToggle').onclick=()=>connectionOrigin?exitConnectionMode():enterConnectionMode();
+$('connectionPrev').onclick=()=>navigateConnection(-1);$('connectionNext').onclick=()=>navigateConnection(1);$('connectionHome').onclick=()=>{if(connectionOrigin)choose(connectionOrigin,false)};
+
+const domainToggle=$('domainToggle');
+function updateDomainToggle(){const name=currentDomain();domainToggle.textContent=scope?'Show all domains':name?'Show only '+name:'Show selected domain';domainToggle.disabled=!!connectionOrigin||(!scope&&!name);domainToggle.setAttribute('aria-pressed',String(!!scope));domainToggle.title=scope?'Return to all domains':name?'Isolate '+name+' without advancing replay':'Select a code block first'}
+function switchDomain(name){if(connectionOrigin)return;if((name||null)===scope)return;if(name&&!groupNames.includes(name))return;const target=name?(selected?.domain===name?selected:replay.slice(0,step).filter(e=>e.block?.domain===name).at(-1)?.block):null;const file=name&&(activePath&&domain(activePath)===name&&firstFileStep.get(activePath)<=step?activePath:introducedFileInDomain(name));if(name&&!target&&!file){updateDomainToggle();return}saveCurrentView();trace=null;scope=name||null;resetCamera();if(name&&file&&activePath===file&&!selected){syncSelection(null,file)}else if(target){syncSelection(target,target.path)}else if(name&&file){syncSelection(null,file)}else{invalidate();draw();refresh(false);revealSelectedNode();navigateHistory()}}
+domainToggle.onclick=()=>switchDomain(scope?null:currentDomain());
+function updateDomainChip(){
+ const name=connectionOrigin?.domain||scope,chip=$('domainChip'),color=palette[name],description=domainDescriptions[name];
+ if(!name||!color||!description){chip.hidden=true;return}
+ const label=name+' · '+description;
+ if(chip.textContent!==label){chip.textContent=label;chip.title=label;chip.style.setProperty('--domain-chip-color',color);chip.style.setProperty('--domain-chip-border',color+'70');chip.style.setProperty('--domain-chip-bg',color+'12')}
+ chip.hidden=false;
+}
+function refresh(record=true){$('stepNo').value=step;$('stepNo').title=step?replay[step-1].phase:'Not started';$('total').textContent='/ '+replay.length;$('prev').disabled=step===0;$('next').disabled=step===replay.length;$('status').textContent=blocks.filter(b=>b.number<=step).length+' / '+blocks.length+' code blocks';$('selection').textContent=selected?base(selected.path)+' · '+selected.name+' · L'+selected.start+'–'+selected.end+(selected.number>step?' [future]':''):activePath?base(activePath)+(isEmptyIntroducedFile(activePath)?' · File created':' · File selected'):'No block selected';$('traceClear').hidden=!trace;$('progress').style.width=(100*step/Math.max(1,replay.length))+'%';$('scopeLabel').textContent=connectionOrigin?connectionOrigin.domain+' · Connections':scope||'All domains';updateDomainToggle();updateConnectionControls();updateDomainChip();if(record)navigateHistory()}
+function resize(){const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.clientHeight*d);ctx.setTransform(d,0,0,d,0,0);invalidate()}
+
+function nodeType(b){if(b.kind==='type'){const match=excerpt(b).match(/\b(class|interface|enum|record)\s+[\w$]+/);return match?match[1][0].toUpperCase()+match[1].slice(1):'Type'}return ({method:'Function / method',field:'Field',package:'Package',import:'Imports',sql:'SQL',markup:'Template',config:'Config',initializer:'Initializer',declaration:'Declaration'})[b.kind]||'Code block'}
+function drawNodeLabel(p,w,h){if(!p?.b||p.x<0||p.x>w||p.y<0||p.y>h||w<75||h<30)return;const b=p.b,type=nodeType(b),future=b.number>step?' [future]':'',prefix=type+future+' · ';let comment=String(b.comment||'Source code block.').replace(/\s+/g,' ').trim();const sentence=comment.match(/^.*?[.!?](?=\s|$)/);if(sentence)comment=sentence[0];ctx.save();ctx.globalAlpha=1;ctx.font='600 11px system-ui';const typeWidth=ctx.measureText(prefix).width;ctx.font='11px system-ui';const maxWidth=Math.min(w-12,420),available=Math.max(0,maxWidth-typeWidth-16);if(ctx.measureText(comment).width>available){while(comment.length&&ctx.measureText(comment+'…').width>available)comment=comment.slice(0,-1);comment=comment.trimEnd()+'…'}const tw=Math.min(maxWidth,Math.ceil(typeWidth+ctx.measureText(comment).width+16)),th=24;const gap=p.r+9;let x=p.x+gap;if(x+tw>w-6)x=p.x-gap-tw;x=Math.max(6,Math.min(w-tw-6,x));let y=p.y-th/2;if(x<p.x+p.r&&x+tw>p.x-p.r)y=p.y-th-p.r-8;y=Math.max(4,Math.min(h-th-4,y));ctx.fillStyle='#080809';ctx.fillRect(x,y,tw,th);ctx.strokeStyle='#5a5c61';ctx.lineWidth=.8;ctx.strokeRect(x+.5,y+.5,tw-1,th-1);ctx.beginPath();ctx.rect(x+3,y+1,tw-6,th-2);ctx.clip();ctx.textAlign='left';ctx.textBaseline='middle';ctx.font='600 11px system-ui';ctx.fillStyle=b.number>step?'#9da0a7':'#8eafff';ctx.fillText(prefix,x+8,y+th/2);ctx.font='11px system-ui';ctx.fillStyle='#e1e1e1';ctx.fillText(comment,x+8+typeWidth,y+th/2);ctx.restore()}
+
+
+// Connection layout is independent of the replay layout and stable across inspection.
+function connectionLayout(w,h){
+ const origin=connectionOrigin,groups=new Map();for(const b of related(origin)){if(!groups.has(b.path))groups.set(b.path,[]);groups.get(b.path).push(b)}
+ const entries=[...groups].map(([path,items])=>({path,items,r:Math.max(31,Math.min(110,18+Math.sqrt(items.length)*13))}));
+ const maxR=Math.max(31,...entries.map(g=>g.r)),ring=Math.max(155,56+maxR+65,(2*maxR+65)*entries.length/(2*Math.PI));
+ const fit=Math.min(1,Math.max(.02,Math.min(w,h)/(2*(ring+maxR+40)))),scale=fit*zoom;
+ const project=(x,y)=>({x:w/2+panX+(x*Math.cos(yaw))*scale,y:h/2+panY+(y*Math.cos(pitch)-x*Math.sin(yaw)*Math.sin(pitch))*scale});
+ const center=project(0,0),originNode={...center,b:origin,r:Math.max(4,Math.min(10,8*scale))},originGroup={...center,r:56*scale,domain:origin.domain,path:null,items:[originNode]};
+ const clusters=entries.map((g,i)=>{const angle=-Math.PI/2+i*2*Math.PI/entries.length,xx=Math.cos(angle)*ring,yy=Math.sin(angle)*ring,c=project(xx,yy);return {...c,path:g.path,domain:g.items[0].domain,r:g.r*scale,items:g.items.map((b,k)=>{const angle=k*2.3999632,rad=g.items.length===1?0:g.r*.68*Math.sqrt((k+.5)/g.items.length);return {...project(xx+Math.cos(angle)*rad,yy+Math.sin(angle)*rad),b,r:Math.max(3,Math.min(9,7*scale))}})}});
+ return {originNode,originGroup,clusters};
+}
+function drawConnectionNode(p,pinned=false){const b=p.b,ink=b.number>step?'#73777f':palette[b.domain],r=p.r;ctx.save();ctx.setLineDash([]);ctx.fillStyle=ink+'35';ctx.strokeStyle=ink;ctx.lineWidth=1.3;ctx.beginPath();if(b.kind==='method')ctx.arc(p.x,p.y,r,0,Math.PI*2);else if(b.kind==='type'){ctx.moveTo(p.x,p.y-r);ctx.lineTo(p.x+r,p.y);ctx.lineTo(p.x,p.y+r);ctx.lineTo(p.x-r,p.y);ctx.closePath()}else ctx.rect(p.x-r*.8,p.y-r*.8,r*1.6,r*1.6);ctx.fill();ctx.stroke();if(b.kind==='method'){ctx.beginPath();ctx.arc(p.x,p.y,Math.max(1,r*.32),0,Math.PI*2);ctx.fillStyle=ink;ctx.fill()}if(pinned||b.id===selected?.id){ctx.beginPath();ctx.arc(p.x,p.y,r+4,0,Math.PI*2);ctx.strokeStyle=b.id===selected?.id?'#e2e5eb':ink;ctx.lineWidth=1.5;ctx.stroke()}ctx.restore();hits.push({...p,r:Math.max(6,r+2)})}
+function drawConnectionArrow(x,y,dx,dy){const size=7;ctx.beginPath();ctx.moveTo(x-dx*size-dy*size*.56,y-dy*size+dx*size*.56);ctx.lineTo(x,y);ctx.lineTo(x-dx*size+dy*size*.56,y-dy*size-dx*size*.56);ctx.stroke()}
+function drawConnectionEdge(origin,p){const dx=p.x-origin.x,dy=p.y-origin.y,d=Math.hypot(dx,dy);if(d<origin.r+p.r+12)return;const ux=dx/d,uy=dy/d,sx=origin.x+ux*(origin.r+6),sy=origin.y+uy*(origin.r+6),ex=p.x-ux*(p.r+5),ey=p.y-uy*(p.r+5),direction=directionBetween(origin.b,p.b),future=p.b.number>step,focus=p.b.id===selected?.id;ctx.save();ctx.strokeStyle=future?'#858991':focus?palette[p.b.domain]:'#9095a0';ctx.globalAlpha=focus?1:.65;ctx.lineWidth=focus?1.5:1;ctx.lineCap='round';ctx.setLineDash(future?[1,5]:[2,5]);ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(ex,ey);ctx.stroke();ctx.setLineDash([]);if(direction.out)drawConnectionArrow(ex,ey,ux,uy);if(direction.in)drawConnectionArrow(sx,sy,-ux,-uy);ctx.restore()}
+function drawConnectionView(w,h){const layout=connectionLayout(w,h),{originNode,originGroup,clusters}=layout;ctx.save();ctx.textAlign='center';ctx.textBaseline='alphabetic';for(const g of [originGroup,...clusters]){const layer=g.path?fileLayers.get(g.path):null,ink=layer?layerPalette[layer]:palette[g.domain];ctx.beginPath();ctx.arc(g.x,g.y,g.r,0,Math.PI*2);ctx.fillStyle=ink+'08';ctx.fill();ctx.strokeStyle=ink+'a0';ctx.lineWidth=1;ctx.setLineDash([]);ctx.stroke();ctx.font='600 11px system-ui';ctx.fillStyle=palette[g.domain];ctx.fillText(g.path?base(g.path):g.domain,g.x,g.y-g.r-8,Math.max(45,g.r*2+20));if(!g.path){ctx.font='10px system-ui';ctx.fillStyle='#c4c7d0';ctx.fillText('Pinned origin',g.x,g.y+g.r+13)}else{ctx.font='10px system-ui';ctx.fillStyle=ink;ctx.fillText(layer,g.x,g.y+g.r+13,Math.max(42,g.r*2+20))}}
+ for(const g of clusters)for(const p of g.items)drawConnectionEdge(originNode,p);
+ drawConnectionNode(originNode,true);for(const g of clusters)for(const p of g.items)drawConnectionNode(p);ctx.restore();drawNodeLabel(hits.find(p=>p.b.id===selected?.id),w,h);
+ if(!clusters.length){ctx.fillStyle='#9da5b4';ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillText('No direct references mapped',w/2,h-18)}
+}
+
+function draw(){if(!dirty)return;dirty=false;const w=cv.clientWidth,h=cv.clientHeight;ctx.clearRect(0,0,w,h);ctx.fillStyle='#1e1f22';ctx.fillRect(0,0,w,h);const grid=Math.max(24,Math.min(96,48*zoom)),gx=((w/2+panX)%grid+grid)%grid,gy=((h/2+panY)%grid+grid)%grid;ctx.fillStyle='#303237';for(let x=gx;x<w;x+=grid)for(let y=gy;y<h;y+=grid)ctx.fillRect(x,y,1,1);hits=[];if(connectionOrigin){drawConnectionView(w,h);return}const traced=new Set(trace?[trace.id,...related(trace).map(b=>b.id)]:[]);let bs=blocks.filter(b=>b.number<=step||traced.has(b.id)||selected?.id===b.id);if(scope)bs=bs.filter(b=>b.domain===scope);const introduced=paths.filter(p=>firstFileStep.get(p)<=step&&(!scope||domain(p)===scope));const introducedGroups=new Set(introduced.map(p=>scope?p:domain(p)));if(!bs.length&&!introduced.length){ctx.fillStyle='#9aa8bd';ctx.font='13px system-ui';ctx.textAlign='center';ctx.fillText('Press → to reveal the next code block',w/2,h/2);return}
+const fileGroups=scope?paths.filter(p=>hasDomain(p,scope)):groupNames;const cols=Math.max(1,Math.ceil(Math.sqrt(fileGroups.length*w/Math.max(1,h)))),rows=Math.ceil(fileGroups.length/cols),cw=w/cols,ch=h/rows,rr=Math.max(18,Math.min(cw*.34,ch*.32))*zoom;
+const rot=(x,y,z)=>{const c=Math.cos(yaw),s=Math.sin(yaw),a=Math.cos(pitch),b=Math.sin(pitch),xx=x*c+z*s,zz=-x*s+z*c;return [xx,y*a-zz*b]};
+for(let i=0;i<fileGroups.length;i++){const name=fileGroups[i],all=blocks.filter(b=>scope?b.path===name&&b.domain===scope:b.domain===name),arr=all.filter(b=>bs.includes(b)),color=palette[scope||name],layer=scope?fileLayers.get(name):null,boundary=layer?layerPalette[layer]:color;if(!arr.length&&!introducedGroups.has(name))continue;const bx=(i%cols+.5)*cw,by=(Math.floor(i/cols)+.5)*ch,[ox,oy]=rot((bx-w/2)*zoom,(by-h/2)*zoom,0),x=w/2+ox+panX,y=h/2+oy+panY;ctx.beginPath();ctx.arc(x,y,rr,0,Math.PI*2);ctx.fillStyle=boundary+'08';ctx.fill();ctx.strokeStyle=boundary+(layer?'bd':'85');ctx.lineWidth=layer?1.1:.9;ctx.setLineDash([]);ctx.stroke();ctx.fillStyle=color;ctx.font='600 12px system-ui';ctx.textAlign='center';if(layer){ctx.fillText(base(name),x,y-rr-23,Math.max(32,cw*zoom*.94));ctx.font='10px system-ui';ctx.fillStyle=boundary;ctx.fillText(layer,x,y-rr-9,Math.max(32,cw*zoom*.94))}else ctx.fillText(name,x,y-rr-9,Math.max(32,cw*zoom*.94));ctx.font='10px system-ui';ctx.fillStyle='#a0aec1';ctx.fillText((!arr.length&&scope?'File created · 0 built':arr.filter(b=>b.number<=step).length+' built')+(arr.some(b=>b.number>step)?' · '+arr.filter(b=>b.number>step).length+' future':''),x,y+rr+14);hits.push({x,y,r:rr,group:name});if(!scope){ctx.font='600 12px system-ui';hits.push({x,y:y-rr-13,r:0,group:name,label:true,halfWidth:Math.min(ctx.measureText(name).width/2+9,cw*zoom*.47),halfHeight:11})}for(let j=0;j<arr.length;j++){const b=arr[j],slot=all.indexOf(b),angle=slot*2.3999632,rad=rr*.82*Math.sqrt((slot+.5)/all.length),[dx,dy]=rot(rad*Math.cos(angle),rad*Math.sin(angle),Math.sin(slot*1.77)*rr*.24),px=x+dx,py=y+dy,r=Math.max(2.8,Math.min(8,rr*.16,rr/Math.sqrt(all.length)*.75)),sel=b.id===selected?.id,future=b.number>step,ink=future?'#73777f':palette[b.domain];ctx.fillStyle=ink+'35';ctx.strokeStyle=ink;ctx.globalAlpha=trace&&!traced.has(b.id)?.22:1;ctx.lineWidth=sel?1.8:1.15;if(b.kind==='method'){ctx.beginPath();ctx.arc(px,py,r,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(px,py,Math.max(.9,r*.32),0,Math.PI*2);ctx.fillStyle=ink;ctx.fill()}else if(b.kind==='type'){ctx.beginPath();ctx.moveTo(px,py-r);ctx.lineTo(px+r,py);ctx.lineTo(px,py+r);ctx.lineTo(px-r,py);ctx.closePath();ctx.fill();ctx.stroke()}else{ctx.fillRect(px-r*.8,py-r*.8,r*1.6,r*1.6);ctx.strokeRect(px-r*.8,py-r*.8,r*1.6,r*1.6)}if(sel){ctx.beginPath();ctx.arc(px,py,r+3,0,Math.PI*2);ctx.strokeStyle=ink;ctx.lineWidth=1.6;ctx.stroke();}hits.push({x:px,y:py,r:Math.max(r,6),b});ctx.globalAlpha=1}}if(trace){const origin=hits.find(p=>p.b?.id===trace.id);if(origin){ctx.save();ctx.lineWidth=.9;ctx.lineCap='round';for(const p of hits){if(!p.b||p.b.id===trace.id||!traced.has(p.b.id))continue;ctx.strokeStyle=p.b.number>step?'#85899188':'#a4bde177';ctx.setLineDash(p.b.number>step?[2,5]:[5,5]);const dx=p.x-origin.x,dy=p.y-origin.y,d=Math.hypot(dx,dy);if(d<=origin.r+p.r+5)continue;ctx.beginPath();ctx.moveTo(origin.x+dx*(origin.r+3)/d,origin.y+dy*(origin.r+3)/d);ctx.lineTo(p.x-dx*(p.r+1)/d,p.y-dy*(p.r+1)/d);ctx.stroke()}ctx.restore()}}drawNodeLabel(hits.find(p=>p.b?.id===selected?.id),w,h)}
+function tick(){draw();requestAnimationFrame(tick)}
+function hit(e){const rect=cv.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;return [...hits].reverse().filter(h=>h.label?Math.abs(x-h.x)<=h.halfWidth&&Math.abs(y-h.y)<=h.halfHeight:Math.hypot(x-h.x,y-h.y)<=h.r).sort((a,b)=>Number(!!b.label)-Number(!!a.label)||Number(!!b.b)-Number(!!a.b)||Math.hypot(x-a.x,y-a.y)-Math.hypot(x-b.x,y-b.y))[0]}
+cv.oncontextmenu=e=>e.preventDefault();
+let spaceDown=false;
+const pointers=new Map();let pinch=null;
+function localPoint(e){const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+function zoomAt(x,y,factor){const before=zoom;zoom=Math.max(.025,Math.min(80,zoom*factor));const ratio=zoom/before,cx=cv.clientWidth/2,cy=cv.clientHeight/2;panX=x-cx-(x-cx-panX)*ratio;panY=y-cy-(y-cy-panY)*ratio;invalidate()}
+function pinchState(){const [a,b]=[...pointers.values()];return a&&b?{x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}:null}
+cv.onpointerdown=e=>{if(e.button>2)return;const p=localPoint(e);pointers.set(e.pointerId,p);cv.setPointerCapture(e.pointerId);if(pointers.size===2){pinch=pinchState();drag=null;cv.classList.add('panning');return}if(pointers.size>2)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,button:e.button,moved:false,rotate:e.button===2||e.shiftKey&&!spaceDown};};
+cv.onpointermove=e=>{if(pointers.has(e.pointerId))pointers.set(e.pointerId,localPoint(e));if(pinch){const next=pinchState();if(next){panX+=next.x-pinch.x;panY+=next.y-pinch.y;zoomAt(next.x,next.y,next.d/pinch.d);pinch=next}return}if(!drag||e.pointerId!==drag.id){const p=hit(e);cv.title=p?.b?p.b.comment+(p.b.number>step?' [future]':''):p?.group?(scope?base(p.group)+' · '+fileLayers.get(p.group):p.group):'';return}
+if(!drag.moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<4)return;
+drag.moved=true;cv.classList.add('panning');const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+if(drag.rotate){yaw+=dx*.006;pitch=Math.max(-1.3,Math.min(1.3,pitch+dy*.006))}else{panX+=dx;panY+=dy}
+drag.x=e.clientX;drag.y=e.clientY;invalidate()};
+cv.onpointerup=e=>{pointers.delete(e.pointerId);if(pinch){pinch=null;drag=null;cv.classList.remove('panning');saveCurrentView();return}if(drag&&drag.id===e.pointerId&&!drag.moved&&drag.button===0&&!spaceDown){const p=hit(e);if(p?.b)choose(p.b,false);else if(p?.group){if(!scope){switchDomain(p.group)}else openFile(p.group)}}drag=null;cv.classList.remove('panning');saveCurrentView()};
+cv.onpointercancel=e=>{pointers.delete(e.pointerId);drag=null;pinch=null;cv.classList.remove('panning');saveCurrentView()};
+cv.ondblclick=e=>{const p=hit(e);if(!p?.b||connectionOrigin)return;const wasScoped=!!scope;choose(p.b,false);trace=p.b;scope=null;if(wasScoped)resetCamera();refresh(false);invalidate();draw();revealSelectedNode();navigateHistory()};
+cv.addEventListener('wheel',e=>{e.preventDefault();const p=localPoint(e),unit=e.deltaMode===1?16:e.deltaMode===2?cv.clientHeight:1;if(e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)){panX-=(e.deltaX||e.deltaY)*unit;panY-=e.deltaX?e.deltaY*unit:0;invalidate()}else zoomAt(p.x,p.y,Math.exp(-e.deltaY*unit*.0015));scheduleViewSave()},{passive:false});
+window.addEventListener('keydown',e=>{if(e.code==='Space'&&!/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(e.target?.tagName||'')&&!e.target?.isContentEditable){spaceDown=true;e.preventDefault()}});
+window.addEventListener('keyup',e=>{if(e.code==='Space')spaceDown=false});
+window.addEventListener('blur',()=>{spaceDown=false;drag=null;pinch=null;pointers.clear();cv.classList.remove('panning')});
+
+function resetCamera(){yaw=pitch=panX=panY=0;zoom=1;invalidate()}
+$('traceClear').onclick=()=>{trace=null;refresh();invalidate()};$('resetMap').onclick=()=>{resetCamera();saveCurrentView()};$('prev').onclick=()=>setStep(step-1);$('next').onclick=()=>setStep(step+1);$('restart').onclick=()=>{saveCurrentView();scope=null;resetCamera();setStep(0)};$('stepNo').onchange=e=>setStep(e.target.value);$('stepNo').onkeydown=e=>{if(e.key==='Enter')setStep(e.target.value)};$('fileSearch').oninput=()=>renderFiles(false);$('toggleFiles').onclick=()=>{explorerOpen=!explorerOpen;$('explorer').hidden=!explorerOpen;$('explorerSplitter').hidden=!explorerOpen;$('toggleFiles').setAttribute('aria-pressed',String(explorerOpen));if(explorerOpen)revealActiveFile();saveCurrentView()};
+async function copy(text,b){if(!text)return;try{await navigator.clipboard.writeText(text);const old=b.textContent;b.textContent='Copied';setTimeout(()=>b.textContent=old,900)}catch{b.textContent='Copy failed'}}
+$('copyBlock').onclick=()=>copy(selected&&excerpt(selected),$('copyBlock'));$('copyFile').onclick=()=>copy(buildStepwise?builtFileText(activePath):sources[activePath],$('copyFile'));
+window.addEventListener('keydown',e=>{if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName||'')||e.target?.isContentEditable)return;if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();const delta=['ArrowRight','ArrowDown'].includes(e.key)?1:-1;if(connectionOrigin)navigateConnection(delta);else setStep(step+delta)}});
+const expSplit=$('explorerSplitter');let expDrag=null;expSplit.onpointerdown=e=>{expDrag={x:e.clientX,w:$('explorer').getBoundingClientRect().width};expSplit.setPointerCapture(e.pointerId);e.preventDefault()};expSplit.onpointermove=e=>{if(!expDrag)return;const max=Math.max(100,$('ideMain').clientWidth-150),size=Math.max(100,Math.min(max,expDrag.w+e.clientX-expDrag.x));document.documentElement.style.setProperty('--explorer-width',size+'px')};expSplit.onpointerup=expSplit.onpointercancel=()=>{expDrag=null;try{localStorage.setItem('gradstudio.code-ide.explorer-width',document.documentElement.style.getPropertyValue('--explorer-width'))}catch{}};expSplit.ondblclick=()=>{document.documentElement.style.setProperty('--explorer-width','210px');try{localStorage.setItem('gradstudio.code-ide.explorer-width','210px')}catch{}};const splitter=$('splitter');let dragging=false;splitter.onpointerdown=e=>{dragging=true;splitter.setPointerCapture(e.pointerId);e.preventDefault()};splitter.onpointermove=e=>{if(!dragging)return;const p=Math.max(15,Math.min(82,100*e.clientX/innerWidth));document.documentElement.style.setProperty('--map-width',p+'%')};splitter.onpointerup=splitter.onpointercancel=()=>{dragging=false;try{localStorage.setItem('gradstudio.code-ide.map-width',document.documentElement.style.getPropertyValue('--map-width'))}catch{}};
+try{for(const k of ['explorer-width','map-width']){const v=localStorage.getItem('gradstudio.code-ide.'+k);if(v&&/^\d+(?:\.\d+)?(?:px|%)$/.test(v))document.documentElement.style.setProperty('--'+k,v)}}catch{}
+new ResizeObserver(resize).observe(mapPane);resize();initializeHistory();requestAnimationFrame(tick);
+window.CODE_IDE={blocks,replay,replayPhases,oldReplayMap,firstFileStep,editorLineMask,builtFileText,setBuildStepwise,get buildStepwise(){return buildStepwise},paths,byPath,fileLayers,technicalLayer,directionBetween,connectionSequence,enterConnectionMode,exitConnectionMode,navigateConnection,connectionLayout,fileDomains,related,setStep,choose,openFile,closeAllTabs,highlight,excerpt,draw,get camera(){return {panX,panY,zoom,yaw,pitch}},get hits(){return hits},get state(){return {step,selected,activePath,tabs:[...tabs],scope,trace:trace?.id||null,connectionOrigin:connectionOrigin?.id||null}}};
+})();
