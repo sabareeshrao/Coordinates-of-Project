@@ -26,7 +26,7 @@ let a=1;for(let i=0;i<=lines.length;i++){if(i===lines.length||(!lines[i].trim()&
 
 // Independent file responsibility; never used for domain assignment or block identity.
 // Conservative, project-aware inference from path, extension, and declarations.
-const layerPalette={Model:'#74c7a0','Data access':'#e6bd72',Controller:'#75b9ed',Presentation:'#e29ebc',Service:'#c7a0ed',Configuration:'#e59a72',Testing:'#a4adb9','Database script':'#d1b477','Build / tooling':'#c4a2ca',Validation:'#9bc9b1',Utility:'#8fbfc8',Other:'#9298a3'};
+const layerPalette={Model:'#74c7a0','Data access':'#e6bd72',Controller:'#75b9ed',Presentation:'#e29ebc',Service:'#c7a0ed',Configuration:'#e59a72',Testing:'#ffb3a7','Database script':'#d1b477','Build / tooling':'#c4a2ca',Validation:'#9bc9b1',Utility:'#8fbfc8',Other:'#9298a3'};
 function technicalLayer(path,source=sources[path]||''){
  const name=base(path),lower=path.toLowerCase(),code=/\.java$/i.test(name)?mask(source):'';
  if(/(?:^|\/)(?:test|tests|testFixtures)\//i.test(path)||/(?:Tests?|IT)\.java$/.test(name))return 'Testing';
