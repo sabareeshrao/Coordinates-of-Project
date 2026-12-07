@@ -49,19 +49,23 @@ function technicalLayer(path,source=sources[path]||''){
 const fileLayers=new Map(paths.map(path=>[path,technicalLayer(path)]));
 
 const layerDescriptions={Model:'Defines data','Data access':'Reads and saves data',Controller:'Handles requests',Presentation:'Displays the UI',Service:'Business logic',Configuration:'Configures the app',Testing:'Verifies behavior','Database script':'Defines or seeds database','Build / tooling':'Builds and packages',Validation:'Validates or converts input',Utility:'Shared helpers',Other:'Unclassified role'};
-function renderLayerLegend(){
- const host=$('layerLegend'),title=document.createElement('span');title.className='layerKeyTitle';title.textContent='File rings:';host.append(title);
- for(const [layer,color] of Object.entries(layerPalette)){const item=document.createElement('span');item.className='layerKeyItem';item.style.color=color;item.title=layer+' — '+layerDescriptions[layer];item.setAttribute('aria-label',item.title);const swatch=document.createElement('span');swatch.className='layerKeySwatch';swatch.setAttribute('aria-hidden','true');const role=document.createElement('span');role.className='layerKeyRole';role.textContent=layer==='Data access'?'Repository':layer;const desc=document.createElement('span');desc.className='layerKeyDescription';desc.textContent='· '+layerDescriptions[layer];item.append(swatch,role,desc);host.append(item)}
 
+function legendTable(hostId,caption,heading,rows,ring=false){
+ const host=$(hostId),table=document.createElement('table'),cap=document.createElement('caption');cap.textContent=caption;table.append(cap);
+ const thead=document.createElement('thead'),header=document.createElement('tr');for(const text of ['Color',heading,'Responsibility']){const th=document.createElement('th');th.scope='col';th.textContent=text;header.append(th)}thead.append(header);table.append(thead);
+ const tbody=document.createElement('tbody');for(const [name,color,description] of rows){const tr=document.createElement('tr'),swatchCell=document.createElement('td'),swatch=document.createElement('span');swatchCell.className='colorCell';swatchCell.style.color=color;swatch.className=ring?'legendRing':'legendDot';swatch.setAttribute('aria-hidden','true');swatchCell.append(swatch,document.createTextNode(color.toUpperCase()));const role=document.createElement('td');role.textContent=name;role.style.color=color;const detail=document.createElement('td');detail.textContent=description;tr.append(swatchCell,role,detail);tbody.append(tr)}table.append(tbody);host.append(table)
 }
-renderLayerLegend();
+function renderLayerLegend(){legendTable('layerLegend','File boundary colors','Technical role',Object.entries(layerPalette).map(([name,color])=>[name==='Data access'?'Repository / data access':name,color,layerDescriptions[name]]),true)}
+const domainDescriptions={Build:'Build and project setup',Shared:'Shared model and database foundations',Owners:'Owner management',Pets:'Pet management',Visits:'Visit management',Veterinarians:'Veterinarian management',Web:'Shared web presentation',Operations:'Application operations'};
+function renderDomainLegend(){legendTable('domainLegend','Coordinate colors','Functional domain',[...Object.entries(palette).map(([name,color])=>[name,color,domainDescriptions[name]||'Functional domain']),['Future','#73777f','Not yet introduced']])}
+renderLayerLegend();renderDomainLegend();
+const legendButton=$('legendToggle'),legendPanel=$('colorLegendPanel');
+function setLegendOpen(open,focus=false){legendPanel.hidden=!open;legendButton.setAttribute('aria-expanded',String(open));legendButton.querySelector('span').textContent=open?'▾':'▴';if(focus)legendButton.focus()}
+legendButton.onclick=()=>setLegendOpen(legendPanel.hidden);
+$('legendClose').onclick=()=>setLegendOpen(false,true);
+document.addEventListener('pointerdown',e=>{if(!legendPanel.hidden&&!legendPanel.contains(e.target)&&!legendButton.contains(e.target))setLegendOpen(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!legendPanel.hidden){e.preventDefault();setLegendOpen(false,true)}});
 
-function renderDomainLegend(){
- const host=$('domainLegend'),title=document.createElement('span');title.className='domainKeyTitle';title.textContent='Node colors:';host.append(title);
- for(const [domain,color] of Object.entries(palette)){const item=document.createElement('span');item.className='domainKeyItem';item.style.color=color;item.title=domain+' functional domain';const swatch=document.createElement('span');swatch.className='domainKeySwatch';swatch.setAttribute('aria-hidden','true');const name=document.createElement('span');name.textContent=domain;item.append(swatch,name);host.append(item)}
- const future=document.createElement('span');future.className='domainKeyItem';future.style.color='#73777f';future.title='Future: source block not yet introduced';const dot=document.createElement('span');dot.className='domainKeySwatch';dot.setAttribute('aria-hidden','true');const label=document.createElement('span');label.textContent='Future';future.append(dot,label);host.append(future);
-}
-renderDomainLegend();
 
 
 
