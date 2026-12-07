@@ -52,9 +52,17 @@ const layerDescriptions={Model:'Defines data','Data access':'Reads and saves dat
 function renderLayerLegend(){
  const host=$('layerLegend'),title=document.createElement('span');title.className='layerKeyTitle';title.textContent='File rings:';host.append(title);
  for(const [layer,color] of Object.entries(layerPalette)){const item=document.createElement('span');item.className='layerKeyItem';item.style.color=color;item.title=layer+' — '+layerDescriptions[layer];item.setAttribute('aria-label',item.title);const swatch=document.createElement('span');swatch.className='layerKeySwatch';swatch.setAttribute('aria-hidden','true');const role=document.createElement('span');role.className='layerKeyRole';role.textContent=layer==='Data access'?'Repository':layer;const desc=document.createElement('span');desc.className='layerKeyDescription';desc.textContent='· '+layerDescriptions[layer];item.append(swatch,role,desc);host.append(item)}
- const note=document.createElement('span');note.className='layerKeyNote';note.textContent='Node color = domain';host.append(note);
+
 }
 renderLayerLegend();
+
+function renderDomainLegend(){
+ const host=$('domainLegend'),title=document.createElement('span');title.className='domainKeyTitle';title.textContent='Node colors:';host.append(title);
+ for(const [domain,color] of Object.entries(palette)){const item=document.createElement('span');item.className='domainKeyItem';item.style.color=color;item.title=domain+' functional domain';const swatch=document.createElement('span');swatch.className='domainKeySwatch';swatch.setAttribute('aria-hidden','true');const name=document.createElement('span');name.textContent=domain;item.append(swatch,name);host.append(item)}
+ const future=document.createElement('span');future.className='domainKeyItem';future.style.color='#73777f';future.title='Future: source block not yet introduced';const dot=document.createElement('span');dot.className='domainKeySwatch';dot.setAttribute('aria-hidden','true');const label=document.createElement('span');label.textContent='Future';future.append(dot,label);host.append(future);
+}
+renderDomainLegend();
+
 
 
 const blocks=[],byPath=new Map();for(const path of paths){let bs=/\.java$/.test(path)?parseJava(path,sources[path]):parseOther(path,sources[path]);if(!bs.length&&sources[path].trim())bs=[{path,start:1,end:sources[path].split('\n').length,kind:'declaration',name:base(path)}];for(const b of bs){b.domain=domain(path);b.id=path+'#L'+b.start+'-L'+b.end;b.number=blocks.length+1;blocks.push(b)}byPath.set(path,bs)}
