@@ -294,3 +294,7 @@ Upstream: https://github.com/karpathy/nanoGPT/tree/3adf61e154c3fe3fca428ad6bc381
 
 - Copy icon inset increased from 1px to 4px; icon height is constrained to the visible highlight so even single-line selections fit. Added Close all tabs next to the tab strip, disabled with no tabs. Closing all clears active file/selection and exits Connections mode while preserving replay step and introduced files. Back/Forward, reload and continued replay verified in simulated DOM.
 - All selected block positions checked in simulation (641 PetClinic, 140 nanoGPT); exact clipboard content checked on reopening a linked block. Live-browser geometry and deployment remain unverified.
+
+## v7 presentation parity
+
+All 17 domain descriptions and 140 block comments use beginner-friendly wording. Five architectural sections, default-on Auto-expand, compact mode and yellow dashed empty file markers match GradStudio and PetClinic. The 19 original files, 140 coordinates, 159 events, source snapshots, domain IDs, colors and replay plan are unchanged. Checked 3190 forward/reverse layout states, 380 empty file markers, 380 first-block transitions and 1590 deterministic rewind states across five widths and both toggle modes. Notebook rendering and dependency limitations remain unchanged. Live browser verification is separate.
