@@ -19,7 +19,7 @@ All available projects in the Coordinates-of-Project collection.
 | Completion | Upstream ID | Project | Status | Open IDE | Domains | Coordinates | Files | Steps |
 |---:|---:|---|---|---|---:|---:|---:|---:|
 | 1 / 20 | 01 | [Deep Research Agent with Verified Citations](https://github.com/sabareeshrao/Coordinates-of-Project/tree/main/deep-research-agent/project) | Implemented · evaluation tooling complete · live benchmarks pending | [Launch](https://sabareeshrao.github.io/Coordinates-of-Project/deep-research-agent/) · [Original baseline](https://sabareeshrao.github.io/Coordinates-of-Project/web-research-agent/) | 14 | 119 | 18 | 137 |
-| 2 / 20 | 03 | [PDF Q&A Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/03-pdf-qa-agent) | Baseline IDE completed · enhanced requirements not assessed | [Launch](https://sabareeshrao.github.io/Coordinates-of-Project/pdf-qa-agent/) | 5 | 10 | 4 | 14 |
+| 2 / 20 | 03 | [Production-Grade Document Q&A](https://github.com/sabareeshrao/Coordinates-of-Project/tree/main/document-qa/project/) | Implemented · offline and live evaluation pending verification | [Launch](https://sabareeshrao.github.io/Coordinates-of-Project/document-qa/) · [Original baseline](https://sabareeshrao.github.io/Coordinates-of-Project/pdf-qa-agent/) | 17 | 99 | 24 | 123 |
 | — | 02 | [Code Review Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/02-code-review-agent) | Pending | — | — | — | — | — |
 | — | 04 | [SQL Query Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/04-sql-query-agent) | Pending | — | — | — | — | — |
 | — | 05 | [Email Drafting Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/05-email-drafting-agent) | Pending | — | — | — | — | — |
@@ -45,7 +45,7 @@ The upstream directory also contains [21 — PII Sanitization Agent](https://git
 
 | Completed projects | Domains | Coordinates | Files | Replay steps |
 |---:|---:|---:|---:|---:|
-| 6 | 116 | 1,909 | 205 | 2,114 |
+| 6 | 128 | 1,998 | 225 | 2,223 |
 
 Totals above count the six main catalog entries (four standalone plus two selected agents); the separately retained original Web Research Agent baseline is not double-counted. Project 1 is not marked as a fully measured portfolio completion.
 
@@ -59,7 +59,8 @@ Totals above count the six main catalog entries (four standalone plus two select
 | nanochat | [Coverage and replay audit](nanochat/coverage.md) | [Upstream history audit](nanochat/history-audit.md) |
 | Deep Research Agent | [Coverage and replay audit](deep-research-agent/coverage.md) | [Authored revision audit](deep-research-agent/history-audit.md) · [Offline CI](https://github.com/sabareeshrao/Coordinates-of-Project/actions/runs/47972602289) |
 | Original Web Research Agent baseline | [Coverage](web-research-agent/coverage.md) | [Upstream history audit](web-research-agent/history-audit.md) |
-| PDF Q&A Agent | [Coverage and replay audit](pdf-qa-agent/coverage.md) | [Upstream history audit](pdf-qa-agent/history-audit.md) |
+| Production-Grade Document Q&A | [Coverage and replay audit](document-qa/coverage.md) | [Authored revision audit](document-qa/history-audit.md) |
+| Original PDF Q&A baseline | [Coverage](pdf-qa-agent/coverage.md) | [Upstream history audit](pdf-qa-agent/history-audit.md) |
 
 ## Master specification
 
