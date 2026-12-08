@@ -48,7 +48,7 @@ function prefixMigration(events){
  const map=[0];for(const event of events){const n=eventNumbers.get(event);if(!Number.isInteger(n))throw Error('Unknown legacy event '+event);map.push(Math.max(map.at(-1),n))}
  return map
 }
-const oldReplayMap=prefixMigration(oldReplayEvents),v4ReplayMap=prefixMigration(data.previousReplayEvents),replayVersion=data.replayVersion;
+const oldReplayMap=prefixMigration(oldReplayEvents),v4ReplayMap=prefixMigration(data.previousReplayEvents),legacyReplayMaps=Object.fromEntries(Object.entries(data.legacyReplayEvents||{}).map(([v,events])=>[v,prefixMigration(events)])),replayVersion=data.replayVersion;
 const byId=new Map(blocks.map(b=>[b.id,b]));
 function excerpt(b){return sources[b.path].split('\n').slice(b.start-1,b.end).join('\n')}
 
@@ -116,7 +116,7 @@ function navigateHistory(){if(!historyReady||restoringHistory)return;clearTimeou
 
 function migrateReplaySnapshot(s){
  if(!s||s.replayVersion===replayVersion)return s;
- const map=s.replayVersion===1?v4ReplayMap:oldReplayMap;
+ const map=legacyReplayMaps[s.replayVersion]||(s.replayVersion===1?v4ReplayMap:oldReplayMap);
  const oldStep=Math.max(0,Math.min(map.length-1,Math.trunc(Number(s.step)||0)));
  const mapped=map[oldStep];
  return {...s,replayVersion,step:mapped,selected:byId.has(s.selected)?s.selected:null,trace:byId.has(s.trace)?s.trace:null,connectionOrigin:byId.has(s.connectionOrigin)?s.connectionOrigin:null,connectionReturn:s.connectionReturn?migrateReplaySnapshot(s.connectionReturn):null};

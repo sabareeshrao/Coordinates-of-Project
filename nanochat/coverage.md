@@ -1,5 +1,72 @@
 # nanochat — Code Coordinate IDE coverage
 
+## Version 3 — history-informed dependency optimization
+
+See [history-audit.md](history-audit.md) and [upstream-history.json](upstream-history.json). All 441 commit metadata records through the pinned revision were inspected, plus the initial tree and 11 selected change sets. This remains a reconstructed learning sequence, not a Git-history view. No historical source was mixed into the pinned snapshot.
+
+| Metric | Previous v2 | Revised v3 |
+|---|---:|---:|
+| Source coordinates | 762 | 762 |
+| Files | 44 | 44 |
+| Replay events | 806 | 806 |
+| Functional domains | 40 | 40 |
+| Mapped static edges | 572 | 625 |
+| Structural and procedural constraints | 1661 | 2406 |
+| Violations under expanded structural/procedural audit | 3 | 0 |
+| Violations under expanded static-reference audit | 3 | 0 |
+| File switches between source blocks | 47 | 51 |
+
+The review added 73 static relationship candidates (including corrected script links), removed 20 coarse shell links, and added 745 structural/procedural prerequisite pairs. 43 explicit typed call sites were checked against pinned source lines. Shell commands now target actual execution blocks, not trailing print or cleanup statements, and commented command examples are excluded. Complete invoked modules precede their shell workflows. Artifact producers and consumers are separately ordered; no execution of training is implied. The four extra file switches are accepted to introduce KV-cache helpers before their attention consumers.
+
+### Previously violated procedural prerequisites
+
+- `scripts/base_train.py#L415-L594` before `nanochat/engine.py#L302-L352`: scripts/base_train.py:478 produces base checkpoint; nanochat/engine.py:312 standalone engine demo loads base. Library methods remain available before training.
+- `scripts/chat_sft.py#L330-L490` before `scripts/chat_rl.py#L73-L74`: scripts/chat_sft.py:395 produces chatsft_checkpoints; scripts/chat_rl.py:74 loads SFT checkpoint for RL.
+- `nanochat/gpt.py#L157-L201` before `nanochat/gpt.py#L203-L268`: nanochat/gpt.py:157-201 creates model state; 203-268 initializes actual tensor weights.
+
+### Previously violated mapped static references
+
+- `nanochat/engine.py#L115-L117` before `nanochat/gpt.py#L84-L128`: nanochat/gpt.py:113: k_cache, v_cache = kv_cache.get_layer_cache(self.layer_idx) → nanochat/engine.py:115-117 (KVCache.get_layer_cache)
+- `nanochat/engine.py#L119-L121` before `nanochat/gpt.py#L84-L128`: nanochat/gpt.py:123: kv_cache.advance(T) → nanochat/engine.py:119-121 (KVCache.advance)
+- `nanochat/engine.py#L111-L113` before `nanochat/gpt.py#L459-L524`: nanochat/gpt.py:467: T0 = 0 if kv_cache is None else kv_cache.get_pos() → nanochat/engine.py:111-113 (KVCache.get_pos)
+
+### Revised replay phases (contiguous runs)
+
+- 01 · Repository and compute foundations: 37 coordinates
+- 02 · Data acquisition and tokenizer: 31 coordinates
+- 03 · Tokenizer training and evaluation: 48 coordinates
+- 04 · Distributed document packing: 4 coordinates
+- 05 · Attention, precision and optimizer kernels: 36 coordinates
+- 06 · Transformer model and model cost helpers: 29 coordinates
+- 07 · Checkpointing, loss and inference library: 29 coordinates
+- 06 · Transformer model and model cost helpers: 2 coordinates
+- 07 · Checkpointing, loss and inference library: 2 coordinates
+- 06 · Transformer model and model cost helpers: 2 coordinates
+- 07 · Checkpointing, loss and inference library: 8 coordinates
+- 08 · Task datasets and reusable evaluation: 80 coordinates
+- 09 · Base model pretraining: 105 coordinates
+- 10 · Standalone base evaluation: 2 coordinates
+- 11 · Supervised fine-tuning and chat evaluation: 73 coordinates
+- 12 · Reinforcement learning: 43 coordinates
+- 13 · Chat inference and performance benchmark: 29 coordinates
+- 14 · Verification: 93 coordinates
+- 15 · Experiment workflows: 44 coordinates
+- 16 · Research and scaling analysis: 65 coordinates
+
+There are 16 distinct named phases and 20 contiguous runs. Revisits occur when prerequisites cross file boundaries. Dynamic dispatch and indirect references are not exhaustively resolved. Browser-level UI acceptance remains unverified.
+
+### Replay migration and reproducibility
+
+- Version 1 → 3: 807 prefixes verified; at most 392 additional events revealed.
+- Version 2 → 3: 807 prefixes verified; at most 365 additional events revealed.
+- All 806 forward/reverse events, unique IDs, file-creation adjacency and phase coverage checked.
+- Run `node generate-data.cjs` in this directory to regenerate the base extraction, validate Git hashes, apply `optimize-replay.cjs`, and preserve both historical prefix arrays. Data/coverage are versioned; upstream training and real-browser tests were not executed.
+
+---
+
+## Version 2 baseline extraction audit (historical)
+
+
 Pinned source: [karpathy/nanochat @ 92d63d4e8bb4df75c3b71618f31ddde2378b2bcd](https://github.com/karpathy/nanochat/tree/92d63d4e8bb4df75c3b71618f31ddde2378b2bcd). Reconstructed educational sequence, not Git history. MIT-licensed source; license copied separately.
 
 ## Inventory and checks

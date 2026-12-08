@@ -1,0 +1,3607 @@
+[
+  {
+    "sha": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd",
+    "date": "2026-07-03T22:54:57Z",
+    "message": "clean up fragile code",
+    "parents": [
+      "eb16d017f28f9642958e09ca9b2c42667159031f"
+    ]
+  },
+  {
+    "sha": "eb16d017f28f9642958e09ca9b2c42667159031f",
+    "date": "2026-07-03T22:49:35Z",
+    "message": "add inference benchmarking",
+    "parents": [
+      "f8a85a5fb45d5a6b5778fd2e027e9a084c2c1909"
+    ]
+  },
+  {
+    "sha": "f8a85a5fb45d5a6b5778fd2e027e9a084c2c1909",
+    "date": "2026-07-03T20:18:36Z",
+    "message": "add a few tests",
+    "parents": [
+      "a9d0a862c6085fad013d370e71c14b1e9431a14c"
+    ]
+  },
+  {
+    "sha": "a9d0a862c6085fad013d370e71c14b1e9431a14c",
+    "date": "2026-07-03T19:57:47Z",
+    "message": "unify the two optimizer implementations into one and prevent bugs like the one that just happened where i updated one and didnt update the other",
+    "parents": [
+      "f4f69f9dc5f50657d3a398d068bd1eb5c55fd612"
+    ]
+  },
+  {
+    "sha": "f4f69f9dc5f50657d3a398d068bd1eb5c55fd612",
+    "date": "2026-07-03T19:39:09Z",
+    "message": "harden and shorten the execution sandbox",
+    "parents": [
+      "f527f761460eab5e95d423b878f561a016603d2e"
+    ]
+  },
+  {
+    "sha": "f527f761460eab5e95d423b878f561a016603d2e",
+    "date": "2026-07-03T19:27:43Z",
+    "message": "fix deprecated commit on torchao",
+    "parents": [
+      "a5a3a33c63f996c56c0976d45ea47239b3fd74ae"
+    ]
+  },
+  {
+    "sha": "a5a3a33c63f996c56c0976d45ea47239b3fd74ae",
+    "date": "2026-07-03T19:22:02Z",
+    "message": "delete datasets dependency bye",
+    "parents": [
+      "41865401f73ff1c5321ae53297bceb2b78d4c8b4"
+    ]
+  },
+  {
+    "sha": "41865401f73ff1c5321ae53297bceb2b78d4c8b4",
+    "date": "2026-07-03T18:59:45Z",
+    "message": "nuke huggingface and its giant dependency footprint from orbit. datasets still todo",
+    "parents": [
+      "950a1dc61e27a500095805b60c22f13c1982aab4"
+    ]
+  },
+  {
+    "sha": "950a1dc61e27a500095805b60c22f13c1982aab4",
+    "date": "2026-07-03T18:48:32Z",
+    "message": "delete spurious 'cute' bloat that doesn't matter to a serious research stack",
+    "parents": [
+      "da32e1d657b62cc1110f20f86fbc301d6189726e"
+    ]
+  },
+  {
+    "sha": "da32e1d657b62cc1110f20f86fbc301d6189726e",
+    "date": "2026-07-03T18:06:54Z",
+    "message": "remove a ton of UI bloat, we need to make nanochat small and sexy and minimal and forkable. code is ~free now, if you want UI get your favorite LLM to add it. nukes ~1000 LOC from orbit nice",
+    "parents": [
+      "21a7774eab3977a9e0629a2b47eb237cafe54a80"
+    ]
+  },
+  {
+    "sha": "21a7774eab3977a9e0629a2b47eb237cafe54a80",
+    "date": "2026-07-03T17:44:26Z",
+    "message": "Validate checkpoint file format in find_last_step",
+    "parents": [
+      "6facdeefca8a60f871ba2b186151381a5390231b",
+      "81a958350a39ca23c58fbb28cbffac6c4da09d6a"
+    ]
+  },
+  {
+    "sha": "6facdeefca8a60f871ba2b186151381a5390231b",
+    "date": "2026-07-03T17:40:03Z",
+    "message": "Improve error handling for batch size alignment",
+    "parents": [
+      "79aaf1d55bb45dc0f142a8aa9c8d875d7435558a",
+      "0f83057c4c66a58c5196cde977d322768c4aa09e"
+    ]
+  },
+  {
+    "sha": "79aaf1d55bb45dc0f142a8aa9c8d875d7435558a",
+    "date": "2026-07-03T17:39:32Z",
+    "message": "Remove inherited parameters from scripts",
+    "parents": [
+      "2fc63c9628899a41ade7e8172166e2be14c4c8ad",
+      "212bdae12036918e6961aa3c3afe819602f277f2"
+    ]
+  },
+  {
+    "sha": "2fc63c9628899a41ade7e8172166e2be14c4c8ad",
+    "date": "2026-07-03T17:38:16Z",
+    "message": "Merge pull request #540 from svlandeg/fix/kernel",
+    "parents": [
+      "dbe6e2aafde34678a8fb7acba4bf88af695f863b",
+      "d343c939c0550b1f6780051790adcd5f4d040f22"
+    ]
+  },
+  {
+    "sha": "dbe6e2aafde34678a8fb7acba4bf88af695f863b",
+    "date": "2026-07-03T17:36:18Z",
+    "message": "Small doc fixes for consistency",
+    "parents": [
+      "3616a02925b44a9dc0a104102ee5acdf3a145516",
+      "9ec05d97602d40108ae360e2ea5a380b2b9f001e"
+    ]
+  },
+  {
+    "sha": "3616a02925b44a9dc0a104102ee5acdf3a145516",
+    "date": "2026-07-03T17:34:12Z",
+    "message": "add a comment clarifying that RoPE here rotates by -theta (transpose of the textbook convention), which is functionally equivalent. Prompted by #489, thank you @qdrk",
+    "parents": [
+      "2ce972a3696b92b0ed1c74ed2af7b6c465b50b0d"
+    ]
+  },
+  {
+    "sha": "2ce972a3696b92b0ed1c74ed2af7b6c465b50b0d",
+    "date": "2026-07-03T17:30:47Z",
+    "message": "fix token_bytes calculation to use raw token bytes instead of round-tripping through str, which corrupts tokens that are not valid standalone UTF-8 (e.g. bytes >= 0x80 became 3-byte U+FFFD). 193/32768 tokens were affected, so bpb of new runs will read ~0.05% higher than old runs. Thank you @ellenjxu #693",
+    "parents": [
+      "5e43f1eb81c632bd7588c76dddab49bd8ea8c268"
+    ]
+  },
+  {
+    "sha": "5e43f1eb81c632bd7588c76dddab49bd8ea8c268",
+    "date": "2026-07-03T17:26:07Z",
+    "message": "docs: note that MPS handles bf16 fine on recent macOS (opt in via NANOCHAT_DTYPE=bfloat16, ~25% memory savings). Thank you @eaglstun #793 and @ifsheldon #685",
+    "parents": [
+      "ca366eb18dd23cb2e15072a1b5f3d76f2b7ac028"
+    ]
+  },
+  {
+    "sha": "ca366eb18dd23cb2e15072a1b5f3d76f2b7ac028",
+    "date": "2026-07-03T17:26:01Z",
+    "message": "allocate the inference KV cache in COMPUTE_DTYPE instead of hardcoding cuda->bf16, fixing bf16 inference (e.g. NANOCHAT_DTYPE=bfloat16 on MPS) and deleting an old hack. Thank you @mparrett #795",
+    "parents": [
+      "e02b33959d10abae597fd1cf7c4ba0f11f50ae31"
+    ]
+  },
+  {
+    "sha": "e02b33959d10abae597fd1cf7c4ba0f11f50ae31",
+    "date": "2026-07-03T17:25:55Z",
+    "message": "fix mixed-dtype ops in the optimizer so that bf16 params (wte, value_embeds) work on MPS, which unlike CUDA refuses to promote dtypes. AdamW math now runs explicitly in fp32; verified bit-identical on CUDA, where inductor was already upcasting in registers. Thank you @mparrett for the report and investigation in #741",
+    "parents": [
+      "4e014d31b1d57a6c7f38c5db578a2292bc7c3429"
+    ]
+  },
+  {
+    "sha": "4e014d31b1d57a6c7f38c5db578a2292bc7c3429",
+    "date": "2026-07-03T04:01:27Z",
+    "message": "adding MuonEq and Muon+, both seem to be very slight improvements at both d12 and d24. contributed by @jn2clark",
+    "parents": [
+      "f10bd751efb1d3c631476da3629673b2048029ec"
+    ]
+  },
+  {
+    "sha": "9ec05d97602d40108ae360e2ea5a380b2b9f001e",
+    "date": "2026-07-02T22:45:44Z",
+    "message": "fix link",
+    "parents": [
+      "fbb50ad1bbde579664635126c8878b1e1c5a8789"
+    ]
+  },
+  {
+    "sha": "fbb50ad1bbde579664635126c8878b1e1c5a8789",
+    "date": "2026-07-02T22:43:50Z",
+    "message": "rename fwe to climbmix",
+    "parents": [
+      "07e210318f1657b92e6bd2257d90ab40248adc8f"
+    ]
+  },
+  {
+    "sha": "07e210318f1657b92e6bd2257d90ab40248adc8f",
+    "date": "2026-07-02T16:49:15Z",
+    "message": "Merge branch 'master' into feat/small_fixes",
+    "parents": [
+      "bc78a7175e9717ddf99be30a2bda6f2660991c3d",
+      "f10bd751efb1d3c631476da3629673b2048029ec"
+    ]
+  },
+  {
+    "sha": "f10bd751efb1d3c631476da3629673b2048029ec",
+    "date": "2026-07-02T02:46:01Z",
+    "message": "delete the whole report thing i think it was a bad idea it just bloats the code. doing this subtracts 540 LOC",
+    "parents": [
+      "dc54a1a3077cab11d68fac4c5d1cd5c51f5d8c7a"
+    ]
+  },
+  {
+    "sha": "dc54a1a3077cab11d68fac4c5d1cd5c51f5d8c7a",
+    "date": "2026-05-05T03:17:21Z",
+    "message": "tried and failed at DyT",
+    "parents": [
+      "0aaca56805eb13f6e6e1fff789a08086902f12ab"
+    ]
+  },
+  {
+    "sha": "0f83057c4c66a58c5196cde977d322768c4aa09e",
+    "date": "2026-04-19T04:38:23Z",
+    "message": "Merge branch 'master' into fix-batch-size-assertion",
+    "parents": [
+      "d8bbddb07dcbe212b66554400b72ad9a53deb31b",
+      "0aaca56805eb13f6e6e1fff789a08086902f12ab"
+    ]
+  },
+  {
+    "sha": "0aaca56805eb13f6e6e1fff789a08086902f12ab",
+    "date": "2026-04-14T18:33:14Z",
+    "message": "Merge pull request #706 from svlandeg/fix/cpu",
+    "parents": [
+      "b9b6ce137b4ebc3ebbd3bc8e1751def86e351879",
+      "12839c11e3cfa4c51ca5687e8406e0de3025ab33"
+    ]
+  },
+  {
+    "sha": "b9b6ce137b4ebc3ebbd3bc8e1751def86e351879",
+    "date": "2026-04-13T23:08:04Z",
+    "message": "Merge pull request #686 from marcinbogdanski/fix/init-smear-backout-lambdas",
+    "parents": [
+      "a445144d3905c6845fda2d3cab8e63248a70cd32",
+      "a3ca42a678c0090e5d4f6b6d5be5782efdd0a225"
+    ]
+  },
+  {
+    "sha": "bc78a7175e9717ddf99be30a2bda6f2660991c3d",
+    "date": "2026-04-13T14:36:01Z",
+    "message": "add required -i to example chat_eval scripts",
+    "parents": [
+      "b4e67636adf5577a4b93254b9a7df68289948c3a"
+    ]
+  },
+  {
+    "sha": "a3ca42a678c0090e5d4f6b6d5be5782efdd0a225",
+    "date": "2026-04-13T12:17:23Z",
+    "message": "add comment",
+    "parents": [
+      "9822cc7424aabffd0601f4ddfb465dba269f9765"
+    ]
+  },
+  {
+    "sha": "9822cc7424aabffd0601f4ddfb465dba269f9765",
+    "date": "2026-04-13T12:03:18Z",
+    "message": "use nn.init and initialize smear gate's weight as well",
+    "parents": [
+      "94b73ad29aa21da6267e93db6035223f15f692fc"
+    ]
+  },
+  {
+    "sha": "12839c11e3cfa4c51ca5687e8406e0de3025ab33",
+    "date": "2026-04-13T09:20:38Z",
+    "message": "update uv lock",
+    "parents": [
+      "8ef90bc154e8ffaa5ce53db4a0aef3d22ea73a6b"
+    ]
+  },
+  {
+    "sha": "8ef90bc154e8ffaa5ce53db4a0aef3d22ea73a6b",
+    "date": "2026-04-13T08:50:57Z",
+    "message": "add setuptools for CPU run",
+    "parents": [
+      "a445144d3905c6845fda2d3cab8e63248a70cd32"
+    ]
+  },
+  {
+    "sha": "94b73ad29aa21da6267e93db6035223f15f692fc",
+    "date": "2026-04-03T20:39:55Z",
+    "message": "fix: initialize smear and backout lambdas in init_weights",
+    "parents": [
+      "a445144d3905c6845fda2d3cab8e63248a70cd32"
+    ]
+  },
+  {
+    "sha": "b4e67636adf5577a4b93254b9a7df68289948c3a",
+    "date": "2026-03-31T08:59:47Z",
+    "message": "fix layer comment",
+    "parents": [
+      "c2082b39528a0f22d9178c78ccca4cd47030bf42"
+    ]
+  },
+  {
+    "sha": "c2082b39528a0f22d9178c78ccca4cd47030bf42",
+    "date": "2026-03-31T08:55:22Z",
+    "message": "print CORE score in chat_eval",
+    "parents": [
+      "da137191be40c413335f81b018e4f2b1ddfc68dd"
+    ]
+  },
+  {
+    "sha": "da137191be40c413335f81b018e4f2b1ddfc68dd",
+    "date": "2026-03-30T17:39:44Z",
+    "message": "update numbers from 3h to 1.5h",
+    "parents": [
+      "a445144d3905c6845fda2d3cab8e63248a70cd32"
+    ]
+  },
+  {
+    "sha": "d8bbddb07dcbe212b66554400b72ad9a53deb31b",
+    "date": "2026-03-27T03:46:32Z",
+    "message": "Merge branch 'master' into fix-batch-size-assertion",
+    "parents": [
+      "9f9ef95adcc5ae5ad63a483ea9bc9cf1766deb86",
+      "a445144d3905c6845fda2d3cab8e63248a70cd32"
+    ]
+  },
+  {
+    "sha": "a445144d3905c6845fda2d3cab8e63248a70cd32",
+    "date": "2026-03-26T03:40:55Z",
+    "message": "create a group for dev dependencies, there is no need to install all this other stuff just for speedrun and it's exposing people to dependency chain attacks. we need to delete more dependencies. dependencies bad bad bad",
+    "parents": [
+      "03be953668310114916f44bf5957d5c32f72c6db"
+    ]
+  },
+  {
+    "sha": "03be953668310114916f44bf5957d5c32f72c6db",
+    "date": "2026-03-26T03:10:08Z",
+    "message": "delete non-essential deps from legacy use",
+    "parents": [
+      "7808dc7159e7c793d9a160f5015df3b2a6b30ac1"
+    ]
+  },
+  {
+    "sha": "9f9ef95adcc5ae5ad63a483ea9bc9cf1766deb86",
+    "date": "2026-03-26T02:56:25Z",
+    "message": "Merge branch 'master' into fix-batch-size-assertion",
+    "parents": [
+      "92250671a52cbb8d09e5f74aa973504df448659b",
+      "7808dc7159e7c793d9a160f5015df3b2a6b30ac1"
+    ]
+  },
+  {
+    "sha": "7808dc7159e7c793d9a160f5015df3b2a6b30ac1",
+    "date": "2026-03-25T21:40:25Z",
+    "message": "Merge pull request #595 from svlandeg/fix/typo",
+    "parents": [
+      "a4ed96687b40e232dc553ee11e199018109393dc",
+      "dfe7d39ce8f40c948222e493c7f39e39f0e9189e"
+    ]
+  },
+  {
+    "sha": "a4ed96687b40e232dc553ee11e199018109393dc",
+    "date": "2026-03-25T21:31:49Z",
+    "message": "Merge pull request #634 from 2bitbit/fix-docs-and-comments",
+    "parents": [
+      "7b70f6b411dfba53191b25d6c4a49b22faec39ca",
+      "2bb93b2ae4c8a4afc6a3d5741c934f0e0976b4c2"
+    ]
+  },
+  {
+    "sha": "7b70f6b411dfba53191b25d6c4a49b22faec39ca",
+    "date": "2026-03-25T21:29:30Z",
+    "message": "Merge pull request #639 from mathieu-lacage/master",
+    "parents": [
+      "47e983eea7513d545fb6becc8b32756b6c43d06b",
+      "a641b6ca966fdabe81d8c30f25b287f3de9039a3"
+    ]
+  },
+  {
+    "sha": "47e983eea7513d545fb6becc8b32756b6c43d06b",
+    "date": "2026-03-25T21:24:57Z",
+    "message": "fix: use meta device in disable_fp8 to avoid VRAM spike (#616)",
+    "parents": [
+      "c0dbf1f3fff10ef9d1a50e14a6188e04506251b6"
+    ]
+  },
+  {
+    "sha": "c0dbf1f3fff10ef9d1a50e14a6188e04506251b6",
+    "date": "2026-03-25T20:19:14Z",
+    "message": "use COMPUTE_DTYPE-aware cast in Muon polar express step",
+    "parents": [
+      "4e1694cc957075591fda8adb4a1f34b2f47fdea1"
+    ]
+  },
+  {
+    "sha": "4e1694cc957075591fda8adb4a1f34b2f47fdea1",
+    "date": "2026-03-24T22:13:13Z",
+    "message": "bunch of ideas tried from openai/parameter-golf, all negative results for nanochat",
+    "parents": [
+      "1cd94d768f14ac4a20249eedc89df568f3f4d50b"
+    ]
+  },
+  {
+    "sha": "1cd94d768f14ac4a20249eedc89df568f3f4d50b",
+    "date": "2026-03-24T19:25:50Z",
+    "message": "bump D:N ratio to 12 per recent scaling laws re-run",
+    "parents": [
+      "c16db281ffe816966e8a4e1ef79b00d4b627228a"
+    ]
+  },
+  {
+    "sha": "c16db281ffe816966e8a4e1ef79b00d4b627228a",
+    "date": "2026-03-24T19:25:34Z",
+    "message": "fix small bug with params logging and batch size",
+    "parents": [
+      "5019accc5bc75400c33148253adfa25dc57c153b"
+    ]
+  },
+  {
+    "sha": "92250671a52cbb8d09e5f74aa973504df448659b",
+    "date": "2026-03-18T18:17:01Z",
+    "message": "Merge branch 'master' into fix-batch-size-assertion",
+    "parents": [
+      "daba23cbb5bd0f8897ea7d63339770c4c0de05f5",
+      "5019accc5bc75400c33148253adfa25dc57c153b"
+    ]
+  },
+  {
+    "sha": "dfe7d39ce8f40c948222e493c7f39e39f0e9189e",
+    "date": "2026-03-18T16:01:45Z",
+    "message": "Merge branch 'master' into fix/typo",
+    "parents": [
+      "51f42a4406ccd5223f945edbbd6deefba14e3f97",
+      "5019accc5bc75400c33148253adfa25dc57c153b"
+    ]
+  },
+  {
+    "sha": "5019accc5bc75400c33148253adfa25dc57c153b",
+    "date": "2026-03-17T16:55:56Z",
+    "message": "fix scaling laws scripts after the bigram embeddings were removed",
+    "parents": [
+      "1b1cc3c599908330bbe620c79e0ad00a87ff07c7"
+    ]
+  },
+  {
+    "sha": "51f42a4406ccd5223f945edbbd6deefba14e3f97",
+    "date": "2026-03-15T21:29:27Z",
+    "message": "~1.5h :-)",
+    "parents": [
+      "1f9e42a85588c34be86e4cb30db5488b0f01f4c2"
+    ]
+  },
+  {
+    "sha": "1f9e42a85588c34be86e4cb30db5488b0f01f4c2",
+    "date": "2026-03-15T21:27:18Z",
+    "message": "two more typos, from PR 645",
+    "parents": [
+      "bd6e9c8d5fb1d02f43bb4bb0c837736183662b39"
+    ]
+  },
+  {
+    "sha": "bd6e9c8d5fb1d02f43bb4bb0c837736183662b39",
+    "date": "2026-03-15T21:18:18Z",
+    "message": "fix numbering",
+    "parents": [
+      "02e865c2ab150a1e1a906d4ba7e330027ec49208"
+    ]
+  },
+  {
+    "sha": "02e865c2ab150a1e1a906d4ba7e330027ec49208",
+    "date": "2026-03-15T21:18:01Z",
+    "message": "Merge branch 'master' into fix/typo",
+    "parents": [
+      "6405b26d24ff66c431aa8e5e14f9ee55e812832a",
+      "1b1cc3c599908330bbe620c79e0ad00a87ff07c7"
+    ]
+  },
+  {
+    "sha": "daba23cbb5bd0f8897ea7d63339770c4c0de05f5",
+    "date": "2026-03-15T15:36:31Z",
+    "message": "Merge branch 'master' into fix-batch-size-assertion",
+    "parents": [
+      "fc5a32a70e5ff5817c405030f3a3f0e64e228017",
+      "1b1cc3c599908330bbe620c79e0ad00a87ff07c7"
+    ]
+  },
+  {
+    "sha": "1b1cc3c599908330bbe620c79e0ad00a87ff07c7",
+    "date": "2026-03-14T17:15:01Z",
+    "message": "submit new time to GPT-2 leaderboard entry: 99 minutes",
+    "parents": [
+      "a825e63f81e62e2e9fd38655e9b2e39417620545"
+    ]
+  },
+  {
+    "sha": "a825e63f81e62e2e9fd38655e9b2e39417620545",
+    "date": "2026-03-14T17:03:06Z",
+    "message": "Autoresearch round 2: smear, backout, and hyperparameter tuning",
+    "parents": [
+      "f06860494848db080c9a80a0ffa83203b042056b"
+    ]
+  },
+  {
+    "sha": "6405b26d24ff66c431aa8e5e14f9ee55e812832a",
+    "date": "2026-03-13T12:56:50Z",
+    "message": "Merge branch 'master' into fix/typo",
+    "parents": [
+      "1052d25d454847a4bbf2cb85cbee250471535814",
+      "f06860494848db080c9a80a0ffa83203b042056b"
+    ]
+  },
+  {
+    "sha": "1052d25d454847a4bbf2cb85cbee250471535814",
+    "date": "2026-03-13T12:46:16Z",
+    "message": "we only need to wait 2h now!",
+    "parents": [
+      "d96558bcb0dc11b546bebff79bc0f56fa944c362"
+    ]
+  },
+  {
+    "sha": "a641b6ca966fdabe81d8c30f25b287f3de9039a3",
+    "date": "2026-03-13T12:19:10Z",
+    "message": "MMLU main split is named auxiliary_train, not train",
+    "parents": [
+      "f06860494848db080c9a80a0ffa83203b042056b"
+    ]
+  },
+  {
+    "sha": "2bb93b2ae4c8a4afc6a3d5741c934f0e0976b4c2",
+    "date": "2026-03-12T09:03:26Z",
+    "message": "fix: correct minor typos in help text, README, and comments",
+    "parents": [
+      "f06860494848db080c9a80a0ffa83203b042056b"
+    ]
+  },
+  {
+    "sha": "fc5a32a70e5ff5817c405030f3a3f0e64e228017",
+    "date": "2026-03-11T16:12:04Z",
+    "message": "Merge branch 'master' into fix-batch-size-assertion",
+    "parents": [
+      "0e5403e7f6237e53cbe62cee9debe2d5679ed4aa",
+      "f06860494848db080c9a80a0ffa83203b042056b"
+    ]
+  },
+  {
+    "sha": "d343c939c0550b1f6780051790adcd5f4d040f22",
+    "date": "2026-03-11T15:52:50Z",
+    "message": "fix for unsupported cuda",
+    "parents": [
+      "ff833f8137426629305b0e24fe7c90cd1bc034ea"
+    ]
+  },
+  {
+    "sha": "ff833f8137426629305b0e24fe7c90cd1bc034ea",
+    "date": "2026-03-11T15:49:09Z",
+    "message": "small fix",
+    "parents": [
+      "5985cd867b9a891aed6f903776dc61e3ceabe2b2"
+    ]
+  },
+  {
+    "sha": "5985cd867b9a891aed6f903776dc61e3ceabe2b2",
+    "date": "2026-03-11T15:47:09Z",
+    "message": "use capability in the same way as on master",
+    "parents": [
+      "683b88c2b5e534efa025de63777f9aec0d36ed09"
+    ]
+  },
+  {
+    "sha": "683b88c2b5e534efa025de63777f9aec0d36ed09",
+    "date": "2026-03-11T15:45:25Z",
+    "message": "keep varunneal kernel on H100, use community kernel for other supported cuda architectures",
+    "parents": [
+      "a14c399576b3eb8d7d33e2d693d8b610d2edf353"
+    ]
+  },
+  {
+    "sha": "a14c399576b3eb8d7d33e2d693d8b610d2edf353",
+    "date": "2026-03-11T15:15:00Z",
+    "message": "Merge branch 'master' into fix/kernel",
+    "parents": [
+      "a54691b5550103b139a01a75034bfc8b5f84455c",
+      "f06860494848db080c9a80a0ffa83203b042056b"
+    ]
+  },
+  {
+    "sha": "d96558bcb0dc11b546bebff79bc0f56fa944c362",
+    "date": "2026-03-10T08:57:30Z",
+    "message": "fix heading, cf #622",
+    "parents": [
+      "f8ff0439b9b9192399deb1ed8a09874152b4a407"
+    ]
+  },
+  {
+    "sha": "f06860494848db080c9a80a0ffa83203b042056b",
+    "date": "2026-03-10T06:26:39Z",
+    "message": "new leaderboard entry coming from improvements of autoresearch round 1, time to gpt-2 from 2.02 hours to 1.80 hours",
+    "parents": [
+      "6ed7d1d82cee16c2e26f45d559ad3338447a6c1b"
+    ]
+  },
+  {
+    "sha": "0e5403e7f6237e53cbe62cee9debe2d5679ed4aa",
+    "date": "2026-03-10T02:11:07Z",
+    "message": "Merge branch 'master' into fix-batch-size-assertion",
+    "parents": [
+      "f2899a1b4a9a336a640fa3751218140607dd8812",
+      "6ed7d1d82cee16c2e26f45d559ad3338447a6c1b"
+    ]
+  },
+  {
+    "sha": "6ed7d1d82cee16c2e26f45d559ad3338447a6c1b",
+    "date": "2026-03-09T20:45:17Z",
+    "message": "All of these improvements were developed by Claude running autonomously over ~2 days using autoresearch. I didn't touch anything - incredible. All tuning was done on d12 but generalized easily to larger models (e.g. d24 in particular). This means we will also get a new \"Time to GPT-2\" Leaderboard entry, which I will push separately.",
+    "parents": [
+      "1076f97059785ed6d763706bf2304ce7721ab75c"
+    ]
+  },
+  {
+    "sha": "f2899a1b4a9a336a640fa3751218140607dd8812",
+    "date": "2026-03-08T11:00:53Z",
+    "message": "Extend informative assertion message to chat_sft.py for consistency",
+    "parents": [
+      "28894e1262d9fece5749fa6baf7057218e1668d8"
+    ]
+  },
+  {
+    "sha": "f8ff0439b9b9192399deb1ed8a09874152b4a407",
+    "date": "2026-03-06T10:03:00Z",
+    "message": "two more small typos",
+    "parents": [
+      "1076f97059785ed6d763706bf2304ce7721ab75c"
+    ]
+  },
+  {
+    "sha": "28894e1262d9fece5749fa6baf7057218e1668d8",
+    "date": "2026-03-05T03:11:31Z",
+    "message": "Merge branch 'master' into fix-batch-size-assertion",
+    "parents": [
+      "6e9ef8f5656cf93073058227b6d4c75e8d941777",
+      "1076f97059785ed6d763706bf2304ce7721ab75c"
+    ]
+  },
+  {
+    "sha": "1076f97059785ed6d763706bf2304ce7721ab75c",
+    "date": "2026-03-04T23:55:24Z",
+    "message": "delete autocast, an unnecessary thorn in my side, manage dtypes directly",
+    "parents": [
+      "752abc836e7075d3a799e2af8f82bdb2456c60cc"
+    ]
+  },
+  {
+    "sha": "752abc836e7075d3a799e2af8f82bdb2456c60cc",
+    "date": "2026-03-04T21:58:27Z",
+    "message": "Ensure that inputs and targets are contiguous (#569)",
+    "parents": [
+      "4b4077425b036392b6905026c2f1024f9653d063"
+    ]
+  },
+  {
+    "sha": "4b4077425b036392b6905026c2f1024f9653d063",
+    "date": "2026-03-04T20:02:07Z",
+    "message": "Document new Leaderboard entry congrats @ddudek for pointing out ClimbMix, time to GPT-2 is now 2.01 hours, down from 2.76 previously",
+    "parents": [
+      "324e69c45d3606095adb6b409078647145165454"
+    ]
+  },
+  {
+    "sha": "324e69c45d3606095adb6b409078647145165454",
+    "date": "2026-03-04T19:47:12Z",
+    "message": "big, breaking change but large upside: swap previous FineWeb-EDU dataset to NVIDIA ClimbMix dataset. Requires people to download the data shards. The upside is that training GPT-2 capablity model now only takes ~2 hours, down from 2.76 hours, so this is a huge win data-wise",
+    "parents": [
+      "b07604ebaa6dffa9e21e0d2d7d0a5980301c6364"
+    ]
+  },
+  {
+    "sha": "b07604ebaa6dffa9e21e0d2d7d0a5980301c6364",
+    "date": "2026-03-03T17:24:31Z",
+    "message": "document the legacy fineweb100b dataset and the new climbmix400b dataset",
+    "parents": [
+      "aba30cb037bfc010b8e85d0db4f2273a1815100d"
+    ]
+  },
+  {
+    "sha": "6e9ef8f5656cf93073058227b6d4c75e8d941777",
+    "date": "2026-03-03T05:55:58Z",
+    "message": "Merge branch 'master' into fix-batch-size-assertion",
+    "parents": [
+      "998b8f846bb126e238a88b7568e64573cbb0657f",
+      "83dccc20aeab357ae4bb30d9c2ce938763efa929"
+    ]
+  },
+  {
+    "sha": "aba30cb037bfc010b8e85d0db4f2273a1815100d",
+    "date": "2026-03-02T18:19:37Z",
+    "message": "tune logit softcap?",
+    "parents": [
+      "83dccc20aeab357ae4bb30d9c2ce938763efa929"
+    ]
+  },
+  {
+    "sha": "83dccc20aeab357ae4bb30d9c2ce938763efa929",
+    "date": "2026-03-03T00:37:47Z",
+    "message": "Restore completion-only loss masking in SFT dataloader (#582)",
+    "parents": [
+      "c7ba25214276d165eeefca7cb2060587975db189"
+    ]
+  },
+  {
+    "sha": "212bdae12036918e6961aa3c3afe819602f277f2",
+    "date": "2026-02-26T23:20:19Z",
+    "message": "remove model tag",
+    "parents": [
+      "0fe9acb8c0f76175a9ae13e7719a0c2695af3914"
+    ]
+  },
+  {
+    "sha": "0fe9acb8c0f76175a9ae13e7719a0c2695af3914",
+    "date": "2026-02-26T23:17:09Z",
+    "message": "use default tag",
+    "parents": [
+      "00a562cfe9ce9b4066dd89d1037ef747247485da"
+    ]
+  },
+  {
+    "sha": "00a562cfe9ce9b4066dd89d1037ef747247485da",
+    "date": "2026-02-26T21:44:50Z",
+    "message": "remove inherited parameters from commandline and replace by model-tag",
+    "parents": [
+      "c7ba25214276d165eeefca7cb2060587975db189"
+    ]
+  },
+  {
+    "sha": "998b8f846bb126e238a88b7568e64573cbb0657f",
+    "date": "2026-02-21T03:13:25Z",
+    "message": "Simplify batch size assertion message",
+    "parents": [
+      "d489a1fa2253de668225099270801d9534b66985"
+    ]
+  },
+  {
+    "sha": "d489a1fa2253de668225099270801d9534b66985",
+    "date": "2026-02-21T03:00:41Z",
+    "message": "Merge remote-tracking branch 'upstream/master' into fix-batch-size-assertion",
+    "parents": [
+      "240a60fec2828673d95a18515064cc7dbad8ffdd",
+      "c7ba25214276d165eeefca7cb2060587975db189"
+    ]
+  },
+  {
+    "sha": "c7ba25214276d165eeefca7cb2060587975db189",
+    "date": "2026-02-20T16:03:45Z",
+    "message": "docs: fix typos in experiment log (#547)",
+    "parents": [
+      "2dffdc8cf6953c5dc10f1caf37016e9daa675b09"
+    ]
+  },
+  {
+    "sha": "a54691b5550103b139a01a75034bfc8b5f84455c",
+    "date": "2026-02-19T10:38:32Z",
+    "message": "Merge branch 'master' into fix/kernel",
+    "parents": [
+      "0c4ce3697ea4d4378ba9183299d127502465b984",
+      "2dffdc8cf6953c5dc10f1caf37016e9daa675b09"
+    ]
+  },
+  {
+    "sha": "2dffdc8cf6953c5dc10f1caf37016e9daa675b09",
+    "date": "2026-02-19T02:53:47Z",
+    "message": "document MoE exploration",
+    "parents": [
+      "48804bff3a487e43ee1e1533b3cfa0aa5ab0028f"
+    ]
+  },
+  {
+    "sha": "48804bff3a487e43ee1e1533b3cfa0aa5ab0028f",
+    "date": "2026-02-18T23:45:31Z",
+    "message": "report negative result on fineweb dataset",
+    "parents": [
+      "bb5137860e24efa995b60468e7b867206ae9dd5c"
+    ]
+  },
+  {
+    "sha": "bb5137860e24efa995b60468e7b867206ae9dd5c",
+    "date": "2026-02-18T23:26:22Z",
+    "message": "fix comment",
+    "parents": [
+      "458555117b45098da23e8eec38007b76c67ccfee"
+    ]
+  },
+  {
+    "sha": "458555117b45098da23e8eec38007b76c67ccfee",
+    "date": "2026-02-18T23:17:39Z",
+    "message": "Merge branch 'Chetter2-patch-1'",
+    "parents": [
+      "0a23f87643945410eb7c0e33951b5acfba05257c",
+      "bac5a35dd74e331ed6012142e0b4e8c0f0af48e8"
+    ]
+  },
+  {
+    "sha": "bac5a35dd74e331ed6012142e0b4e8c0f0af48e8",
+    "date": "2026-02-18T23:17:29Z",
+    "message": "fix minor bug in fp8 application to skip tiny matmuls",
+    "parents": [
+      "ad55575326443db6deda6e19126ebf136c66d8b2"
+    ]
+  },
+  {
+    "sha": "0c4ce3697ea4d4378ba9183299d127502465b984",
+    "date": "2026-02-18T21:57:15Z",
+    "message": "Ada is also supported",
+    "parents": [
+      "345935c5f30ffe45a507a5a59b97f8cece1ae6e0"
+    ]
+  },
+  {
+    "sha": "345935c5f30ffe45a507a5a59b97f8cece1ae6e0",
+    "date": "2026-02-18T20:38:48Z",
+    "message": "Add back docstring for clarification",
+    "parents": [
+      "535f664cc2738d2106bb22aed29b55e3c5ba63fd"
+    ]
+  },
+  {
+    "sha": "ad55575326443db6deda6e19126ebf136c66d8b2",
+    "date": "2026-02-18T15:42:11Z",
+    "message": "Fix bug in setting precision (#538)",
+    "parents": [
+      "cac43e851142289d565c2d22fdc9904ee8b62eb1"
+    ]
+  },
+  {
+    "sha": "cac43e851142289d565c2d22fdc9904ee8b62eb1",
+    "date": "2026-02-18T00:03:46Z",
+    "message": "Fix MockModel's device definition (#535)",
+    "parents": [
+      "f5fe7925ed913fbddbc268043c79f82c354c43de"
+    ]
+  },
+  {
+    "sha": "f5fe7925ed913fbddbc268043c79f82c354c43de",
+    "date": "2026-02-17T15:44:54Z",
+    "message": "update dev log with recent",
+    "parents": [
+      "1415fb761797f94a4933c1a79f8d1fc2e63b9793"
+    ]
+  },
+  {
+    "sha": "1415fb761797f94a4933c1a79f8d1fc2e63b9793",
+    "date": "2026-02-16T20:23:04Z",
+    "message": "tune the data mixture a bit, load optimizer by default when SFT. These were confirmed to be best settings from sweeps of sft",
+    "parents": [
+      "77f8fb83037d4bb294fb97f987f27c98526c1d96"
+    ]
+  },
+  {
+    "sha": "77f8fb83037d4bb294fb97f987f27c98526c1d96",
+    "date": "2026-02-16T14:41:53Z",
+    "message": "a number of upgrades to SFT script to bring it up to date w.r.t. pretraining and tuning some of its kwargs based on sweeps",
+    "parents": [
+      "124f49be98e53bf734e2918dc58a580dbf31a80c"
+    ]
+  },
+  {
+    "sha": "0a23f87643945410eb7c0e33951b5acfba05257c",
+    "date": "2026-02-18T15:42:11Z",
+    "message": "Fix bug in setting precision (#538)",
+    "parents": [
+      "4800c62f6ed598accb950a8b715a6cab8a264e1e"
+    ]
+  },
+  {
+    "sha": "4800c62f6ed598accb950a8b715a6cab8a264e1e",
+    "date": "2026-02-18T00:03:46Z",
+    "message": "Fix MockModel's device definition (#535)",
+    "parents": [
+      "4a6e47b0c68aa062c62fa859aed2e8dd0d59d684"
+    ]
+  },
+  {
+    "sha": "4a6e47b0c68aa062c62fa859aed2e8dd0d59d684",
+    "date": "2026-02-17T15:44:54Z",
+    "message": "update dev log with recent",
+    "parents": [
+      "8180e1d8c1c3e561b751dcfec54a74b3122c0db5"
+    ]
+  },
+  {
+    "sha": "8180e1d8c1c3e561b751dcfec54a74b3122c0db5",
+    "date": "2026-02-16T20:23:04Z",
+    "message": "tune the data mixture a bit, load optimizer by default when SFT. These were confirmed to be best settings from sweeps of sft",
+    "parents": [
+      "788dadeb88282508283d0e152bf32af7d72a20e0"
+    ]
+  },
+  {
+    "sha": "240a60fec2828673d95a18515064cc7dbad8ffdd",
+    "date": "2026-02-16T15:50:48Z",
+    "message": "Add informative error message to batch size assertion",
+    "parents": [
+      "0f3b6a4654c7128567f52f7493732909b8ddcd3f"
+    ]
+  },
+  {
+    "sha": "0f3b6a4654c7128567f52f7493732909b8ddcd3f",
+    "date": "2026-02-15T17:13:26Z",
+    "message": "Replace cryptic assertion with descriptive ValueError for batch size alignment",
+    "parents": [
+      "788dadeb88282508283d0e152bf32af7d72a20e0"
+    ]
+  },
+  {
+    "sha": "788dadeb88282508283d0e152bf32af7d72a20e0",
+    "date": "2026-02-16T14:41:53Z",
+    "message": "a number of upgrades to SFT script to bring it up to date w.r.t. pretraining and tuning some of its kwargs based on sweeps",
+    "parents": [
+      "2f096867244e3d00a50284d1be05fa3f5dcfb84b"
+    ]
+  },
+  {
+    "sha": "124f49be98e53bf734e2918dc58a580dbf31a80c",
+    "date": "2026-02-15T15:41:33Z",
+    "message": "Removed redundant qunatization of gradients",
+    "parents": [
+      "d9678ff0f9c5d9967512adce23cb60ea0a5cd3f3"
+    ]
+  },
+  {
+    "sha": "d9678ff0f9c5d9967512adce23cb60ea0a5cd3f3",
+    "date": "2026-02-15T14:31:54Z",
+    "message": "Save FP8 tensors in autograd ctx instead of full-precision inputs",
+    "parents": [
+      "2f096867244e3d00a50284d1be05fa3f5dcfb84b"
+    ]
+  },
+  {
+    "sha": "2f096867244e3d00a50284d1be05fa3f5dcfb84b",
+    "date": "2026-02-10T23:35:00Z",
+    "message": "clarify that this is bf16 mfu we're talking about",
+    "parents": [
+      "e569b59f92aea06bf8fc1c48489b3cc2e57189f4"
+    ]
+  },
+  {
+    "sha": "e569b59f92aea06bf8fc1c48489b3cc2e57189f4",
+    "date": "2026-02-10T18:46:39Z",
+    "message": "delete torchao dependency, create our own exact API-matched version of Float8Linear, document it very well. for some poorly understood reason, the performance is not only ~identical but actually runs 3% faster. despite of it being significantly simpler and much less code. i don't fully understand why/how atm",
+    "parents": [
+      "1ec0a347792f337bd38a93b15b79927466d0540a"
+    ]
+  },
+  {
+    "sha": "1ec0a347792f337bd38a93b15b79927466d0540a",
+    "date": "2026-02-08T18:26:34Z",
+    "message": "at 28 and above we start to need batch size 8",
+    "parents": [
+      "ff46300720e9ac5a5cd5d90f0d8cd3ccc20a76e2"
+    ]
+  },
+  {
+    "sha": "ff46300720e9ac5a5cd5d90f0d8cd3ccc20a76e2",
+    "date": "2026-02-08T17:54:12Z",
+    "message": "tune miniseries just a bit, fairly cosmetic, keep to even depths where the math works out nicely in model sizing",
+    "parents": [
+      "aeff095e97a3721202e188b8348948536dc90a83"
+    ]
+  },
+  {
+    "sha": "aeff095e97a3721202e188b8348948536dc90a83",
+    "date": "2026-02-06T19:22:28Z",
+    "message": "better comments/flow on all the hyperparameter transfer stuff, and change the WD scaling from my empirical 1/d^2 to a bit more principled version based on Tepoch. All of that theory is based on AdamW and could be suboptimal for Muon",
+    "parents": [
+      "685271dc8db21afe02ecb9a9fa9785b50eac2421"
+    ]
+  },
+  {
+    "sha": "685271dc8db21afe02ecb9a9fa9785b50eac2421",
+    "date": "2026-02-06T19:21:27Z",
+    "message": "new optimal ratio for d26 training",
+    "parents": [
+      "e527521a3fd91e8f3a2016b10db21e5742aa41fe"
+    ]
+  },
+  {
+    "sha": "e527521a3fd91e8f3a2016b10db21e5742aa41fe",
+    "date": "2026-02-05T22:21:03Z",
+    "message": "briefly mention batch ramp experimentation too, too weak to merge in my few attempts",
+    "parents": [
+      "96522798f12007341176c19f57d98c4dd76b7a68"
+    ]
+  },
+  {
+    "sha": "96522798f12007341176c19f57d98c4dd76b7a68",
+    "date": "2026-02-05T20:27:07Z",
+    "message": "docs docs docs",
+    "parents": [
+      "5fdd5cdb246d2e82a1fcc05fd4c0468df824d875"
+    ]
+  },
+  {
+    "sha": "5fdd5cdb246d2e82a1fcc05fd4c0468df824d875",
+    "date": "2026-02-05T20:11:32Z",
+    "message": "new leaderboard record via new auto-calculated optimal batch size. for d26 it is 1M, up from 0.5M that was default earlier",
+    "parents": [
+      "2c062aaa949536c1cff2ffb3df2ae4aeba20dc4b"
+    ]
+  },
+  {
+    "sha": "2c062aaa949536c1cff2ffb3df2ae4aeba20dc4b",
+    "date": "2026-02-05T19:59:46Z",
+    "message": "nit: don't mutate args, create new var for total_batch_size",
+    "parents": [
+      "f41dd3cbd76f82a46624e16c81c6131ecc4d205d"
+    ]
+  },
+  {
+    "sha": "f41dd3cbd76f82a46624e16c81c6131ecc4d205d",
+    "date": "2026-02-05T19:40:37Z",
+    "message": "auto-calculate optimal batch size. the original setting of 0.5M was only optimal for d12, but d26 prefers 1M and so on",
+    "parents": [
+      "98eed6df189e395056c34621043d082878df392f"
+    ]
+  },
+  {
+    "sha": "98eed6df189e395056c34621043d082878df392f",
+    "date": "2026-02-05T18:14:09Z",
+    "message": "bring back an assert guarding against bad param sizing",
+    "parents": [
+      "012da1a78bc2b7bb70dbdeba41f987ebf5f7b2e1"
+    ]
+  },
+  {
+    "sha": "012da1a78bc2b7bb70dbdeba41f987ebf5f7b2e1",
+    "date": "2026-02-05T18:12:50Z",
+    "message": "Typo fixes (#480)",
+    "parents": [
+      "75b302f331fa6b678bac0c4ffabfb5012555bd08"
+    ]
+  },
+  {
+    "sha": "75b302f331fa6b678bac0c4ffabfb5012555bd08",
+    "date": "2026-02-05T16:14:28Z",
+    "message": "fix hash commit on leaderboard and a paragraph clarification",
+    "parents": [
+      "1144d186ed4bd7ea949bddca03612922402ab198"
+    ]
+  },
+  {
+    "sha": "1144d186ed4bd7ea949bddca03612922402ab198",
+    "date": "2026-02-05T02:42:46Z",
+    "message": "try and fail relu^2 -> swiglu",
+    "parents": [
+      "d63b7ab9acabaa97f2ea2f2410e5255be525a398"
+    ]
+  },
+  {
+    "sha": "d63b7ab9acabaa97f2ea2f2410e5255be525a398",
+    "date": "2026-02-05T02:41:46Z",
+    "message": "try and fail relu^2 -> swiglu",
+    "parents": [
+      "718e5e9d67be7e92bd158f5471e1ce53de2e6a64"
+    ]
+  },
+  {
+    "sha": "718e5e9d67be7e92bd158f5471e1ce53de2e6a64",
+    "date": "2026-02-05T01:39:26Z",
+    "message": "correctly reference NorMuon and fix misleading terms that i may have hastily ported over from modded-nanogpt",
+    "parents": [
+      "542beb0c8c175af2d52ec7065345dcd8f0162368"
+    ]
+  },
+  {
+    "sha": "542beb0c8c175af2d52ec7065345dcd8f0162368",
+    "date": "2026-02-04T02:12:04Z",
+    "message": "bump speedrun to be the up to date leaderboard run",
+    "parents": [
+      "d510b1385b04a77d3f8777ed2b3c1064f2488c53"
+    ]
+  },
+  {
+    "sha": "d510b1385b04a77d3f8777ed2b3c1064f2488c53",
+    "date": "2026-02-03T23:21:39Z",
+    "message": "quick experiments to log",
+    "parents": [
+      "16b8ac7da33010dc7efcd9292f895703f5cff33a"
+    ]
+  },
+  {
+    "sha": "16b8ac7da33010dc7efcd9292f895703f5cff33a",
+    "date": "2026-02-03T21:06:12Z",
+    "message": "oops forgot to attach leaderboard file too",
+    "parents": [
+      "fe55b092b8a2e3b46411a9e2e9acd8cc0f6788d1"
+    ]
+  },
+  {
+    "sha": "fe55b092b8a2e3b46411a9e2e9acd8cc0f6788d1",
+    "date": "2026-02-03T21:05:28Z",
+    "message": "minor cosmetics for the table",
+    "parents": [
+      "a67eba35dce1ce3f7276b6913bcedf4cbb75b506"
+    ]
+  },
+  {
+    "sha": "a67eba35dce1ce3f7276b6913bcedf4cbb75b506",
+    "date": "2026-02-03T20:54:30Z",
+    "message": "add feb2 new leaderboard record from upgrading to fp8 training, +4.3% speedup to time to GPT-2",
+    "parents": [
+      "6079f78fc383a874cc031c92630c924397384c6e"
+    ]
+  },
+  {
+    "sha": "6079f78fc383a874cc031c92630c924397384c6e",
+    "date": "2026-02-03T20:51:26Z",
+    "message": "add fp8 training with torchao",
+    "parents": [
+      "8ebc14b3484a8dcebedc542a97c20dcb3a41a2ae"
+    ]
+  },
+  {
+    "sha": "8ebc14b3484a8dcebedc542a97c20dcb3a41a2ae",
+    "date": "2026-02-03T20:25:48Z",
+    "message": "small touchups to the eval script, re-order items etc, cosmetic",
+    "parents": [
+      "72b9064f9dbb75f9755c483d55c977335cba2728"
+    ]
+  },
+  {
+    "sha": "535f664cc2738d2106bb22aed29b55e3c5ba63fd",
+    "date": "2026-02-02T18:41:42Z",
+    "message": "also update comments",
+    "parents": [
+      "433aacf77010263644a578e034188fc657be9395"
+    ]
+  },
+  {
+    "sha": "433aacf77010263644a578e034188fc657be9395",
+    "date": "2026-02-02T17:38:54Z",
+    "message": "improve FA3 kernel loading",
+    "parents": [
+      "72b9064f9dbb75f9755c483d55c977335cba2728"
+    ]
+  },
+  {
+    "sha": "72b9064f9dbb75f9755c483d55c977335cba2728",
+    "date": "2026-02-02T16:33:46Z",
+    "message": "remove leftover mid references (#491)",
+    "parents": [
+      "b19b4f3e4917cc4436099a89dfc517ee7e821a85"
+    ]
+  },
+  {
+    "sha": "b19b4f3e4917cc4436099a89dfc517ee7e821a85",
+    "date": "2026-02-02T15:50:14Z",
+    "message": "fix bug in speedrun script, batch size that doesn't OOM on 8XH100 for d24 is 16",
+    "parents": [
+      "230d6cf6c6e013fdf2981d94582b2fd866cd919a"
+    ]
+  },
+  {
+    "sha": "230d6cf6c6e013fdf2981d94582b2fd866cd919a",
+    "date": "2026-02-02T01:45:59Z",
+    "message": "tune the synthetic data generation script. delete the king andrej stuff lol. also, upgrade to gemini 3",
+    "parents": [
+      "07c4dd4cd9368f547229beea5e9fe952ae4bd0a9"
+    ]
+  },
+  {
+    "sha": "07c4dd4cd9368f547229beea5e9fe952ae4bd0a9",
+    "date": "2026-02-02T01:44:30Z",
+    "message": "manually control the over-active garbage collector, save a small few minutes from a typical run",
+    "parents": [
+      "e8fec97d4c6554b0c898a6c5c747a0496fe9b761"
+    ]
+  },
+  {
+    "sha": "e8fec97d4c6554b0c898a6c5c747a0496fe9b761",
+    "date": "2026-02-02T01:17:30Z",
+    "message": "slightly more efficient dataloader that reduces the number of python objects flying around and causing strain on runtime and garbage collector",
+    "parents": [
+      "8b4849d5480ae93da70e91f8dbdcf564cdcac5fd"
+    ]
+  },
+  {
+    "sha": "8b4849d5480ae93da70e91f8dbdcf564cdcac5fd",
+    "date": "2026-02-01T20:58:44Z",
+    "message": "fix bug in chat_sft, the attention window must be preserved sigh",
+    "parents": [
+      "eaf49a33c8e85c6066878bbacc45edcbc4f6ee83"
+    ]
+  },
+  {
+    "sha": "eaf49a33c8e85c6066878bbacc45edcbc4f6ee83",
+    "date": "2026-02-01T20:15:19Z",
+    "message": "fix path which i think was modified during the refactor and this is a bug introduced by claude i believe",
+    "parents": [
+      "31b61d2d176adcab739c193fa9190afef2e72909"
+    ]
+  },
+  {
+    "sha": "31b61d2d176adcab739c193fa9190afef2e72909",
+    "date": "2026-02-01T05:03:44Z",
+    "message": "fix broken import sigh",
+    "parents": [
+      "4d6415b8ef1e9daaf42dabc016d1864b38739248"
+    ]
+  },
+  {
+    "sha": "4d6415b8ef1e9daaf42dabc016d1864b38739248",
+    "date": "2026-02-01T03:45:06Z",
+    "message": "use _PEAK_FLOPS_TABLE instead of if-else structure (#479)",
+    "parents": [
+      "43078c347efa2d8840272cb262d69a42a272379e"
+    ]
+  },
+  {
+    "sha": "43078c347efa2d8840272cb262d69a42a272379e",
+    "date": "2026-02-01T03:44:12Z",
+    "message": "clean up original tokenizing_distributed_data_loader (#478)",
+    "parents": [
+      "dc291c627f69fb2fcc2298582946d5fa2d0384cd"
+    ]
+  },
+  {
+    "sha": "dc291c627f69fb2fcc2298582946d5fa2d0384cd",
+    "date": "2026-02-01T03:42:58Z",
+    "message": "Add Blackwell (SM100) GPU support via SDPA fallback (#475)",
+    "parents": [
+      "0307997f9bbfc0f40fb81c498d6a550e4d392b8c"
+    ]
+  },
+  {
+    "sha": "0307997f9bbfc0f40fb81c498d6a550e4d392b8c",
+    "date": "2026-02-01T02:36:43Z",
+    "message": "merge two files base_loss and base_eval into a single file, it's nicer this way, and unify the huggingface code associated with both",
+    "parents": [
+      "1ddaad1c1c37f3553a59f556bc757c4aea585bef"
+    ]
+  },
+  {
+    "sha": "1ddaad1c1c37f3553a59f556bc757c4aea585bef",
+    "date": "2026-01-31T19:12:25Z",
+    "message": "nuke midtraining from orbit, it's not as needed now that we have a BOS-aligned dataloader. Also change the README a lot. midtrianing is not yet fully properly erased across the board, but good enough for step 1",
+    "parents": [
+      "348fbb301b8b709ad5d59bdf69e99a51982f594a"
+    ]
+  },
+  {
+    "sha": "348fbb301b8b709ad5d59bdf69e99a51982f594a",
+    "date": "2026-01-31T18:21:36Z",
+    "message": "fix dataloader for midtrain to never crop data. we can't just throw it away like we do in pretraining",
+    "parents": [
+      "3c3a3d70420e6a63575ebadb8bd466bbedd7156c"
+    ]
+  },
+  {
+    "sha": "3c3a3d70420e6a63575ebadb8bd466bbedd7156c",
+    "date": "2026-01-31T01:08:44Z",
+    "message": "warmdown of 0.5 is slightly better:",
+    "parents": [
+      "4d8dbaf6e062d86c9174ba5f6f94d43899f15a01"
+    ]
+  },
+  {
+    "sha": "4d8dbaf6e062d86c9174ba5f6f94d43899f15a01",
+    "date": "2026-01-30T17:34:02Z",
+    "message": "Fix escape character in README bibtex entry (#454)",
+    "parents": [
+      "3ba42e8135bc88283004fc8d803a1eb00879a738"
+    ]
+  },
+  {
+    "sha": "3ba42e8135bc88283004fc8d803a1eb00879a738",
+    "date": "2026-01-30T17:32:12Z",
+    "message": "Fix SDPA KV-cache decode to respect sliding window (#456)",
+    "parents": [
+      "ace6740bdd392de4710f054afa7dc9368a076606"
+    ]
+  },
+  {
+    "sha": "ace6740bdd392de4710f054afa7dc9368a076606",
+    "date": "2026-01-30T17:21:41Z",
+    "message": "feat: allow top_k=0 in web api to disable filtering (#458)",
+    "parents": [
+      "2e1772381752cc59b1e9136698dcf265fc76451a"
+    ]
+  },
+  {
+    "sha": "2e1772381752cc59b1e9136698dcf265fc76451a",
+    "date": "2026-01-30T17:21:02Z",
+    "message": "Fix generate() crash when top_k=0 (#467)",
+    "parents": [
+      "02baa154058605d16cc99da4fa8fbf5f9c9908f0"
+    ]
+  },
+  {
+    "sha": "02baa154058605d16cc99da4fa8fbf5f9c9908f0",
+    "date": "2026-01-30T17:08:53Z",
+    "message": "i am feeling in a delete mood today. i need to delete a lot of code. there is too much code and surface area and complexity. ew",
+    "parents": [
+      "d6c4f3b923ce9c648a9865a34e651a1b8b3f01c8"
+    ]
+  },
+  {
+    "sha": "d6c4f3b923ce9c648a9865a34e651a1b8b3f01c8",
+    "date": "2026-01-30T17:03:15Z",
+    "message": "i think this is the new torch 2.9+ API for declaring tf32 preference",
+    "parents": [
+      "067daa7758cde31b1250160eabf17dbf04bd35b5"
+    ]
+  },
+  {
+    "sha": "067daa7758cde31b1250160eabf17dbf04bd35b5",
+    "date": "2026-01-30T02:11:25Z",
+    "message": "small fix cpu script ty PR #474",
+    "parents": [
+      "6a341f2ecf2d9b699a36cad4004c682805482ed2"
+    ]
+  },
+  {
+    "sha": "6a341f2ecf2d9b699a36cad4004c682805482ed2",
+    "date": "2026-01-30T00:23:01Z",
+    "message": "contiguous views and single HtoD transfer for inputs/targets much cleaner",
+    "parents": [
+      "ebd4d9bbf55007d452fe0776b8d363e1b58d8275"
+    ]
+  },
+  {
+    "sha": "ebd4d9bbf55007d452fe0776b8d363e1b58d8275",
+    "date": "2026-01-29T19:01:36Z",
+    "message": "tried muonh, appealing but didn't work out of the box",
+    "parents": [
+      "41bb2eac320b927ec093d31db63d8b8a4aac6b2c"
+    ]
+  },
+  {
+    "sha": "41bb2eac320b927ec093d31db63d8b8a4aac6b2c",
+    "date": "2026-01-29T00:50:50Z",
+    "message": "Combine AdamW and Muon into single MuonAdamW optimizer, cleaner, ty @chrisjmccormick for idea/help",
+    "parents": [
+      "64a651a63ce58e7b1dbd55498d8b0640bc9a1621"
+    ]
+  },
+  {
+    "sha": "64a651a63ce58e7b1dbd55498d8b0640bc9a1621",
+    "date": "2026-01-29T00:35:02Z",
+    "message": "include .claude is ok",
+    "parents": [
+      "65df0de42b58de70299401965ce605aa0ebcb77a"
+    ]
+  },
+  {
+    "sha": "65df0de42b58de70299401965ce605aa0ebcb77a",
+    "date": "2026-01-29T00:34:24Z",
+    "message": "add arxiv reading skill",
+    "parents": [
+      "74554be3b5008cd7803732f0d7e519944a780310"
+    ]
+  },
+  {
+    "sha": "74554be3b5008cd7803732f0d7e519944a780310",
+    "date": "2026-01-28T20:07:39Z",
+    "message": "revert engram, not seeing an improvement at larger scale",
+    "parents": [
+      "d5418ea5a1367550a2fb93c12a209fe51c0d2560"
+    ]
+  },
+  {
+    "sha": "d5418ea5a1367550a2fb93c12a209fe51c0d2560",
+    "date": "2026-01-28T16:31:44Z",
+    "message": "Fix link to DeepSeek Engram paper (#470)",
+    "parents": [
+      "c88bbf81333147318534a59f7852b88d36a54dd3"
+    ]
+  },
+  {
+    "sha": "c88bbf81333147318534a59f7852b88d36a54dd3",
+    "date": "2026-01-27T22:33:16Z",
+    "message": "Merge branch 'engram'",
+    "parents": [
+      "8630d32be43912c1f8670c03fe6c0bdc843c1215",
+      "c8d93beed2febd8f542dfc1c7f9b3d1435f28c9c"
+    ]
+  },
+  {
+    "sha": "c8d93beed2febd8f542dfc1c7f9b3d1435f28c9c",
+    "date": "2026-01-27T22:31:17Z",
+    "message": "add engram-lite, add log, tune scaling laws analysis scripts",
+    "parents": [
+      "59e36cc727521cc254e61f82e29980b9068cf272"
+    ]
+  },
+  {
+    "sha": "8630d32be43912c1f8670c03fe6c0bdc843c1215",
+    "date": "2026-01-26T22:31:42Z",
+    "message": "quick fix to not OOM main speedrun script",
+    "parents": [
+      "85b3e95e0966a9ef4d46c59c5598922a15affd51"
+    ]
+  },
+  {
+    "sha": "59e36cc727521cc254e61f82e29980b9068cf272",
+    "date": "2026-01-25T18:59:51Z",
+    "message": "first version of engram following modded nanogpt style",
+    "parents": [
+      "85b3e95e0966a9ef4d46c59c5598922a15affd51"
+    ]
+  },
+  {
+    "sha": "85b3e95e0966a9ef4d46c59c5598922a15affd51",
+    "date": "2026-01-25T00:03:55Z",
+    "message": "320 experiments just to tune the adam beta1 of x0 a little bit up from 0.8 to 0.96",
+    "parents": [
+      "6a477eedbdc8d2c66da84c2fbfcf907ee7e1ba60"
+    ]
+  },
+  {
+    "sha": "6a477eedbdc8d2c66da84c2fbfcf907ee7e1ba60",
+    "date": "2026-01-20T01:19:51Z",
+    "message": "fix: pass device_type to compute_init in engine.__main__ (#451)",
+    "parents": [
+      "63bb5831e27ec4ad5f7493412cf16f3aa2a35877"
+    ]
+  },
+  {
+    "sha": "63bb5831e27ec4ad5f7493412cf16f3aa2a35877",
+    "date": "2026-01-18T15:27:41Z",
+    "message": "something i've wanted to do for a while - move all .sh runs to their own directory so they don't pollute root dir",
+    "parents": [
+      "a91743c16850097ad4b925ab3c41e234320744cd"
+    ]
+  },
+  {
+    "sha": "a91743c16850097ad4b925ab3c41e234320744cd",
+    "date": "2026-01-18T15:14:39Z",
+    "message": "Merge branch 've'",
+    "parents": [
+      "d58fcd9d7331efba0224d59e026833738e7547a6",
+      "babde18ce1cb59cb3d36f8874d1248983c7ba9c3"
+    ]
+  },
+  {
+    "sha": "d58fcd9d7331efba0224d59e026833738e7547a6",
+    "date": "2026-01-18T03:01:13Z",
+    "message": "log for jan 17",
+    "parents": [
+      "f9a7e0f111f9955a640c69cd3dfe457813dc4601"
+    ]
+  },
+  {
+    "sha": "babde18ce1cb59cb3d36f8874d1248983c7ba9c3",
+    "date": "2026-01-18T03:00:38Z",
+    "message": "small tweaks",
+    "parents": [
+      "cf5c9e5b8eb2e06c7c2c1c4a280ed95a7f4aa68d"
+    ]
+  },
+  {
+    "sha": "cf5c9e5b8eb2e06c7c2c1c4a280ed95a7f4aa68d",
+    "date": "2026-01-18T00:07:08Z",
+    "message": "resolve a crash for odd depths because FA3 needs head_dim % 8 == 0",
+    "parents": [
+      "413e91aa0f5f3f841dbdc0009e64811cf75c5a9d"
+    ]
+  },
+  {
+    "sha": "413e91aa0f5f3f841dbdc0009e64811cf75c5a9d",
+    "date": "2026-01-17T23:51:09Z",
+    "message": "optimal ratio is now around 4",
+    "parents": [
+      "e7ed2082b836ac21e45020759e799c3bf1d511fe"
+    ]
+  },
+  {
+    "sha": "e7ed2082b836ac21e45020759e799c3bf1d511fe",
+    "date": "2026-01-17T21:16:46Z",
+    "message": "update the default GPTConfig kwargs otherwise they are confusing",
+    "parents": [
+      "3b95d4fd392fb4d593adb80530e80c8009d06f75"
+    ]
+  },
+  {
+    "sha": "f9a7e0f111f9955a640c69cd3dfe457813dc4601",
+    "date": "2026-01-17T20:27:30Z",
+    "message": "update the CPU/MPS script to give reasonable results. The model can at least answer that Paris is the capital of France and knows that the sky is blue, for about 40 minutes of training on my macbook. Also fixed a bug that existed due to KVCache bfloat16 dtype assumption",
+    "parents": [
+      "f5425245f99efd4145d2ac71a730af1e96777d6a"
+    ]
+  },
+  {
+    "sha": "f5425245f99efd4145d2ac71a730af1e96777d6a",
+    "date": "2026-01-17T03:22:20Z",
+    "message": "more GPU types from PR 147 thanks @Qubitium",
+    "parents": [
+      "2955650327fb71bc4a470d5e1093dd7c9cececfc"
+    ]
+  },
+  {
+    "sha": "2955650327fb71bc4a470d5e1093dd7c9cececfc",
+    "date": "2026-01-17T03:16:12Z",
+    "message": "add detection of device to report more correct mfu for bf16",
+    "parents": [
+      "77a46902e4557117d716bd9cd9604ec3913f25bd"
+    ]
+  },
+  {
+    "sha": "77a46902e4557117d716bd9cd9604ec3913f25bd",
+    "date": "2026-01-17T02:59:44Z",
+    "message": "Fix WANDB_RUN parameter passing in runcpu.sh (#407)",
+    "parents": [
+      "bbc4413c58bd24fed440030eee805121d5296340"
+    ]
+  },
+  {
+    "sha": "bbc4413c58bd24fed440030eee805121d5296340",
+    "date": "2026-01-17T02:59:12Z",
+    "message": "Add high value engine tests for core invariants (33 LoC) (#396)",
+    "parents": [
+      "f42ae9e901a34be3b06b6816d41871e54dedc986"
+    ]
+  },
+  {
+    "sha": "f42ae9e901a34be3b06b6816d41871e54dedc986",
+    "date": "2026-01-17T02:56:43Z",
+    "message": "fix condition to perform bpb evaluation (#324)",
+    "parents": [
+      "e1dafc510f122d5c31c38a3c96e45e544f47930f"
+    ]
+  },
+  {
+    "sha": "e1dafc510f122d5c31c38a3c96e45e544f47930f",
+    "date": "2026-01-17T02:50:34Z",
+    "message": "Reduce token waste in BOS bestfit by cropping shortest doc (#445)",
+    "parents": [
+      "6460dc6382a4f9dfd52d5f8db3b659b9674b47a9"
+    ]
+  },
+  {
+    "sha": "6460dc6382a4f9dfd52d5f8db3b659b9674b47a9",
+    "date": "2026-01-17T02:28:31Z",
+    "message": "tweaks to readme a bit",
+    "parents": [
+      "1933e8504655b41626947ea5ef1addab6bfda236"
+    ]
+  },
+  {
+    "sha": "1933e8504655b41626947ea5ef1addab6bfda236",
+    "date": "2026-01-17T00:25:50Z",
+    "message": "brief update to log",
+    "parents": [
+      "184d4c12b1d01b098aeffa021be5168e454afad0"
+    ]
+  },
+  {
+    "sha": "3b95d4fd392fb4d593adb80530e80c8009d06f75",
+    "date": "2026-01-17T00:23:30Z",
+    "message": "allow label for scaling laws script",
+    "parents": [
+      "e85db6b4a4351eb562bec220b3bbcaad28be6722"
+    ]
+  },
+  {
+    "sha": "e85db6b4a4351eb562bec220b3bbcaad28be6722",
+    "date": "2026-01-16T23:52:12Z",
+    "message": "alternating design",
+    "parents": [
+      "9a88194c3f684a3418c0c0f4069e6f3b3af10736"
+    ]
+  },
+  {
+    "sha": "9a88194c3f684a3418c0c0f4069e6f3b3af10736",
+    "date": "2026-01-16T22:08:52Z",
+    "message": "simply one VE per layer, works best",
+    "parents": [
+      "0b58d70e9975d42b4357dfb33f321f764759af9f"
+    ]
+  },
+  {
+    "sha": "0b58d70e9975d42b4357dfb33f321f764759af9f",
+    "date": "2026-01-16T21:16:47Z",
+    "message": "full ve version works very well",
+    "parents": [
+      "e3f58b838e98a5ea013a3c1773fde9d4a3c5d090"
+    ]
+  },
+  {
+    "sha": "e3f58b838e98a5ea013a3c1773fde9d4a3c5d090",
+    "date": "2026-01-16T20:59:42Z",
+    "message": "ranked version",
+    "parents": [
+      "184d4c12b1d01b098aeffa021be5168e454afad0"
+    ]
+  },
+  {
+    "sha": "184d4c12b1d01b098aeffa021be5168e454afad0",
+    "date": "2026-01-16T18:25:04Z",
+    "message": "also add to log about the FA3 changes",
+    "parents": [
+      "b62a5bc44aafef02eba6c39236180aa424a82674"
+    ]
+  },
+  {
+    "sha": "b62a5bc44aafef02eba6c39236180aa424a82674",
+    "date": "2026-01-16T17:39:41Z",
+    "message": "naturally i failed to include the actual code in the previous commit facepalm",
+    "parents": [
+      "8203efa9190e9d8da7419de29599e91a9242b968"
+    ]
+  },
+  {
+    "sha": "8203efa9190e9d8da7419de29599e91a9242b968",
+    "date": "2026-01-16T17:37:51Z",
+    "message": "implement flash attention 3 fallback to pytorch sdpa by touching as few lines of code as possible in main files and keeping all implementation to a single file. add tests. add helpful warning messages for the user.",
+    "parents": [
+      "50413d2d67b31db8c4f1b593808f98eb23b4401a"
+    ]
+  },
+  {
+    "sha": "50413d2d67b31db8c4f1b593808f98eb23b4401a",
+    "date": "2026-01-16T06:03:42Z",
+    "message": "typo in comments: change \"GAPO\" to \"DAPO\"",
+    "parents": [
+      "fbf2bbea25da6ada9d77db4c042937f59205823f"
+    ]
+  },
+  {
+    "sha": "fbf2bbea25da6ada9d77db4c042937f59205823f",
+    "date": "2026-01-16T02:21:17Z",
+    "message": "update log with a bunch of attempts",
+    "parents": [
+      "747ed4491f7fe77b1f99a385309804a3f2cca353"
+    ]
+  },
+  {
+    "sha": "747ed4491f7fe77b1f99a385309804a3f2cca353",
+    "date": "2026-01-16T00:43:54Z",
+    "message": "add negative result on olmo3 pretraining mix",
+    "parents": [
+      "7d1700c5215c1f10083976f6e0dc797e751501e2"
+    ]
+  },
+  {
+    "sha": "7d1700c5215c1f10083976f6e0dc797e751501e2",
+    "date": "2026-01-16T00:40:59Z",
+    "message": "add zstd lib",
+    "parents": [
+      "d4ea28d4e2efc0b0491016721d01ec1afe83697e"
+    ]
+  },
+  {
+    "sha": "d4ea28d4e2efc0b0491016721d01ec1afe83697e",
+    "date": "2026-01-16T00:26:38Z",
+    "message": "Fix args in readme (#438)",
+    "parents": [
+      "bdcc030ffa97c829bd2e2c5841c776e1fb717aa2"
+    ]
+  },
+  {
+    "sha": "bdcc030ffa97c829bd2e2c5841c776e1fb717aa2",
+    "date": "2026-01-15T23:32:20Z",
+    "message": "oops legacy spurious line now",
+    "parents": [
+      "22a71aa3d30b50d6e7659ca0e8bcad9f3b7bfd98"
+    ]
+  },
+  {
+    "sha": "22a71aa3d30b50d6e7659ca0e8bcad9f3b7bfd98",
+    "date": "2026-01-15T23:30:44Z",
+    "message": "fuse adamw into a single torch compiled kernel similar to muon. it's about 1.7X faster, but overall it's so tiny that it's not making a major dent",
+    "parents": [
+      "255f8b9af6d308a199601463b0062d618090a346"
+    ]
+  },
+  {
+    "sha": "255f8b9af6d308a199601463b0062d618090a346",
+    "date": "2026-01-15T23:30:11Z",
+    "message": "cleanly separate cpu and gpu sections",
+    "parents": [
+      "6bb92403d58e1f583b4d0de27fac0e09d329b7e0"
+    ]
+  },
+  {
+    "sha": "6bb92403d58e1f583b4d0de27fac0e09d329b7e0",
+    "date": "2026-01-15T03:20:48Z",
+    "message": "changes and optimizations to muon, making it more efficient and simpler/cleaner a bit",
+    "parents": [
+      "3142ca1a28c4712f447a59ad0a27441081e170fb"
+    ]
+  },
+  {
+    "sha": "3142ca1a28c4712f447a59ad0a27441081e170fb",
+    "date": "2026-01-15T03:20:21Z",
+    "message": "minor helpful message",
+    "parents": [
+      "7312ec98985a8b478fc98ef54b30bdc0baed1989"
+    ]
+  },
+  {
+    "sha": "7312ec98985a8b478fc98ef54b30bdc0baed1989",
+    "date": "2026-01-13T22:45:27Z",
+    "message": "fix buggy midtrain and update all kwargs to be idiomatic. that is, argparse uses dashes variables use underscores. the underscores are just a remnant of the previous Configurator object. This is the right way",
+    "parents": [
+      "3b50b77ed38c77be46406f925fccd79adca1fcda"
+    ]
+  },
+  {
+    "sha": "3b50b77ed38c77be46406f925fccd79adca1fcda",
+    "date": "2026-01-13T22:09:36Z",
+    "message": "fix base_loss to report correct loss by switching the dataloader to the new default",
+    "parents": [
+      "f92efce1698860a022621107a59702ea298e4fbd"
+    ]
+  },
+  {
+    "sha": "f92efce1698860a022621107a59702ea298e4fbd",
+    "date": "2026-01-13T21:33:54Z",
+    "message": "add negative result about not allowing attention across BOS tokens. A lot more code complexity for basically no gain in performance",
+    "parents": [
+      "43c29dd9d56b43b9ce8165fb112b676159f63a52"
+    ]
+  },
+  {
+    "sha": "43c29dd9d56b43b9ce8165fb112b676159f63a52",
+    "date": "2026-01-13T20:05:47Z",
+    "message": "Big DataLoader refactor: BOS-aligned dataloaders with epoch tracking for pre/mid-training",
+    "parents": [
+      "23985413aaa30393802f1dbad67c80e698e9bb5a"
+    ]
+  },
+  {
+    "sha": "23985413aaa30393802f1dbad67c80e698e9bb5a",
+    "date": "2026-01-13T17:50:39Z",
+    "message": "adjust the comment on the regex pattern per recent experimnet see dev/LOG.md",
+    "parents": [
+      "64b48d0e5c502f56d9bfd9af8a5c2a5e901bf1ba"
+    ]
+  },
+  {
+    "sha": "64b48d0e5c502f56d9bfd9af8a5c2a5e901bf1ba",
+    "date": "2026-01-13T17:45:06Z",
+    "message": "validated that \\p{N}{1,2} is the correct number of digits to group up to in the regex pattern of the GPT-4 tokenizer (2 down from 3), leading to the best val_bpb for 32K vocabs",
+    "parents": [
+      "238353c99802c92759e69e32447f94a2a0c4a12c"
+    ]
+  },
+  {
+    "sha": "238353c99802c92759e69e32447f94a2a0c4a12c",
+    "date": "2026-01-13T17:14:29Z",
+    "message": "document my struggle with fp8 integration yesterday, it's not working like i thought it would and i suffered. one day i will return to continue the fight.",
+    "parents": [
+      "4610a838a1746d240fa35dacf13493ba8ea1f97d"
+    ]
+  },
+  {
+    "sha": "4610a838a1746d240fa35dacf13493ba8ea1f97d",
+    "date": "2026-01-12T05:23:47Z",
+    "message": "record negative result on MTP",
+    "parents": [
+      "21608ec51efb57e86ae874ae0b1ced5f605f5ae2"
+    ]
+  },
+  {
+    "sha": "21608ec51efb57e86ae874ae0b1ced5f605f5ae2",
+    "date": "2026-01-12T03:10:13Z",
+    "message": "allow base_loss to report the loss of any arbitrary huggingface model similar to base_eval. had to change dataloader to be a lot better and just take tokenizer, not load the nanochat one. much better this way anyway",
+    "parents": [
+      "aa95fb2e035d57ef463ac0fe106fec2406d650b3"
+    ]
+  },
+  {
+    "sha": "aa95fb2e035d57ef463ac0fe106fec2406d650b3",
+    "date": "2026-01-12T02:54:35Z",
+    "message": "make miniseries more generic and easier to run and less hard coded",
+    "parents": [
+      "b33e394528103f26c3190b55c11ca4d942f6ad7f"
+    ]
+  },
+  {
+    "sha": "b33e394528103f26c3190b55c11ca4d942f6ad7f",
+    "date": "2026-01-11T21:50:35Z",
+    "message": "oops actually make SSSL the default window pattern",
+    "parents": [
+      "fbc1484e8c2582325e8daa1c1a5000f17aed69e7"
+    ]
+  },
+  {
+    "sha": "fbc1484e8c2582325e8daa1c1a5000f17aed69e7",
+    "date": "2026-01-11T21:49:54Z",
+    "message": "add alternating window size patterns for the GPT layers, following GPT-3. Experimented a bit and found the pattern SSSL to work well - 3 short, 1 long alternating. This is now the new default and the plots look quite a bit better on flops vs. bpb",
+    "parents": [
+      "2ff7d512528a6f50886e47f1e86c995d352ab2c9"
+    ]
+  },
+  {
+    "sha": "2ff7d512528a6f50886e47f1e86c995d352ab2c9",
+    "date": "2026-01-11T20:33:19Z",
+    "message": "integrate Flash Attention 3. +9% tok_per_sec for d12 with ctx even as low as 2048 out of the box nice. also, ready to tune windows huge",
+    "parents": [
+      "201d705957a4b44074c41544afc0f9f76a20f775"
+    ]
+  },
+  {
+    "sha": "201d705957a4b44074c41544afc0f9f76a20f775",
+    "date": "2026-01-11T20:13:12Z",
+    "message": "recover the ability to load old checkpoints by patching the lambdas if they don't exist in checkpoints",
+    "parents": [
+      "aa530cdad58123ebfb79ab85d996c4641cfc6c90"
+    ]
+  },
+  {
+    "sha": "aa530cdad58123ebfb79ab85d996c4641cfc6c90",
+    "date": "2026-01-11T18:47:35Z",
+    "message": "Add learnable lambdas that gate the residual connection and a skip connection to the input embeddings, solid bump to val_bpb",
+    "parents": [
+      "2c4473dd1b608a403700b098f867b202c2a03522"
+    ]
+  },
+  {
+    "sha": "2c4473dd1b608a403700b098f867b202c2a03522",
+    "date": "2026-01-11T16:56:59Z",
+    "message": "Big Muon optimizer changes inspired by latest of modded-nanogpt. Added Polar Express, Adafactor-style variance reduction, cautious weight decay, schedule weight decay linearly to ramp down to zero. Tuned optimum weight decay for multiple model sizes d8, d12, d16, d20 and found a scaling law with optimum wd \\propto 1/channels^2, including it as default into code. --weight_decay of base_train is now default on and configured optimally according to all of these experiments. Solid bump to val_bpb observed as a result of these changes.",
+    "parents": [
+      "f5a0ea4d3f98be55675d2518a02a7bc3a18236b2"
+    ]
+  },
+  {
+    "sha": "f5a0ea4d3f98be55675d2518a02a7bc3a18236b2",
+    "date": "2026-01-08T18:18:39Z",
+    "message": "take out these gitignore dirs",
+    "parents": [
+      "4ddc8037975f0c11e11038a27eaf81f070971dc8"
+    ]
+  },
+  {
+    "sha": "4ddc8037975f0c11e11038a27eaf81f070971dc8",
+    "date": "2026-01-08T18:18:22Z",
+    "message": "fix adamw slight bug. this chunk was copy pasted originally from modded-nanogpt, which still seems to have the bug",
+    "parents": [
+      "a1ccb3dc0b7095620751498b8652a6d6647d8c01"
+    ]
+  },
+  {
+    "sha": "a1ccb3dc0b7095620751498b8652a6d6647d8c01",
+    "date": "2026-01-08T14:18:37Z",
+    "message": "remove rust compilation as rustbpe is now installed from separate package (#416)",
+    "parents": [
+      "061f83c152b359a145b2d76286a7d019d04fa882"
+    ]
+  },
+  {
+    "sha": "061f83c152b359a145b2d76286a7d019d04fa882",
+    "date": "2026-01-08T02:16:50Z",
+    "message": "delete grad_clip. appears to not be necessary at all. not only was it buggy because the clipping happened per gpu before grad synchronization, but it costs ~2% MFU, and it also doesn't even help. I tried deleting it a while ago and back then it did help. So I'm guessing that some hyperparameter tuning obviated the reason for it since then",
+    "parents": [
+      "e8c30c3b199b7a9f04016110080537d3c589712d"
+    ]
+  },
+  {
+    "sha": "e8c30c3b199b7a9f04016110080537d3c589712d",
+    "date": "2026-01-07T22:28:53Z",
+    "message": "add notebook used for scaling laws analysis",
+    "parents": [
+      "3af4dcf6ee26abd6f4c62d4ecd5d8b58c3c06c76"
+    ]
+  },
+  {
+    "sha": "3af4dcf6ee26abd6f4c62d4ecd5d8b58c3c06c76",
+    "date": "2026-01-07T22:25:13Z",
+    "message": "also add scaling_laws.sh script if it's a useful reference",
+    "parents": [
+      "4cc605b94013f7eae6186cc35fe9e674d8cdd8e1"
+    ]
+  },
+  {
+    "sha": "4cc605b94013f7eae6186cc35fe9e674d8cdd8e1",
+    "date": "2026-01-07T22:14:21Z",
+    "message": "quick pointer to miniseries post in readme for now",
+    "parents": [
+      "ccf4b7f9bf91a250aa398a0cecab270bcea56050"
+    ]
+  },
+  {
+    "sha": "ccf4b7f9bf91a250aa398a0cecab270bcea56050",
+    "date": "2026-01-07T22:11:52Z",
+    "message": "nudge hyperparameters of the base script with the results of the sweeps and miniseries. vocab size down to 32K. D:N ratio from 20 to 8. add miniseries script",
+    "parents": [
+      "1b5de29e71a581db47fcc6824cf48b5ef67bff36"
+    ]
+  },
+  {
+    "sha": "1b5de29e71a581db47fcc6824cf48b5ef67bff36",
+    "date": "2026-01-07T17:08:57Z",
+    "message": "Fix undefined variable in chat_rl after recent refactor",
+    "parents": [
+      "ae0bf525299633d973d39ecf996edcb48e1fa6f5"
+    ]
+  },
+  {
+    "sha": "ae0bf525299633d973d39ecf996edcb48e1fa6f5",
+    "date": "2026-01-05T18:57:46Z",
+    "message": "tune hyperparameters based on overnight sweeps. warmdown_ratio is the biggest free win, increasing 0.2 -> 0.4, and embedding lr can be larger bumping 0.2 -> 0.3",
+    "parents": [
+      "eec0c79563d8393ffbef8b699fe9bd29ffca4fdc"
+    ]
+  },
+  {
+    "sha": "eec0c79563d8393ffbef8b699fe9bd29ffca4fdc",
+    "date": "2026-01-05T18:41:09Z",
+    "message": "also add matplotlib dep so that we can have jupyter notebooks",
+    "parents": [
+      "54e59c38ade2921d3c3ed4a89e287157fb199018"
+    ]
+  },
+  {
+    "sha": "54e59c38ade2921d3c3ed4a89e287157fb199018",
+    "date": "2026-01-05T18:40:28Z",
+    "message": "add notebook on deriving the CORE estimates for the GPT-3 miniseries.",
+    "parents": [
+      "9d4c9b786d885d4816b3e27d949d745ff280d267"
+    ]
+  },
+  {
+    "sha": "9d4c9b786d885d4816b3e27d949d745ff280d267",
+    "date": "2026-01-05T00:38:09Z",
+    "message": "many small fixes to base_train: reporting ETA, allowing some additional kwarg flexibility, making sure we don't crash when e.g. depth = 11 - we now calculate the closest num_heads that works",
+    "parents": [
+      "962b6bfba383c5ee5a7db5d3f0543cb9967dd1f5"
+    ]
+  },
+  {
+    "sha": "962b6bfba383c5ee5a7db5d3f0543cb9967dd1f5",
+    "date": "2026-01-04T20:37:28Z",
+    "message": "alright add transformers as a dep of the repo because it should be easy to evaluate the CORE score of HF models. Not super happy about it but i tried it and the uv.lock doesn't get bloated as much as i expected",
+    "parents": [
+      "ed2082fbc4b1e693c0a416746e11711574eae22f"
+    ]
+  },
+  {
+    "sha": "ed2082fbc4b1e693c0a416746e11711574eae22f",
+    "date": "2026-01-04T19:29:22Z",
+    "message": "sane secrets management",
+    "parents": [
+      "eb7bbc1b66c750f3a2a78d5c7dd38adc79753e95"
+    ]
+  },
+  {
+    "sha": "eb7bbc1b66c750f3a2a78d5c7dd38adc79753e95",
+    "date": "2026-01-04T19:14:23Z",
+    "message": "delete the configurator in favor of argparse and clean up a lot of kwarg details to make them more consistent across all scripts",
+    "parents": [
+      "507d54224ad8d736c07fb7b01e5a1dcf46893922"
+    ]
+  },
+  {
+    "sha": "507d54224ad8d736c07fb7b01e5a1dcf46893922",
+    "date": "2026-01-04T19:11:43Z",
+    "message": "fix small bug where this would break if git stage has deleted files",
+    "parents": [
+      "9c60dfb64c3c87c100980208689d5f7f5eaf7227"
+    ]
+  },
+  {
+    "sha": "9c60dfb64c3c87c100980208689d5f7f5eaf7227",
+    "date": "2026-01-04T18:36:36Z",
+    "message": "bump nanochat to use the latest stable pytorch that is 2.9.1 . Run e.g.  to re-update your local environment if you git pull",
+    "parents": [
+      "be56d29b87bc51f60c527062389ccd6a14cd0e89"
+    ]
+  },
+  {
+    "sha": "be56d29b87bc51f60c527062389ccd6a14cd0e89",
+    "date": "2026-01-04T01:40:42Z",
+    "message": "simplify redundant if/elif in bloat metrics",
+    "parents": [
+      "ee79f29fbd16a102b404d19384b21b3bbe074159"
+    ]
+  },
+  {
+    "sha": "ee79f29fbd16a102b404d19384b21b3bbe074159",
+    "date": "2026-01-04T01:38:15Z",
+    "message": "replace files-to-prompt with git ls-files for bloat metrics",
+    "parents": [
+      "da8b7ea4cb0d5c3d3706f6e276459cde58fed303"
+    ]
+  },
+  {
+    "sha": "da8b7ea4cb0d5c3d3706f6e276459cde58fed303",
+    "date": "2026-01-04T01:23:34Z",
+    "message": "also delete the rustbpe test code, this now lives in rustbpe repo that is separate",
+    "parents": [
+      "aa42f40e66ecb62c5649f57a6123c04977f44622"
+    ]
+  },
+  {
+    "sha": "aa42f40e66ecb62c5649f57a6123c04977f44622",
+    "date": "2026-01-03T23:55:28Z",
+    "message": "delete the inline rustbpe project. it was ugly to have a project within project and rustbpe is now nicely a separate repo on my github karpathy/rustbpe and it's on pypi etc., so we just add it as a depedency to uv. i think it is appropriate that this is a separate repo because 1) it doesn't have too many knobs, other than the ones that are exposed - the regex pattern and vocab size and 2) all of its complexity is not algorithmic (it's equivalent to minbpe), instead it is efficiency-related, so it is ok to hide relatively speaking",
+    "parents": [
+      "48abd7d85f3b7a06fe8a457de2353047cff3d951"
+    ]
+  },
+  {
+    "sha": "48abd7d85f3b7a06fe8a457de2353047cff3d951",
+    "date": "2026-01-01T21:14:26Z",
+    "message": "simplify, clarify and slightly tune model initialization. should be very slightly better possibly, but certainly a lot clearer",
+    "parents": [
+      "10231dfb406699b2ea3948f8a3e161f1e720c7d8"
+    ]
+  },
+  {
+    "sha": "10231dfb406699b2ea3948f8a3e161f1e720c7d8",
+    "date": "2025-12-31T21:03:22Z",
+    "message": "Fix conversation scroll to bottom on some browsers + remove duplicated padding (#348)",
+    "parents": [
+      "389d019a0b8184bad21fb4334be02ecd7506f29d"
+    ]
+  },
+  {
+    "sha": "389d019a0b8184bad21fb4334be02ecd7506f29d",
+    "date": "2025-12-31T20:57:26Z",
+    "message": "small change to doc string at top of tok_train.py (#402)",
+    "parents": [
+      "8c896614656a7fb94209b3634d13180f4b01a513"
+    ]
+  },
+  {
+    "sha": "8c896614656a7fb94209b3634d13180f4b01a513",
+    "date": "2025-12-30T09:17:11Z",
+    "message": "Update README to match current d34 demo (#314) (#381)",
+    "parents": [
+      "8f979a8bdab491c4c152ce5c87f90c2ec31d0845"
+    ]
+  },
+  {
+    "sha": "8f979a8bdab491c4c152ce5c87f90c2ec31d0845",
+    "date": "2025-12-28T04:52:13Z",
+    "message": "fix: sample first token independently for each row in multi-sample generation",
+    "parents": [
+      "2f2d7ab80cd07a8b5fab9feebcb185fd3ca37339"
+    ]
+  },
+  {
+    "sha": "2f2d7ab80cd07a8b5fab9feebcb185fd3ca37339",
+    "date": "2025-12-28T04:27:40Z",
+    "message": "fix: safe DDP cleanup (check initialized PG, not just env) (#256)",
+    "parents": [
+      "91d76cc690ac35a253651e886a4f0b34d745a232"
+    ]
+  },
+  {
+    "sha": "91d76cc690ac35a253651e886a4f0b34d745a232",
+    "date": "2025-12-28T04:10:49Z",
+    "message": "Replace speedup assertion with warning in batch_encode test",
+    "parents": [
+      "7a8769a40cca6f9343d33433b3b4a4fca4195d64"
+    ]
+  },
+  {
+    "sha": "7a8769a40cca6f9343d33433b3b4a4fca4195d64",
+    "date": "2025-12-28T04:06:57Z",
+    "message": "Merge pull request #383 from barisozmen/master",
+    "parents": [
+      "088726aa7d4270db58797228011e368099394215",
+      "790f3be65cdf34acf7ced3b2bdd9a259e974c52d"
+    ]
+  },
+  {
+    "sha": "088726aa7d4270db58797228011e368099394215",
+    "date": "2025-12-28T04:01:09Z",
+    "message": "clean up model_tag handling across scripts a bit more.",
+    "parents": [
+      "2874eda59accec0cec8cd7da368db6906a0041f7",
+      "ea4229851b6109b5b47aa7cfd467d20815947453"
+    ]
+  },
+  {
+    "sha": "2874eda59accec0cec8cd7da368db6906a0041f7",
+    "date": "2025-12-28T03:32:46Z",
+    "message": "update to new os env var to get rid of deprecation warning",
+    "parents": [
+      "e1770a3061df8064b95422febb8deff2b75c419a"
+    ]
+  },
+  {
+    "sha": "e1770a3061df8064b95422febb8deff2b75c419a",
+    "date": "2025-12-27T23:07:48Z",
+    "message": "remove spurious cast, gets compiled away anyway but it's confusing people",
+    "parents": [
+      "49389ecaa88d419c955aff05f725da0e9f70a7fb"
+    ]
+  },
+  {
+    "sha": "49389ecaa88d419c955aff05f725da0e9f70a7fb",
+    "date": "2025-12-27T22:03:06Z",
+    "message": "fix tf32 warning for deprecated api use",
+    "parents": [
+      "bc51da8baca66c54606bdd75c861c82ced90dcb0"
+    ]
+  },
+  {
+    "sha": "ea4229851b6109b5b47aa7cfd467d20815947453",
+    "date": "2025-12-26T09:41:57Z",
+    "message": "bugfix",
+    "parents": [
+      "78400491899569dfaa82dc8bd6a1c9299abc2bae"
+    ]
+  },
+  {
+    "sha": "78400491899569dfaa82dc8bd6a1c9299abc2bae",
+    "date": "2025-12-26T09:29:08Z",
+    "message": "bugfix keep same args style in scripts/base_eval.py",
+    "parents": [
+      "92c6654b9573362777daa44236b2269a75acf9b4"
+    ]
+  },
+  {
+    "sha": "bc51da8baca66c54606bdd75c861c82ced90dcb0",
+    "date": "2025-12-23T17:13:31Z",
+    "message": "pad vocab size to 64 for DDP optimizers and efficiency",
+    "parents": [
+      "d5759400f96789d7649e040e5f444790101baa21",
+      "d314e96aa2d3e2408532b3793a2b8b1521af8473"
+    ]
+  },
+  {
+    "sha": "92c6654b9573362777daa44236b2269a75acf9b4",
+    "date": "2025-12-21T07:07:04Z",
+    "message": "bugfix save and load ckpt from model_tag dir",
+    "parents": [
+      "d5759400f96789d7649e040e5f444790101baa21"
+    ]
+  },
+  {
+    "sha": "790f3be65cdf34acf7ced3b2bdd9a259e974c52d",
+    "date": "2025-12-18T16:17:59Z",
+    "message": "add rust batch encode as a faster option over encode",
+    "parents": [
+      "d5759400f96789d7649e040e5f444790101baa21"
+    ]
+  },
+  {
+    "sha": "d314e96aa2d3e2408532b3793a2b8b1521af8473",
+    "date": "2025-12-09T11:48:46Z",
+    "message": "formatting",
+    "parents": [
+      "bbc57da7d594029bbaf8604e1875b833ecb9b7a5"
+    ]
+  },
+  {
+    "sha": "bbc57da7d594029bbaf8604e1875b833ecb9b7a5",
+    "date": "2025-12-09T11:46:48Z",
+    "message": "slightly nicer error message",
+    "parents": [
+      "f1bf69d56290fb82788f0f7f7b70a7eaa484d1ec"
+    ]
+  },
+  {
+    "sha": "f1bf69d56290fb82788f0f7f7b70a7eaa484d1ec",
+    "date": "2025-12-09T11:38:18Z",
+    "message": "feat: pad vocab size to 64 for DDP optimizers and efficiency",
+    "parents": [
+      "d5759400f96789d7649e040e5f444790101baa21"
+    ]
+  },
+  {
+    "sha": "d5759400f96789d7649e040e5f444790101baa21",
+    "date": "2025-12-09T04:03:08Z",
+    "message": "fixing two typos in comments",
+    "parents": [
+      "e72c3299dfacfa4b236c3a9fbbc58aa1de4ebc38",
+      "024781f9df04e8e007de7b6c2b200d2626230c0f"
+    ]
+  },
+  {
+    "sha": "e72c3299dfacfa4b236c3a9fbbc58aa1de4ebc38",
+    "date": "2025-12-09T03:58:45Z",
+    "message": "fix random.seed() footgun bug for SpellingBee data generation",
+    "parents": [
+      "7931e0903a1e2611ba4accdcd1d1accdd0b03595",
+      "97770700f208abb5adea9758017f32780d00e7ac"
+    ]
+  },
+  {
+    "sha": "7931e0903a1e2611ba4accdcd1d1accdd0b03595",
+    "date": "2025-12-09T02:32:12Z",
+    "message": "rename checkpoint_dir to checkpoints_dir for consistency.",
+    "parents": [
+      "849d95ae1fb2263b31c3abb62daf0f3aa1231589",
+      "a4a0959c732e2b269b05bb2f6be5db8e1e0de8eb"
+    ]
+  },
+  {
+    "sha": "849d95ae1fb2263b31c3abb62daf0f3aa1231589",
+    "date": "2025-12-09T02:30:37Z",
+    "message": "remove unnecessary check to make the logic in CausalSelfAttention.forward() clearer",
+    "parents": [
+      "39cccc527f155b23006e71b9c61dc91c78d51093",
+      "5c93a56be5ea24e87c5756126afe8f4b5fb1458b"
+    ]
+  },
+  {
+    "sha": "39cccc527f155b23006e71b9c61dc91c78d51093",
+    "date": "2025-12-09T02:27:32Z",
+    "message": "small bugfix make mid_train script work even with a tiny number of iterations",
+    "parents": [
+      "58f3e84e01ab9e28084291f554c9e9ed343679a2",
+      "8b1cecaa95d196fdca349705186db1f1e2cf0ee2"
+    ]
+  },
+  {
+    "sha": "8b1cecaa95d196fdca349705186db1f1e2cf0ee2",
+    "date": "2025-12-09T02:27:06Z",
+    "message": "Apply suggestion from @svlandeg for nicer looking comparison",
+    "parents": [
+      "4bcc3bb698b802766852c3ef1003f91d589f7b66"
+    ]
+  },
+  {
+    "sha": "58f3e84e01ab9e28084291f554c9e9ed343679a2",
+    "date": "2025-12-09T02:23:57Z",
+    "message": "clean up train/val loader in sft for consistency with mid/base",
+    "parents": [
+      "1b2a675c88f119ba7a2d23dfc8da77de71add41b",
+      "f37d45c21fded8660812c7c38a9a13275f123fbb"
+    ]
+  },
+  {
+    "sha": "1b2a675c88f119ba7a2d23dfc8da77de71add41b",
+    "date": "2025-12-09T02:19:05Z",
+    "message": "Improve KV cache code readability",
+    "parents": [
+      "d75e6ed711c41a5ab1071ad375d8f23e379a0dd8",
+      "06677c30e01624fbfc502d1a90bc8b4d5c1e442e"
+    ]
+  },
+  {
+    "sha": "d75e6ed711c41a5ab1071ad375d8f23e379a0dd8",
+    "date": "2025-12-09T02:16:42Z",
+    "message": "Fix script comment to reference correct file",
+    "parents": [
+      "72a7cf2bc4b4004cf7ea52189c0160995629b506",
+      "a8847a0f83d7a60be09d6762800feb204c3b4b64"
+    ]
+  },
+  {
+    "sha": "72a7cf2bc4b4004cf7ea52189c0160995629b506",
+    "date": "2025-12-09T02:15:02Z",
+    "message": "Fix distributed Parquet dataloader resume for multi-epoch training",
+    "parents": [
+      "bffdb2ef919b21cf576b0d55fdec725b94f89f85",
+      "01ea71be39437ec076e33e80873cf4fa28f31ff2"
+    ]
+  },
+  {
+    "sha": "bffdb2ef919b21cf576b0d55fdec725b94f89f85",
+    "date": "2025-12-09T02:01:05Z",
+    "message": "group common code to make things neater in gpt logit computation",
+    "parents": [
+      "cbf30c842c4d8286702757df8f32063a6aa905de"
+    ]
+  },
+  {
+    "sha": "cbf30c842c4d8286702757df8f32063a6aa905de",
+    "date": "2025-12-08T22:17:43Z",
+    "message": "apply float32 cast before logits softcapping so the tanh is in fp32. torch compile fuses this correctly with no extra memory costs.",
+    "parents": [
+      "90442de35f860226ccec6d64ab1829bdc1fad55a",
+      "16788eed3cc3a79a94fa5bb852db722f79852cb7"
+    ]
+  },
+  {
+    "sha": "90442de35f860226ccec6d64ab1829bdc1fad55a",
+    "date": "2025-12-08T20:45:11Z",
+    "message": "fix bug where any rank has to be able to create checkpoint_dir if saving optim",
+    "parents": [
+      "2fd0440355a34d592db285eaf5bc93858b57e80d"
+    ]
+  },
+  {
+    "sha": "2fd0440355a34d592db285eaf5bc93858b57e80d",
+    "date": "2025-12-08T20:35:08Z",
+    "message": "fix: missing val_bpb on resume",
+    "parents": [
+      "4a87a0d19f30799b6c700285822dcca850adf6a4",
+      "53b3a4fb814d845107ed2a43db97cd2232433c68"
+    ]
+  },
+  {
+    "sha": "01ea71be39437ec076e33e80873cf4fa28f31ff2",
+    "date": "2025-12-08T06:10:19Z",
+    "message": "Fix distributed Parquet dataloader resume for multi-epoch training",
+    "parents": [
+      "4a87a0d19f30799b6c700285822dcca850adf6a4"
+    ]
+  },
+  {
+    "sha": "a8847a0f83d7a60be09d6762800feb204c3b4b64",
+    "date": "2025-12-02T01:46:20Z",
+    "message": "Fix script comment to reference correct file",
+    "parents": [
+      "4a87a0d19f30799b6c700285822dcca850adf6a4"
+    ]
+  },
+  {
+    "sha": "06677c30e01624fbfc502d1a90bc8b4d5c1e442e",
+    "date": "2025-11-28T20:22:18Z",
+    "message": "Refactor dimension validation for KV cache",
+    "parents": [
+      "a770dcef2eda7e62802cecd65e5037009132c4f9"
+    ]
+  },
+  {
+    "sha": "a770dcef2eda7e62802cecd65e5037009132c4f9",
+    "date": "2025-11-28T20:00:14Z",
+    "message": "Fix kv_cache indexing to explicitly include head dimension",
+    "parents": [
+      "4a87a0d19f30799b6c700285822dcca850adf6a4"
+    ]
+  },
+  {
+    "sha": "16788eed3cc3a79a94fa5bb852db722f79852cb7",
+    "date": "2025-11-23T14:42:09Z",
+    "message": "fix(model): apply float32 cast before logits softcapping",
+    "parents": [
+      "4a87a0d19f30799b6c700285822dcca850adf6a4"
+    ]
+  },
+  {
+    "sha": "81a958350a39ca23c58fbb28cbffac6c4da09d6a",
+    "date": "2025-11-22T21:38:23Z",
+    "message": "do int conversation before taking the max",
+    "parents": [
+      "958543fcd5922bd9d9df87baafdfc333b59bf37e"
+    ]
+  },
+  {
+    "sha": "53b3a4fb814d845107ed2a43db97cd2232433c68",
+    "date": "2025-11-22T03:04:20Z",
+    "message": "fix: missing val_bpb on resume",
+    "parents": [
+      "4a87a0d19f30799b6c700285822dcca850adf6a4"
+    ]
+  },
+  {
+    "sha": "958543fcd5922bd9d9df87baafdfc333b59bf37e",
+    "date": "2025-11-21T21:47:22Z",
+    "message": "Update nanochat/checkpoint_manager.py",
+    "parents": [
+      "3e2a0668b211e5553e95cd0361776226387f9904"
+    ]
+  },
+  {
+    "sha": "3e2a0668b211e5553e95cd0361776226387f9904",
+    "date": "2025-11-21T19:21:01Z",
+    "message": "Refactor find_last_step to use os.listdir with regex filtering",
+    "parents": [
+      "01f5f10122fc092acd170953bbb60869138175ba"
+    ]
+  },
+  {
+    "sha": "4bcc3bb698b802766852c3ef1003f91d589f7b66",
+    "date": "2025-11-21T12:19:45Z",
+    "message": "clarify comment",
+    "parents": [
+      "dddb95caaca0d1ea873339207b0b37a1f371e263"
+    ]
+  },
+  {
+    "sha": "f37d45c21fded8660812c7c38a9a13275f123fbb",
+    "date": "2025-11-20T20:14:56Z",
+    "message": "remove unneeded iter()",
+    "parents": [
+      "4a87a0d19f30799b6c700285822dcca850adf6a4"
+    ]
+  },
+  {
+    "sha": "01f5f10122fc092acd170953bbb60869138175ba",
+    "date": "2025-11-20T02:24:46Z",
+    "message": "Fix find_last_step crash on checkpoint files with extra underscores",
+    "parents": [
+      "4a87a0d19f30799b6c700285822dcca850adf6a4"
+    ]
+  },
+  {
+    "sha": "5c93a56be5ea24e87c5756126afe8f4b5fb1458b",
+    "date": "2025-11-19T21:31:41Z",
+    "message": "remove unnecessary check",
+    "parents": [
+      "4a87a0d19f30799b6c700285822dcca850adf6a4"
+    ]
+  },
+  {
+    "sha": "dddb95caaca0d1ea873339207b0b37a1f371e263",
+    "date": "2025-11-19T20:52:20Z",
+    "message": "make mid_train script work even with a tiny number of iterations",
+    "parents": [
+      "4a87a0d19f30799b6c700285822dcca850adf6a4"
+    ]
+  },
+  {
+    "sha": "a4a0959c732e2b269b05bb2f6be5db8e1e0de8eb",
+    "date": "2025-11-19T20:33:36Z",
+    "message": "renamed find_largest_model() argument checkpoint_dir to checkpoints_dir for clarity",
+    "parents": [
+      "4a87a0d19f30799b6c700285822dcca850adf6a4"
+    ]
+  },
+  {
+    "sha": "024781f9df04e8e007de7b6c2b200d2626230c0f",
+    "date": "2025-11-19T20:12:53Z",
+    "message": "fixing two typos in comments",
+    "parents": [
+      "4a87a0d19f30799b6c700285822dcca850adf6a4"
+    ]
+  },
+  {
+    "sha": "97770700f208abb5adea9758017f32780d00e7ac",
+    "date": "2025-11-19T19:51:02Z",
+    "message": "change test/train split approach because random.seed(1) and random.seed(-1) do the same thing",
+    "parents": [
+      "4a87a0d19f30799b6c700285822dcca850adf6a4"
+    ]
+  },
+  {
+    "sha": "4a87a0d19f30799b6c700285822dcca850adf6a4",
+    "date": "2025-11-17T21:29:21Z",
+    "message": "Merge pull request #299 from samjabrahams/rotary_embedding_head_dim_comment_cleanup",
+    "parents": [
+      "bc1fca39f33074fec4319ef46d96e09b8024c824",
+      "11e68bf4427aef8748a8c0c3978c9c03838a9466"
+    ]
+  },
+  {
+    "sha": "11e68bf4427aef8748a8c0c3978c9c03838a9466",
+    "date": "2025-11-17T16:32:56Z",
+    "message": "Fix comment: rotary embeddings final dimension size",
+    "parents": [
+      "bc1fca39f33074fec4319ef46d96e09b8024c824"
+    ]
+  },
+  {
+    "sha": "bc1fca39f33074fec4319ef46d96e09b8024c824",
+    "date": "2025-11-15T15:43:37Z",
+    "message": "mqa -> gqa to reduce confusion",
+    "parents": [
+      "f66a780f68aff69e7533cf2b876fc3761c47eb3e"
+    ]
+  },
+  {
+    "sha": "f66a780f68aff69e7533cf2b876fc3761c47eb3e",
+    "date": "2025-11-14T15:28:29Z",
+    "message": "Fix  torch.dtype mismatching  when running engine inline test.",
+    "parents": [
+      "4763ce612a04372d4bf90110afa44171a5a6fb01",
+      "c6f5bd67db78982f02d19d86005524819aa410fc"
+    ]
+  },
+  {
+    "sha": "4763ce612a04372d4bf90110afa44171a5a6fb01",
+    "date": "2025-11-14T15:25:59Z",
+    "message": "Small fixes to typos",
+    "parents": [
+      "9a71d1368899b7bfbb8e1fad966b683ec80a5760",
+      "a2fb3c83a66dd4199e7aa0fcaddda28e3fe85bbf"
+    ]
+  },
+  {
+    "sha": "c6f5bd67db78982f02d19d86005524819aa410fc",
+    "date": "2025-11-14T11:20:03Z",
+    "message": "revert change of base to sft for quick inline test",
+    "parents": [
+      "b399e431681d61dcced768c062b13a9089c0c21c"
+    ]
+  },
+  {
+    "sha": "a2fb3c83a66dd4199e7aa0fcaddda28e3fe85bbf",
+    "date": "2025-11-14T10:20:25Z",
+    "message": "fix typos",
+    "parents": [
+      "e5efb4b471cd708a5aa816462e8fce78cb2b4431"
+    ]
+  },
+  {
+    "sha": "e5efb4b471cd708a5aa816462e8fce78cb2b4431",
+    "date": "2025-11-14T10:13:42Z",
+    "message": "add test_engine.py to file structure",
+    "parents": [
+      "52e85aaf8000de49d58edc4b2b5f87a8efd9763b"
+    ]
+  },
+  {
+    "sha": "9a71d1368899b7bfbb8e1fad966b683ec80a5760",
+    "date": "2025-11-13T16:08:30Z",
+    "message": "typo oops",
+    "parents": [
+      "7b7fd0fe71cf496304d0b8d4e3571c2fc412356b"
+    ]
+  },
+  {
+    "sha": "7b7fd0fe71cf496304d0b8d4e3571c2fc412356b",
+    "date": "2025-11-13T16:07:54Z",
+    "message": "thank you Sophie for your help with nanochat",
+    "parents": [
+      "c6abcdfe3a23f3cc3656e4132a606e8753415fca"
+    ]
+  },
+  {
+    "sha": "c6abcdfe3a23f3cc3656e4132a606e8753415fca",
+    "date": "2025-11-13T15:34:40Z",
+    "message": "big change: add pretraining resumption logic so that checkpoints can now be approximately resumed and training can continue. this is useful for very long runs when you don't want the anxiety of your run crashing for some reason. alternatively, it's a way to recover training in the event of loss spikes. i mean, this should have been there in v0 but it's ok. the resumption is approximate to control complexity and bloat, but it's possible we want to change that in the future. to use, set --save_every to a step interval to write checkpoints with, and then use --resume_from_step to resume optimization from a given step. only base model training (pretraining) supports this atm, but it's ok because midtraining is comparably quite a bit faster.",
+    "parents": [
+      "91f09ccd0d48daf89eee6ef7fcec05977fd87068"
+    ]
+  },
+  {
+    "sha": "91f09ccd0d48daf89eee6ef7fcec05977fd87068",
+    "date": "2025-11-13T15:28:18Z",
+    "message": "minor fix comment in engine",
+    "parents": [
+      "adb5d4a16c0a8dd9d50e05176a2cac08931562bc"
+    ]
+  },
+  {
+    "sha": "adb5d4a16c0a8dd9d50e05176a2cac08931562bc",
+    "date": "2025-11-13T15:16:27Z",
+    "message": "uv lock has to change when we removed numpy the other commit",
+    "parents": [
+      "c6b7ab744055d5915e6ccb61088de80c10cbaff9"
+    ]
+  },
+  {
+    "sha": "b399e431681d61dcced768c062b13a9089c0c21c",
+    "date": "2025-11-06T00:56:45Z",
+    "message": "fix engine test bug",
+    "parents": [
+      "c6b7ab744055d5915e6ccb61088de80c10cbaff9"
+    ]
+  },
+  {
+    "sha": "c6b7ab744055d5915e6ccb61088de80c10cbaff9",
+    "date": "2025-11-05T21:08:30Z",
+    "message": "grad clip logging and printing and cosmetics",
+    "parents": [
+      "885a4f25e7ba3ecf7d336c5fdee102543a32c7c4"
+    ]
+  },
+  {
+    "sha": "885a4f25e7ba3ecf7d336c5fdee102543a32c7c4",
+    "date": "2025-11-05T00:35:39Z",
+    "message": "Replace fcntl with filelock for Windows compatibility",
+    "parents": [
+      "12d995f58c92e9a6e1fc0636fc9df86ae964e19c",
+      "3a2ae631c4d5d1e9c61fd8d22a69e29caa2b9011"
+    ]
+  },
+  {
+    "sha": "3a2ae631c4d5d1e9c61fd8d22a69e29caa2b9011",
+    "date": "2025-11-05T00:35:02Z",
+    "message": "Merge branch 'master' into master",
+    "parents": [
+      "1e89af986263e96b9c594a2dfb80d9c8237f2d4e",
+      "12d995f58c92e9a6e1fc0636fc9df86ae964e19c"
+    ]
+  },
+  {
+    "sha": "12d995f58c92e9a6e1fc0636fc9df86ae964e19c",
+    "date": "2025-11-05T00:26:33Z",
+    "message": "Add `NPROC_PER_NODE` var to `speedrun.sh` and `run1000.sh`",
+    "parents": [
+      "d1558c787305022499251551c76bcf0ee4df8604",
+      "f1683c5b1643c255d59903870eec91e17d5bf801"
+    ]
+  },
+  {
+    "sha": "f1683c5b1643c255d59903870eec91e17d5bf801",
+    "date": "2025-11-04T20:36:10Z",
+    "message": "set nproc_per_node as var in speedrun and run1000 scripts",
+    "parents": [
+      "d1558c787305022499251551c76bcf0ee4df8604"
+    ]
+  },
+  {
+    "sha": "d1558c787305022499251551c76bcf0ee4df8604",
+    "date": "2025-11-04T17:42:50Z",
+    "message": " handle bf16 on MPS by casting to fp32 during load checkpoint",
+    "parents": [
+      "df252930879fc9116856a660cfaea58303077b02",
+      "7a40ee77b4695ccb7350a679230eb6a7f8a6ae29"
+    ]
+  },
+  {
+    "sha": "df252930879fc9116856a660cfaea58303077b02",
+    "date": "2025-11-04T17:38:18Z",
+    "message": "Add explicit UTF-8 encoding on open",
+    "parents": [
+      "a83646e098374de4d4f2c2da1175d2f5fdd18ed3",
+      "2ce62ec07693a30d25264514fbaae0b918bfb200"
+    ]
+  },
+  {
+    "sha": "1e89af986263e96b9c594a2dfb80d9c8237f2d4e",
+    "date": "2025-11-04T07:22:34Z",
+    "message": "Replace fcntl with filelock for Windows compatibility",
+    "parents": [
+      "a83646e098374de4d4f2c2da1175d2f5fdd18ed3"
+    ]
+  },
+  {
+    "sha": "7a40ee77b4695ccb7350a679230eb6a7f8a6ae29",
+    "date": "2025-11-03T21:00:56Z",
+    "message": "fix: cast bf16 to fp32 on MPS (like CPU) to avoid dtype issues",
+    "parents": [
+      "a83646e098374de4d4f2c2da1175d2f5fdd18ed3"
+    ]
+  },
+  {
+    "sha": "2ce62ec07693a30d25264514fbaae0b918bfb200",
+    "date": "2025-11-03T20:52:02Z",
+    "message": "ensure consistency of quotes within each statement",
+    "parents": [
+      "e22fc6f2fac0c3d5f3ecd3ba6b09f7d694014b64"
+    ]
+  },
+  {
+    "sha": "e22fc6f2fac0c3d5f3ecd3ba6b09f7d694014b64",
+    "date": "2025-11-03T20:46:39Z",
+    "message": "few more explicit UTF-8 encodings",
+    "parents": [
+      "c72b8b230966fa072f777c59e1b78eb83e39b3b0"
+    ]
+  },
+  {
+    "sha": "c72b8b230966fa072f777c59e1b78eb83e39b3b0",
+    "date": "2025-11-03T20:27:12Z",
+    "message": "add explicit UTF-8 encoding",
+    "parents": [
+      "a83646e098374de4d4f2c2da1175d2f5fdd18ed3"
+    ]
+  },
+  {
+    "sha": "a83646e098374de4d4f2c2da1175d2f5fdd18ed3",
+    "date": "2025-11-03T14:38:33Z",
+    "message": "fix(eval): use UTF-8 when reading CORE JSONL and writing CSV",
+    "parents": [
+      "86819223289fa24996c5756d90458170e22e527e",
+      "226953b841f322bf88cb0f2af460a897f00393a2"
+    ]
+  },
+  {
+    "sha": "86819223289fa24996c5756d90458170e22e527e",
+    "date": "2025-11-03T14:37:48Z",
+    "message": "fix lstrip bug, make it removeprefix, TIL.",
+    "parents": [
+      "b6da6982f6cd81a6769d89353860f458a4c204b9",
+      "f1e15f5f4df2842f09f7dd2756fbfbad00b975ec"
+    ]
+  },
+  {
+    "sha": "226953b841f322bf88cb0f2af460a897f00393a2",
+    "date": "2025-11-03T06:20:56Z",
+    "message": "fix: open JSONL and results CSV with UTF-8 encoding for portability",
+    "parents": [
+      "b6da6982f6cd81a6769d89353860f458a4c204b9"
+    ]
+  },
+  {
+    "sha": "f1e15f5f4df2842f09f7dd2756fbfbad00b975ec",
+    "date": "2025-11-03T05:40:37Z",
+    "message": "Fixing subtle bug: lstrip removes all matching characters, including potentially required ones. Use removeprefix instead.",
+    "parents": [
+      "b6da6982f6cd81a6769d89353860f458a4c204b9"
+    ]
+  },
+  {
+    "sha": "b6da6982f6cd81a6769d89353860f458a4c204b9",
+    "date": "2025-11-02T16:17:00Z",
+    "message": "fix nanochat logo: the t was placed too far to the right",
+    "parents": [
+      "c2c4f77e22dfd9b64edbb7e57eb9efaf6e97796b",
+      "b996131570cdb7d71b5f7fae73026b531b0056b5"
+    ]
+  },
+  {
+    "sha": "c2c4f77e22dfd9b64edbb7e57eb9efaf6e97796b",
+    "date": "2025-11-02T16:14:41Z",
+    "message": "oops small bugfix to run1000.sh missing kwarg",
+    "parents": [
+      "d1ac0b2d07daeecfc040008e7b2eab46755edb5d",
+      "ba4f40bf588a83ed3ee4d3c02cb7581edfb105ba"
+    ]
+  },
+  {
+    "sha": "d1ac0b2d07daeecfc040008e7b2eab46755edb5d",
+    "date": "2025-11-02T15:58:56Z",
+    "message": "when loading models on CPU, convert tensors from bfloat16 to float",
+    "parents": [
+      "cf587acb1a51003463c7eda250e95842802b80fd",
+      "5bfcd31b7311036a647b0677d2638046ef05f252"
+    ]
+  },
+  {
+    "sha": "5bfcd31b7311036a647b0677d2638046ef05f252",
+    "date": "2025-11-02T13:17:10Z",
+    "message": "revert more formatting changes",
+    "parents": [
+      "036a3c5881c7e6430d5565bf8f1224fef54cdc82"
+    ]
+  },
+  {
+    "sha": "036a3c5881c7e6430d5565bf8f1224fef54cdc82",
+    "date": "2025-11-02T13:16:43Z",
+    "message": "revert formatting changes to facilitate review",
+    "parents": [
+      "d54c9cbf8c3ec7e4436bef404d605700f661f12c"
+    ]
+  },
+  {
+    "sha": "52e85aaf8000de49d58edc4b2b5f87a8efd9763b",
+    "date": "2025-11-02T12:41:13Z",
+    "message": "Merge branch 'master' into fix/typo",
+    "parents": [
+      "70319851fc960bc472ac7cfe9518c9478ada402e",
+      "cf587acb1a51003463c7eda250e95842802b80fd"
+    ]
+  },
+  {
+    "sha": "ba4f40bf588a83ed3ee4d3c02cb7581edfb105ba",
+    "date": "2025-11-02T04:27:00Z",
+    "message": "Update run1000.sh to add missing --run=$WANDB_RUN",
+    "parents": [
+      "cf587acb1a51003463c7eda250e95842802b80fd"
+    ]
+  },
+  {
+    "sha": "d54c9cbf8c3ec7e4436bef404d605700f661f12c",
+    "date": "2025-11-01T22:38:50Z",
+    "message": "CPU Support, as bfloat16 params breaks inference",
+    "parents": [
+      "dfc88334b61a3acaf3ec3e61d415d160214f07e9"
+    ]
+  },
+  {
+    "sha": "cf587acb1a51003463c7eda250e95842802b80fd",
+    "date": "2025-11-01T16:04:38Z",
+    "message": "move eval bundle download to be lazy and inside the python code so that we can substantially simplify the run bash scripts",
+    "parents": [
+      "7d2c4a3d957bd9cdc1e4e54b1ab8a947ffc74edb"
+    ]
+  },
+  {
+    "sha": "7d2c4a3d957bd9cdc1e4e54b1ab8a947ffc74edb",
+    "date": "2025-11-01T15:28:30Z",
+    "message": "delete pandas dep in base_eval use csv instead",
+    "parents": [
+      "ad39db5a2338e3f86854dab2d4995bfbbeba9d82"
+    ]
+  },
+  {
+    "sha": "ad39db5a2338e3f86854dab2d4995bfbbeba9d82",
+    "date": "2025-11-01T14:43:57Z",
+    "message": "tiny fix to comment",
+    "parents": [
+      "630f54ae5ac6f538b06174a6b515473dd2ca9b21",
+      "ed519b0f24ea1620a81653012103122a2e367d83"
+    ]
+  },
+  {
+    "sha": "630f54ae5ac6f538b06174a6b515473dd2ca9b21",
+    "date": "2025-11-01T14:22:59Z",
+    "message": "use empty locals and globals in call to eval() in engine tool use",
+    "parents": [
+      "f15732524a1cbe782c4546ef9db458cd88d7df1e",
+      "fca2b8cd07a0929fb5a0368522f11a061d03e52e"
+    ]
+  },
+  {
+    "sha": "f15732524a1cbe782c4546ef9db458cd88d7df1e",
+    "date": "2025-11-01T14:13:29Z",
+    "message": "make deepwiki link better",
+    "parents": [
+      "dfc88334b61a3acaf3ec3e61d415d160214f07e9"
+    ]
+  },
+  {
+    "sha": "dfc88334b61a3acaf3ec3e61d415d160214f07e9",
+    "date": "2025-10-30T15:36:32Z",
+    "message": "fix tok/sec calculation bug when grad accum steps > 1",
+    "parents": [
+      "eb11bb0e2e3538d373ef92e43706c244a063bd66",
+      "a9de4b103858223646e0e8ba29ed32b8516aad8f"
+    ]
+  },
+  {
+    "sha": "eb11bb0e2e3538d373ef92e43706c244a063bd66",
+    "date": "2025-10-30T15:28:14Z",
+    "message": "remove numpy as dep",
+    "parents": [
+      "1ccbaf4416bc39dfb75f0e4fe934363278adcfda",
+      "5e0987a431553a84ba82d835d1da5daccd70d095"
+    ]
+  },
+  {
+    "sha": "70319851fc960bc472ac7cfe9518c9478ada402e",
+    "date": "2025-10-29T18:48:34Z",
+    "message": "fix typo",
+    "parents": [
+      "1ccbaf4416bc39dfb75f0e4fe934363278adcfda"
+    ]
+  },
+  {
+    "sha": "1ccbaf4416bc39dfb75f0e4fe934363278adcfda",
+    "date": "2025-10-29T15:10:03Z",
+    "message": "nit delete redundant catch/raise in execute",
+    "parents": [
+      "29ff38d94b3024176999d3b3beddb9e04b663ccd",
+      "1f7ee5d3ce540405274eca6dce8717f74f54cc8b"
+    ]
+  },
+  {
+    "sha": "29ff38d94b3024176999d3b3beddb9e04b663ccd",
+    "date": "2025-10-29T15:06:24Z",
+    "message": "Merge pull request #35 from bhaskar0210s/master",
+    "parents": [
+      "a1de1f46ad3d9ccf2db4cf3d1d276b3213da5ed1",
+      "02440f670df71d26b39e924ade41e85e860deb38"
+    ]
+  },
+  {
+    "sha": "b996131570cdb7d71b5f7fae73026b531b0056b5",
+    "date": "2025-10-29T10:45:40Z",
+    "message": "Merge branch 'master' into logo/kerning-update",
+    "parents": [
+      "3fa974f93c1f94c3dc0fe4f57915a0d1aa73feaf",
+      "a1de1f46ad3d9ccf2db4cf3d1d276b3213da5ed1"
+    ]
+  },
+  {
+    "sha": "3fa974f93c1f94c3dc0fe4f57915a0d1aa73feaf",
+    "date": "2025-10-29T10:45:02Z",
+    "message": "few more reverts",
+    "parents": [
+      "cbd560a83d93a8de8ebb238608ee571e7952e2ac"
+    ]
+  },
+  {
+    "sha": "cbd560a83d93a8de8ebb238608ee571e7952e2ac",
+    "date": "2025-10-29T10:42:56Z",
+    "message": "revert formatting changes to minimize diff and merge conflicts",
+    "parents": [
+      "2b58e2dd2ae134078c610665bf0811196c62830c"
+    ]
+  },
+  {
+    "sha": "a1de1f46ad3d9ccf2db4cf3d1d276b3213da5ed1",
+    "date": "2025-10-28T22:19:08Z",
+    "message": "Merge pull request #156 from tlepoint/fix/export-base-dir",
+    "parents": [
+      "ee00f523d0d953e3ae9dc533b8ee9bf814e07a0c",
+      "d5cda11ab8393afacc46a8a7f4bebd30bf642acc"
+    ]
+  },
+  {
+    "sha": "ee00f523d0d953e3ae9dc533b8ee9bf814e07a0c",
+    "date": "2025-10-28T20:36:07Z",
+    "message": "fixing all the typos to make the pull requests stop",
+    "parents": [
+      "fdda5826e3eb8fc7d7aeb592ed8030aaa543078a",
+      "8c9b004c998525b84f84a80c5709ce9556a1a1f1"
+    ]
+  },
+  {
+    "sha": "5e0987a431553a84ba82d835d1da5daccd70d095",
+    "date": "2025-10-28T20:05:38Z",
+    "message": "numpy isnt acting as a dependency for nanochat, so isnt it better to remove numpy from dependencies list",
+    "parents": [
+      "fdda5826e3eb8fc7d7aeb592ed8030aaa543078a"
+    ]
+  },
+  {
+    "sha": "8c9b004c998525b84f84a80c5709ce9556a1a1f1",
+    "date": "2025-10-28T19:17:31Z",
+    "message": "typo fixes in scripts",
+    "parents": [
+      "0a3ce7b0ffb5192defd3f54a23d5ed0f91fad14d"
+    ]
+  },
+  {
+    "sha": "0a3ce7b0ffb5192defd3f54a23d5ed0f91fad14d",
+    "date": "2025-10-28T19:11:00Z",
+    "message": "typo fixes in readme",
+    "parents": [
+      "fdda5826e3eb8fc7d7aeb592ed8030aaa543078a"
+    ]
+  },
+  {
+    "sha": "fdda5826e3eb8fc7d7aeb592ed8030aaa543078a",
+    "date": "2025-10-28T16:54:30Z",
+    "message": "Merge branch 'haowei01-fix_kv_cache_due_to_resize'",
+    "parents": [
+      "9415931f852f68134de4f83106e02248752024a5",
+      "baf0b3fddaa8c8d9bafd1f3dda449eb65cb98976"
+    ]
+  },
+  {
+    "sha": "baf0b3fddaa8c8d9bafd1f3dda449eb65cb98976",
+    "date": "2025-10-28T16:54:17Z",
+    "message": "also add a test that failed before the fix and passes now with the fix for kv cache resize",
+    "parents": [
+      "f1db6b47127f90b7b2cd67e136ddfe5ae7e889ac"
+    ]
+  },
+  {
+    "sha": "f1db6b47127f90b7b2cd67e136ddfe5ae7e889ac",
+    "date": "2025-10-28T15:17:43Z",
+    "message": "delete czar call for help, i'm working through the inbound on that now. add current LLM policy which just asks for disclosure atm",
+    "parents": [
+      "2b9c0855592dbd128e5a44109a95ba261c1e0201"
+    ]
+  },
+  {
+    "sha": "9415931f852f68134de4f83106e02248752024a5",
+    "date": "2025-10-28T15:17:43Z",
+    "message": "delete czar call for help, i'm working through the inbound on that now. add current LLM policy which just asks for disclosure atm",
+    "parents": [
+      "c75fe54aa7c1fa881701c246f9427bcbe4eee5a4"
+    ]
+  },
+  {
+    "sha": "2b9c0855592dbd128e5a44109a95ba261c1e0201",
+    "date": "2025-10-27T09:47:13Z",
+    "message": "update the kv_shape",
+    "parents": [
+      "b062b422ac6c4578b986eae487645aef42eb9152"
+    ]
+  },
+  {
+    "sha": "b062b422ac6c4578b986eae487645aef42eb9152",
+    "date": "2025-10-27T09:23:08Z",
+    "message": "Fix kv cache, given resize will destroys the logical structure",
+    "parents": [
+      "c75fe54aa7c1fa881701c246f9427bcbe4eee5a4"
+    ]
+  },
+  {
+    "sha": "a9de4b103858223646e0e8ba29ed32b8516aad8f",
+    "date": "2025-10-26T06:43:49Z",
+    "message": "Fix tok/sec metrics for base_train and mid_train when gradient accumulation is not 1",
+    "parents": [
+      "c75fe54aa7c1fa881701c246f9427bcbe4eee5a4"
+    ]
+  },
+  {
+    "sha": "c75fe54aa7c1fa881701c246f9427bcbe4eee5a4",
+    "date": "2025-10-25T19:39:16Z",
+    "message": "readme tweak, link to new discussion and add file structure",
+    "parents": [
+      "05a051dbe92c3617529a607d4fb652355bada804"
+    ]
+  },
+  {
+    "sha": "fca2b8cd07a0929fb5a0368522f11a061d03e52e",
+    "date": "2025-10-24T19:29:35Z",
+    "message": "harden eval: prevent the calc tool from accessing globals and locals",
+    "parents": [
+      "05a051dbe92c3617529a607d4fb652355bada804"
+    ]
+  },
+  {
+    "sha": "05a051dbe92c3617529a607d4fb652355bada804",
+    "date": "2025-10-24T15:06:06Z",
+    "message": "fix tokenization bug, there should be no space before first letter. sigh",
+    "parents": [
+      "8892470f2975d80e6ef8c2f25d72d890beb50398"
+    ]
+  },
+  {
+    "sha": "8892470f2975d80e6ef8c2f25d72d890beb50398",
+    "date": "2025-10-24T14:02:48Z",
+    "message": "add the SpellingBee task so that nanochat can count r in strawberry etc. along the way we had to add a bunch of new functionality, e.g. extend the calculator to support the count function of python. possibly the current TaskMixture uses way too many synthetic examples of SpellingBee because the eval gives us exactly 100% performance on spelling. We can tune this later to reclaim some wall clock time here I think",
+    "parents": [
+      "81597cd616900191bd0f30f8edd2b9cff2f674f3"
+    ]
+  },
+  {
+    "sha": "81597cd616900191bd0f30f8edd2b9cff2f674f3",
+    "date": "2025-10-24T13:27:31Z",
+    "message": "move the lr schedule args up in base_train so they are tunable in configurator",
+    "parents": [
+      "cc3636b01c3e08e619ba06c9d7d666bd4af2421d"
+    ]
+  },
+  {
+    "sha": "cc3636b01c3e08e619ba06c9d7d666bd4af2421d",
+    "date": "2025-10-24T13:27:05Z",
+    "message": "allow the tokenizer visualize_tokenization to also print the exact token id. you can never be paranoid enough",
+    "parents": [
+      "5eeb2b6ef9c22374da77cb9fec1266ce2df72eda"
+    ]
+  },
+  {
+    "sha": "d5cda11ab8393afacc46a8a7f4bebd30bf642acc",
+    "date": "2025-10-22T22:13:04Z",
+    "message": "Export the base dir variable",
+    "parents": [
+      "5eeb2b6ef9c22374da77cb9fec1266ce2df72eda"
+    ]
+  },
+  {
+    "sha": "5eeb2b6ef9c22374da77cb9fec1266ce2df72eda",
+    "date": "2025-10-22T16:55:54Z",
+    "message": "experiment: looking to 'hire' a nanochat repo czar to help the repo, mentioning in readme",
+    "parents": [
+      "2dda5c4c8d1531d80100f3d5b6e9dc922e272fcf"
+    ]
+  },
+  {
+    "sha": "2dda5c4c8d1531d80100f3d5b6e9dc922e272fcf",
+    "date": "2025-10-22T16:26:35Z",
+    "message": "Merge branch 'ulanch-fix/ios-safari-input-overlap'",
+    "parents": [
+      "51e70f0d3cb70524a1703211b6e61d71547ff58c",
+      "80b203ea598d707f76e59ade8c28270842365d1e"
+    ]
+  },
+  {
+    "sha": "80b203ea598d707f76e59ade8c28270842365d1e",
+    "date": "2025-10-22T16:08:31Z",
+    "message": "also bump run1000.sh to new uv sync",
+    "parents": [
+      "917c858136b92c072803269f6165ff09d6c34acf"
+    ]
+  },
+  {
+    "sha": "917c858136b92c072803269f6165ff09d6c34acf",
+    "date": "2025-10-21T20:53:18Z",
+    "message": "Updates lockfile with CPU package support without overwriting other architectures",
+    "parents": [
+      "db1d5b595dc88778359ec8908d059c8f38b27928"
+    ]
+  },
+  {
+    "sha": "db1d5b595dc88778359ec8908d059c8f38b27928",
+    "date": "2025-10-21T20:39:31Z",
+    "message": "Git ignore eval_bundle",
+    "parents": [
+      "dd9387b362ac2c72a345592458a668a753a1516a"
+    ]
+  },
+  {
+    "sha": "dd9387b362ac2c72a345592458a668a753a1516a",
+    "date": "2025-10-21T19:52:21Z",
+    "message": "Fix GPU-less CPU use on Linux with specific Torch indexes",
+    "parents": [
+      "32571664b1af439be467ceb84d577eb7381313f2"
+    ]
+  },
+  {
+    "sha": "32571664b1af439be467ceb84d577eb7381313f2",
+    "date": "2025-10-21T19:43:38Z",
+    "message": "Fix Torch crash caused by pinning on CPU",
+    "parents": [
+      "796f84527f3c62f7466eeb59f362d0827d619e6d"
+    ]
+  },
+  {
+    "sha": "51e70f0d3cb70524a1703211b6e61d71547ff58c",
+    "date": "2025-10-22T16:11:15Z",
+    "message": "Merge branch 'lukestanley-fix-cpu-support-with-extras'",
+    "parents": [
+      "2e938530ce7f38d51052b4e5b37cf5613d0a45fb",
+      "48387cd89585af21a013d65b7e07556b72830fb9"
+    ]
+  },
+  {
+    "sha": "48387cd89585af21a013d65b7e07556b72830fb9",
+    "date": "2025-10-22T16:08:31Z",
+    "message": "also bump run1000.sh to new uv sync",
+    "parents": [
+      "7a52f9bfbb11634c362e935261fbe74111924de4"
+    ]
+  },
+  {
+    "sha": "796f84527f3c62f7466eeb59f362d0827d619e6d",
+    "date": "2025-10-22T00:34:40Z",
+    "message": "fix(ui): prevent iOS Safari toolbar from covering input on initial load",
+    "parents": [
+      "2e938530ce7f38d51052b4e5b37cf5613d0a45fb"
+    ]
+  },
+  {
+    "sha": "7a52f9bfbb11634c362e935261fbe74111924de4",
+    "date": "2025-10-21T20:53:18Z",
+    "message": "Updates lockfile with CPU package support without overwriting other architectures",
+    "parents": [
+      "760af62e11d6dec01182d35537095a181a7d391e"
+    ]
+  },
+  {
+    "sha": "760af62e11d6dec01182d35537095a181a7d391e",
+    "date": "2025-10-21T20:39:31Z",
+    "message": "Git ignore eval_bundle",
+    "parents": [
+      "901b0756053159bb2e0504a809b654d9c7b5eb13"
+    ]
+  },
+  {
+    "sha": "901b0756053159bb2e0504a809b654d9c7b5eb13",
+    "date": "2025-10-21T19:52:21Z",
+    "message": "Fix GPU-less CPU use on Linux with specific Torch indexes",
+    "parents": [
+      "defd1246aa80c99cf1b486ec112b1223916e21df"
+    ]
+  },
+  {
+    "sha": "defd1246aa80c99cf1b486ec112b1223916e21df",
+    "date": "2025-10-21T19:43:38Z",
+    "message": "Fix Torch crash caused by pinning on CPU",
+    "parents": [
+      "2e938530ce7f38d51052b4e5b37cf5613d0a45fb"
+    ]
+  },
+  {
+    "sha": "2e938530ce7f38d51052b4e5b37cf5613d0a45fb",
+    "date": "2025-10-21T18:35:17Z",
+    "message": "delete spurious torch.empty allocation in adamw",
+    "parents": [
+      "a088b7a6ec6e144b99a2a89d0b1f772198abcb97",
+      "49cd02f283b3688ff058ac854faae3c84560761e"
+    ]
+  },
+  {
+    "sha": "a088b7a6ec6e144b99a2a89d0b1f772198abcb97",
+    "date": "2025-10-21T18:07:33Z",
+    "message": "use enable_gqa of pytorch sdpa, allows us to delete some code, didnt realize it's available",
+    "parents": [
+      "94ee50705421d6d2d50f2ae9797ba0e70d06b7e7"
+    ]
+  },
+  {
+    "sha": "94ee50705421d6d2d50f2ae9797ba0e70d06b7e7",
+    "date": "2025-10-21T17:56:08Z",
+    "message": "quick fix base eval due to fewshot requirement",
+    "parents": [
+      "33e8a27f912c075d25944cf5eba296d5896f86c0"
+    ]
+  },
+  {
+    "sha": "33e8a27f912c075d25944cf5eba296d5896f86c0",
+    "date": "2025-10-21T17:26:04Z",
+    "message": "Merge karpathy/cpu-mps-dev , adding the ability to run on CPU, on MPS, or on CUDA, with autodetect. Gnarly PR, nonzero chance I broke something.",
+    "parents": [
+      "bb71c64579c6224485c50975cb358ba427658aa7",
+      "50bea28ef9a1aca2c8d8993c1a336f4828689b3b"
+    ]
+  },
+  {
+    "sha": "50bea28ef9a1aca2c8d8993c1a336f4828689b3b",
+    "date": "2025-10-21T17:24:48Z",
+    "message": "also add readme mention of the cpu mps changes",
+    "parents": [
+      "5bdc99abfb1516d99f4a5d20fc9c3c755422b890"
+    ]
+  },
+  {
+    "sha": "5bdc99abfb1516d99f4a5d20fc9c3c755422b890",
+    "date": "2025-10-21T17:19:10Z",
+    "message": "merge and resolve conflict",
+    "parents": [
+      "dfcb1c16f142296286f9a798b592c5019db870b9",
+      "bb786c5560176af03f8115a5211947ecd52c72c1"
+    ]
+  },
+  {
+    "sha": "dfcb1c16f142296286f9a798b592c5019db870b9",
+    "date": "2025-10-21T17:15:53Z",
+    "message": "Merge branch 'master' into cpu-mps-dev",
+    "parents": [
+      "722da4f54399ab9b28c04044d1d56b51e19b6f69",
+      "bb71c64579c6224485c50975cb358ba427658aa7"
+    ]
+  },
+  {
+    "sha": "bb71c64579c6224485c50975cb358ba427658aa7",
+    "date": "2025-10-21T17:12:50Z",
+    "message": "fix silly issue in dataloader, this version is much faster and more portable to mps too",
+    "parents": [
+      "c9ea7a91e24d49d63d15244fda8f110f601099c2"
+    ]
+  },
+  {
+    "sha": "bb786c5560176af03f8115a5211947ecd52c72c1",
+    "date": "2025-10-21T17:07:40Z",
+    "message": "i shouldnt have committed the lock file, i missed that. revert to the flagship build which is linux. sorry to pollute the repo history...",
+    "parents": [
+      "2e9669e03a07e6f1c354b8fd617bad6122bf8638"
+    ]
+  },
+  {
+    "sha": "c9ea7a91e24d49d63d15244fda8f110f601099c2",
+    "date": "2025-10-21T15:57:10Z",
+    "message": "Add customization instructions to README",
+    "parents": [
+      "03cddd9878b2062d07335bbe8ce7f307bf5c613f"
+    ]
+  },
+  {
+    "sha": "03cddd9878b2062d07335bbe8ce7f307bf5c613f",
+    "date": "2025-10-21T15:13:25Z",
+    "message": "actually let's not brick code on git pull. change error to warning",
+    "parents": [
+      "fe5aed940baefa7c5d1ca9b27d3c68e1f5e52a8c"
+    ]
+  },
+  {
+    "sha": "fe5aed940baefa7c5d1ca9b27d3c68e1f5e52a8c",
+    "date": "2025-10-21T15:04:58Z",
+    "message": "add personality to nanochat. breaks previous code on git pull and requires download of a new file from s3, but there is a helpful error message so hopefully its ok",
+    "parents": [
+      "0f007889dd60a259d77abb4347911fcef7e11403"
+    ]
+  },
+  {
+    "sha": "2e9669e03a07e6f1c354b8fd617bad6122bf8638",
+    "date": "2025-10-20T17:15:17Z",
+    "message": "upgrading all other files to be able to use cpu/mps as well as cuda. various minor other changes ,e.g. changing max_iterations to num_iterations in sft script for consistency in naming",
+    "parents": [
+      "a09ac812ed01959dd33877b7bb19e372363b80d1"
+    ]
+  },
+  {
+    "sha": "a09ac812ed01959dd33877b7bb19e372363b80d1",
+    "date": "2025-10-20T14:53:15Z",
+    "message": "toml changes for cpu only install",
+    "parents": [
+      "cf2baf9933d77014223d84b584af25a7ab69eb96",
+      "0abb0fa2e3e27a455ca6bbcc581747c79c4ba263"
+    ]
+  },
+  {
+    "sha": "49cd02f283b3688ff058ac854faae3c84560761e",
+    "date": "2025-10-20T09:03:26Z",
+    "message": "fix: remove unnecessary tensor allocation in DistAdamW optimizer",
+    "parents": [
+      "0f007889dd60a259d77abb4347911fcef7e11403"
+    ]
+  },
+  {
+    "sha": "0abb0fa2e3e27a455ca6bbcc581747c79c4ba263",
+    "date": "2025-10-20T08:44:07Z",
+    "message": "add both sides of the source check",
+    "parents": [
+      "c7ae920a774f3e474ce4296e80d08a829b1f8976"
+    ]
+  },
+  {
+    "sha": "c7ae920a774f3e474ce4296e80d08a829b1f8976",
+    "date": "2025-10-20T04:51:52Z",
+    "message": "add check for linux on cpu",
+    "parents": [
+      "cf2baf9933d77014223d84b584af25a7ab69eb96"
+    ]
+  },
+  {
+    "sha": "0f007889dd60a259d77abb4347911fcef7e11403",
+    "date": "2025-10-20T00:22:19Z",
+    "message": "Add MIT License as a file to the project",
+    "parents": [
+      "5a879f4947243a3b026e56bc4a1485d420a6401b"
+    ]
+  },
+  {
+    "sha": "5a879f4947243a3b026e56bc4a1485d420a6401b",
+    "date": "2025-10-20T00:07:56Z",
+    "message": "export NANOCHAT_BASE_DIR so child processes get it too",
+    "parents": [
+      "c1d2ed1c132e70d6f14bbc6baa78071692075e62",
+      "b1443dc98c590bb6f4455adf9cb9a771da922aa8"
+    ]
+  },
+  {
+    "sha": "c1d2ed1c132e70d6f14bbc6baa78071692075e62",
+    "date": "2025-10-20T00:05:09Z",
+    "message": "use orig_model in sampling, silly of me to miss this",
+    "parents": [
+      "2bc521a6de8b04c8bbeaf8dc84bb67539e5b9245"
+    ]
+  },
+  {
+    "sha": "2bc521a6de8b04c8bbeaf8dc84bb67539e5b9245",
+    "date": "2025-10-20T00:04:15Z",
+    "message": "use orig_model in sampling, silly of me to miss this",
+    "parents": [
+      "9467d83cf23dcc9a9b4ca6e35103142f48a55b27"
+    ]
+  },
+  {
+    "sha": "9467d83cf23dcc9a9b4ca6e35103142f48a55b27",
+    "date": "2025-10-19T23:54:31Z",
+    "message": "fix memory leak bug in rust tokenizer ty @mitsuhiko",
+    "parents": [
+      "d6d86cbf4c0bcc1de5bbab28cae1f98038d0362a"
+    ]
+  },
+  {
+    "sha": "b1443dc98c590bb6f4455adf9cb9a771da922aa8",
+    "date": "2025-10-19T18:05:40Z",
+    "message": "export NANOCHAT_BASE_DIR so child processes get it too",
+    "parents": [
+      "d6d86cbf4c0bcc1de5bbab28cae1f98038d0362a"
+    ]
+  },
+  {
+    "sha": "2b58e2dd2ae134078c610665bf0811196c62830c",
+    "date": "2025-10-18T13:31:11Z",
+    "message": "Update logo in code as well",
+    "parents": [
+      "938cb31f1ad6264c01a880bda0e55225a633b584"
+    ]
+  },
+  {
+    "sha": "cf2baf9933d77014223d84b584af25a7ab69eb96",
+    "date": "2025-10-17T15:35:41Z",
+    "message": "fix typo",
+    "parents": [
+      "e4f9b9c64dbb2c2cd3dd4eb7407345088b3b47e0"
+    ]
+  },
+  {
+    "sha": "e4f9b9c64dbb2c2cd3dd4eb7407345088b3b47e0",
+    "date": "2025-10-17T15:08:16Z",
+    "message": "revert to previous pyproject.toml",
+    "parents": [
+      "e883b1d597770049f7ede4f7ba153d2ba2f52985"
+    ]
+  },
+  {
+    "sha": "e883b1d597770049f7ede4f7ba153d2ba2f52985",
+    "date": "2025-10-17T14:24:38Z",
+    "message": "Merge pull request #99 from burtenshaw/cpu-mps-dev-ben",
+    "parents": [
+      "ae02650afe5f60ae2ccda19a5f5cd57d16ea312b",
+      "23b6351c1c4db3090f021d804f609035476c95ab"
+    ]
+  },
+  {
+    "sha": "ed519b0f24ea1620a81653012103122a2e367d83",
+    "date": "2025-10-17T10:21:25Z",
+    "message": "Update engine.py with correct error message on assert",
+    "parents": [
+      "d6d86cbf4c0bcc1de5bbab28cae1f98038d0362a"
+    ]
+  },
+  {
+    "sha": "23b6351c1c4db3090f021d804f609035476c95ab",
+    "date": "2025-10-17T10:20:18Z",
+    "message": "add groups and source selection",
+    "parents": [
+      "ae02650afe5f60ae2ccda19a5f5cd57d16ea312b"
+    ]
+  },
+  {
+    "sha": "ae02650afe5f60ae2ccda19a5f5cd57d16ea312b",
+    "date": "2025-10-16T23:33:17Z",
+    "message": "update the midtraining script too",
+    "parents": [
+      "df600b6ed5f9047bf19b75e743b0dbbb1d0bca76"
+    ]
+  },
+  {
+    "sha": "df600b6ed5f9047bf19b75e743b0dbbb1d0bca76",
+    "date": "2025-10-16T22:46:18Z",
+    "message": "many small tweaks. base, eval, core work now i think",
+    "parents": [
+      "786119d593e808d3f1e0f9c7c13baab63fa80f31"
+    ]
+  },
+  {
+    "sha": "d6d86cbf4c0bcc1de5bbab28cae1f98038d0362a",
+    "date": "2025-10-16T22:03:39Z",
+    "message": "update readme with a link to the CPU|MPS branch",
+    "parents": [
+      "ccfe7915ac152c5f52be344fe13b73bf9e75c1c5"
+    ]
+  },
+  {
+    "sha": "ccfe7915ac152c5f52be344fe13b73bf9e75c1c5",
+    "date": "2025-10-16T19:32:44Z",
+    "message": "mention the current d32 chat hosted on nanochat.karpathy.ai, as an example endpoint of the repo",
+    "parents": [
+      "4346536ab2e57917ec543b20e88c4bdc47eda572"
+    ]
+  },
+  {
+    "sha": "786119d593e808d3f1e0f9c7c13baab63fa80f31",
+    "date": "2025-10-16T17:26:19Z",
+    "message": "add autodetect of device and related stuff. getting weird warnings/errors still, so wip",
+    "parents": [
+      "279b74312c41be63e4ca055abe8fff05ad277186"
+    ]
+  },
+  {
+    "sha": "279b74312c41be63e4ca055abe8fff05ad277186",
+    "date": "2025-10-16T17:06:39Z",
+    "message": "adjust comment/guidance on device type",
+    "parents": [
+      "306bc380ab62b9adb82f71d1c4eb606428329bbd"
+    ]
+  },
+  {
+    "sha": "306bc380ab62b9adb82f71d1c4eb606428329bbd",
+    "date": "2025-10-16T17:04:43Z",
+    "message": "add support for CPU and for MPS. I had to change a few cosmetic things. I also discovered I think a bit of a bug, where I was casting wte to bfloat16 in the wrong place (the model init) instead of in init_weights",
+    "parents": [
+      "722da4f54399ab9b28c04044d1d56b51e19b6f69"
+    ]
+  },
+  {
+    "sha": "722da4f54399ab9b28c04044d1d56b51e19b6f69",
+    "date": "2025-10-16T16:14:38Z",
+    "message": "trying to add basic cpu support, will try mps too",
+    "parents": [
+      "4346536ab2e57917ec543b20e88c4bdc47eda572"
+    ]
+  },
+  {
+    "sha": "1f7ee5d3ce540405274eca6dce8717f74f54cc8b",
+    "date": "2025-10-16T12:40:10Z",
+    "message": "Remove redundant exception handling in chdir",
+    "parents": [
+      "4346536ab2e57917ec543b20e88c4bdc47eda572"
+    ]
+  },
+  {
+    "sha": "4346536ab2e57917ec543b20e88c4bdc47eda572",
+    "date": "2025-10-16T01:28:37Z",
+    "message": "also allow regenerating assistant message by clicking it, and make sure to feed good seed to generate",
+    "parents": [
+      "2846999b8f924c0b77f7437fca1dbabb40c900f0"
+    ]
+  },
+  {
+    "sha": "2846999b8f924c0b77f7437fca1dbabb40c900f0",
+    "date": "2025-10-16T01:16:22Z",
+    "message": "allow user to click on their message to edit them. conversation after that point is wiped",
+    "parents": [
+      "92d52ecc9240f468ba1e1b79dff7d5797987cbf8"
+    ]
+  },
+  {
+    "sha": "92d52ecc9240f468ba1e1b79dff7d5797987cbf8",
+    "date": "2025-10-16T01:09:53Z",
+    "message": "add slash commands to webui",
+    "parents": [
+      "fae3aca9519aad955b4882799ef0dcc922e093e3"
+    ]
+  },
+  {
+    "sha": "fae3aca9519aad955b4882799ef0dcc922e093e3",
+    "date": "2025-10-15T20:32:22Z",
+    "message": "add script to train a 000 version of nanochat. currently it's a bit more like 00 and this would run in probably around 33 hours instead of the budget of 41 hours, so we might tune it later. i think it's ok for now",
+    "parents": [
+      "4c3590c4994d4f6dfd4b5a30da935b6f993a1072"
+    ]
+  },
+  {
+    "sha": "4c3590c4994d4f6dfd4b5a30da935b6f993a1072",
+    "date": "2025-10-15T20:29:54Z",
+    "message": "fix subtle issue in token decoding in cases where multiple utf8 bytes need to be emitted into a single codepoint. exampels are emoji or foreign languages. basically we have to accumulate token sequences/text and only emit when we get full codepoints",
+    "parents": [
+      "03fa673b7d739238135fcbe39a4c625ed033962e"
+    ]
+  },
+  {
+    "sha": "03fa673b7d739238135fcbe39a4c625ed033962e",
+    "date": "2025-10-15T19:51:06Z",
+    "message": "add basic logging to chat_web, which i think might be fun",
+    "parents": [
+      "52bfeea8bdfac64557fe59ff586faa87c01a0da6"
+    ]
+  },
+  {
+    "sha": "52bfeea8bdfac64557fe59ff586faa87c01a0da6",
+    "date": "2025-10-15T19:42:54Z",
+    "message": "add very basic abuse prevention limits to chat_web so it's ok to host endpoints",
+    "parents": [
+      "01fb290f539743992c6c41e99c67f5e4ff79ba2e"
+    ]
+  },
+  {
+    "sha": "01fb290f539743992c6c41e99c67f5e4ff79ba2e",
+    "date": "2025-10-15T19:12:19Z",
+    "message": "allow multiple GPUs to do inference in a data parallel way",
+    "parents": [
+      "190d9515d0ea6d698edbcad869f1385130ad897a"
+    ]
+  },
+  {
+    "sha": "190d9515d0ea6d698edbcad869f1385130ad897a",
+    "date": "2025-10-15T16:42:23Z",
+    "message": "dont evaluate the sampling evals during SFT they are too slow. keep the multiple choice evals. delete unused imports",
+    "parents": [
+      "b8076dd367a6ba8378f1e7d32afb545b30fe15f8"
+    ]
+  },
+  {
+    "sha": "b8076dd367a6ba8378f1e7d32afb545b30fe15f8",
+    "date": "2025-10-15T16:35:04Z",
+    "message": "fix bug in learning rate multiplier, it was ramping up instead of ramping down. see more in Issue #68. also add --dry_run option useful for experimentation",
+    "parents": [
+      "67aaca98f53a6db9f1f5a2a62893f98d443a090a"
+    ]
+  },
+  {
+    "sha": "67aaca98f53a6db9f1f5a2a62893f98d443a090a",
+    "date": "2025-10-14T23:01:28Z",
+    "message": "export NANOCHAT_BASE_DIR so child processes get it too",
+    "parents": [
+      "dd6ff9a1cc23b38ce69ddc119fb220f9ee96cedd",
+      "f0855cbcc77cc08307b83a24701bfa587ccd6b4b"
+    ]
+  },
+  {
+    "sha": "938cb31f1ad6264c01a880bda0e55225a633b584",
+    "date": "2025-10-14T18:19:44Z",
+    "message": "Update logo",
+    "parents": [
+      "dd6ff9a1cc23b38ce69ddc119fb220f9ee96cedd"
+    ]
+  },
+  {
+    "sha": "f0855cbcc77cc08307b83a24701bfa587ccd6b4b",
+    "date": "2025-10-14T18:12:01Z",
+    "message": "Update speedrun.sh",
+    "parents": [
+      "dd6ff9a1cc23b38ce69ddc119fb220f9ee96cedd"
+    ]
+  },
+  {
+    "sha": "02440f670df71d26b39e924ade41e85e860deb38",
+    "date": "2025-10-14T11:51:11Z",
+    "message": "fix: return inf instead of crashing when evaluate_bpb has zero total_bytes",
+    "parents": [
+      "dd6ff9a1cc23b38ce69ddc119fb220f9ee96cedd"
+    ]
+  },
+  {
+    "sha": "dd6ff9a1cc23b38ce69ddc119fb220f9ee96cedd",
+    "date": "2025-10-13T21:38:34Z",
+    "message": "fix bug in fallback case of find_largest_model",
+    "parents": [
+      "5fd0b138860a76beb60cf099fa46f74191b50941",
+      "afaa5b4c905ffc8b42b861142ab51b51adb6edd0"
+    ]
+  },
+  {
+    "sha": "afaa5b4c905ffc8b42b861142ab51b51adb6edd0",
+    "date": "2025-10-13T21:18:20Z",
+    "message": "Fix: Handle missing d<number> model tags in find_largest_model",
+    "parents": [
+      "5fd0b138860a76beb60cf099fa46f74191b50941"
+    ]
+  },
+  {
+    "sha": "5fd0b138860a76beb60cf099fa46f74191b50941",
+    "date": "2025-10-13T17:10:15Z",
+    "message": "Merge pull request #2 from epoyraz/patch-1",
+    "parents": [
+      "626bd3e26022442850ac5d5c4bde8926831b0e12",
+      "6a795baf27b667ac2004ff1a4a0f86bb2f9eb090"
+    ]
+  },
+  {
+    "sha": "6a795baf27b667ac2004ff1a4a0f86bb2f9eb090",
+    "date": "2025-10-13T16:40:12Z",
+    "message": "Update README.md",
+    "parents": [
+      "626bd3e26022442850ac5d5c4bde8926831b0e12"
+    ]
+  },
+  {
+    "sha": "626bd3e26022442850ac5d5c4bde8926831b0e12",
+    "date": "2025-10-13T15:03:00Z",
+    "message": "Add image of the WebUI to readme",
+    "parents": [
+      "da96b46565c7987096434e7218232c2182c850f9"
+    ]
+  },
+  {
+    "sha": "da96b46565c7987096434e7218232c2182c850f9",
+    "date": "2025-10-13T14:42:09Z",
+    "message": "update link to the new discussion",
+    "parents": [
+      "a53833d04fe18c0c2ded06c0ae0328d57cb665e6"
+    ]
+  },
+  {
+    "sha": "a53833d04fe18c0c2ded06c0ae0328d57cb665e6",
+    "date": "2025-10-13T13:59:59Z",
+    "message": "add nanochat logo png",
+    "parents": [
+      "3a5e0bc50b123f37220f1ace6813f080455d19f3"
+    ]
+  },
+  {
+    "sha": "3a5e0bc50b123f37220f1ace6813f080455d19f3",
+    "date": "2025-10-13T13:49:24Z",
+    "message": "initial commit",
+    "parents": []
+  }
+]
