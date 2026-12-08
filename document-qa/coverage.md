@@ -1,13 +1,19 @@
-# Production-Grade Document Q&A — Project 2 / 20 · v2
+# Production-Grade Document Q&A — Project 2 / 20 · v3 dependency audit
 
 [Pinned application](https://github.com/sabareeshrao/Coordinates-of-Project/tree/c609a780a881d2872f75b73ec8458dd09fffd097/document-qa/project) · [History audit](history-audit.md) · [Original baseline](../pdf-qa-agent/)
 
-- 32 tracked application files; 24 indexed; eight exclusions: documentation (README, results and source credits) and preserved baseline files. Repository-level CI outside application directory. No downloaded PDF binaries or credentials.
-- 17 educational domains, 103 coordinates, 127 steps, 863/863 nonblank lines covered. Conservative Python top-level/class-method extraction, now including async methods; nested callbacks retained in their containing function. Grouped config and benchmark records. Not an exhaustive runtime graph.
-- 136 source references, 155 structural/procedural constraints. Alphabetical inventory order: 37 static and 33 procedural violations. Revised topological order: zero mapped violations, 23 file switches. All exact source hashes checked in verify.cjs.
-- V1 had 99 coordinates and 135 relationships; v2 adds the async fusion adapter. The original CI exposed the Qdrant async-client incompatibility (11 passed, one failed); the fix uses worker threads for the synchronous retrievers. Retest results are tracked by [CI](https://github.com/sabareeshrao/Coordinates-of-Project/actions/workflows/document-qa.yml).
-- 124 previous prefixes and 99 old coordinates mapped by path and symbol. Up to 4 additional events can be revealed when migrating an old session. Source revision changes only in data; session namespace retained.
-- Live corpus indexing, actual model performance, RAGAS results and full Docker stack remain unverified. Development questions are source-derived; independent review pending. External library internals and dynamic dispatch are not exhaustively resolved.
+- 32 tracked application files; 24 indexed; eight exclusions: documentation and preserved baseline files. Repository-level CI is outside application scope. Source bytes and all 103 coordinate IDs unchanged.
+- 17 educational domains, 127 replay steps, 863/863 nonblank lines covered.
+- Expanded directed references: 136 → 147; hard learning prerequisites: 155 → 175. Old V2 sequence under expanded audit: 0 static and 3 procedural violations. Revised: zero mapped violations, 35 file switches. Qdrant local bootstrap and baseline setup introduced before enhanced indexing; artifact consumers, typed references, callbacks and HTTP contracts checked.
+- Previous versions: 252 saved prefixes mapped across V1 and V2. Maximum additional revealed events: 46. V2 IDs unchanged.
+- V2 [CI](https://github.com/sabareeshrao/Coordinates-of-Project/actions/runs/47979604978): 12 Python tests passed and real Chrome smoke passed; [Pages deployment](https://github.com/sabareeshrao/Coordinates-of-Project/actions/runs/47979603944) successful. V3 modifies only replay and audit; new smoke verification tracked in CI.
+- Corpus download/indexing, actual embedding and cross-encoder quality, threshold measurements, live RAGAS and full Docker stack remain unverified. Development questions are not independently reviewed. External internals, nested callbacks and dynamic dispatch not exhaustive. Package versions have ranges, not a committed lockfile. Reconstructed learning order is not actual authoring or runtime order.
+
+## Corrected V2 ordering violations
+
+- docker-compose.yml#L1-L7 before store.py#L37-L70: Documented local Docker workflow: start the Qdrant service before index creation/reload; external Qdrant is an alternative.
+- docker-compose.yml#L1-L7 before experiments.py#L30-L67: Documented local bootstrap: running the index-build experiment needs an available Qdrant service.
+- baseline_run.py#L28-L29 before ingest.py#L20-L34: Day 02 establishes the unchanged baseline before building enhanced ingestion; pedagogical prerequisite.
 
 ## Domains
 
@@ -174,18 +180,30 @@
 - Corpus and evaluation: 4 coordinates
 - Contracts: 14 coordinates
 - Corpus acquisition: 3 coordinates
-- Ingestion and chunking: 4 coordinates
-- Persistent vectors: 6 coordinates
-- Hybrid retrieval: 8 coordinates
-- Experiments and calibration: 5 coordinates
-- Grounded answers: 10 coordinates
-- API: 3 coordinates
-- UI: 3 coordinates
-- Baseline comparison: 3 coordinates
-- RAGAS evaluation: 4 coordinates
-- Metrics and review: 6 coordinates
-- Tests: 14 coordinates
-- Container deployment: 7 coordinates
+- Ingestion and chunking: 2 coordinates
+- Hybrid retrieval: 6 coordinates
+- Grounded answers: 9 coordinates
+- UI: 1 coordinates
+- Original baseline setup: 3 coordinates
+- Ingestion and chunking: 2 coordinates
+- Persistent vectors: 5 coordinates
+- Experiments and calibration: 3 coordinates
+- API: 1 coordinates
+- RAGAS evaluation: 2 coordinates
+- Metrics and review: 4 coordinates
+- Tests: 1 coordinates
+- Container deployment: 2 coordinates
+- Local database bootstrap: 2 coordinates
+- Persistent vectors: 1 coordinates
+- Hybrid retrieval: 2 coordinates
+- Experiments and calibration: 2 coordinates
+- Grounded answers: 1 coordinates
+- API: 2 coordinates
+- UI: 2 coordinates
+- RAGAS evaluation: 2 coordinates
+- Metrics and review: 2 coordinates
+- Tests: 13 coordinates
+- Container deployment: 3 coordinates
 
 ## Replay
 
@@ -233,89 +251,89 @@
 | 40 | file:ingest.py |
 | 41 | ingest.py#L1-L8 |
 | 42 | ingest.py#L11-L17 |
-| 43 | ingest.py#L20-L34 |
-| 44 | ingest.py#L37-L45 |
-| 45 | file:store.py |
-| 46 | store.py#L1-L12 |
-| 47 | store.py#L15-L21 |
-| 48 | store.py#L24-L27 |
-| 49 | store.py#L30-L30 |
-| 50 | store.py#L31-L35 |
-| 51 | store.py#L37-L70 |
-| 52 | file:retrieve.py |
-| 53 | retrieve.py#L1-L9 |
-| 54 | retrieve.py#L12-L13 |
-| 55 | retrieve.py#L14-L16 |
-| 56 | retrieve.py#L18-L19 |
-| 57 | retrieve.py#L21-L22 |
-| 58 | retrieve.py#L25-L25 |
-| 59 | retrieve.py#L26-L32 |
-| 60 | retrieve.py#L34-L51 |
-| 61 | file:experiments.py |
-| 62 | experiments.py#L1-L9 |
-| 63 | experiments.py#L12-L15 |
-| 64 | experiments.py#L18-L27 |
-| 65 | experiments.py#L30-L67 |
-| 66 | experiments.py#L70-L71 |
-| 67 | file:answer.py |
-| 68 | answer.py#L1-L7 |
-| 69 | answer.py#L10-L11 |
-| 70 | answer.py#L14-L18 |
-| 71 | answer.py#L21-L39 |
-| 72 | answer.py#L42-L42 |
-| 73 | answer.py#L43-L45 |
-| 74 | answer.py#L47-L56 |
-| 75 | answer.py#L59-L59 |
-| 76 | answer.py#L60-L61 |
-| 77 | answer.py#L63-L83 |
+| 43 | file:retrieve.py |
+| 44 | retrieve.py#L1-L9 |
+| 45 | retrieve.py#L12-L13 |
+| 46 | retrieve.py#L14-L16 |
+| 47 | retrieve.py#L18-L19 |
+| 48 | retrieve.py#L21-L22 |
+| 49 | retrieve.py#L25-L25 |
+| 50 | file:answer.py |
+| 51 | answer.py#L1-L7 |
+| 52 | answer.py#L10-L11 |
+| 53 | answer.py#L14-L18 |
+| 54 | answer.py#L21-L39 |
+| 55 | answer.py#L42-L42 |
+| 56 | answer.py#L43-L45 |
+| 57 | answer.py#L47-L56 |
+| 58 | answer.py#L59-L59 |
+| 59 | answer.py#L60-L61 |
+| 60 | file:ui.py |
+| 61 | ui.py#L1-L4 |
+| 62 | file:baseline_run.py |
+| 63 | baseline_run.py#L1-L7 |
+| 64 | baseline_run.py#L10-L25 |
+| 65 | baseline_run.py#L28-L29 |
+| 66 | ingest.py#L20-L34 |
+| 67 | ingest.py#L37-L45 |
+| 68 | file:store.py |
+| 69 | store.py#L1-L12 |
+| 70 | store.py#L15-L21 |
+| 71 | store.py#L24-L27 |
+| 72 | store.py#L30-L30 |
+| 73 | store.py#L31-L35 |
+| 74 | file:experiments.py |
+| 75 | experiments.py#L1-L9 |
+| 76 | experiments.py#L12-L15 |
+| 77 | experiments.py#L18-L27 |
 | 78 | file:api.py |
 | 79 | api.py#L1-L9 |
-| 80 | api.py#L12-L51 |
-| 81 | api.py#L54-L54 |
-| 82 | file:ui.py |
-| 83 | ui.py#L1-L4 |
-| 84 | ui.py#L7-L24 |
-| 85 | ui.py#L27-L28 |
-| 86 | file:baseline_run.py |
-| 87 | baseline_run.py#L1-L7 |
-| 88 | baseline_run.py#L10-L25 |
-| 89 | baseline_run.py#L28-L29 |
-| 90 | file:evaluate.py |
-| 91 | evaluate.py#L1-L10 |
-| 92 | evaluate.py#L13-L23 |
-| 93 | evaluate.py#L26-L64 |
-| 94 | evaluate.py#L67-L68 |
-| 95 | file:summarize.py |
-| 96 | summarize.py#L1-L7 |
-| 97 | summarize.py#L10-L12 |
-| 98 | summarize.py#L15-L17 |
-| 99 | summarize.py#L20-L36 |
-| 100 | summarize.py#L39-L51 |
-| 101 | summarize.py#L54-L55 |
-| 102 | file:tests/test_core.py |
-| 103 | tests/test_core.py#L1-L13 |
-| 104 | tests/test_core.py#L16-L18 |
-| 105 | tests/test_core.py#L21-L35 |
-| 106 | tests/test_core.py#L38-L40 |
-| 107 | tests/test_core.py#L43-L49 |
-| 108 | tests/test_core.py#L52-L59 |
-| 109 | tests/test_core.py#L62-L64 |
-| 110 | tests/test_core.py#L67-L74 |
-| 111 | tests/test_core.py#L77-L80 |
-| 112 | tests/test_core.py#L83-L86 |
-| 113 | tests/test_core.py#L88-L110 |
-| 114 | file:tests/test_rerank.py |
-| 115 | tests/test_rerank.py#L1-L6 |
-| 116 | tests/test_rerank.py#L9-L20 |
-| 117 | tests/test_rerank.py#L23-L30 |
-| 118 | file:.dockerignore |
-| 119 | .dockerignore#L1-L9 |
-| 120 | file:Dockerfile |
-| 121 | Dockerfile#L1-L6 |
-| 122 | Dockerfile#L7-L9 |
-| 123 | file:docker-compose.yml |
-| 124 | docker-compose.yml#L38-L40 |
-| 125 | docker-compose.yml#L1-L7 |
+| 80 | file:evaluate.py |
+| 81 | evaluate.py#L1-L10 |
+| 82 | evaluate.py#L13-L23 |
+| 83 | file:summarize.py |
+| 84 | summarize.py#L1-L7 |
+| 85 | summarize.py#L10-L12 |
+| 86 | summarize.py#L15-L17 |
+| 87 | summarize.py#L20-L36 |
+| 88 | file:tests/test_rerank.py |
+| 89 | tests/test_rerank.py#L1-L6 |
+| 90 | file:.dockerignore |
+| 91 | .dockerignore#L1-L9 |
+| 92 | file:Dockerfile |
+| 93 | Dockerfile#L1-L6 |
+| 94 | file:docker-compose.yml |
+| 95 | docker-compose.yml#L38-L40 |
+| 96 | docker-compose.yml#L1-L7 |
+| 97 | store.py#L37-L70 |
+| 98 | retrieve.py#L26-L32 |
+| 99 | retrieve.py#L34-L51 |
+| 100 | experiments.py#L30-L67 |
+| 101 | experiments.py#L70-L71 |
+| 102 | answer.py#L63-L83 |
+| 103 | api.py#L12-L51 |
+| 104 | api.py#L54-L54 |
+| 105 | ui.py#L7-L24 |
+| 106 | ui.py#L27-L28 |
+| 107 | evaluate.py#L26-L64 |
+| 108 | evaluate.py#L67-L68 |
+| 109 | summarize.py#L39-L51 |
+| 110 | summarize.py#L54-L55 |
+| 111 | file:tests/test_core.py |
+| 112 | tests/test_core.py#L1-L13 |
+| 113 | tests/test_core.py#L16-L18 |
+| 114 | tests/test_core.py#L21-L35 |
+| 115 | tests/test_core.py#L38-L40 |
+| 116 | tests/test_core.py#L43-L49 |
+| 117 | tests/test_core.py#L52-L59 |
+| 118 | tests/test_core.py#L62-L64 |
+| 119 | tests/test_core.py#L67-L74 |
+| 120 | tests/test_core.py#L77-L80 |
+| 121 | tests/test_core.py#L83-L86 |
+| 122 | tests/test_core.py#L88-L110 |
+| 123 | tests/test_rerank.py#L9-L20 |
+| 124 | tests/test_rerank.py#L23-L30 |
+| 125 | Dockerfile#L7-L9 |
 | 126 | docker-compose.yml#L8-L27 |
 | 127 | docker-compose.yml#L28-L37 |
 
@@ -457,6 +475,17 @@
 - evaluate.py#L26-L64 → config.py#L19-L30: evaluate.py:34 cfg=Config.load() → config.py:19-30 (Config.load) (qualified reference)
 - Dockerfile#L7-L9 → api.py#L54-L54: Dockerfile:9 CMD ["uvicorn","api:app","--host","0.0.0.0","--port","8000"] → api.py:54-54 (app) (command entrypoint)
 - docker-compose.yml#L28-L37 → ui.py#L27-L28: docker-compose.yml:30 command: ["streamlit","run","ui.py","--server.address=0.0.0.0"] → ui.py:27-28 (execution guard) (command entrypoint)
+- answer.py#L21-L39 → schemas.py#L5-L5: answer.py:23 return REFUSAL, [] → schemas.py:5-5 (REFUSAL) (constant reference)
+- answer.py#L63-L83 → schemas.py#L5-L5: answer.py:74 text, cites = REFUSAL, [] → schemas.py:5-5 (REFUSAL) (constant reference)
+- dataset.py#L8-L19 → schemas.py#L31-L38: dataset.py:9 rows = [Question.model_validate_json(line) for line in path.read_text().splitlines() if line.strip()] → schemas.py:31-38 (Question) (typed schema method)
+- store.py#L31-L35 → config.py#L8-L17: store.py:31 def __init__(self, config: Config, embedding=None, client=None): → config.py:8-17 (Config) (type reference)
+- api.py#L12-L51 → schemas.py#L8-L9: api.py:41 def ask(body: Ask): → schemas.py:8-9 (Ask) (route request type)
+- api.py#L12-L51 → schemas.py#L18-L23: api.py:40 @app.post("/ask",response_model=Answer) → schemas.py:18-23 (Answer) (route response type)
+- ui.py#L7-L24 → api.py#L12-L51: ui.py:15 response=httpx.post(os.getenv("API_URL","http://localhost:8000")+"/ask",json={"question":question},timeout=120) → api.py:12-51 (create_app) (HTTP endpoint contract)
+- docker-compose.yml#L8-L27 → api.py#L12-L51: docker-compose.yml:23 test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8000/health',timeout=5)"] → api.py:12-51 (create_app) (HTTP health endpoint contract)
+- tests/test_core.py#L43-L49 → schemas.py#L5-L5: tests/test_core.py:49 assert render(bad,evidence)==(REFUSAL,[]) → schemas.py:5-5 (REFUSAL) (constant reference)
+- tests/test_rerank.py#L9-L20 → retrieve.py#L25-L25: tests/test_rerank.py:11 r=Retriever.__new__(Retriever) → retrieve.py:25-25 (Retriever) (test class reference)
+- retrieve.py#L26-L32 → retrieve.py#L12-L13: retrieve.py:29 self.hybrid = QueryFusionRetriever([ThreadedRetriever(self.dense), ThreadedRetriever(self.sparse)], llm=MockLLM(), → retrieve.py:12-13 (ThreadedRetriever) (constructor type reference)
 
 ## Structural/procedural prerequisites
 
@@ -615,3 +644,23 @@
 - docker-compose.yml#L8-L27 before docker-compose.yml#L28-L37: UI depends on API health.
 - docker-compose.yml#L38-L40 before docker-compose.yml#L1-L7: Define the data volume before its consumer.
 - docker-compose.yml#L38-L40 before docker-compose.yml#L8-L27: Define model cache before its consumer.
+- retrieve.py#L21-L22 before retrieve.py#L26-L32: The fusion async path calls the implemented adapter; introduce the callback before its registration.
+- retrieve.py#L18-L19 before retrieve.py#L26-L32: Teach the synchronous adapter contract before registering the adapter in fusion.
+- docker-compose.yml#L1-L7 before store.py#L37-L70: Documented local Docker workflow: start the Qdrant service before index creation/reload; external Qdrant is an alternative.
+- docker-compose.yml#L1-L7 before experiments.py#L30-L67: Documented local bootstrap: running the index-build experiment needs an available Qdrant service.
+- download.py#L33-L34 before baseline_run.py#L10-L25: The five-question original baseline reads the downloaded AI RMF PDF.
+- baseline_run.py#L28-L29 before ingest.py#L20-L34: Day 02 establishes the unchanged baseline before building enhanced ingestion; pedagogical prerequisite.
+- experiments.py#L70-L71 before answer.py#L63-L83: The compare command produces the threshold and winning size used for calibrated refusal.
+- experiments.py#L70-L71 before evaluate.py#L26-L64: Run the build and compare commands before evaluation consumes selected indexes and threshold.
+- download.py#L33-L34 before experiments.py#L30-L67: The experiment validates gold pages and builds indexes from downloaded PDFs.
+- download.py#L33-L34 before evaluate.py#L26-L64: Evaluation validates the gold pages against the local corpus.
+- evaluate.py#L67-L68 before summarize.py#L39-L51: The evaluation command produces runs.json consumed by summary command.
+- pyproject.toml#L21-L23 before evaluate.py#L13-L23: Install evaluation dependencies before using RAGAS and its judge integration.
+- pyproject.toml#L24-L25 before Dockerfile#L1-L6: UV sync consumes the project-level uv configuration.
+- .env.example#L7-L10 before config.py#L19-L30: Configuration loader consumes Qdrant URL, index and chunk settings.
+- .env.example#L11-L12 before config.py#L19-L30: Configuration loader reads the threshold.
+- .env.example#L1-L6 before evaluate.py#L13-L23: Judge and judge-embedding settings are consumed in RAGAS setup.
+- .env.example#L13-L15 before ui.py#L7-L24: UI reads the API_URL environment configuration.
+- .env.example#L11-L12 before api.py#L12-L51: The API refuses startup unless a calibrated threshold is configured.
+- api.py#L54-L54 before ui.py#L27-L28: A running ASGI endpoint is needed before the Streamlit client calls it.
+- baseline_run.py#L28-L29 before evaluate.py#L26-L64: Complete original baseline run instructions before comparison with enhanced configurations.
