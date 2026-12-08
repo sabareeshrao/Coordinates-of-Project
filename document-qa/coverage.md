@@ -1,12 +1,12 @@
-# Production-Grade Document Q&A — Project 2 / 20 · v3 dependency audit
+# Production-Grade Document Q&A — Project 2 / 20 · v4 dependency audit
 
 [Pinned application](https://github.com/sabareeshrao/Coordinates-of-Project/tree/c609a780a881d2872f75b73ec8458dd09fffd097/document-qa/project) · [History audit](history-audit.md) · [Original baseline](../pdf-qa-agent/)
 
 - 32 tracked application files; 24 indexed; eight exclusions: documentation and preserved baseline files. Repository-level CI is outside application scope. Source bytes and all 103 coordinate IDs unchanged.
 - 17 educational domains, 127 replay steps, 863/863 nonblank lines covered.
-- Expanded directed references: 136 → 147; hard learning prerequisites: 155 → 175. Old V2 sequence under expanded audit: 0 static and 3 procedural violations. Revised: zero mapped violations, 35 file switches. Qdrant local bootstrap and baseline setup introduced before enhanced indexing; artifact consumers, typed references, callbacks and HTTP contracts checked.
-- Previous versions: 252 saved prefixes mapped across V1 and V2. Maximum additional revealed events: 46. V2 IDs unchanged.
-- V2 [CI](https://github.com/sabareeshrao/Coordinates-of-Project/actions/runs/47979604978): 12 Python tests passed and real Chrome smoke passed; [Pages deployment](https://github.com/sabareeshrao/Coordinates-of-Project/actions/runs/47979603944) successful. V3 modifies only replay and audit; new smoke verification tracked in CI.
+- Expanded directed references: 136 → 147; hard learning prerequisites: 155 → 175. Old V2 sequence under expanded audit: 0 static and 3 procedural violations. Revised: zero mapped violations, 24 file switches (v3 first pass had 35). Qdrant local bootstrap and baseline setup introduced before enhanced indexing; artifact consumers, typed references, callbacks and HTTP contracts checked.
+- Previous versions: 380 saved prefixes mapped across V1–V3. Maximum additional revealed events: 31. All V2 coordinate IDs unchanged.
+- V2 [CI](https://github.com/sabareeshrao/Coordinates-of-Project/actions/runs/47979604978): 12 Python tests passed and real Chrome smoke passed; [Pages deployment](https://github.com/sabareeshrao/Coordinates-of-Project/actions/runs/47979603944) successful. V4 modifies only replay and audit; new smoke verification tracked in CI.
 - Corpus download/indexing, actual embedding and cross-encoder quality, threshold measurements, live RAGAS and full Docker stack remain unverified. Development questions are not independently reviewed. External internals, nested callbacks and dynamic dispatch not exhaustive. Package versions have ranges, not a committed lockfile. Reconstructed learning order is not actual authoring or runtime order.
 
 ## Corrected V2 ordering violations
@@ -180,30 +180,19 @@
 - Corpus and evaluation: 4 coordinates
 - Contracts: 14 coordinates
 - Corpus acquisition: 3 coordinates
-- Ingestion and chunking: 2 coordinates
-- Hybrid retrieval: 6 coordinates
-- Grounded answers: 9 coordinates
-- UI: 1 coordinates
 - Original baseline setup: 3 coordinates
-- Ingestion and chunking: 2 coordinates
-- Persistent vectors: 5 coordinates
-- Experiments and calibration: 3 coordinates
-- API: 1 coordinates
-- RAGAS evaluation: 2 coordinates
-- Metrics and review: 4 coordinates
-- Tests: 1 coordinates
-- Container deployment: 2 coordinates
 - Local database bootstrap: 2 coordinates
-- Persistent vectors: 1 coordinates
-- Hybrid retrieval: 2 coordinates
-- Experiments and calibration: 2 coordinates
-- Grounded answers: 1 coordinates
-- API: 2 coordinates
-- UI: 2 coordinates
-- RAGAS evaluation: 2 coordinates
-- Metrics and review: 2 coordinates
-- Tests: 13 coordinates
-- Container deployment: 3 coordinates
+- Ingestion and chunking: 4 coordinates
+- Persistent vectors: 6 coordinates
+- Hybrid retrieval: 8 coordinates
+- Experiments and calibration: 5 coordinates
+- Grounded answers: 10 coordinates
+- API: 3 coordinates
+- UI: 3 coordinates
+- RAGAS evaluation: 4 coordinates
+- Metrics and review: 6 coordinates
+- Tests: 14 coordinates
+- Container deployment: 5 coordinates
 
 ## Replay
 
@@ -248,91 +237,91 @@
 | 37 | download.py#L1-L7 |
 | 38 | download.py#L10-L30 |
 | 39 | download.py#L33-L34 |
-| 40 | file:ingest.py |
-| 41 | ingest.py#L1-L8 |
-| 42 | ingest.py#L11-L17 |
-| 43 | file:retrieve.py |
-| 44 | retrieve.py#L1-L9 |
-| 45 | retrieve.py#L12-L13 |
-| 46 | retrieve.py#L14-L16 |
-| 47 | retrieve.py#L18-L19 |
-| 48 | retrieve.py#L21-L22 |
-| 49 | retrieve.py#L25-L25 |
-| 50 | file:answer.py |
-| 51 | answer.py#L1-L7 |
-| 52 | answer.py#L10-L11 |
-| 53 | answer.py#L14-L18 |
-| 54 | answer.py#L21-L39 |
-| 55 | answer.py#L42-L42 |
-| 56 | answer.py#L43-L45 |
-| 57 | answer.py#L47-L56 |
-| 58 | answer.py#L59-L59 |
-| 59 | answer.py#L60-L61 |
-| 60 | file:ui.py |
-| 61 | ui.py#L1-L4 |
-| 62 | file:baseline_run.py |
-| 63 | baseline_run.py#L1-L7 |
-| 64 | baseline_run.py#L10-L25 |
-| 65 | baseline_run.py#L28-L29 |
-| 66 | ingest.py#L20-L34 |
-| 67 | ingest.py#L37-L45 |
-| 68 | file:store.py |
-| 69 | store.py#L1-L12 |
-| 70 | store.py#L15-L21 |
-| 71 | store.py#L24-L27 |
-| 72 | store.py#L30-L30 |
-| 73 | store.py#L31-L35 |
-| 74 | file:experiments.py |
-| 75 | experiments.py#L1-L9 |
-| 76 | experiments.py#L12-L15 |
-| 77 | experiments.py#L18-L27 |
-| 78 | file:api.py |
-| 79 | api.py#L1-L9 |
-| 80 | file:evaluate.py |
-| 81 | evaluate.py#L1-L10 |
-| 82 | evaluate.py#L13-L23 |
-| 83 | file:summarize.py |
-| 84 | summarize.py#L1-L7 |
-| 85 | summarize.py#L10-L12 |
-| 86 | summarize.py#L15-L17 |
-| 87 | summarize.py#L20-L36 |
-| 88 | file:tests/test_rerank.py |
-| 89 | tests/test_rerank.py#L1-L6 |
-| 90 | file:.dockerignore |
-| 91 | .dockerignore#L1-L9 |
-| 92 | file:Dockerfile |
-| 93 | Dockerfile#L1-L6 |
-| 94 | file:docker-compose.yml |
-| 95 | docker-compose.yml#L38-L40 |
-| 96 | docker-compose.yml#L1-L7 |
-| 97 | store.py#L37-L70 |
-| 98 | retrieve.py#L26-L32 |
-| 99 | retrieve.py#L34-L51 |
-| 100 | experiments.py#L30-L67 |
-| 101 | experiments.py#L70-L71 |
-| 102 | answer.py#L63-L83 |
-| 103 | api.py#L12-L51 |
-| 104 | api.py#L54-L54 |
-| 105 | ui.py#L7-L24 |
-| 106 | ui.py#L27-L28 |
-| 107 | evaluate.py#L26-L64 |
-| 108 | evaluate.py#L67-L68 |
-| 109 | summarize.py#L39-L51 |
-| 110 | summarize.py#L54-L55 |
-| 111 | file:tests/test_core.py |
-| 112 | tests/test_core.py#L1-L13 |
-| 113 | tests/test_core.py#L16-L18 |
-| 114 | tests/test_core.py#L21-L35 |
-| 115 | tests/test_core.py#L38-L40 |
-| 116 | tests/test_core.py#L43-L49 |
-| 117 | tests/test_core.py#L52-L59 |
-| 118 | tests/test_core.py#L62-L64 |
-| 119 | tests/test_core.py#L67-L74 |
-| 120 | tests/test_core.py#L77-L80 |
-| 121 | tests/test_core.py#L83-L86 |
-| 122 | tests/test_core.py#L88-L110 |
-| 123 | tests/test_rerank.py#L9-L20 |
-| 124 | tests/test_rerank.py#L23-L30 |
+| 40 | file:baseline_run.py |
+| 41 | baseline_run.py#L1-L7 |
+| 42 | baseline_run.py#L10-L25 |
+| 43 | baseline_run.py#L28-L29 |
+| 44 | file:docker-compose.yml |
+| 45 | docker-compose.yml#L38-L40 |
+| 46 | docker-compose.yml#L1-L7 |
+| 47 | file:ingest.py |
+| 48 | ingest.py#L1-L8 |
+| 49 | ingest.py#L11-L17 |
+| 50 | ingest.py#L20-L34 |
+| 51 | ingest.py#L37-L45 |
+| 52 | file:store.py |
+| 53 | store.py#L1-L12 |
+| 54 | store.py#L15-L21 |
+| 55 | store.py#L24-L27 |
+| 56 | store.py#L30-L30 |
+| 57 | store.py#L31-L35 |
+| 58 | store.py#L37-L70 |
+| 59 | file:retrieve.py |
+| 60 | retrieve.py#L1-L9 |
+| 61 | retrieve.py#L12-L13 |
+| 62 | retrieve.py#L14-L16 |
+| 63 | retrieve.py#L18-L19 |
+| 64 | retrieve.py#L21-L22 |
+| 65 | retrieve.py#L25-L25 |
+| 66 | retrieve.py#L26-L32 |
+| 67 | retrieve.py#L34-L51 |
+| 68 | file:experiments.py |
+| 69 | experiments.py#L1-L9 |
+| 70 | experiments.py#L12-L15 |
+| 71 | experiments.py#L18-L27 |
+| 72 | experiments.py#L30-L67 |
+| 73 | experiments.py#L70-L71 |
+| 74 | file:answer.py |
+| 75 | answer.py#L1-L7 |
+| 76 | answer.py#L10-L11 |
+| 77 | answer.py#L14-L18 |
+| 78 | answer.py#L21-L39 |
+| 79 | answer.py#L42-L42 |
+| 80 | answer.py#L43-L45 |
+| 81 | answer.py#L47-L56 |
+| 82 | answer.py#L59-L59 |
+| 83 | answer.py#L60-L61 |
+| 84 | answer.py#L63-L83 |
+| 85 | file:api.py |
+| 86 | api.py#L1-L9 |
+| 87 | api.py#L12-L51 |
+| 88 | api.py#L54-L54 |
+| 89 | file:ui.py |
+| 90 | ui.py#L1-L4 |
+| 91 | ui.py#L7-L24 |
+| 92 | ui.py#L27-L28 |
+| 93 | file:evaluate.py |
+| 94 | evaluate.py#L1-L10 |
+| 95 | evaluate.py#L13-L23 |
+| 96 | evaluate.py#L26-L64 |
+| 97 | evaluate.py#L67-L68 |
+| 98 | file:summarize.py |
+| 99 | summarize.py#L1-L7 |
+| 100 | summarize.py#L10-L12 |
+| 101 | summarize.py#L15-L17 |
+| 102 | summarize.py#L20-L36 |
+| 103 | summarize.py#L39-L51 |
+| 104 | summarize.py#L54-L55 |
+| 105 | file:tests/test_core.py |
+| 106 | tests/test_core.py#L1-L13 |
+| 107 | tests/test_core.py#L16-L18 |
+| 108 | tests/test_core.py#L21-L35 |
+| 109 | tests/test_core.py#L38-L40 |
+| 110 | tests/test_core.py#L43-L49 |
+| 111 | tests/test_core.py#L52-L59 |
+| 112 | tests/test_core.py#L62-L64 |
+| 113 | tests/test_core.py#L67-L74 |
+| 114 | tests/test_core.py#L77-L80 |
+| 115 | tests/test_core.py#L83-L86 |
+| 116 | tests/test_core.py#L88-L110 |
+| 117 | file:tests/test_rerank.py |
+| 118 | tests/test_rerank.py#L1-L6 |
+| 119 | tests/test_rerank.py#L9-L20 |
+| 120 | tests/test_rerank.py#L23-L30 |
+| 121 | file:.dockerignore |
+| 122 | .dockerignore#L1-L9 |
+| 123 | file:Dockerfile |
+| 124 | Dockerfile#L1-L6 |
 | 125 | Dockerfile#L7-L9 |
 | 126 | docker-compose.yml#L8-L27 |
 | 127 | docker-compose.yml#L28-L37 |

@@ -12,3 +12,7 @@ The learning sequence is reconstructed from pinned source dependencies, not exac
 ## Dependency-only audit v3
 
 Expanded references and corrected 3 prior ordering violations; no source changes. Verified V2 CI and Pages deployment. V1 and V2 saved prefixes retained. See [coverage](coverage.md).
+
+## V4 locality refinement
+
+Prioritize baseline and local Qdrant bootstrap as early phases; reduce file switches from 35 to 24 with unchanged source, edges and constraints. Preserve all V1–V3 prefixes. No claim of globally minimal file switches.
