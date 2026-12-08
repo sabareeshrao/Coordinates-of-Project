@@ -26,7 +26,10 @@ def summarize(rows):
         latency=[r["latency_ms"] for r in valid]
         costs=avg([r["metrics"].get("cost_usd") for r in valid])
         metrics={key:avg([r.get("ragas",{}).get(key) for r in valid]) for key in ("faithfulness","answer_relevancy","llm_context_precision_with_reference","context_recall")}
-        output.append({"mode":mode,"runs":len(group),"successful":len(valid),"gold_coverage_at_5":avg([r.get("coverage_at_5") for r in valid]),"refusal_accuracy":avg([int(r["refusal_correct"]) for r in valid]),"wrong_refusals":sum(r["refused"] and r["type"]!="unanswerable" for r in valid),"p50_ms":percentile(latency,.5),"p95_ms":percentile(latency,.95),"cost_per_1000_usd":costs*1000 if costs is not None else None,**metrics})
+        direct=[r.get("coverage_at_5") for r in valid if r["type"]=="answerable"]
+        multi=[r.get("coverage_at_5") for r in valid if r["type"]=="multi"]
+        negative=[r for r in valid if r["type"]=="unanswerable"]
+        output.append({"mode":mode,"runs":len(group),"successful":len(valid),"hit_rate_at_5":avg(direct),"multi_page_coverage_at_5":avg(multi),"correct_negative_refusal_rate":avg([int(r["refused"]) for r in negative]),"retrieval_ms":avg([r["metrics"].get("retrieval_ms") for r in valid]),"rerank_ms":avg([r["metrics"].get("rerank_ms") for r in valid]),"input_tokens":avg([r["metrics"].get("input_tokens") for r in valid]),"output_tokens":avg([r["metrics"].get("output_tokens") for r in valid]),"refusal_accuracy":avg([int(r["refusal_correct"]) for r in valid]),"wrong_refusals":sum(r["refused"] and r["type"]!="unanswerable" for r in valid),"p50_ms":percentile(latency,.5),"p95_ms":percentile(latency,.95),"cost_per_1000_usd":costs*1000 if costs is not None else None,**metrics})
         for r in group:
             if "error" in r or not r.get("refusal_correct",False) or (r.get("coverage_at_5") is not None and r["coverage_at_5"]<1) or any(v<.7 for v in r.get("ragas",{}).values() if isinstance(v,(int,float))):
                 failures.append({"id":r["id"],"mode":mode,"run":r["run"],"question":r["question"],"answer":r.get("answer"),"suggested_tag":"execution error" if "error" in r else "retrieval miss" if r.get("coverage_at_5") is not None and r["coverage_at_5"]<1 else "wrong refusal" if not r.get("refusal_correct") else "manual review","reviewed_tag":None,"notes":""})

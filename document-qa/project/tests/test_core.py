@@ -84,3 +84,27 @@ def test_hit_rate():
     q=load_questions(Path("evals/qa.jsonl"))[0]
     n=NodeWithScore(node=TextNode(text="evidence",metadata={"file_name":q.file,"page":q.page}),score=1)
     assert hit_rate([n],q)==1
+
+def test_local_qdrant_and_bm25(tmp_path):
+    from llama_index.core.embeddings import MockEmbedding
+    from qdrant_client import QdrantClient
+    from config import Config
+    from store import Store
+    from retrieve import Retriever
+    data=tmp_path/"data"
+    data.mkdir()
+    c=canvas.Canvas(str(data/"sample.pdf"))
+    for line in ["Alpha quantum equipment code A123 and instructions.", "Beta network equipment code B999 and instructions."]:
+        c.drawString(50,750,line)
+        c.showPage()
+    c.save()
+    cfg=Config(data,tmp_path/"indexes","unused","mock","mock","mock",256,None)
+    client=QdrantClient(path=str(tmp_path/"qdrant"))
+    store=Store(cfg,embedding=MockEmbedding(embed_dim=8),client=client)
+    index,nodes,meta=store.open(256,build=True)
+    assert meta["nodes"]==2 and meta["dimension"]==8
+    index,nodes,_=store.open(256)
+    retrieved,_=Retriever(index,nodes,"unused").search("A123","hybrid")
+    assert retrieved and any("A123" in n.node.text for n in retrieved)
+    assert all(n.node.metadata["page"] in (1,2) for n in retrieved)
+    client.close()

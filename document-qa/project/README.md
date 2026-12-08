@@ -53,3 +53,5 @@ Create a separate virtual environment in baseline/ and install its original requ
 
 ## Limitations
 Scans need OCR; tables and figures may lose structure. Repeated headers/footers use a heuristic. Citation IDs are validated and rendered from retrieved context, not free-form model URLs; this does not independently prove every claim is supported. Refusal calibration is development-only. Qdrant collection identity includes corpus hashes, embedding model name and chunk settings; model revisions under the same name are not pinned. A local manifest records embedding name and dimension; no unrelated collection is deleted. Index builds are single-process operations; do not build while serving. No measured live results or public deployment claimed.
+
+Offline CI uses generated test PDFs, deterministic mock embeddings and a local Qdrant instance; it does not establish real retrieval quality. The optional live-model and corpus evaluation must be run separately.

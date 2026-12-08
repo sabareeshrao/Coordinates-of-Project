@@ -1,0 +1,29 @@
+name: Document QA offline tests
+on:
+  push:
+    paths:
+      - 'document-qa/**'
+      - '.github/workflows/document-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: document-qa/project
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install uv
+      - run: uv sync --group dev --no-group eval
+        env:
+          UV_TORCH_BACKEND: cpu
+      - run: uv run --no-sync python -m compileall -q .
+      - run: uv run --no-sync pytest -q
+      - name: Verify coordinate replay
+        run: if [ -f ../verify.cjs ]; then node ../verify.cjs; fi

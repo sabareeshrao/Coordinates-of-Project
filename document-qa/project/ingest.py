@@ -1,6 +1,7 @@
 """Extract page text, strip repeated edge lines and chunk without crossing pages."""
 from collections import Counter
 from hashlib import sha256
+from uuid import NAMESPACE_URL, uuid5
 from pypdf import PdfReader
 from llama_index.core.schema import TextNode
 from llama_index.core.node_parser import SentenceSplitter
@@ -38,7 +39,7 @@ def chunk_pages(pages, size):
     nodes = []
     for page in pages:
         for i, chunk in enumerate(splitter.split_text(page.text)):
-            identity = sha256(f"{page.id_}:{size}:{i}:{chunk}".encode()).hexdigest()
+            identity = str(uuid5(NAMESPACE_URL, f"{page.id_}:{size}:{i}:{chunk}"))
             nodes.append(TextNode(id_=identity, text=chunk, metadata=dict(page.metadata),
                                   excluded_embed_metadata_keys=["sha256"], excluded_llm_metadata_keys=["sha256"]))
     return nodes

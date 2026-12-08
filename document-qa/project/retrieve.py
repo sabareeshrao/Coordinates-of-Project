@@ -22,7 +22,10 @@ class Retriever:
         start = perf_counter()
         candidates = (self.dense if mode == "vector" else self.hybrid).retrieve(question)
         # Keep one node per stable chunk identity.
-        unique = list({item.node.node_id: item for item in candidates}.values())[:20]
+        by_id = {}
+        for item in candidates:
+            by_id.setdefault(item.node.node_id, item)
+        unique = list(by_id.values())[:20]
         retrieved = perf_counter()
         if mode == "hybrid_rerank":
             if self.reranker is None:

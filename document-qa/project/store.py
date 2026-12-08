@@ -16,7 +16,7 @@ def identity(config, size):
     files = [{"file": p.name, "sha256": sha256(p.read_bytes()).hexdigest()} for p in sorted(config.data.glob("*.pdf"))]
     if not files:
         raise ValueError("No PDFs available")
-    spec = {"files": files, "embedding": config.embed, "chunk_size": size, "overlap": round(size * .125), "schema": 1}
+    spec = {"files": files, "embedding": config.embed, "chunk_size": size, "overlap": round(size * .125), "schema": 2}
     digest = sha256(json.dumps(spec, sort_keys=True).encode()).hexdigest()[:24]
     return spec, "document_qa_" + digest
 
@@ -57,6 +57,7 @@ class Store:
             # The name is content/model-version specific; never delete a different collection.
             if exists:
                 self.client.delete_collection(name)
+                vector = QdrantVectorStore(client=self.client, collection_name=name, batch_size=64)
             pages, skipped = load_pages(self.config.data)
             nodes = chunk_pages(pages, size)
             if not nodes:
