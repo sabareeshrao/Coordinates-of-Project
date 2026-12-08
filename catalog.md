@@ -18,7 +18,7 @@ All available projects in the Coordinates-of-Project collection.
 
 | Completion | Upstream ID | Project | Status | Open IDE | Domains | Coordinates | Files | Steps |
 |---:|---:|---|---|---|---:|---:|---:|---:|
-| 1 / 20 | 01 | [Deep Research Agent with Verified Citations](https://github.com/sabareeshrao/Coordinates-of-Project/tree/main/deep-research-agent/project) | Implemented · 7 offline tests passed · live evaluation pending | [Launch](https://sabareeshrao.github.io/Coordinates-of-Project/deep-research-agent/) · [Original baseline](https://sabareeshrao.github.io/Coordinates-of-Project/web-research-agent/) | 14 | 90 | 14 | 104 |
+| 1 / 20 | 01 | [Deep Research Agent with Verified Citations](https://github.com/sabareeshrao/Coordinates-of-Project/tree/main/deep-research-agent/project) | Implemented · evaluation tooling complete · live benchmarks pending | [Launch](https://sabareeshrao.github.io/Coordinates-of-Project/deep-research-agent/) · [Original baseline](https://sabareeshrao.github.io/Coordinates-of-Project/web-research-agent/) | 14 | 119 | 18 | 137 |
 | 2 / 20 | 03 | [PDF Q&A Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/03-pdf-qa-agent) | Baseline IDE completed · enhanced requirements not assessed | [Launch](https://sabareeshrao.github.io/Coordinates-of-Project/pdf-qa-agent/) | 5 | 10 | 4 | 14 |
 | — | 02 | [Code Review Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/02-code-review-agent) | Pending | — | — | — | — | — |
 | — | 04 | [SQL Query Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/04-sql-query-agent) | Pending | — | — | — | — | — |
@@ -45,7 +45,7 @@ The upstream directory also contains [21 — PII Sanitization Agent](https://git
 
 | Completed projects | Domains | Coordinates | Files | Replay steps |
 |---:|---:|---:|---:|---:|
-| 6 | 116 | 1,880 | 201 | 2,081 |
+| 6 | 116 | 1,909 | 205 | 2,114 |
 
 Totals above count the six main catalog entries (four standalone plus two selected agents); the separately retained original Web Research Agent baseline is not double-counted. Project 1 is not marked as a fully measured portfolio completion.
 

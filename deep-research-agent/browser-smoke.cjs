@@ -39,6 +39,11 @@ const server=http.createServer((req,res)=>{
         }
         ranges++;
       }
+      for(const [version,legacy] of Object.entries(d.legacyReplayEvents||{})){
+        let max=0;const pos=new Map(d.events.map((e,i)=>[e,i+1]));
+        for(let i=0;i<=legacy.length;i++){if(i)max=Math.max(max,pos.get(legacy[i-1]));const migrated=ide.migrateReplaySnapshot({replayVersion:Number(version),step:i,selected:null});check(migrated.step===max,'legacy prefix '+i)}
+        for(const [oldId,newId] of Object.entries(d.legacyIdMap[version])){const migrated=ide.migrateReplaySnapshot({replayVersion:Number(version),step:legacy.length,selected:oldId});check(migrated.selected===newId,'legacy selection '+oldId)}
+      }
       ide.setStep(0);
       check(ide.state.step===0&&!ide.state.activePath,'restart must clear selection');
       ide.setStep(1);

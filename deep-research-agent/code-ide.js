@@ -72,7 +72,7 @@ function highlightPython(s,path=''){let triple=null;return String(s).split('\n')
 const jsKeywords=new Set('async await break case catch class const continue debugger default delete do else export extends false finally for from function get if import in instanceof let new null of return set static super switch this throw true try typeof undefined var void while with yield'.split(' '));
 function highlight(s,path=''){
  if(path.endsWith('.py'))return highlightPython(s,path);
- const yaml=path.endsWith('.yml')||path.endsWith('.yaml'),json=path.endsWith('.json')||path.endsWith('.jsonc')||path.endsWith('.ipynb'),shell=path.endsWith('.sh'),toml=path.endsWith('.toml'),plain=path==='.gitignore'||path==='requirements.txt'||path==='.env.example';let blockComment=false,template=false,yamlBlockIndent=null;
+ const yaml=path.endsWith('.yml')||path.endsWith('.yaml'),json=path.endsWith('.json')||path.endsWith('.jsonc')||path.endsWith('.ipynb'),shell=path.endsWith('.sh'),toml=path.endsWith('.toml'),plain=path==='.gitignore'||path.endsWith('.txt')||path==='.env.example';let blockComment=false,template=false,yamlBlockIndent=null;
  return String(s).split('\n').map(line=>{
   if(plain)return line.trimStart().startsWith('#')?'<span class="comment">'+esc(line)+'</span>':esc(line);
   if(yaml){
@@ -119,7 +119,8 @@ function migrateReplaySnapshot(s){
  const map=legacyReplayMaps[s.replayVersion]||(s.replayVersion===1?v4ReplayMap:oldReplayMap);
  const oldStep=Math.max(0,Math.min(map.length-1,Math.trunc(Number(s.step)||0)));
  const mapped=map[oldStep];
- return {...s,replayVersion,step:mapped,selected:byId.has(s.selected)?s.selected:null,trace:byId.has(s.trace)?s.trace:null,connectionOrigin:byId.has(s.connectionOrigin)?s.connectionOrigin:null,connectionReturn:s.connectionReturn?migrateReplaySnapshot(s.connectionReturn):null};
+ const ids=data.legacyIdMap?.[s.replayVersion]||{};const translate=id=>{const v=ids[id]||id;return byId.has(v)?v:null};
+ return {...s,replayVersion,step:mapped,selected:translate(s.selected),trace:translate(s.trace),connectionOrigin:translate(s.connectionOrigin),connectionReturn:s.connectionReturn?migrateReplaySnapshot(s.connectionReturn):null};
 }
 function restoreView(s){if(!s||s.tag!==historyTag)return false;s=migrateReplaySnapshot(s);clearTimeout(historyTimer);historyTimer=null;restoringHistory=true;try{
  step=Math.max(0,Math.min(replay.length,Math.trunc(Number(s.step)||0)));selected=byId.get(s.selected)||null;activePath=paths.includes(s.activePath)?s.activePath:selected?.path||null;tabs=Array.isArray(s.tabs)?[...new Set(s.tabs.filter(p=>paths.includes(p)&&(firstFileStep.get(p)<=step||p===selected?.path)))]:[];if(activePath&&firstFileStep.get(activePath)>step&&selected?.path!==activePath)activePath=null;if(activePath&&!tabs.includes(activePath))tabs.push(activePath);if(selected&&selected.path!==activePath)selected=null;
