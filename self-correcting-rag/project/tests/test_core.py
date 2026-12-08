@@ -171,3 +171,43 @@ def test_web_consent_required_even_when_enabled():
     def forbidden(*args):
         raise AssertionError("No consent")
     assert ask(FakeModels(route="web"),Config(allow_web=True),web=forbidden).path[0]=="route:vectorstore"
+
+
+def test_runtime_failure_not_scored_as_correct_refusal():
+    def unavailable(query):
+        raise OSError("provider unavailable")
+    result=execute("What is AI risk?",Config(),models=FakeModels(),retrieval=unavailable)
+    assert result.refused and result.metrics["execution_error"]=="OSError"
+    rows=[{"system":"local","type":"unanswerable","correct":True,**result.model_dump()}]
+    summary=summarize(rows)[1]
+    assert summary["successful"]==0 and summary["failed"]==1
+    assert summary["correct_refusals"] is None
+
+
+def test_failed_structured_output_not_scored_as_refusal():
+    class Invalid:
+        def with_structured_output(self,*args,**kwargs):
+            return self
+        def invoke(self,*args):
+            return {"parsed":None,"raw":None}
+    model=Models(Config(),llm=Invalid())
+    result=execute("What is AI risk?",Config(),models=model,retrieval=lambda q:evidence())
+    assert result.refused and result.metrics["execution_error"]=="UnresolvedStructuredOutput"
+    assert result.metrics["failed_structured_calls"]>=1
+
+
+def test_grader_evaluation_uses_full_batch(monkeypatch):
+    import evaluation
+    seen=[]
+    class BatchModel(FakeModels):
+        def __init__(self,config):
+            super().__init__()
+        def structured(self,schema,instruction,payload):
+            seen.append(len(payload["evidence"]))
+            return super().structured(schema,instruction,payload)
+    monkeypatch.setattr(evaluation,"Models",BatchModel)
+    batch=evidence()
+    pairs=[{"question":"AI risk?","evidence":e,"batch":batch,"human_relevant":True} for e in batch[:2]]
+    rows=evaluation.evaluate_pairs(Config(),pairs)
+    assert seen==[3] and all(r["predicted"] for r in rows)
+    assert grader_metrics(rows)["ungraded"]==0

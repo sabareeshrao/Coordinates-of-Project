@@ -56,12 +56,13 @@ def summarize(rows):
     results=[]
     for name in ("day2","local","api"):
         group=[r for r in rows if r["system"]==name]
-        valid=[r for r in group if "error" not in r]
+        valid=[r for r in group if "error" not in r and not r.get("metrics",{}).get("execution_error")]
         negatives=[r for r in valid if r["type"]=="unanswerable"]
         positives=[r for r in valid if r["type"]!="unanswerable"]
         ms=[r["metrics"]["latency_ms"] for r in valid]
         calls=[r["metrics"].get("model_calls") for r in valid]
-        results.append({"system":name,"runs":len(group),"successful":len(valid),
+        results.append({"system":name,"runs":len(group),"successful":len(valid),"failed":len(group)-len(valid),
+          "judged":sum(isinstance(r.get("correct"),bool) for r in valid),
           "accuracy":mean_known([int(r["correct"]) if isinstance(r.get("correct"),bool) else None for r in valid]),
           "correct_refusals":mean_known([int(r["refused"]) for r in negatives]),
           "wrong_refusals":mean_known([int(r["refused"]) for r in positives]),
@@ -80,7 +81,7 @@ def grader_metrics(pairs):
     fn=sum(r["human_relevant"] and not r["predicted"] for r in labeled)
     precision=tp/(tp+fp) if tp+fp else None
     recall=tp/(tp+fn) if tp+fn else None
-    return {"n":len(labeled),"tp":tp,"tn":tn,"fp":fp,"fn":fn,"precision":precision,"recall":recall,
+    return {"n":len(labeled),"total":len(pairs),"ungraded":len(pairs)-len(labeled),"tp":tp,"tn":tn,"fp":fp,"fn":fn,"precision":precision,"recall":recall,
             "accuracy":(tp+tn)/len(labeled) if labeled else None,
             "f1":2*tp/(2*tp+fp+fn) if 2*tp+fp+fn else None}
 
@@ -92,7 +93,7 @@ def prepare_pairs(config,store,questions):
     for q in selected:
         evidence=retrieve(store,q["question"])
         for e in evidence[:2]:
-            pairs.append({"question":q["question"],"type":q["type"],"evidence":e,"human_relevant":None,"predicted":None})
+            pairs.append({"question":q["question"],"type":q["type"],"evidence":e,"batch":evidence,"human_relevant":None,"predicted":None})
     if len(pairs)!=40:
         raise ValueError("Not enough evidence pairs")
     return pairs
@@ -100,12 +101,22 @@ def prepare_pairs(config,store,questions):
 
 def evaluate_pairs(config,pairs):
     result=[]
+    batches={}
     for pair in pairs:
-        models=Models(config)
-        grade=models.structured(GradeBatch,"Judge relevance to the question. Return exactly one grade for the evidence ID.",
-            {"question":pair["question"],"evidence":[pair["evidence"]]})
-        predicted=grade.grades[0].relevant if grade and len(grade.grades)==1 and grade.grades[0].id==pair["evidence"]["id"] else None
-        result.append({**pair,"predicted":predicted,"usage":models.metrics()})
+        key=pair["question"]
+        evidence=pair["batch"]
+        if key not in batches:
+            models=Models(config)
+            grade=models.structured(GradeBatch,"Grade every evidence ID once for relevance to the ORIGINAL question. Return boolean relevance for each.",
+                {"question":key,"evidence":evidence})
+            valid={e["id"] for e in evidence}
+            grades=grade.grades if grade else []
+            verdicts={g.id:g.relevant for g in grades} if len(grades)==len(valid) and {g.id for g in grades}==valid else {}
+            batches[key]=(evidence,verdicts,models.metrics())
+        original,verdicts,usage=batches[key]
+        if original!=evidence or pair["evidence"] not in original:
+            raise ValueError("Inconsistent evaluation batch")
+        result.append({**pair,"predicted":verdicts.get(pair["evidence"]["id"]),"batch_usage":usage})
     return result
 
 
@@ -166,8 +177,11 @@ def main():
             entry={"id":q["id"],"system":system,"type":q["type"],"question":q["question"],"reference":q["answer"]}
             try:
                 result=old[q["id"]] if system=="day2" else execute(q["question"],replace(cfg,backend=system),store=store).model_dump()
-                if "error" in result:
-                    raise RuntimeError(result["error"])
+                if "error" in result or result.get("metrics",{}).get("execution_error"):
+                    entry.update(result,error=result.get("error") or result["metrics"]["execution_error"])
+                    rows.append(entry)
+                    save(out/"runs.json",rows)
+                    continue
                 # Fixed local judge, no extra external transfer. Refusals judged mechanically.
                 judge=Models(replace(cfg,backend="local"))
                 if result["refused"] or q["type"]=="unanswerable":

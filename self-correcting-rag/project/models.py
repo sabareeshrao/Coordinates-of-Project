@@ -34,6 +34,7 @@ class Models:
         self.input_tokens = 0
         self.output_tokens = 0
         self.missing_usage = 0
+        self.failed_structured_calls = 0
         self.timings = []
         self.web_calls = 0
 
@@ -61,6 +62,7 @@ class Models:
                 self.missing_usage += 1
             finally:
                 self.timings.append({"schema":schema.__name__,"ms":(perf_counter()-start)*1000})
+        self.failed_structured_calls += 1
         return None
 
     def metrics(self):
@@ -72,4 +74,4 @@ class Models:
         if self.web_calls:
             cost = cost + self.web_calls*float(web_rate) if cost is not None and web_rate else None
         return {"model_calls":self.calls,"input_tokens":self.input_tokens,"output_tokens":self.output_tokens,
-                "missing_usage_calls":self.missing_usage,"api_cost_usd":cost,"model_timings":self.timings,"web_calls":self.web_calls}
+                "missing_usage_calls":self.missing_usage,"failed_structured_calls":self.failed_structured_calls,"api_cost_usd":cost,"model_timings":self.timings,"web_calls":self.web_calls}

@@ -15,6 +15,7 @@ def execute(question, config, store=None, models=None, retrieval=None, web=None,
     question=question.strip()
     if not question or len(question)>2000:
         raise ValueError("Question must contain 1–2000 characters")
+    start=perf_counter()
     models=models if models is not None else Models(config)
     if retrieval is None:
         store=store if store is not None else open_index(config)
@@ -27,9 +28,9 @@ def execute(question, config, store=None, models=None, retrieval=None, web=None,
     graph=build_graph(config,models,retrieval,web)
     initial={"question":question,"query":question,"queries":[question],"path":[],"grades":[],"consent":consent,
              "retrieval_rewrites":0,"answer_rewrites":0,"regenerations":0,"web_searches":0,"reason":""}
-    start=perf_counter()
     state=initial
     timings=[]
+    execution_error=None
     last=perf_counter()
     try:
         for update in graph.stream(initial,config={"recursion_limit":RECURSION_LIMIT},stream_mode="updates"):
@@ -41,9 +42,13 @@ def execute(question, config, store=None, models=None, retrieval=None, web=None,
                 if progress:
                     progress(state["path"][-1])
     except Exception as exc:
+        execution_error=type(exc).__name__
         state={**state,"path":[*state["path"],"error:"+type(exc).__name__],"reason":type(exc).__name__,"refused":True}
     accepted=state.get("next_node")=="end" and not state.get("refused",True) and (state.get("reason")=="verified" or state.get("reason")=="non-factual direct response")
-    metrics={**models.metrics(),"latency_ms":(perf_counter()-start)*1000,"node_timings":timings,
+    usage=models.metrics()
+    if not accepted and usage.get("failed_structured_calls",0) and execution_error is None:
+        execution_error="UnresolvedStructuredOutput"
+    metrics={**usage,"execution_error":execution_error,"latency_ms":(perf_counter()-start)*1000,"node_timings":timings,
              **{k:state[k] for k in ("retrieval_rewrites","answer_rewrites","regenerations","web_searches")},
              "correction_triggered":any(state[k] for k in ("retrieval_rewrites","answer_rewrites","regenerations","web_searches")),
              "grounded":accepted and state.get("grounded",False),"useful":accepted and state.get("useful",False)}

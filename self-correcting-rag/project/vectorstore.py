@@ -9,7 +9,7 @@ from config import TOP_K
 
 def model_digest(config):
     import httpx
-    with httpx.Client(base_url=config.ollama_url,trust_env=False,timeout=10) as client:
+    with httpx.Client(base_url=config.ollama_url,trust_env=False,timeout=10,follow_redirects=False) as client:
         response=client.get("/api/tags")
         response.raise_for_status()
     models=response.json()["models"]

@@ -3,11 +3,12 @@ from dataclasses import replace
 import streamlit as st
 from config import Config
 from run import execute
-from vectorstore import open_index
+from vectorstore import open_index, model_digest
+from ingest import corpus_identity
 
 
 @st.cache_resource
-def cached_index(config):
+def cached_index(config, identity):
     return open_index(config)
 
 
@@ -28,7 +29,8 @@ def main():
             path.append(event)
             log.code("\n".join(path))
         try:
-            result=execute(question,cfg,store=cached_index(cfg),consent=web,progress=progress)
+            identity={**corpus_identity(cfg),"embedding_digest":model_digest(cfg)}
+            result=execute(question,cfg,store=cached_index(cfg,identity),consent=web,progress=progress)
             st.markdown(result.answer)
             for source in result.citations:
                 with st.expander(source["file"]+(f" p.{source['page']}" if source["page"] else "")):
