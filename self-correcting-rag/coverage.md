@@ -1,11 +1,13 @@
-# Self-Correcting RAG Agent — Project 3 / 20 · V2 dependency audit
+# Self-Correcting RAG — Project 3 / 20 · V3 independent audit
 
-[Pinned implementation](https://github.com/sabareeshrao/Coordinates-of-Project/tree/451d734fbcd1da3cf348770e8e672ec50f83d7f1/self-correcting-rag/project) · [References](project/docs/references.md) · [History audit](history-audit.md)
+[Pinned source](https://github.com/sabareeshrao/Coordinates-of-Project/tree/affb2222de179b43e995ec37c8db7eae344217c6/self-correcting-rag/project) · [History audit](history-audit.md) · [Implementation audit](implementation-audit.md)
 
-- 27 application files, 23 indexed; four documentation exclusions. Repository-level CI workflow is outside project scope. No secrets, downloaded PDFs, model weights or generated vectors included.
-- 21 educational functional domains, 140 coordinates, 163 replay events, 1068/1068 nonblank lines covered. Conservative lexical Python top-level/class methods, nested callbacks stay inside parent block. Exact source blob verifier included.
-- Expanded source references 254 → 259; structural/procedural prerequisites 262 → 287. Prior replay under expanded audit: 0 static and 0 procedural violations. Revised sequence: zero mapped violations; 22 file switches. Runtime correction cycles are separate from learning prerequisites. All coordinate IDs and pinned bytes unchanged. Reconstructed learning sequence, not authoring chronology. All 164 V1 prefixes mapped; up to 0 additional prerequisite events can be revealed. Nested callbacks/external library internals not exhaustively resolved.
-- No real Ollama/API run, blocked-network execution, corpus indexing or live benchmarks verified. Candidate human labels remain unset. Offline CI and Chrome tests tracked in [Actions](https://github.com/sabareeshrao/Coordinates-of-Project/actions/workflows/self-correcting-rag.yml). No measured results fabricated. Chunk sizes use an estimated-token splitter, not exact tokenizer; dependency versions are ranges, not a committed lockfile.
+- 27 application files; 23 indexed; four documentation exclusions. Repository-level CI outside the application directory. No keys, PDF binaries, generated indexes or model weights.
+- 21 educational domains, 143 coordinates, 166 events, 1125/1125 nonblank lines covered. Conservative lexical top-level/class-method extraction; nested callbacks remain inside enclosing blocks. Exact blob verifier included.
+- V2 259 source relationships and 287 procedural/structural constraints; V3 277 and 319. Among old coordinates, 263 references and 299 constraints comparable: 0 static and 0 procedural violations in old replay; V3 zero mapped violations. 22 file switches; 22 is the theoretical minimum. Runtime corrective cycles are not construction constraints. No exhaustive dynamic or library dependency resolution claimed.
+- All 140 old coordinate IDs mapped by qualified name and file; 328 saved V1/V2 prefixes checked. Maximum additional revealed events 3. Actual application revision changed; not exact authoring chronology.
+- V2 CI: 16 tests, Chrome smoke and Pages deployment passed. V3 adds three regression tests for failure accounting and production-style batch evaluation; verify latest CI separately.
+- Live Ollama/API, network-blocked execution, corpus indexing, lockfile and benchmarks remain pending. No fabricated measured results. Human labels not provided.
 
 ## Functional domains
 
@@ -25,12 +27,12 @@
 | Grounded answers | 6 | 1 | 4 | Generate structured claims and render known citations. |
 | Grounding verification | 3 | 0 | 3 | Check claims against cited evidence and reject unsupported drafts. |
 | Answer verification | 3 | 0 | 3 | Check completeness and usefulness against the original question. |
-| Loop safeguards | 12 | 0 | 5 | Enforce bounded correction and safe refusal. |
+| Loop safeguards | 13 | 0 | 5 | Enforce bounded correction and safe refusal. |
 | Graph orchestration | 5 | 1 | 1 | Register model and code nodes and their conditional transitions. |
 | Execution tracing | 6 | 1 | 3 | Stream node progress and return terminal results and measured usage. |
 | User interface | 3 | 1 | 1 | Display results, evidence, consent and execution traces. |
 | Baseline comparison | 4 | 1 | 2 | Run the unchanged Day 02 application in its isolated environment. |
-| Evaluation and metrics | 14 | 1 | 5 | Compare systems, review grader labels and aggregate real measurements. |
+| Evaluation and metrics | 16 | 1 | 5 | Compare systems, review grader labels and aggregate real measurements. |
 | Automated tests | 11 | 2 | 2 | Provide credential-free fixtures and verify combined behavior. |
 
 ## Exact ranges
@@ -90,9 +92,9 @@
 | models.py | 15–20 | get_llm | Model integration |
 | models.py | 23–26 | get_embeddings | Model integration |
 | models.py | 29–29 | Models | Model integration |
-| models.py | 30–38 | Models.__init__ | Model integration |
-| models.py | 40–64 | Models.structured | Model integration |
-| models.py | 66–75 | Models.metrics | Evaluation and metrics |
+| models.py | 30–39 | Models.__init__ | Model integration |
+| models.py | 41–66 | Models.structured | Model integration |
+| models.py | 68–77 | Models.metrics | Evaluation and metrics |
 | download.py | 1–7 | imports | Document ingestion |
 | download.py | 10–30 | download | Document ingestion |
 | download.py | 33–34 | execution guard | Document ingestion |
@@ -127,13 +129,13 @@
 | graph.py | 116–117 | Nodes.refuse | Loop safeguards |
 | graph.py | 120–136 | build_graph | Graph orchestration |
 | run.py | 1–11 | imports | Execution tracing |
-| run.py | 14–52 | execute | Execution tracing |
-| run.py | 55–70 | main | Execution tracing |
-| run.py | 73–74 | execution guard | Execution tracing |
-| app.py | 1–6 | imports | User interface |
-| app.py | 9–11 | cached_index | Local vector storage |
-| app.py | 14–43 | main | User interface |
-| app.py | 46–47 | execution guard | User interface |
+| run.py | 14–57 | execute | Execution tracing |
+| run.py | 60–75 | main | Execution tracing |
+| run.py | 78–79 | execution guard | Execution tracing |
+| app.py | 1–7 | imports | User interface |
+| app.py | 10–12 | cached_index | Local vector storage |
+| app.py | 15–45 | main | User interface |
+| app.py | 48–49 | execution guard | User interface |
 | evals/baseline_adapter.py | 1–4 | imports | Baseline comparison |
 | evals/baseline_adapter.py | 7–34 | main | Baseline comparison |
 | evals/baseline_adapter.py | 37–38 | execution guard | Baseline comparison |
@@ -143,13 +145,13 @@
 | evaluation.py | 30–42 | baseline | Baseline comparison |
 | evaluation.py | 45–47 | mean_known | Evaluation and metrics |
 | evaluation.py | 50–52 | percentile | Evaluation and metrics |
-| evaluation.py | 55–72 | summarize | Evaluation and metrics |
-| evaluation.py | 75–85 | grader_metrics | Evaluation and metrics |
-| evaluation.py | 88–98 | prepare_pairs | Evaluation and metrics |
-| evaluation.py | 101–109 | evaluate_pairs | Evaluation and metrics |
-| evaluation.py | 112–119 | evaluate_router | Adaptive routing |
-| evaluation.py | 122–190 | main | Evaluation and metrics |
-| evaluation.py | 193–194 | execution guard | Evaluation and metrics |
+| evaluation.py | 55–73 | summarize | Evaluation and metrics |
+| evaluation.py | 76–86 | grader_metrics | Evaluation and metrics |
+| evaluation.py | 89–99 | prepare_pairs | Evaluation and metrics |
+| evaluation.py | 102–120 | evaluate_pairs | Evaluation and metrics |
+| evaluation.py | 123–130 | evaluate_router | Adaptive routing |
+| evaluation.py | 133–204 | main | Evaluation and metrics |
+| evaluation.py | 207–208 | execution guard | Evaluation and metrics |
 | tests/test_core.py | 1–13 | imports | Automated tests |
 | tests/test_core.py | 16–17 | evidence | Automated tests |
 | tests/test_core.py | 20–20 | FakeModels | Automated tests |
@@ -172,6 +174,9 @@
 | tests/test_core.py | 151–157 | test_invalid_grade_ids_fail_closed | Relevance grading |
 | tests/test_core.py | 160–167 | test_unchanged_query_ends | Query correction |
 | tests/test_core.py | 170–173 | test_web_consent_required_even_when_enabled | Privacy controls |
+| tests/test_core.py | 176–184 | test_runtime_failure_not_scored_as_correct_refusal | Evaluation and metrics |
+| tests/test_core.py | 187–196 | test_failed_structured_output_not_scored_as_refusal | Loop safeguards |
+| tests/test_core.py | 199–213 | test_grader_evaluation_uses_full_batch | Evaluation and metrics |
 | tests/test_index.py | 1–5 | imports | Automated tests |
 | tests/test_index.py | 8–8 | FakeEmbedding | Automated tests |
 | tests/test_index.py | 9–10 | FakeEmbedding.embed_documents | Automated tests |
@@ -192,23 +197,19 @@
 | config.py | Project setup | Configuration | c0c8f5663906c0d16aeaa31dbd5b1f6c067fe563 |
 | privacy.py | Privacy controls | Research logic | 87bd76fca7ec51d5581287b3a25115f48e7524cd |
 | schemas.py | Data contracts | Contracts | d7389005f8b02c97e132a41bf23ce3a2368fad5f |
-| models.py | Model integration | Providers | ace4501ea8f65714f9c7284368eef34d4c4c5ba7 |
+| models.py | Model integration | Providers | 2857c9784e0c3562b0b1e330c58c90f27800d29c |
 | download.py | Document ingestion | Ingestion | 245a7f5b6f7a76fe81dc63e73c5549d9f8487ae1 |
 | ingest.py | Document ingestion | Ingestion | 5af636a826d865564ef5e2bdedab662497855d01 |
-| vectorstore.py | Local vector storage | Storage | 3abbb76c9f8b37446d6775425fff9a5b59ffc75c |
+| vectorstore.py | Local vector storage | Storage | 874d4540bf010c64e1ef28ea735334453adba1e8 |
 | web_search.py | Web fallback | Providers | a8ae3ade5003e7741dd9ca6a64e7e207e37aae02 |
 | citations.py | Grounded answers | Research logic | 4661504e149eaabcf90352f29767f2c0fc2de79c |
 | graph.py | Graph orchestration | Workflow | 934cea61388e589d5f7ccd6bded91f72eb77ba4c |
-| run.py | Execution tracing | Runtime | e4b0f7306099744751de12b1a0248576c9dbcc42 |
-| app.py | User interface | Interface | cc768219c7a7f7142cc981169bf99903a0a48ec1 |
+| run.py | Execution tracing | Runtime | 254b0d0c69dfe91c4a19a6af4fc0c2a504e95af2 |
+| app.py | User interface | Interface | cdec198c8025b126c7b9a8a454e183c232acf8a6 |
 | evals/baseline_adapter.py | Baseline comparison | Evaluation | fc5dd887c42c652f3f69185ff487ef16e39b993f |
-| evaluation.py | Evaluation and metrics | Evaluation | dcddd9f5d53b1be73dd41252b81364d186f28f9c |
-| tests/test_core.py | Automated tests | Testing | d90e2505769a6a8b0131cfbb368bf72c66c54b78 |
+| evaluation.py | Evaluation and metrics | Evaluation | 3219de5493c2ae64f5bf124769aa5d84d80fe7b4 |
+| tests/test_core.py | Automated tests | Testing | 861309faa5c3c151098ae98f72f959d4baffc295 |
 | tests/test_index.py | Automated tests | Testing | 2d53e6817ed8b0509ffdea9ab9ceee07da171a0d |
-
-## Expanded-audit corrections
-
-No previously mapped ordering violations under the additional checks.
 
 ## Replay phases
 
@@ -225,9 +226,9 @@ No previously mapped ordering violations under the additional checks.
 - 11 · Streamlit interface: 4 coordinates
 - 12 · Baseline comparison: 3 coordinates
 - 13 · Evaluation and metrics: 13 coordinates
-- 14 · Offline verification: 27 coordinates
+- 14 · Offline verification: 30 coordinates
 
-## Replay steps
+## Replay events
 
 | Step | Event |
 |---:|---|
@@ -295,9 +296,9 @@ No previously mapped ordering violations under the additional checks.
 | 62 | models.py#L15-L20 |
 | 63 | models.py#L23-L26 |
 | 64 | models.py#L29-L29 |
-| 65 | models.py#L30-L38 |
-| 66 | models.py#L40-L64 |
-| 67 | models.py#L66-L75 |
+| 65 | models.py#L30-L39 |
+| 66 | models.py#L41-L66 |
+| 67 | models.py#L68-L77 |
 | 68 | file:download.py |
 | 69 | download.py#L1-L7 |
 | 70 | download.py#L10-L30 |
@@ -339,14 +340,14 @@ No previously mapped ordering violations under the additional checks.
 | 106 | graph.py#L120-L136 |
 | 107 | file:run.py |
 | 108 | run.py#L1-L11 |
-| 109 | run.py#L14-L52 |
-| 110 | run.py#L55-L70 |
-| 111 | run.py#L73-L74 |
+| 109 | run.py#L14-L57 |
+| 110 | run.py#L60-L75 |
+| 111 | run.py#L78-L79 |
 | 112 | file:app.py |
-| 113 | app.py#L1-L6 |
-| 114 | app.py#L9-L11 |
-| 115 | app.py#L14-L43 |
-| 116 | app.py#L46-L47 |
+| 113 | app.py#L1-L7 |
+| 114 | app.py#L10-L12 |
+| 115 | app.py#L15-L45 |
+| 116 | app.py#L48-L49 |
 | 117 | file:evals/baseline_adapter.py |
 | 118 | evals/baseline_adapter.py#L1-L4 |
 | 119 | evals/baseline_adapter.py#L7-L34 |
@@ -358,13 +359,13 @@ No previously mapped ordering violations under the additional checks.
 | 125 | evaluation.py#L30-L42 |
 | 126 | evaluation.py#L45-L47 |
 | 127 | evaluation.py#L50-L52 |
-| 128 | evaluation.py#L55-L72 |
-| 129 | evaluation.py#L75-L85 |
-| 130 | evaluation.py#L88-L98 |
-| 131 | evaluation.py#L101-L109 |
-| 132 | evaluation.py#L112-L119 |
-| 133 | evaluation.py#L122-L190 |
-| 134 | evaluation.py#L193-L194 |
+| 128 | evaluation.py#L55-L73 |
+| 129 | evaluation.py#L76-L86 |
+| 130 | evaluation.py#L89-L99 |
+| 131 | evaluation.py#L102-L120 |
+| 132 | evaluation.py#L123-L130 |
+| 133 | evaluation.py#L133-L204 |
+| 134 | evaluation.py#L207-L208 |
 | 135 | file:tests/test_core.py |
 | 136 | tests/test_core.py#L1-L13 |
 | 137 | tests/test_core.py#L16-L17 |
@@ -388,12 +389,15 @@ No previously mapped ordering violations under the additional checks.
 | 155 | tests/test_core.py#L151-L157 |
 | 156 | tests/test_core.py#L160-L167 |
 | 157 | tests/test_core.py#L170-L173 |
-| 158 | file:tests/test_index.py |
-| 159 | tests/test_index.py#L1-L5 |
-| 160 | tests/test_index.py#L8-L8 |
-| 161 | tests/test_index.py#L11-L12 |
-| 162 | tests/test_index.py#L9-L10 |
-| 163 | tests/test_index.py#L15-L26 |
+| 158 | tests/test_core.py#L176-L184 |
+| 159 | tests/test_core.py#L187-L196 |
+| 160 | tests/test_core.py#L199-L213 |
+| 161 | file:tests/test_index.py |
+| 162 | tests/test_index.py#L1-L5 |
+| 163 | tests/test_index.py#L8-L8 |
+| 164 | tests/test_index.py#L11-L12 |
+| 165 | tests/test_index.py#L9-L10 |
+| 166 | tests/test_index.py#L15-L26 |
 
 ## Directed evidence
 
@@ -433,9 +437,11 @@ No previously mapped ordering violations under the additional checks.
 - run.py#L1-L11 → web_search.py#L7-L21: run.py:10 imports web_search.search_web (import)
 - run.py#L1-L11 → schemas.py#L87-L96: run.py:11 imports schemas.Result (import)
 - run.py#L1-L11 → schemas.py#L5-L5: run.py:11 imports schemas.REFUSAL (import)
-- app.py#L1-L6 → config.py#L27-L37: app.py:4 imports config.Config (import)
-- app.py#L1-L6 → run.py#L14-L52: app.py:5 imports run.execute (import)
-- app.py#L1-L6 → vectorstore.py#L26-L50: app.py:6 imports vectorstore.open_index (import)
+- app.py#L1-L7 → config.py#L27-L37: app.py:4 imports config.Config (import)
+- app.py#L1-L7 → run.py#L14-L57: app.py:5 imports run.execute (import)
+- app.py#L1-L7 → vectorstore.py#L26-L50: app.py:6 imports vectorstore.open_index (import)
+- app.py#L1-L7 → vectorstore.py#L10-L23: app.py:6 imports vectorstore.model_digest (import)
+- app.py#L1-L7 → ingest.py#L19-L23: app.py:7 imports ingest.corpus_identity (import)
 - evaluation.py#L1-L14 → config.py#L27-L37: evaluation.py:10 imports config.Config (import)
 - evaluation.py#L1-L14 → models.py#L29-L29: evaluation.py:11 imports models.Models (import)
 - evaluation.py#L1-L14 → schemas.py#L45-L47: evaluation.py:12 imports schemas.Accuracy (import)
@@ -443,7 +449,7 @@ No previously mapped ordering violations under the additional checks.
 - evaluation.py#L1-L14 → schemas.py#L8-L9: evaluation.py:12 imports schemas.RouteQuery (import)
 - evaluation.py#L1-L14 → vectorstore.py#L26-L50: evaluation.py:13 imports vectorstore.open_index (import)
 - evaluation.py#L1-L14 → vectorstore.py#L53-L63: evaluation.py:13 imports vectorstore.retrieve (import)
-- evaluation.py#L1-L14 → run.py#L14-L52: evaluation.py:14 imports run.execute (import)
+- evaluation.py#L1-L14 → run.py#L14-L57: evaluation.py:14 imports run.execute (import)
 - tests/test_core.py#L1-L13 → config.py#L27-L37: tests/test_core.py:5 imports config.Config (import)
 - tests/test_core.py#L1-L13 → schemas.py#L8-L9: tests/test_core.py:6 imports schemas.RouteQuery (import)
 - tests/test_core.py#L1-L13 → schemas.py#L17-L18: tests/test_core.py:6 imports schemas.GradeBatch (import)
@@ -456,11 +462,11 @@ No previously mapped ordering violations under the additional checks.
 - tests/test_core.py#L1-L13 → schemas.py#L5-L5: tests/test_core.py:6 imports schemas.REFUSAL (import)
 - tests/test_core.py#L1-L13 → privacy.py#L23-L30: tests/test_core.py:7 imports privacy.approved_query (import)
 - tests/test_core.py#L1-L13 → models.py#L29-L29: tests/test_core.py:8 imports models.Models (import)
-- tests/test_core.py#L1-L13 → run.py#L14-L52: tests/test_core.py:9 imports run.execute (import)
+- tests/test_core.py#L1-L13 → run.py#L14-L57: tests/test_core.py:9 imports run.execute (import)
 - tests/test_core.py#L1-L13 → citations.py#L6-L20: tests/test_core.py:10 imports citations.render (import)
-- tests/test_core.py#L1-L13 → evaluation.py#L75-L85: tests/test_core.py:11 imports evaluation.grader_metrics (import)
+- tests/test_core.py#L1-L13 → evaluation.py#L76-L86: tests/test_core.py:11 imports evaluation.grader_metrics (import)
 - tests/test_core.py#L1-L13 → evaluation.py#L17-L21: tests/test_core.py:11 imports evaluation.read_questions (import)
-- tests/test_core.py#L1-L13 → evaluation.py#L55-L72: tests/test_core.py:11 imports evaluation.summarize (import)
+- tests/test_core.py#L1-L13 → evaluation.py#L55-L73: tests/test_core.py:11 imports evaluation.summarize (import)
 - tests/test_core.py#L1-L13 → ingest.py#L26-L42: tests/test_core.py:13 imports ingest.load_chunks (import)
 - tests/test_core.py#L114-L125 → models.py#L11-L12: tests/test_core.py:120 imports models.BudgetExceeded (import)
 - tests/test_index.py#L1-L5 → config.py#L27-L37: tests/test_index.py:4 imports config.Config (import)
@@ -470,9 +476,9 @@ No previously mapped ordering violations under the additional checks.
 - privacy.py#L23-L30 → privacy.py#L16-L20: privacy.py:26 redacted = redact_query(question) → privacy.py (redact_query) (explicit call)
 - models.py#L15-L20 → privacy.py#L8-L13: models.py:16 disable_tracing() → privacy.py (disable_tracing) (explicit call)
 - models.py#L23-L26 → privacy.py#L8-L13: models.py:24 disable_tracing() → privacy.py (disable_tracing) (explicit call)
-- models.py#L30-L38 → models.py#L15-L20: models.py:32 self.llm = llm if llm is not None else get_llm(config) → models.py (get_llm) (explicit call)
-- models.py#L40-L64 → config.py#L14-L14: models.py:43 if self.calls >= MAX_MODEL_CALLS: → config.py (MAX_MODEL_CALLS) (constant reference)
-- models.py#L40-L64 → models.py#L11-L12: models.py:44 raise BudgetExceeded("Model call budget exhausted") → models.py (BudgetExceeded) (explicit call)
+- models.py#L30-L39 → models.py#L15-L20: models.py:32 self.llm = llm if llm is not None else get_llm(config) → models.py (get_llm) (explicit call)
+- models.py#L41-L66 → config.py#L14-L14: models.py:44 if self.calls >= MAX_MODEL_CALLS: → config.py (MAX_MODEL_CALLS) (constant reference)
+- models.py#L41-L66 → models.py#L11-L12: models.py:45 raise BudgetExceeded("Model call budget exhausted") → models.py (BudgetExceeded) (explicit call)
 - download.py#L33-L34 → download.py#L10-L30: download.py:34 print(json.dumps(download(Config.load().data), indent=2)) → download.py (download) (explicit call)
 - ingest.py#L26-L42 → ingest.py#L10-L16: ingest.py:32 pages = strip_repeated_edges([p.extract_text() or "" for p in PdfReader(path).pages]) → ingest.py (strip_repeated_edges) (explicit call)
 - vectorstore.py#L26-L50 → ingest.py#L19-L23: vectorstore.py:28 spec={**corpus_identity(config),"embedding_digest":digest if digest is not None else model_digest(config), → ingest.py (corpus_identity) (explicit call)
@@ -506,41 +512,43 @@ No previously mapped ordering violations under the additional checks.
 - graph.py#L116-L117 → schemas.py#L5-L5: graph.py:117 return event(state,"refuse",answer=REFUSAL,citations=[],draft={},refused=True,next_node="end") → schemas.py (REFUSAL) (constant reference)
 - graph.py#L116-L117 → graph.py#L10-L11: graph.py:117 return event(state,"refuse",answer=REFUSAL,citations=[],draft={},refused=True,next_node="end") → graph.py (event) (explicit call)
 - graph.py#L120-L136 → graph.py#L19-L20: graph.py:121 nodes=Nodes(config,models,retrieve,web) → graph.py (Nodes.__init__) (explicit call)
-- run.py#L14-L52 → config.py#L15-L15: run.py:35 for update in graph.stream(initial,config={"recursion_limit":RECURSION_LIMIT},stream_mode="updates"): → config.py (RECURSION_LIMIT) (constant reference)
-- run.py#L14-L52 → models.py#L30-L38: run.py:18 models=models if models is not None else Models(config) → models.py (Models.__init__) (explicit call)
-- run.py#L14-L52 → privacy.py#L23-L30: run.py:24 approved_query(config,q,c) → privacy.py (approved_query) (explicit call)
-- run.py#L14-L52 → graph.py#L120-L136: run.py:27 graph=build_graph(config,models,retrieval,web) → graph.py (build_graph) (explicit call)
-- run.py#L14-L52 → vectorstore.py#L26-L50: run.py:20 store=store if store is not None else open_index(config) → vectorstore.py (open_index) (explicit call)
-- run.py#L14-L52 → vectorstore.py#L53-L63: run.py:21 retrieval=lambda query:retrieve(store,query) → vectorstore.py (retrieve) (explicit call)
-- run.py#L14-L52 → web_search.py#L7-L21: run.py:26 return search_web(config,q,c) → web_search.py (search_web) (explicit call)
-- run.py#L14-L52 → schemas.py#L87-L96: run.py:50 return Result(answer=state["answer"] if accepted else REFUSAL,citations=state.get("citations",[]) if accepted else [], → schemas.py (Result) (explicit call)
-- run.py#L14-L52 → schemas.py#L5-L5: run.py:50 return Result(answer=state["answer"] if accepted else REFUSAL,citations=state.get("citations",[]) if accepted else [], → schemas.py (REFUSAL) (constant reference)
-- run.py#L55-L70 → graph.py#L120-L136: run.py:64 print(build_graph(cfg,None,None,None).get_graph().draw_mermaid()) → graph.py (build_graph) (explicit call)
-- run.py#L55-L70 → vectorstore.py#L26-L50: run.py:66 print("Indexed",len(open_index(cfg).store),"chunks") → vectorstore.py (open_index) (explicit call)
-- run.py#L55-L70 → run.py#L14-L52: run.py:68 print(execute(args.question,cfg,consent=args.allow_web_for_question).model_dump_json(indent=2)) → run.py (execute) (explicit call)
-- run.py#L73-L74 → run.py#L55-L70: run.py:74 main() → run.py (main) (explicit call)
-- app.py#L9-L11 → vectorstore.py#L26-L50: app.py:11 return open_index(config) → vectorstore.py (open_index) (explicit call)
-- app.py#L14-L43 → run.py#L14-L52: app.py:31 result=execute(question,cfg,store=cached_index(cfg),consent=web,progress=progress) → run.py (execute) (explicit call)
-- app.py#L14-L43 → app.py#L9-L11: app.py:31 result=execute(question,cfg,store=cached_index(cfg),consent=web,progress=progress) → app.py (cached_index) (explicit call)
-- app.py#L46-L47 → app.py#L14-L43: app.py:47 main() → app.py (main) (explicit call)
+- run.py#L14-L57 → config.py#L15-L15: run.py:36 for update in graph.stream(initial,config={"recursion_limit":RECURSION_LIMIT},stream_mode="updates"): → config.py (RECURSION_LIMIT) (constant reference)
+- run.py#L14-L57 → models.py#L30-L39: run.py:19 models=models if models is not None else Models(config) → models.py (Models.__init__) (explicit call)
+- run.py#L14-L57 → privacy.py#L23-L30: run.py:25 approved_query(config,q,c) → privacy.py (approved_query) (explicit call)
+- run.py#L14-L57 → graph.py#L120-L136: run.py:28 graph=build_graph(config,models,retrieval,web) → graph.py (build_graph) (explicit call)
+- run.py#L14-L57 → vectorstore.py#L26-L50: run.py:21 store=store if store is not None else open_index(config) → vectorstore.py (open_index) (explicit call)
+- run.py#L14-L57 → vectorstore.py#L53-L63: run.py:22 retrieval=lambda query:retrieve(store,query) → vectorstore.py (retrieve) (explicit call)
+- run.py#L14-L57 → web_search.py#L7-L21: run.py:27 return search_web(config,q,c) → web_search.py (search_web) (explicit call)
+- run.py#L14-L57 → schemas.py#L87-L96: run.py:55 return Result(answer=state["answer"] if accepted else REFUSAL,citations=state.get("citations",[]) if accepted else [], → schemas.py (Result) (explicit call)
+- run.py#L14-L57 → schemas.py#L5-L5: run.py:55 return Result(answer=state["answer"] if accepted else REFUSAL,citations=state.get("citations",[]) if accepted else [], → schemas.py (REFUSAL) (constant reference)
+- run.py#L60-L75 → graph.py#L120-L136: run.py:69 print(build_graph(cfg,None,None,None).get_graph().draw_mermaid()) → graph.py (build_graph) (explicit call)
+- run.py#L60-L75 → vectorstore.py#L26-L50: run.py:71 print("Indexed",len(open_index(cfg).store),"chunks") → vectorstore.py (open_index) (explicit call)
+- run.py#L60-L75 → run.py#L14-L57: run.py:73 print(execute(args.question,cfg,consent=args.allow_web_for_question).model_dump_json(indent=2)) → run.py (execute) (explicit call)
+- run.py#L78-L79 → run.py#L60-L75: run.py:79 main() → run.py (main) (explicit call)
+- app.py#L10-L12 → vectorstore.py#L26-L50: app.py:12 return open_index(config) → vectorstore.py (open_index) (explicit call)
+- app.py#L15-L45 → run.py#L14-L57: app.py:33 result=execute(question,cfg,store=cached_index(cfg,identity),consent=web,progress=progress) → run.py (execute) (explicit call)
+- app.py#L15-L45 → vectorstore.py#L10-L23: app.py:32 identity={**corpus_identity(cfg),"embedding_digest":model_digest(cfg)} → vectorstore.py (model_digest) (explicit call)
+- app.py#L15-L45 → ingest.py#L19-L23: app.py:32 identity={**corpus_identity(cfg),"embedding_digest":model_digest(cfg)} → ingest.py (corpus_identity) (explicit call)
+- app.py#L15-L45 → app.py#L10-L12: app.py:33 result=execute(question,cfg,store=cached_index(cfg,identity),consent=web,progress=progress) → app.py (cached_index) (explicit call)
+- app.py#L48-L49 → app.py#L15-L45: app.py:49 main() → app.py (main) (explicit call)
 - evals/baseline_adapter.py#L37-L38 → evals/baseline_adapter.py#L7-L34: evals/baseline_adapter.py:38 main() → evals/baseline_adapter.py (main) (explicit call)
-- evaluation.py#L55-L72 → evaluation.py#L45-L47: evaluation.py:65 "accuracy":mean_known([int(r["correct"]) if isinstance(r.get("correct"),bool) else None for r in valid]), → evaluation.py (mean_known) (explicit call)
-- evaluation.py#L55-L72 → evaluation.py#L50-L52: evaluation.py:70 "p50_ms":percentile(ms,.5),"p95_ms":percentile(ms,.95), → evaluation.py (percentile) (explicit call)
-- evaluation.py#L88-L98 → vectorstore.py#L53-L63: evaluation.py:93 evidence=retrieve(store,q["question"]) → vectorstore.py (retrieve) (explicit call)
-- evaluation.py#L101-L109 → models.py#L30-L38: evaluation.py:104 models=Models(config) → models.py (Models.__init__) (explicit call)
-- evaluation.py#L112-L119 → models.py#L30-L38: evaluation.py:116 model=Models(config) → models.py (Models.__init__) (explicit call)
-- evaluation.py#L122-L190 → models.py#L30-L38: evaluation.py:172 judge=Models(replace(cfg,backend="local")) → models.py (Models.__init__) (explicit call)
-- evaluation.py#L122-L190 → vectorstore.py#L26-L50: evaluation.py:155 store=open_index(cfg) → vectorstore.py (open_index) (explicit call)
-- evaluation.py#L122-L190 → run.py#L14-L52: evaluation.py:168 result=old[q["id"]] if system=="day2" else execute(q["question"],replace(cfg,backend=system),store=store).model_dump() → run.py (execute) (explicit call)
-- evaluation.py#L122-L190 → evaluation.py#L17-L21: evaluation.py:154 questions=read_questions() → evaluation.py (read_questions) (explicit call)
-- evaluation.py#L122-L190 → evaluation.py#L24-L27: evaluation.py:135 save(out/"summary.json",table) → evaluation.py (save) (explicit call)
-- evaluation.py#L122-L190 → evaluation.py#L30-L42: evaluation.py:162 old=baseline(questions,args.baseline_python) → evaluation.py (baseline) (explicit call)
-- evaluation.py#L122-L190 → evaluation.py#L55-L72: evaluation.py:134 table=summarize(rows) → evaluation.py (summarize) (explicit call)
-- evaluation.py#L122-L190 → evaluation.py#L75-L85: evaluation.py:148 save(out/f"grader-{cfg.backend}.json",{"metrics":grader_metrics(rows),"rows":rows}) → evaluation.py (grader_metrics) (explicit call)
-- evaluation.py#L122-L190 → evaluation.py#L88-L98: evaluation.py:157 save(out/"grader_pairs.json",prepare_pairs(cfg,store,questions)) → evaluation.py (prepare_pairs) (explicit call)
-- evaluation.py#L122-L190 → evaluation.py#L101-L109: evaluation.py:147 rows=evaluate_pairs(cfg,pairs) → evaluation.py (evaluate_pairs) (explicit call)
-- evaluation.py#L122-L190 → evaluation.py#L112-L119: evaluation.py:151 rows=evaluate_router(cfg) → evaluation.py (evaluate_router) (explicit call)
-- evaluation.py#L193-L194 → evaluation.py#L122-L190: evaluation.py:194 main() → evaluation.py (main) (explicit call)
+- evaluation.py#L55-L73 → evaluation.py#L45-L47: evaluation.py:66 "accuracy":mean_known([int(r["correct"]) if isinstance(r.get("correct"),bool) else None for r in valid]), → evaluation.py (mean_known) (explicit call)
+- evaluation.py#L55-L73 → evaluation.py#L50-L52: evaluation.py:71 "p50_ms":percentile(ms,.5),"p95_ms":percentile(ms,.95), → evaluation.py (percentile) (explicit call)
+- evaluation.py#L89-L99 → vectorstore.py#L53-L63: evaluation.py:94 evidence=retrieve(store,q["question"]) → vectorstore.py (retrieve) (explicit call)
+- evaluation.py#L102-L120 → models.py#L30-L39: evaluation.py:109 models=Models(config) → models.py (Models.__init__) (explicit call)
+- evaluation.py#L123-L130 → models.py#L30-L39: evaluation.py:127 model=Models(config) → models.py (Models.__init__) (explicit call)
+- evaluation.py#L133-L204 → models.py#L30-L39: evaluation.py:186 judge=Models(replace(cfg,backend="local")) → models.py (Models.__init__) (explicit call)
+- evaluation.py#L133-L204 → vectorstore.py#L26-L50: evaluation.py:166 store=open_index(cfg) → vectorstore.py (open_index) (explicit call)
+- evaluation.py#L133-L204 → run.py#L14-L57: evaluation.py:179 result=old[q["id"]] if system=="day2" else execute(q["question"],replace(cfg,backend=system),store=store).model_dump() → run.py (execute) (explicit call)
+- evaluation.py#L133-L204 → evaluation.py#L17-L21: evaluation.py:165 questions=read_questions() → evaluation.py (read_questions) (explicit call)
+- evaluation.py#L133-L204 → evaluation.py#L24-L27: evaluation.py:146 save(out/"summary.json",table) → evaluation.py (save) (explicit call)
+- evaluation.py#L133-L204 → evaluation.py#L30-L42: evaluation.py:173 old=baseline(questions,args.baseline_python) → evaluation.py (baseline) (explicit call)
+- evaluation.py#L133-L204 → evaluation.py#L55-L73: evaluation.py:145 table=summarize(rows) → evaluation.py (summarize) (explicit call)
+- evaluation.py#L133-L204 → evaluation.py#L76-L86: evaluation.py:159 save(out/f"grader-{cfg.backend}.json",{"metrics":grader_metrics(rows),"rows":rows}) → evaluation.py (grader_metrics) (explicit call)
+- evaluation.py#L133-L204 → evaluation.py#L89-L99: evaluation.py:168 save(out/"grader_pairs.json",prepare_pairs(cfg,store,questions)) → evaluation.py (prepare_pairs) (explicit call)
+- evaluation.py#L133-L204 → evaluation.py#L102-L120: evaluation.py:158 rows=evaluate_pairs(cfg,pairs) → evaluation.py (evaluate_pairs) (explicit call)
+- evaluation.py#L133-L204 → evaluation.py#L123-L130: evaluation.py:162 rows=evaluate_router(cfg) → evaluation.py (evaluate_router) (explicit call)
+- evaluation.py#L207-L208 → evaluation.py#L133-L204: evaluation.py:208 main() → evaluation.py (main) (explicit call)
 - tests/test_core.py#L28-L44 → schemas.py#L8-L9: tests/test_core.py:31 return None if self.malformed else RouteQuery(datasource=self.route) → schemas.py (RouteQuery) (explicit call)
 - tests/test_core.py#L28-L44 → schemas.py#L17-L18: tests/test_core.py:34 return GradeBatch(grades=[GradeDoc(id=e["id"],relevant=self.grade_calls>self.weak) for e in payload["evidence"]]) → schemas.py (GradeBatch) (explicit call)
 - tests/test_core.py#L28-L44 → schemas.py#L12-L14: tests/test_core.py:34 return GradeBatch(grades=[GradeDoc(id=e["id"],relevant=self.grade_calls>self.weak) for e in payload["evidence"]]) → schemas.py (GradeDoc) (explicit call)
@@ -550,7 +558,7 @@ No previously mapped ordering violations under the additional checks.
 - tests/test_core.py#L28-L44 → schemas.py#L35-L37: tests/test_core.py:41 return GradeHallucination(grounded=self.grounded,unsupported_claims=[] if self.grounded else ["unsupported"]) → schemas.py (GradeHallucination) (explicit call)
 - tests/test_core.py#L28-L44 → schemas.py#L40-L42: tests/test_core.py:43 return GradeAnswer(useful=self.useful,reason="test") → schemas.py (GradeAnswer) (explicit call)
 - tests/test_core.py#L50-L51 → config.py#L27-L37: tests/test_core.py:51 return execute("What is AI risk?",cfg or Config(),models=fake,retrieval=lambda q:evidence(),web=web,consent=consent) → config.py (Config) (explicit call)
-- tests/test_core.py#L50-L51 → run.py#L14-L52: tests/test_core.py:51 return execute("What is AI risk?",cfg or Config(),models=fake,retrieval=lambda q:evidence(),web=web,consent=consent) → run.py (execute) (explicit call)
+- tests/test_core.py#L50-L51 → run.py#L14-L57: tests/test_core.py:51 return execute("What is AI risk?",cfg or Config(),models=fake,retrieval=lambda q:evidence(),web=web,consent=consent) → run.py (execute) (explicit call)
 - tests/test_core.py#L50-L51 → tests/test_core.py#L16-L17: tests/test_core.py:51 return execute("What is AI risk?",cfg or Config(),models=fake,retrieval=lambda q:evidence(),web=web,consent=consent) → tests/test_core.py (evidence) (explicit call)
 - tests/test_core.py#L54-L57 → tests/test_core.py#L21-L26: tests/test_core.py:55 r=ask(FakeModels()) → tests/test_core.py (FakeModels.__init__) (explicit call)
 - tests/test_core.py#L54-L57 → tests/test_core.py#L50-L51: tests/test_core.py:55 r=ask(FakeModels()) → tests/test_core.py (ask) (explicit call)
@@ -564,7 +572,7 @@ No previously mapped ordering violations under the additional checks.
 - tests/test_core.py#L77-L79 → tests/test_core.py#L21-L26: tests/test_core.py:78 r=ask(FakeModels(useful=False)) → tests/test_core.py (FakeModels.__init__) (explicit call)
 - tests/test_core.py#L77-L79 → tests/test_core.py#L50-L51: tests/test_core.py:78 r=ask(FakeModels(useful=False)) → tests/test_core.py (ask) (explicit call)
 - tests/test_core.py#L82-L86 → config.py#L27-L37: tests/test_core.py:85 r=execute("hello",Config(),models=FakeModels(route="direct"),retrieval=lambda q:evidence()) → config.py (Config) (explicit call)
-- tests/test_core.py#L82-L86 → run.py#L14-L52: tests/test_core.py:85 r=execute("hello",Config(),models=FakeModels(route="direct"),retrieval=lambda q:evidence()) → run.py (execute) (explicit call)
+- tests/test_core.py#L82-L86 → run.py#L14-L57: tests/test_core.py:85 r=execute("hello",Config(),models=FakeModels(route="direct"),retrieval=lambda q:evidence()) → run.py (execute) (explicit call)
 - tests/test_core.py#L82-L86 → tests/test_core.py#L16-L17: tests/test_core.py:85 r=execute("hello",Config(),models=FakeModels(route="direct"),retrieval=lambda q:evidence()) → tests/test_core.py (evidence) (explicit call)
 - tests/test_core.py#L82-L86 → tests/test_core.py#L21-L26: tests/test_core.py:83 assert not ask(FakeModels(malformed=True)).refused → tests/test_core.py (FakeModels.__init__) (explicit call)
 - tests/test_core.py#L82-L86 → tests/test_core.py#L50-L51: tests/test_core.py:83 assert not ask(FakeModels(malformed=True)).refused → tests/test_core.py (ask) (explicit call)
@@ -580,12 +588,12 @@ No previously mapped ordering violations under the additional checks.
 - tests/test_core.py#L109-L111 → citations.py#L6-L20: tests/test_core.py:111 assert render(d,evidence())==(REFUSAL,[]) → citations.py (render) (explicit call)
 - tests/test_core.py#L109-L111 → tests/test_core.py#L16-L17: tests/test_core.py:111 assert render(d,evidence())==(REFUSAL,[]) → tests/test_core.py (evidence) (explicit call)
 - tests/test_core.py#L114-L125 → config.py#L27-L37: tests/test_core.py:121 m=Models(Config(),llm=Invalid()) → config.py (Config) (explicit call)
-- tests/test_core.py#L114-L125 → models.py#L30-L38: tests/test_core.py:121 m=Models(Config(),llm=Invalid()) → models.py (Models.__init__) (explicit call)
+- tests/test_core.py#L114-L125 → models.py#L30-L39: tests/test_core.py:121 m=Models(Config(),llm=Invalid()) → models.py (Models.__init__) (explicit call)
 - tests/test_core.py#L128-L140 → config.py#L27-L37: tests/test_core.py:137 chunks,skipped=load_chunks(Config(data=tmp_path)) → config.py (Config) (explicit call)
 - tests/test_core.py#L128-L140 → ingest.py#L26-L42: tests/test_core.py:137 chunks,skipped=load_chunks(Config(data=tmp_path)) → ingest.py (load_chunks) (explicit call)
-- tests/test_core.py#L143-L148 → evaluation.py#L75-L85: tests/test_core.py:146 assert grader_metrics(rows)["precision"]==.5 → evaluation.py (grader_metrics) (explicit call)
+- tests/test_core.py#L143-L148 → evaluation.py#L76-L86: tests/test_core.py:146 assert grader_metrics(rows)["precision"]==.5 → evaluation.py (grader_metrics) (explicit call)
 - tests/test_core.py#L143-L148 → evaluation.py#L17-L21: tests/test_core.py:144 assert len(read_questions())==30 → evaluation.py (read_questions) (explicit call)
-- tests/test_core.py#L143-L148 → evaluation.py#L55-L72: tests/test_core.py:148 assert summarize([])[0]["accuracy"] is None → evaluation.py (summarize) (explicit call)
+- tests/test_core.py#L143-L148 → evaluation.py#L55-L73: tests/test_core.py:148 assert summarize([])[0]["accuracy"] is None → evaluation.py (summarize) (explicit call)
 - tests/test_core.py#L151-L157 → schemas.py#L17-L18: tests/test_core.py:155 return GradeBatch(grades=[GradeDoc(id=1,relevant=True)]*3) → schemas.py (GradeBatch) (explicit call)
 - tests/test_core.py#L151-L157 → schemas.py#L12-L14: tests/test_core.py:155 return GradeBatch(grades=[GradeDoc(id=1,relevant=True)]*3) → schemas.py (GradeDoc) (explicit call)
 - tests/test_core.py#L151-L157 → tests/test_core.py#L50-L51: tests/test_core.py:157 assert ask(BadGrades()).refused → tests/test_core.py (ask) (explicit call)
@@ -594,6 +602,17 @@ No previously mapped ordering violations under the additional checks.
 - tests/test_core.py#L170-L173 → config.py#L27-L37: tests/test_core.py:173 assert ask(FakeModels(route="web"),Config(allow_web=True),web=forbidden).path[0]=="route:vectorstore" → config.py (Config) (explicit call)
 - tests/test_core.py#L170-L173 → tests/test_core.py#L21-L26: tests/test_core.py:173 assert ask(FakeModels(route="web"),Config(allow_web=True),web=forbidden).path[0]=="route:vectorstore" → tests/test_core.py (FakeModels.__init__) (explicit call)
 - tests/test_core.py#L170-L173 → tests/test_core.py#L50-L51: tests/test_core.py:173 assert ask(FakeModels(route="web"),Config(allow_web=True),web=forbidden).path[0]=="route:vectorstore" → tests/test_core.py (ask) (explicit call)
+- tests/test_core.py#L176-L184 → config.py#L27-L37: tests/test_core.py:179 result=execute("What is AI risk?",Config(),models=FakeModels(),retrieval=unavailable) → config.py (Config) (explicit call)
+- tests/test_core.py#L176-L184 → run.py#L14-L57: tests/test_core.py:179 result=execute("What is AI risk?",Config(),models=FakeModels(),retrieval=unavailable) → run.py (execute) (explicit call)
+- tests/test_core.py#L176-L184 → evaluation.py#L55-L73: tests/test_core.py:182 summary=summarize(rows)[1] → evaluation.py (summarize) (explicit call)
+- tests/test_core.py#L176-L184 → tests/test_core.py#L21-L26: tests/test_core.py:179 result=execute("What is AI risk?",Config(),models=FakeModels(),retrieval=unavailable) → tests/test_core.py (FakeModels.__init__) (explicit call)
+- tests/test_core.py#L187-L196 → config.py#L27-L37: tests/test_core.py:193 model=Models(Config(),llm=Invalid()) → config.py (Config) (explicit call)
+- tests/test_core.py#L187-L196 → models.py#L30-L39: tests/test_core.py:193 model=Models(Config(),llm=Invalid()) → models.py (Models.__init__) (explicit call)
+- tests/test_core.py#L187-L196 → run.py#L14-L57: tests/test_core.py:194 result=execute("What is AI risk?",Config(),models=model,retrieval=lambda q:evidence()) → run.py (execute) (explicit call)
+- tests/test_core.py#L187-L196 → tests/test_core.py#L16-L17: tests/test_core.py:194 result=execute("What is AI risk?",Config(),models=model,retrieval=lambda q:evidence()) → tests/test_core.py (evidence) (explicit call)
+- tests/test_core.py#L199-L213 → config.py#L27-L37: tests/test_core.py:211 rows=evaluation.evaluate_pairs(Config(),pairs) → config.py (Config) (explicit call)
+- tests/test_core.py#L199-L213 → evaluation.py#L76-L86: tests/test_core.py:213 assert grader_metrics(rows)["ungraded"]==0 → evaluation.py (grader_metrics) (explicit call)
+- tests/test_core.py#L199-L213 → tests/test_core.py#L16-L17: tests/test_core.py:209 batch=evidence() → tests/test_core.py (evidence) (explicit call)
 - tests/test_index.py#L15-L26 → config.py#L27-L37: tests/test_index.py:22 cfg=Config(data=data,indexes=tmp_path/"index") → config.py (Config) (explicit call)
 - tests/test_index.py#L15-L26 → vectorstore.py#L26-L50: tests/test_index.py:23 store=open_index(cfg,FakeEmbedding(),digest="test") → vectorstore.py (open_index) (explicit call)
 - tests/test_index.py#L15-L26 → vectorstore.py#L53-L63: tests/test_index.py:26 assert retrieve(loaded,"risk")[0]["page"]==1 → vectorstore.py (retrieve) (explicit call)
@@ -617,29 +636,29 @@ No previously mapped ordering violations under the additional checks.
 - graph.py#L81-L89 → graph.py#L91-L95: graph.py:88 return self.reject(state,"invalid evidence IDs or citation markup") → graph.py:91-95 (Nodes.reject) (qualified reference)
 - graph.py#L97-L102 → graph.py#L91-L95: graph.py:101 return self.reject(state,"; ".join(result.unsupported_claims) if result else "unparseable grounding verdict") → graph.py:91-95 (Nodes.reject) (qualified reference)
 - graph.py#L120-L136 → schemas.py#L60-L84: graph.py:122 graph=StateGraph(State) → schemas.py:60-84 (State) (qualified reference)
-- run.py#L14-L52 → models.py#L66-L75: run.py:46 metrics={**models.metrics(),"latency_ms":(perf_counter()-start)*1000,"node_timings":timings, → models.py:66-75 (Models.metrics) (qualified reference)
-- run.py#L55-L70 → config.py#L52-L62: run.py:62 cfg=Config.load() → config.py:52-62 (Config.load) (qualified reference)
+- run.py#L14-L57 → models.py#L68-L77: run.py:48 usage=models.metrics() → models.py:68-77 (Models.metrics) (qualified reference)
+- run.py#L60-L75 → config.py#L52-L62: run.py:67 cfg=Config.load() → config.py:52-62 (Config.load) (qualified reference)
 - download.py#L33-L34 → config.py#L52-L62: download.py:34 print(json.dumps(download(Config.load().data), indent=2)) → config.py:52-62 (Config.load) (qualified reference)
-- app.py#L14-L43 → config.py#L52-L62: app.py:17 cfg=Config.load() → config.py:52-62 (Config.load) (qualified reference)
-- app.py#L14-L43 → config.py#L48-L50: app.py:21 st.caption("Local privacy mode" if cfg.private else "External provider or search enabled") → config.py:48-50 (Config.private) (qualified reference)
-- evaluation.py#L122-L190 → config.py#L52-L62: evaluation.py:131 cfg=replace(Config.load(),allow_web=False) → config.py:52-62 (Config.load) (qualified reference)
-- evaluation.py#L122-L190 → models.py#L40-L64: evaluation.py:177 grade=judge.structured(Accuracy,"Compare answer to reference; judge factual correctness and completeness, ignore style.", → models.py:40-64 (Models.structured) (qualified reference)
-- evaluation.py#L122-L190 → schemas.py#L45-L47: evaluation.py:177 grade=judge.structured(Accuracy,"Compare answer to reference; judge factual correctness and completeness, ignore style.", → schemas.py:45-47 (Accuracy) (qualified reference)
-- evaluation.py#L122-L190 → models.py#L66-L75: evaluation.py:181 entry.update(result,correct=correct,judge_reason=reason,judge_usage=judge.metrics()) → models.py:66-75 (Models.metrics) (qualified reference)
-- evaluation.py#L101-L109 → models.py#L40-L64: evaluation.py:105 grade=models.structured(GradeBatch,"Judge relevance to the question. Return exactly one grade for the evidence ID.", → models.py:40-64 (Models.structured) (qualified reference)
-- evaluation.py#L101-L109 → schemas.py#L17-L18: evaluation.py:105 grade=models.structured(GradeBatch,"Judge relevance to the question. Return exactly one grade for the evidence ID.", → schemas.py:17-18 (GradeBatch) (qualified reference)
-- evaluation.py#L101-L109 → models.py#L66-L75: evaluation.py:108 result.append({**pair,"predicted":predicted,"usage":models.metrics()}) → models.py:66-75 (Models.metrics) (qualified reference)
-- evaluation.py#L112-L119 → models.py#L40-L64: evaluation.py:117 result=model.structured(RouteQuery,"Route NIST AI RMF, RMF and security controls to vectorstore; other factual questions to web; greetings only to direct.",{"question":case["questi → models.py:40-64 (Models.structured) (qualified reference)
-- evaluation.py#L112-L119 → schemas.py#L8-L9: evaluation.py:117 result=model.structured(RouteQuery,"Route NIST AI RMF, RMF and security controls to vectorstore; other factual questions to web; greetings only to direct.",{"question":case["questi → schemas.py:8-9 (RouteQuery) (qualified reference)
+- app.py#L15-L45 → config.py#L52-L62: app.py:18 cfg=Config.load() → config.py:52-62 (Config.load) (qualified reference)
+- app.py#L15-L45 → config.py#L48-L50: app.py:22 st.caption("Local privacy mode" if cfg.private else "External provider or search enabled") → config.py:48-50 (Config.private) (qualified reference)
+- evaluation.py#L133-L204 → config.py#L52-L62: evaluation.py:142 cfg=replace(Config.load(),allow_web=False) → config.py:52-62 (Config.load) (qualified reference)
+- evaluation.py#L133-L204 → models.py#L41-L66: evaluation.py:191 grade=judge.structured(Accuracy,"Compare answer to reference; judge factual correctness and completeness, ignore style.", → models.py:41-66 (Models.structured) (qualified reference)
+- evaluation.py#L133-L204 → schemas.py#L45-L47: evaluation.py:191 grade=judge.structured(Accuracy,"Compare answer to reference; judge factual correctness and completeness, ignore style.", → schemas.py:45-47 (Accuracy) (qualified reference)
+- evaluation.py#L133-L204 → models.py#L68-L77: evaluation.py:195 entry.update(result,correct=correct,judge_reason=reason,judge_usage=judge.metrics()) → models.py:68-77 (Models.metrics) (qualified reference)
+- evaluation.py#L102-L120 → models.py#L41-L66: evaluation.py:110 grade=models.structured(GradeBatch,"Grade every evidence ID once for relevance to the ORIGINAL question. Return boolean relevance for each.", → models.py:41-66 (Models.structured) (qualified reference)
+- evaluation.py#L102-L120 → schemas.py#L17-L18: evaluation.py:110 grade=models.structured(GradeBatch,"Grade every evidence ID once for relevance to the ORIGINAL question. Return boolean relevance for each.", → schemas.py:17-18 (GradeBatch) (qualified reference)
+- evaluation.py#L102-L120 → models.py#L68-L77: evaluation.py:115 batches[key]=(evidence,verdicts,models.metrics()) → models.py:68-77 (Models.metrics) (qualified reference)
+- evaluation.py#L123-L130 → models.py#L41-L66: evaluation.py:128 result=model.structured(RouteQuery,"Route NIST AI RMF, RMF and security controls to vectorstore; other factual questions to web; greetings only to direct.",{"question":case["questi → models.py:41-66 (Models.structured) (qualified reference)
+- evaluation.py#L123-L130 → schemas.py#L8-L9: evaluation.py:128 result=model.structured(RouteQuery,"Route NIST AI RMF, RMF and security controls to vectorstore; other factual questions to web; greetings only to direct.",{"question":case["questi → schemas.py:8-9 (RouteQuery) (qualified reference)
 - evaluation.py#L30-L42 → evals/baseline_adapter.py#L37-L38: evaluation.py:31 path=Path(__file__).resolve().parent/"evals"/"baseline_adapter.py" → evals/baseline_adapter.py:37-38 (execution guard) (qualified reference)
-- tests/test_core.py#L114-L125 → models.py#L40-L64: tests/test_core.py:122 assert m.structured(RouteQuery,"route",{}) is None and m.calls==2 → models.py:40-64 (Models.structured) (qualified reference)
+- tests/test_core.py#L114-L125 → models.py#L41-L66: tests/test_core.py:122 assert m.structured(RouteQuery,"route",{}) is None and m.calls==2 → models.py:41-66 (Models.structured) (qualified reference)
 - tests/test_index.py#L9-L10 → tests/test_index.py#L11-L12: tests/test_index.py:10 return [self.embed_query(t) for t in texts] → tests/test_index.py:11-12 (FakeEmbedding.embed_query) (qualified reference)
-- graph.py#L22-L29 → models.py#L40-L64: graph.py:23 decision=self.models.structured(RouteQuery,"Route questions about NIST AI RMF, RMF and security controls to vectorstore; other factual questions to web; greetings only to direct.", → models.py:40-64 (Models.structured) (injected production adapter)
-- graph.py#L35-L54 → models.py#L40-L64: graph.py:37 response=self.models.structured(GradeBatch,"Grade every evidence ID once for relevance to the ORIGINAL question. Return boolean relevance for each.",{"question":state["question"]," → models.py:40-64 (Models.structured) (injected production adapter)
-- graph.py#L56-L69 → models.py#L40-L64: graph.py:62 result=self.models.structured(RewriteQuery,"Rewrite for document retrieval; expand relevant acronyms and use corpus terminology. Preserve original intent.", → models.py:40-64 (Models.structured) (injected production adapter)
-- graph.py#L81-L89 → models.py#L40-L64: graph.py:82 draft=self.models.structured(Draft,"Answer only using evidence. Each claim needs supporting evidence IDs. Do not write citations or URLs yourself. Refuse if insufficient.", → models.py:40-64 (Models.structured) (injected production adapter)
-- graph.py#L97-L102 → models.py#L40-L64: graph.py:98 result=self.models.structured(GradeHallucination,"Check every claim against its cited evidence, including contradictions and overgeneralization. Return unsupported claims.", → models.py:40-64 (Models.structured) (injected production adapter)
-- graph.py#L104-L111 → models.py#L40-L64: graph.py:105 result=self.models.structured(GradeAnswer,"Does the answer fully address the original question? Reject missing parts and off-topic answers.", → models.py:40-64 (Models.structured) (injected production adapter)
+- graph.py#L22-L29 → models.py#L41-L66: graph.py:23 decision=self.models.structured(RouteQuery,"Route questions about NIST AI RMF, RMF and security controls to vectorstore; other factual questions to web; greetings only to direct.", → models.py:41-66 (Models.structured) (injected production adapter)
+- graph.py#L35-L54 → models.py#L41-L66: graph.py:37 response=self.models.structured(GradeBatch,"Grade every evidence ID once for relevance to the ORIGINAL question. Return boolean relevance for each.",{"question":state["question"]," → models.py:41-66 (Models.structured) (injected production adapter)
+- graph.py#L56-L69 → models.py#L41-L66: graph.py:62 result=self.models.structured(RewriteQuery,"Rewrite for document retrieval; expand relevant acronyms and use corpus terminology. Preserve original intent.", → models.py:41-66 (Models.structured) (injected production adapter)
+- graph.py#L81-L89 → models.py#L41-L66: graph.py:82 draft=self.models.structured(Draft,"Answer only using evidence. Each claim needs supporting evidence IDs. Do not write citations or URLs yourself. Refuse if insufficient.", → models.py:41-66 (Models.structured) (injected production adapter)
+- graph.py#L97-L102 → models.py#L41-L66: graph.py:98 result=self.models.structured(GradeHallucination,"Check every claim against its cited evidence, including contradictions and overgeneralization. Return unsupported claims.", → models.py:41-66 (Models.structured) (injected production adapter)
+- graph.py#L104-L111 → models.py#L41-L66: graph.py:105 result=self.models.structured(GradeAnswer,"Does the answer fully address the original question? Reject missing parts and off-topic answers.", → models.py:41-66 (Models.structured) (injected production adapter)
 - graph.py#L120-L136 → graph.py#L22-L29: graph.py:123 mapping={"router":nodes.router,"retrieve":nodes.retrieval,"grade":nodes.grade,"rewrite":nodes.rewrite, → graph.py:22-29 (Nodes.router) (graph registration)
 - graph.py#L120-L136 → graph.py#L31-L33: graph.py:123 mapping={"router":nodes.router,"retrieve":nodes.retrieval,"grade":nodes.grade,"rewrite":nodes.rewrite, → graph.py:31-33 (Nodes.retrieval) (graph registration)
 - graph.py#L120-L136 → graph.py#L35-L54: graph.py:123 mapping={"router":nodes.router,"retrieve":nodes.retrieval,"grade":nodes.grade,"rewrite":nodes.rewrite, → graph.py:35-54 (Nodes.grade) (graph registration)
@@ -656,6 +675,9 @@ No previously mapped ordering violations under the additional checks.
 - tests/test_core.py#L160-L167 → tests/test_core.py#L28-L44: tests/test_core.py:165 return super().structured(schema,instruction,payload) → tests/test_core.py:28-44 (FakeModels.structured) (test fixture override)
 - tests/test_index.py#L15-L26 → tests/test_index.py#L11-L12: tests/test_index.py:23 store=open_index(cfg,FakeEmbedding(),digest="test") → tests/test_index.py:11-12 (FakeEmbedding.embed_query) (injected embedding implementation)
 - tests/test_index.py#L15-L26 → tests/test_index.py#L9-L10: tests/test_index.py:23 store=open_index(cfg,FakeEmbedding(),digest="test") → tests/test_index.py:9-10 (FakeEmbedding.embed_documents) (injected embedding implementation)
+- tests/test_core.py#L199-L213 → evaluation.py#L102-L120: tests/test_core.py:211 rows=evaluation.evaluate_pairs(Config(),pairs) → evaluation.py:102-120 (evaluate_pairs) (qualified test call)
+- tests/test_core.py#L199-L213 → tests/test_core.py#L28-L44: tests/test_core.py:207 return super().structured(schema,instruction,payload) → tests/test_core.py:28-44 (FakeModels.structured) (fixture override)
+- tests/test_core.py#L199-L213 → tests/test_core.py#L21-L26: tests/test_core.py:204 super().__init__() → tests/test_core.py:21-26 (FakeModels.__init__) (fixture constructor)
 
 ## Structural/procedural prerequisites
 
@@ -699,14 +721,14 @@ No previously mapped ordering violations under the additional checks.
 - models.py#L1-L8 before models.py#L15-L20: Introduce module imports before definitions.
 - models.py#L1-L8 before models.py#L23-L26: Introduce module imports before definitions.
 - models.py#L1-L8 before models.py#L29-L29: Introduce module imports before definitions.
-- models.py#L1-L8 before models.py#L30-L38: Introduce module imports before definitions.
-- models.py#L29-L29 before models.py#L30-L38: Enclosing class precedes its members.
-- models.py#L1-L8 before models.py#L40-L64: Introduce module imports before definitions.
-- models.py#L29-L29 before models.py#L40-L64: Enclosing class precedes its members.
-- models.py#L30-L38 before models.py#L40-L64: Introduce initialization before instance consumers.
-- models.py#L1-L8 before models.py#L66-L75: Introduce module imports before definitions.
-- models.py#L29-L29 before models.py#L66-L75: Enclosing class precedes its members.
-- models.py#L30-L38 before models.py#L66-L75: Introduce initialization before instance consumers.
+- models.py#L1-L8 before models.py#L30-L39: Introduce module imports before definitions.
+- models.py#L29-L29 before models.py#L30-L39: Enclosing class precedes its members.
+- models.py#L1-L8 before models.py#L41-L66: Introduce module imports before definitions.
+- models.py#L29-L29 before models.py#L41-L66: Enclosing class precedes its members.
+- models.py#L30-L39 before models.py#L41-L66: Introduce initialization before instance consumers.
+- models.py#L1-L8 before models.py#L68-L77: Introduce module imports before definitions.
+- models.py#L29-L29 before models.py#L68-L77: Enclosing class precedes its members.
+- models.py#L30-L39 before models.py#L68-L77: Introduce initialization before instance consumers.
 - pyproject.toml#L1-L17 before download.py#L1-L7: Declare dependencies before imports.
 - download.py#L1-L7 before download.py#L10-L30: Introduce module imports before definitions.
 - download.py#L1-L7 before download.py#L33-L34: Introduce module imports before definitions.
@@ -764,13 +786,13 @@ No previously mapped ordering violations under the additional checks.
 - graph.py#L19-L20 before graph.py#L116-L117: Introduce initialization before instance consumers.
 - graph.py#L1-L5 before graph.py#L120-L136: Introduce module imports before definitions.
 - pyproject.toml#L1-L17 before run.py#L1-L11: Declare dependencies before imports.
-- run.py#L1-L11 before run.py#L14-L52: Introduce module imports before definitions.
-- run.py#L1-L11 before run.py#L55-L70: Introduce module imports before definitions.
-- run.py#L1-L11 before run.py#L73-L74: Introduce module imports before definitions.
-- pyproject.toml#L1-L17 before app.py#L1-L6: Declare dependencies before imports.
-- app.py#L1-L6 before app.py#L9-L11: Introduce module imports before definitions.
-- app.py#L1-L6 before app.py#L14-L43: Introduce module imports before definitions.
-- app.py#L1-L6 before app.py#L46-L47: Introduce module imports before definitions.
+- run.py#L1-L11 before run.py#L14-L57: Introduce module imports before definitions.
+- run.py#L1-L11 before run.py#L60-L75: Introduce module imports before definitions.
+- run.py#L1-L11 before run.py#L78-L79: Introduce module imports before definitions.
+- pyproject.toml#L1-L17 before app.py#L1-L7: Declare dependencies before imports.
+- app.py#L1-L7 before app.py#L10-L12: Introduce module imports before definitions.
+- app.py#L1-L7 before app.py#L15-L45: Introduce module imports before definitions.
+- app.py#L1-L7 before app.py#L48-L49: Introduce module imports before definitions.
 - pyproject.toml#L1-L17 before evals/baseline_adapter.py#L1-L4: Declare dependencies before imports.
 - evals/baseline_adapter.py#L1-L4 before evals/baseline_adapter.py#L7-L34: Introduce module imports before definitions.
 - evals/baseline_adapter.py#L1-L4 before evals/baseline_adapter.py#L37-L38: Introduce module imports before definitions.
@@ -780,13 +802,13 @@ No previously mapped ordering violations under the additional checks.
 - evaluation.py#L1-L14 before evaluation.py#L30-L42: Introduce module imports before definitions.
 - evaluation.py#L1-L14 before evaluation.py#L45-L47: Introduce module imports before definitions.
 - evaluation.py#L1-L14 before evaluation.py#L50-L52: Introduce module imports before definitions.
-- evaluation.py#L1-L14 before evaluation.py#L55-L72: Introduce module imports before definitions.
-- evaluation.py#L1-L14 before evaluation.py#L75-L85: Introduce module imports before definitions.
-- evaluation.py#L1-L14 before evaluation.py#L88-L98: Introduce module imports before definitions.
-- evaluation.py#L1-L14 before evaluation.py#L101-L109: Introduce module imports before definitions.
-- evaluation.py#L1-L14 before evaluation.py#L112-L119: Introduce module imports before definitions.
-- evaluation.py#L1-L14 before evaluation.py#L122-L190: Introduce module imports before definitions.
-- evaluation.py#L1-L14 before evaluation.py#L193-L194: Introduce module imports before definitions.
+- evaluation.py#L1-L14 before evaluation.py#L55-L73: Introduce module imports before definitions.
+- evaluation.py#L1-L14 before evaluation.py#L76-L86: Introduce module imports before definitions.
+- evaluation.py#L1-L14 before evaluation.py#L89-L99: Introduce module imports before definitions.
+- evaluation.py#L1-L14 before evaluation.py#L102-L120: Introduce module imports before definitions.
+- evaluation.py#L1-L14 before evaluation.py#L123-L130: Introduce module imports before definitions.
+- evaluation.py#L1-L14 before evaluation.py#L133-L204: Introduce module imports before definitions.
+- evaluation.py#L1-L14 before evaluation.py#L207-L208: Introduce module imports before definitions.
 - pyproject.toml#L1-L17 before tests/test_core.py#L1-L13: Declare dependencies before imports.
 - tests/test_core.py#L1-L13 before tests/test_core.py#L16-L17: Introduce module imports before definitions.
 - tests/test_core.py#L1-L13 before tests/test_core.py#L20-L20: Introduce module imports before definitions.
@@ -814,6 +836,9 @@ No previously mapped ordering violations under the additional checks.
 - tests/test_core.py#L1-L13 before tests/test_core.py#L151-L157: Introduce module imports before definitions.
 - tests/test_core.py#L1-L13 before tests/test_core.py#L160-L167: Introduce module imports before definitions.
 - tests/test_core.py#L1-L13 before tests/test_core.py#L170-L173: Introduce module imports before definitions.
+- tests/test_core.py#L1-L13 before tests/test_core.py#L176-L184: Introduce module imports before definitions.
+- tests/test_core.py#L1-L13 before tests/test_core.py#L187-L196: Introduce module imports before definitions.
+- tests/test_core.py#L1-L13 before tests/test_core.py#L199-L213: Introduce module imports before definitions.
 - pyproject.toml#L1-L17 before tests/test_index.py#L1-L5: Declare dependencies before imports.
 - tests/test_index.py#L1-L5 before tests/test_index.py#L8-L8: Introduce module imports before definitions.
 - tests/test_index.py#L1-L5 before tests/test_index.py#L9-L10: Introduce module imports before definitions.
@@ -828,19 +853,19 @@ No previously mapped ordering violations under the additional checks.
 - .env.example#L1-L5 before config.py#L52-L62: Define backend and model configuration before reading it.
 - .env.example#L6-L9 before privacy.py#L23-L30: Define default-off web configuration before consent guard.
 - .env.example#L10-L12 before ingest.py#L19-L23: Define corpus paths and chunk settings before reading them.
-- .env.example#L13-L15 before models.py#L66-L75: Define provider rates before calculating charges.
+- .env.example#L13-L15 before models.py#L68-L77: Define provider rates before calculating charges.
 - privacy.py#L8-L13 before models.py#L15-L20: Disable external tracing before constructing providers.
 - privacy.py#L8-L13 before models.py#L23-L26: Disable external tracing before constructing embedding client.
-- web_search.py#L7-L21 before run.py#L14-L52: Introduce guarded adapter before injecting it.
+- web_search.py#L7-L21 before run.py#L14-L57: Introduce guarded adapter before injecting it.
 - evals/qa.jsonl#L1-L20 before evaluation.py#L17-L21: Author benchmark records before reading them.
 - evals/qa.jsonl#L21-L25 before evaluation.py#L17-L21: Author benchmark records before reading them.
 - evals/qa.jsonl#L26-L30 before evaluation.py#L17-L21: Author benchmark records before reading them.
-- evals/router_cases.jsonl#L1-L10 before evaluation.py#L112-L119: Define expected routes before measuring predictions.
-- .streamlit/config.toml#L1-L2 before app.py#L14-L43: Disable UI telemetry before serving.
-- .streamlit/config.toml#L3-L4 before app.py#L14-L43: Set loopback bind before serving.
-- evals/baseline_adapter.py#L37-L38 before evaluation.py#L122-L190: Complete the isolated baseline before running the comparison.
-- run.py#L14-L52 before app.py#L14-L43: Share the verified terminal runner in UI.
-- run.py#L14-L52 before evaluation.py#L122-L190: Complete application runner before comparative evaluation.
+- evals/router_cases.jsonl#L1-L10 before evaluation.py#L123-L130: Define expected routes before measuring predictions.
+- .streamlit/config.toml#L1-L2 before app.py#L15-L45: Disable UI telemetry before serving.
+- .streamlit/config.toml#L3-L4 before app.py#L15-L45: Set loopback bind before serving.
+- evals/baseline_adapter.py#L37-L38 before evaluation.py#L133-L204: Complete the isolated baseline before running the comparison.
+- run.py#L14-L57 before app.py#L15-L45: Share the verified terminal runner in UI.
+- run.py#L14-L57 before evaluation.py#L133-L204: Complete application runner before comparative evaluation.
 - graph.py#L22-L29 before graph.py#L31-L33: Teach the forward conceptual path before its bounded runtime return routes.
 - graph.py#L31-L33 before graph.py#L35-L54: Teach the forward conceptual path before its bounded runtime return routes.
 - graph.py#L35-L54 before graph.py#L56-L69: Teach the forward conceptual path before its bounded runtime return routes.
@@ -894,6 +919,15 @@ No previously mapped ordering violations under the additional checks.
 - tests/test_core.py#L50-L51 before tests/test_core.py#L170-L173: Complete shared mock graph fixture before component tests.
 - tests/test_core.py#L28-L44 before tests/test_core.py#L170-L173: Complete mock model protocol before tests.
 - tests/test_core.py#L46-L47 before tests/test_core.py#L170-L173: Complete mock model protocol before tests.
+- tests/test_core.py#L50-L51 before tests/test_core.py#L176-L184: Complete shared mock graph fixture before component tests.
+- tests/test_core.py#L28-L44 before tests/test_core.py#L176-L184: Complete mock model protocol before tests.
+- tests/test_core.py#L46-L47 before tests/test_core.py#L176-L184: Complete mock model protocol before tests.
+- tests/test_core.py#L50-L51 before tests/test_core.py#L187-L196: Complete shared mock graph fixture before component tests.
+- tests/test_core.py#L28-L44 before tests/test_core.py#L187-L196: Complete mock model protocol before tests.
+- tests/test_core.py#L46-L47 before tests/test_core.py#L187-L196: Complete mock model protocol before tests.
+- tests/test_core.py#L50-L51 before tests/test_core.py#L199-L213: Complete shared mock graph fixture before component tests.
+- tests/test_core.py#L28-L44 before tests/test_core.py#L199-L213: Complete mock model protocol before tests.
+- tests/test_core.py#L46-L47 before tests/test_core.py#L199-L213: Complete mock model protocol before tests.
 - pyproject.toml#L18-L19 before tests/test_core.py#L1-L13: Declare development dependencies before tests.
 - pyproject.toml#L18-L19 before tests/test_core.py#L16-L17: Declare development dependencies before tests.
 - pyproject.toml#L18-L19 before tests/test_core.py#L20-L20: Declare development dependencies before tests.
@@ -916,6 +950,9 @@ No previously mapped ordering violations under the additional checks.
 - pyproject.toml#L18-L19 before tests/test_core.py#L151-L157: Declare development dependencies before tests.
 - pyproject.toml#L18-L19 before tests/test_core.py#L160-L167: Declare development dependencies before tests.
 - pyproject.toml#L18-L19 before tests/test_core.py#L170-L173: Declare development dependencies before tests.
+- pyproject.toml#L18-L19 before tests/test_core.py#L176-L184: Declare development dependencies before tests.
+- pyproject.toml#L18-L19 before tests/test_core.py#L187-L196: Declare development dependencies before tests.
+- pyproject.toml#L18-L19 before tests/test_core.py#L199-L213: Declare development dependencies before tests.
 - pyproject.toml#L18-L19 before tests/test_index.py#L1-L5: Declare development dependencies before tests.
 - pyproject.toml#L18-L19 before tests/test_index.py#L8-L8: Declare development dependencies before tests.
 - pyproject.toml#L18-L19 before tests/test_index.py#L9-L10: Declare development dependencies before tests.
@@ -923,12 +960,12 @@ No previously mapped ordering violations under the additional checks.
 - pyproject.toml#L18-L19 before tests/test_index.py#L15-L26: Declare development dependencies before tests.
 - config.py#L39-L46 before models.py#L15-L20: Teach validated backend and local endpoint before constructing the provider.
 - config.py#L39-L46 before models.py#L23-L26: Teach validated local endpoint before constructing embeddings.
-- config.py#L52-L62 before run.py#L55-L70: Complete configuration loader before CLI.
+- config.py#L52-L62 before run.py#L60-L75: Complete configuration loader before CLI.
 - config.py#L52-L62 before download.py#L33-L34: Downloader uses the environment-selected data directory.
 - config.py#L39-L46 before vectorstore.py#L10-L23: Validate loopback endpoint before querying installed model identity.
 - config.py#L14-L14 before graph.py#L22-L29: Introduce global invocation limit before first model node.
-- models.py#L66-L75 before run.py#L14-L52: Complete usage accounting before terminal response consumes it.
-- schemas.py#L87-L96 before run.py#L14-L52: Define terminal response contract before runner.
+- models.py#L68-L77 before run.py#L14-L57: Complete usage accounting before terminal response consumes it.
+- schemas.py#L87-L96 before run.py#L14-L57: Define terminal response contract before runner.
 - privacy.py#L23-L30 before graph.py#L71-L79: Introduce guarded external-query policy before fallback node.
 - web_search.py#L7-L21 before graph.py#L71-L79: Introduce actual external-search adapter before the injected consumer.
 - vectorstore.py#L53-L63 before graph.py#L31-L33: Introduce the underlying ranked retrieval adapter before graph callback.
@@ -938,11 +975,28 @@ No previously mapped ordering violations under the additional checks.
 - graph.py#L113-L114 before graph.py#L120-L136: Finish restricted direct response before registering it.
 - evals/baseline_adapter.py#L37-L38 before evaluation.py#L30-L42: Subprocess target must exist before its runner is taught.
 - download.py#L33-L34 before evals/baseline_adapter.py#L7-L34: Downloaded corpus is also consumed by Day 02; its separate index must already be built.
-- evaluation.py#L88-L98 before evaluation.py#L101-L109: Collect and human-label candidate pairs before evaluation consumes them.
-- evaluation.py#L75-L85 before evaluation.py#L122-L190: Define grader metric computations before CLI aggregates them.
-- evaluation.py#L55-L72 before evaluation.py#L122-L190: Define aggregation before the evaluation command.
-- run.py#L55-L70 before app.py#L14-L43: Teach the CLI execution path before the interactive wrapper.
+- evaluation.py#L89-L99 before evaluation.py#L102-L120: Collect and human-label candidate pairs before evaluation consumes them.
+- evaluation.py#L76-L86 before evaluation.py#L133-L204: Define grader metric computations before CLI aggregates them.
+- evaluation.py#L55-L73 before evaluation.py#L133-L204: Define aggregation before the evaluation command.
+- run.py#L60-L75 before app.py#L15-L45: Teach the CLI execution path before the interactive wrapper.
 - pyproject.toml#L22-L24 before tests/test_core.py#L1-L13: Introduce test discovery configuration before test suite.
 - pyproject.toml#L22-L24 before tests/test_index.py#L1-L5: Introduce test discovery configuration before test suite.
 - tests/test_index.py#L11-L12 before tests/test_index.py#L15-L26: Complete deterministic embedding fixture before cache test.
 - tests/test_index.py#L9-L10 before tests/test_index.py#L15-L26: Complete deterministic embedding fixture before cache test.
+- config.py#L39-L46 before run.py#L14-L57: Validate configuration before run construction.
+- config.py#L39-L46 before app.py#L15-L45: Validate UI backend and local endpoint settings.
+- vectorstore.py#L10-L23 before app.py#L10-L12: Installed embedding digest participates in the cache key passed by the UI.
+- ingest.py#L19-L23 before app.py#L10-L12: Corpus hashes are part of UI cache identity.
+- models.py#L41-L66 before models.py#L68-L77: Usage and exhausted structured-output counts are produced by structured invocations.
+- models.py#L68-L77 before evaluation.py#L55-L73: Runtime failure and usage metrics precede their aggregation.
+- graph.py#L35-L54 before evaluation.py#L102-L120: Use the same production batch relevance prompt and ID-validation contract when evaluating graders.
+- run.py#L14-L57 before evaluation.py#L55-L73: Define terminal execution-error metrics before calculating successful refusal statistics.
+- evaluation.py#L102-L120 before tests/test_core.py#L199-L213: Introduce the evaluation implementation before testing full-batch behavior.
+- evaluation.py#L55-L73 before tests/test_core.py#L176-L184: Define summary denominators before regression testing them.
+- models.py#L41-L66 before tests/test_core.py#L187-L196: Define exhausted structured-output handling before testing it.
+- run.py#L14-L57 before tests/test_core.py#L176-L184: Introduce runtime error classification before its regression test.
+- run.py#L14-L57 before tests/test_core.py#L187-L196: Introduce terminal failure classification before its regression test.
+- tests/test_core.py#L28-L44 before tests/test_core.py#L50-L51: Complete injected model protocol before the shared graph test runner.
+- tests/test_core.py#L46-L47 before tests/test_core.py#L50-L51: Complete injected metrics protocol before the shared graph test runner.
+- run.py#L78-L79 before app.py#L15-L45: Introduce CLI execution before the interactive wrapper.
+- evals/qa.jsonl#L26-L30 before evaluation.py#L89-L99: The pair sampler includes unanswerable questions from the fixed dataset.

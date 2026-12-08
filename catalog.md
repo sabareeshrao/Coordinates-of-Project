@@ -20,7 +20,7 @@ All available projects in the Coordinates-of-Project collection.
 |---:|---:|---|---|---|---:|---:|---:|---:|
 | 1 / 20 | 01 | [Deep Research Agent with Verified Citations](https://github.com/sabareeshrao/Coordinates-of-Project/tree/main/deep-research-agent/project) | Implemented · evaluation tooling complete · live benchmarks pending | [Launch](https://sabareeshrao.github.io/Coordinates-of-Project/deep-research-agent/) · [Original baseline](https://sabareeshrao.github.io/Coordinates-of-Project/web-research-agent/) | 14 | 119 | 18 | 137 |
 | 2 / 20 | 03 | [Production-Grade Document Q&A](https://github.com/sabareeshrao/Coordinates-of-Project/tree/main/document-qa/project/) | Implemented · 12 offline tests passed · live benchmarks pending | [Launch](https://sabareeshrao.github.io/Coordinates-of-Project/document-qa/) · [Original baseline](https://sabareeshrao.github.io/Coordinates-of-Project/pdf-qa-agent/) | 17 | 103 | 24 | 127 |
-| 3 / 20 | — (LangGraph) | [Self-Correcting RAG Agent (Local)](https://github.com/sabareeshrao/Coordinates-of-Project/tree/main/self-correcting-rag/project) | Implemented · live validation pending | [Launch](https://sabareeshrao.github.io/Coordinates-of-Project/self-correcting-rag/) | 21 | 140 | 23 | 163 |
+| 3 / 20 | — (LangGraph) | [Self-Correcting RAG Agent (Local)](https://github.com/sabareeshrao/Coordinates-of-Project/tree/main/self-correcting-rag/project) | Implemented · V2 offline tests passed · V3 re-audit · live benchmarks pending | [Launch](https://sabareeshrao.github.io/Coordinates-of-Project/self-correcting-rag/) | 21 | 143 | 23 | 166 |
 | — | 02 | [Code Review Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/02-code-review-agent) | Pending | — | — | — | — | — |
 | — | 04 | [SQL Query Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/04-sql-query-agent) | Pending | — | — | — | — | — |
 | — | 05 | [Email Drafting Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/05-email-drafting-agent) | Pending | — | — | — | — | — |
@@ -46,7 +46,7 @@ The upstream directory also contains [21 — PII Sanitization Agent](https://git
 
 | Completed projects | Domains | Coordinates | Files | Replay steps |
 |---:|---:|---:|---:|---:|
-| 7 | 149 | 2,142 | 248 | 2,390 |
+| 7 | 149 | 2,145 | 248 | 2,393 |
 
 Totals above count the seven main catalog entries (four standalone plus three selected agents); the separately retained original Web Research Agent baseline is not double-counted. Project 1 is not marked as a fully measured portfolio completion.
 

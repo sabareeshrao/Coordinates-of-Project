@@ -11,3 +11,7 @@ The source revision is pinned to 451d734fbcd1da3cf348770e8e672ec50f83d7f1. Prior
 ## V2 dependency-only audit
 
 Added callback, dataclass, test fixture and evaluation artifact prerequisites. 0 prior violations under expanded checks; zero after reordering. 164 saved prefixes preserved. Application source unchanged.
+
+## V3 implementation and replay audit
+
+[affb222](https://github.com/sabareeshrao/Coordinates-of-Project/commit/affb2222de179b43e995ec37c8db7eae344217c6): correct evaluation failure accounting, full-batch grader evaluation, cache identity, timing, and add regression tests. V3 source pinned to this revision. See implementation-audit.md and coverage.md. All prior prefixes mapped by qualified symbol and path.
