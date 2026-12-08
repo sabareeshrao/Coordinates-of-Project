@@ -99,7 +99,7 @@ def test_local_qdrant_and_bm25(tmp_path):
         c.showPage()
     c.save()
     cfg=Config(data,tmp_path/"indexes","unused","mock","mock","mock",256,None)
-    client=QdrantClient(path=str(tmp_path/"qdrant"))
+    client=QdrantClient(path=str(tmp_path/"qdrant"), force_disable_check_same_thread=True)
     store=Store(cfg,embedding=MockEmbedding(embed_dim=8),client=client)
     index,nodes,meta=store.open(256,build=True)
     assert meta["nodes"]==2 and meta["dimension"]==8

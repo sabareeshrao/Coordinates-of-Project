@@ -1,5 +1,7 @@
 """Dense, BM25, reciprocal-rank fusion and cross-encoder retrieval."""
 from time import perf_counter
+import asyncio
+from llama_index.core.retrievers import BaseRetriever
 from llama_index.core.retrievers import QueryFusionRetriever
 from llama_index.retrievers.bm25 import BM25Retriever
 from llama_index.core.postprocessor import SentenceTransformerRerank
@@ -7,11 +9,24 @@ from llama_index.core.schema import QueryBundle
 from llama_index.core.llms.mock import MockLLM
 
 
+class ThreadedRetriever(BaseRetriever):
+    """Bridge synchronous retrievers to the fusion async fan-out without loop-bound clients."""
+    def __init__(self, inner):
+        super().__init__()
+        self.inner = inner
+
+    def _retrieve(self, query_bundle):
+        return self.inner.retrieve(query_bundle)
+
+    async def _aretrieve(self, query_bundle):
+        return await asyncio.to_thread(self.inner.retrieve, query_bundle)
+
+
 class Retriever:
     def __init__(self, index, nodes, rerank_model, reranker=None):
         self.dense = index.as_retriever(similarity_top_k=20)
         self.sparse = BM25Retriever.from_defaults(nodes=nodes, similarity_top_k=min(20, len(nodes)))
-        self.hybrid = QueryFusionRetriever([self.dense, self.sparse], llm=MockLLM(),
+        self.hybrid = QueryFusionRetriever([ThreadedRetriever(self.dense), ThreadedRetriever(self.sparse)], llm=MockLLM(),
             mode="reciprocal_rerank", similarity_top_k=20, num_queries=1, use_async=True)
         self.reranker = reranker
         self.rerank_model = rerank_model
