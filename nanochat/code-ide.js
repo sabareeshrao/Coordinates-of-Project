@@ -116,7 +116,7 @@ function navigateHistory(){if(!historyReady||restoringHistory)return;clearTimeou
 
 function migrateReplaySnapshot(s){
  if(!s||s.replayVersion===replayVersion)return s;
- const map=s.replayVersion===4?v4ReplayMap:oldReplayMap;
+ const map=s.replayVersion===1?v4ReplayMap:oldReplayMap;
  const oldStep=Math.max(0,Math.min(map.length-1,Math.trunc(Number(s.step)||0)));
  const mapped=map[oldStep];
  return {...s,replayVersion,step:mapped,selected:byId.has(s.selected)?s.selected:null,trace:byId.has(s.trace)?s.trace:null,connectionOrigin:byId.has(s.connectionOrigin)?s.connectionOrigin:null,connectionReturn:s.connectionReturn?migrateReplaySnapshot(s.connectionReturn):null};

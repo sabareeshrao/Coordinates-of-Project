@@ -6,9 +6,9 @@ Pinned source: [karpathy/nanochat @ 92d63d4e8bb4df75c3b71618f31ddde2378b2bcd](ht
 
 - Tracked files: 53; included files: 44; exclusions: 9.
 - Functional domains: 40; coordinates: 762; replay events: 806 (44 file creation + 762 block introductions).
-- Nonblank source lines covered: 9687/9687. Source paths and upstream blob identifiers matched; ranges valid and non-overlapping. All forward and reverse event transitions validated by the generator.
+- Nonblank source lines covered: 9687/9687. Source paths and upstream blob identifiers matched; ranges valid and non-overlapping. The release was independently checked by recomputing the Git SHA-1 object hash of every embedded source file; all 44 matched. All forward and reverse event transitions validated by the generator.
 - Parser: conservative Python lexical scanner, indentation and string/bracket continuation aware; top-level statements, class headers, direct methods, consecutive import/assignment groups; notebooks use raw JSON cell ranges; shell and TOML use command/section boundaries. Not AST/compiler-complete. Comments are source-derived or short explanatory summaries; nested function bodies remain in enclosing coordinates.
-- Mapped static reference edges: 565; initial source-inventory-order violations: 44; residual order exceptions: 1; structural/procedural constraints: 1661, violations: 0. File switches: 52. Import/call resolution is conservative, not a runtime call graph. Dynamic dispatch, indirect calls, external symbols, grouped secondary definitions and aliasing may remain unresolved. 5 recorded internal unresolved references.
+- Mapped static reference edges: 572; initial source-inventory-order violations: 43; residual order exceptions: 0; structural/procedural constraints: 1661, violations: 0. File switches: 47. Import/call resolution is conservative, not a runtime call graph. Dynamic dispatch, indirect calls, external symbols, grouped secondary definitions and aliasing may remain unresolved. 0 recorded internal unresolved references.
 - Browser acceptance: not executed by the generator; requires actual browser verification. No upstream training execution was performed.
 - Block kinds: import: 40, declaration: 141, field: 136, method: 268, type: 33, initializer: 79, config: 65.
 
@@ -507,36 +507,26 @@ Pinned source: [karpathy/nanochat @ 92d63d4e8bb4df75c3b71618f31ddde2378b2bcd](ht
 
 ## Residual dependency ordering exceptions
 
-- `nanochat/flash_attention.py#L1-L17` before `nanochat/flash_attention.py#L192-L195`: nanochat/flash_attention.py:1 imports nanochat.flash_attention.flash_attn. Residual lexical-reference cycle or conflict with structural/procedural constraints.
+None among mapped references.
 
 ## Unresolved internal imports
 
-- scripts/base_train.py:16 nanochat.common.COMPUTE_DTYPE_REASON
-- scripts/base_train.py:16 nanochat.flash_attention.HAS_FA3
-- scripts/chat_sft.py:16 nanochat.common.COMPUTE_DTYPE_REASON
-- scripts/chat_sft.py:16 nanochat.flash_attention.HAS_FA3
-- tests/test_attention_fallback.py:1 nanochat.flash_attention.HAS_FA3
+None recorded.
 
 ## Replay phases
 
 - Project setup: 10 coordinates
 - Runtime and data foundations: 62 coordinates
-- Model and accelerated computation: 28 coordinates
-- Checkpointing and inference: 5 coordinates
+- Model and accelerated computation: 71 coordinates
+- Checkpointing and inference: 38 coordinates
 - Evaluation tasks and contracts: 76 coordinates
 - Tokenizer training and evaluation: 48 coordinates
-- Base model training and evaluation: 2 coordinates
-- Chat training, evaluation and inference: 2 coordinates
-- Verification: 47 coordinates
-- Experiment workflows: 35 coordinates
-- Research and development: 65 coordinates
-- Model and accelerated computation: 43 coordinates
-- Checkpointing and inference: 33 coordinates
-- Base model training and evaluation: 109 coordinates
-- Chat training, evaluation and inference: 136 coordinates
+- Base model training and evaluation: 111 coordinates
+- Chat training, evaluation and inference: 138 coordinates
 - Research and development: 6 coordinates
-- Verification: 46 coordinates
-- Experiment workflows: 9 coordinates
+- Verification: 93 coordinates
+- Experiment workflows: 44 coordinates
+- Research and development: 65 coordinates
 
 ## All included files
 
@@ -586,3 +576,7 @@ Pinned source: [karpathy/nanochat @ 92d63d4e8bb4df75c3b71618f31ddde2378b2bcd](ht
 | dev/repackage_data_reference.py | 14 | Development tool | Reference data preparation | f2bb6c9c48e56624cf707a22034b82c646c862d7 |
 | dev/estimate_gpt3_core.ipynb | 39 | Research notebook | Compute estimation | ce232e037cbda120a8640a0537028ad41038db56 |
 | dev/scaling_analysis.ipynb | 12 | Research notebook | Scaling experiments | 6a95448e9a083ae4897f2a7213aa797b3c3af821 |
+
+## Saved progress migration
+
+Version 1 replay prefixes map to the smallest version 2 prefix containing every previously introduced event. All 807 prefixes checked; maximum additional events revealed: 392. Stable source IDs are unchanged.
