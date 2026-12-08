@@ -2,14 +2,50 @@
 
 All available projects in the Coordinates-of-Project collection.
 
+## Standalone projects
+
 | # | Project | Open IDE | Functional domains | Code coordinates | Indexed files | Replay steps |
 |---:|---|---|---:|---:|---:|---:|
 | 1 | Spring PetClinic | [Launch](https://sabareeshrao.github.io/Coordinates-of-Project/) | 18 | 641 | 81 | 722 |
 | 2 | nanoGPT | [Launch](https://sabareeshrao.github.io/Coordinates-of-Project/nanogpt/) | 17 | 140 | 19 | 159 |
 | 3 | GradStudio 2.0 | [Launch](https://sabareeshrao.github.io/Coordinates-of-Project/gradstudio/) | 22 | 237 | 39 | 276 |
 | 4 | nanochat | [Launch](https://sabareeshrao.github.io/Coordinates-of-Project/nanochat/) | 40 | 762 | 44 | 806 |
-| 5 | Web Research Agent | [Launch](https://sabareeshrao.github.io/Coordinates-of-Project/web-research-agent/) | 6 | 11 | 4 | 15 |
-| **Total** | **5 projects** | | **103** | **1,791** | **187** | **1,978** |
+| **Subtotal** | **4 projects** | | **97** | **1,780** | **183** | **1,963** |
+
+## AI Agents Projects — 1 / 20 completed
+
+[Upstream collection](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents) · Original numbered series 01–20.
+
+| # | Project | Status | Open IDE | Domains | Coordinates | Files | Steps |
+|---:|---|---|---|---:|---:|---:|---:|
+| 1 / 20 | [Web Research Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/01-web-research-agent) | ✅ Completed | [Launch](https://sabareeshrao.github.io/Coordinates-of-Project/web-research-agent/) | 6 | 11 | 4 | 15 |
+| 2 / 20 | [Code Review Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/02-code-review-agent) | Pending | — | — | — | — | — |
+| 3 / 20 | [PDF Q&A Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/03-pdf-qa-agent) | Pending | — | — | — | — | — |
+| 4 / 20 | [SQL Query Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/04-sql-query-agent) | Pending | — | — | — | — | — |
+| 5 / 20 | [Email Drafting Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/05-email-drafting-agent) | Pending | — | — | — | — | — |
+| 6 / 20 | [News Summarizer Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/06-news-summarizer-agent) | Pending | — | — | — | — | — |
+| 7 / 20 | [GitHub Issue Triager](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/07-github-issue-triager) | Pending | — | — | — | — | — |
+| 8 / 20 | [Data Analysis Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/08-data-analysis-agent) | Pending | — | — | — | — | — |
+| 9 / 20 | [Resume Parser Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/09-resume-parser-agent) | Pending | — | — | — | — | — |
+| 10 / 20 | [Meeting Notes Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/10-meeting-notes-agent) | Pending | — | — | — | — | — |
+| 11 / 20 | [Stock Research Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/11-stock-research-agent) | Pending | — | — | — | — | — |
+| 12 / 20 | [Travel Planner Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/12-travel-planner-agent) | Pending | — | — | — | — | — |
+| 13 / 20 | [Customer Support Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/13-customer-support-agent) | Pending | — | — | — | — | — |
+| 14 / 20 | [Social Media Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/14-social-media-agent) | Pending | — | — | — | — | — |
+| 15 / 20 | [Unit Test Generator](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/15-unit-test-generator) | Pending | — | — | — | — | — |
+| 16 / 20 | [Documentation Writer](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/16-documentation-writer) | Pending | — | — | — | — | — |
+| 17 / 20 | [Recipe Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/17-recipe-agent) | Pending | — | — | — | — | — |
+| 18 / 20 | [Job Application Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/18-job-application-agent) | Pending | — | — | — | — | — |
+| 19 / 20 | [Competitive Analysis Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/19-competitive-analysis-agent) | Pending | — | — | — | — | — |
+| 20 / 20 | [Multi-Agent Debate](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/20-multi-agent-debate) | Pending | — | — | — | — | — |
+
+The upstream directory also contains [21 — PII Sanitization Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/21-pii-sanitization-agent). It is outside the requested original 20-project series and is not included in its progress denominator.
+
+## Collection totals
+
+| Completed projects | Domains | Coordinates | Files | Replay steps |
+|---:|---:|---:|---:|---:|
+| 5 | 103 | 1,791 | 187 | 1,978 |
 
 ## Project documentation
 
