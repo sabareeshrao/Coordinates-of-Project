@@ -1,13 +1,15 @@
-# Production-Grade Document Q&A — Project 2 / 20
+# Production-Grade Document Q&A — Project 2 / 20 · v2
 
-[Pinned source](https://github.com/sabareeshrao/Coordinates-of-Project/tree/b427644522bccd7e04bf9f14546329d537296898/document-qa/project/) · [Original baseline](../pdf-qa-agent/) · [History audit](history-audit.md)
+[Pinned application](https://github.com/sabareeshrao/Coordinates-of-Project/tree/c609a780a881d2872f75b73ec8458dd09fffd097/document-qa/project) · [History audit](history-audit.md) · [Original baseline](../pdf-qa-agent/)
 
-- 32 tracked application files, 24 indexed, eight exclusions: README, results, corpus credits and five preserved baseline files. Repository-level CI workflow is outside the application directory. No secrets, downloaded PDFs, generated indexes or model binaries included.
-- 17 educational domains, 99 coordinates, 123 replay events; 852/852 nonblank lines covered. Conservative lexical top-level and class-method boundaries; nested callbacks retained within outer functions. Configuration sections and repeated benchmark records grouped by type. Exact source bytes checked by verify.cjs.
-- 135 directed references and 146 separate prerequisites. Alphabetical inventory order has 37 directed-reference and 33 procedural violations. Deterministic topological replay resolves all mapped prerequisites, 23 file switches. No legacy session migration for this new IDE. External libraries, dynamic dispatch and nested callbacks not exhaustively resolved; not a runtime trace.
-- Live corpus indexing, actual embedding/cross-encoder performance, RAGAS scores and full Docker stack remain unverified. The 30 source-derived questions are development data; independent human review pending. See [CI](https://github.com/sabareeshrao/Coordinates-of-Project/actions/workflows/document-qa.yml).
+- 32 tracked application files; 24 indexed; eight exclusions: documentation (README, results and source credits) and preserved baseline files. Repository-level CI outside application directory. No downloaded PDF binaries or credentials.
+- 17 educational domains, 103 coordinates, 127 steps, 863/863 nonblank lines covered. Conservative Python top-level/class-method extraction, now including async methods; nested callbacks retained in their containing function. Grouped config and benchmark records. Not an exhaustive runtime graph.
+- 136 source references, 155 structural/procedural constraints. Alphabetical inventory order: 37 static and 33 procedural violations. Revised topological order: zero mapped violations, 23 file switches. All exact source hashes checked in verify.cjs.
+- V1 had 99 coordinates and 135 relationships; v2 adds the async fusion adapter. The original CI exposed the Qdrant async-client incompatibility (11 passed, one failed); the fix uses worker threads for the synchronous retrievers. Retest results are tracked by [CI](https://github.com/sabareeshrao/Coordinates-of-Project/actions/workflows/document-qa.yml).
+- 124 previous prefixes and 99 old coordinates mapped by path and symbol. Up to 4 additional events can be revealed when migrating an old session. Source revision changes only in data; session namespace retained.
+- Live corpus indexing, actual model performance, RAGAS results and full Docker stack remain unverified. Development questions are source-derived; independent review pending. External library internals and dynamic dispatch are not exhaustively resolved.
 
-## Functional domains
+## Domains
 
 | Domain | Blocks | Primary files | Member files | Responsibility |
 |---|---:|---:|---:|---|
@@ -16,7 +18,7 @@
 | Page extraction | 9 | 3 | 4 | Downloads and extracts PDF pages, preserving file and page metadata. |
 | Token chunking | 1 | 0 | 1 | Creates overlapping token chunks with stable IDs. |
 | Vector storage | 8 | 1 | 3 | Persists compatible Qdrant vectors and node metadata. |
-| Hybrid retrieval | 3 | 1 | 1 | Combines dense and keyword search using reciprocal rank fusion. |
+| Hybrid retrieval | 7 | 1 | 1 | Combines dense and keyword search using reciprocal rank fusion. |
 | Reranking | 2 | 0 | 2 | Reranks fused candidates with a cross-encoder. |
 | Grounded answers | 12 | 1 | 4 | Generates context-only claims and validates page citations. |
 | Refusal control | 8 | 0 | 5 | Calibrates and applies a refusal threshold before generation. |
@@ -73,10 +75,14 @@
 | store.py | 30–30 | Store | Vector storage |
 | store.py | 31–35 | Store.__init__ | Vector storage |
 | store.py | 37–70 | Store.open | Vector storage |
-| retrieve.py | 1–7 | imports | Hybrid retrieval |
-| retrieve.py | 10–10 | Retriever | Hybrid retrieval |
-| retrieve.py | 11–17 | Retriever.__init__ | Hybrid retrieval |
-| retrieve.py | 19–36 | Retriever.search | Reranking |
+| retrieve.py | 1–9 | imports | Hybrid retrieval |
+| retrieve.py | 12–13 | ThreadedRetriever | Hybrid retrieval |
+| retrieve.py | 14–16 | ThreadedRetriever.__init__ | Hybrid retrieval |
+| retrieve.py | 18–19 | ThreadedRetriever._retrieve | Hybrid retrieval |
+| retrieve.py | 21–22 | ThreadedRetriever._aretrieve | Hybrid retrieval |
+| retrieve.py | 25–25 | Retriever | Hybrid retrieval |
+| retrieve.py | 26–32 | Retriever.__init__ | Hybrid retrieval |
+| retrieve.py | 34–51 | Retriever.search | Reranking |
 | experiments.py | 1–9 | imports | Retrieval experiments |
 | experiments.py | 12–15 | hit_rate | Retrieval experiments |
 | experiments.py | 18–27 | calibrate | Refusal control |
@@ -133,7 +139,7 @@
 | docker-compose.yml | 28–37 | ui service | Container deployment |
 | docker-compose.yml | 38–40 | persistent volumes | Container deployment |
 
-## Pinned blobs
+## Source inventory
 
 | File | Primary domain | Layer | Blob |
 |---|---|---|---|
@@ -148,7 +154,7 @@
 | download.py | Page extraction | Ingestion | 245a7f5b6f7a76fe81dc63e73c5549d9f8487ae1 |
 | ingest.py | Page extraction | Ingestion | be294181b5e4296ad7fd790bbeec1e6950c08e86 |
 | store.py | Vector storage | Storage | 19dc27f5d6e7d37d7ffe3b26e755815b5e5e09a6 |
-| retrieve.py | Hybrid retrieval | Retrieval | ad83b2d97143191e100884d4d3a6521ea63e08c6 |
+| retrieve.py | Hybrid retrieval | Retrieval | 6f1b9afddf8acbcd70803cb1d8abeac4ee7d3ea1 |
 | experiments.py | Retrieval experiments | Evaluation | 3d832ac92e80d70e62640d482ba07bc2f28ae042 |
 | answer.py | Grounded answers | Generation | 1c3727b017bdf01c22a4e59c9b8c968c30637338 |
 | api.py | API service | API | 4f865554b4f6cbffa900743ef2533e5dd4bceb4f |
@@ -156,7 +162,7 @@
 | baseline_run.py | Baseline comparison | Evaluation | 3cbb41b0ff36022102687e1c58a2300bf5da5e9a |
 | evaluate.py | RAG evaluation | Evaluation | 6d0019aeef7f51187ed45a2bacf890c88688f9cd |
 | summarize.py | Metrics & error analysis | Evaluation | b7dda566c146b80161907bf64da5cd39dae01151 |
-| tests/test_core.py | Automated tests | Testing | dd9365f0bd649d71f2312107876dd77a9655a2e6 |
+| tests/test_core.py | Automated tests | Testing | 9c1ddfd2e84cd18d1fe00c3a1e34b6d0c8f67f7a |
 | tests/test_rerank.py | Automated tests | Testing | 7e71d9faefcc0988df976aae7efabda5babe63f8 |
 | .dockerignore | Container deployment | Deployment | 5e8246fb43ba515b11e4f3604bb6890d1c1452d0 |
 | Dockerfile | Container deployment | Deployment | a2d7f3aa49059971d5892c25438f893e9b92eda2 |
@@ -170,7 +176,7 @@
 - Corpus acquisition: 3 coordinates
 - Ingestion and chunking: 4 coordinates
 - Persistent vectors: 6 coordinates
-- Hybrid retrieval: 4 coordinates
+- Hybrid retrieval: 8 coordinates
 - Experiments and calibration: 5 coordinates
 - Grounded answers: 10 coordinates
 - API: 3 coordinates
@@ -181,7 +187,7 @@
 - Tests: 14 coordinates
 - Container deployment: 7 coordinates
 
-## Replay events
+## Replay
 
 | Step | Event |
 |---:|---|
@@ -237,77 +243,81 @@
 | 50 | store.py#L31-L35 |
 | 51 | store.py#L37-L70 |
 | 52 | file:retrieve.py |
-| 53 | retrieve.py#L1-L7 |
-| 54 | retrieve.py#L10-L10 |
-| 55 | retrieve.py#L11-L17 |
-| 56 | retrieve.py#L19-L36 |
-| 57 | file:experiments.py |
-| 58 | experiments.py#L1-L9 |
-| 59 | experiments.py#L12-L15 |
-| 60 | experiments.py#L18-L27 |
-| 61 | experiments.py#L30-L67 |
-| 62 | experiments.py#L70-L71 |
-| 63 | file:answer.py |
-| 64 | answer.py#L1-L7 |
-| 65 | answer.py#L10-L11 |
-| 66 | answer.py#L14-L18 |
-| 67 | answer.py#L21-L39 |
-| 68 | answer.py#L42-L42 |
-| 69 | answer.py#L43-L45 |
-| 70 | answer.py#L47-L56 |
-| 71 | answer.py#L59-L59 |
-| 72 | answer.py#L60-L61 |
-| 73 | answer.py#L63-L83 |
-| 74 | file:api.py |
-| 75 | api.py#L1-L9 |
-| 76 | api.py#L12-L51 |
-| 77 | api.py#L54-L54 |
-| 78 | file:ui.py |
-| 79 | ui.py#L1-L4 |
-| 80 | ui.py#L7-L24 |
-| 81 | ui.py#L27-L28 |
-| 82 | file:baseline_run.py |
-| 83 | baseline_run.py#L1-L7 |
-| 84 | baseline_run.py#L10-L25 |
-| 85 | baseline_run.py#L28-L29 |
-| 86 | file:evaluate.py |
-| 87 | evaluate.py#L1-L10 |
-| 88 | evaluate.py#L13-L23 |
-| 89 | evaluate.py#L26-L64 |
-| 90 | evaluate.py#L67-L68 |
-| 91 | file:summarize.py |
-| 92 | summarize.py#L1-L7 |
-| 93 | summarize.py#L10-L12 |
-| 94 | summarize.py#L15-L17 |
-| 95 | summarize.py#L20-L36 |
-| 96 | summarize.py#L39-L51 |
-| 97 | summarize.py#L54-L55 |
-| 98 | file:tests/test_core.py |
-| 99 | tests/test_core.py#L1-L13 |
-| 100 | tests/test_core.py#L16-L18 |
-| 101 | tests/test_core.py#L21-L35 |
-| 102 | tests/test_core.py#L38-L40 |
-| 103 | tests/test_core.py#L43-L49 |
-| 104 | tests/test_core.py#L52-L59 |
-| 105 | tests/test_core.py#L62-L64 |
-| 106 | tests/test_core.py#L67-L74 |
-| 107 | tests/test_core.py#L77-L80 |
-| 108 | tests/test_core.py#L83-L86 |
-| 109 | tests/test_core.py#L88-L110 |
-| 110 | file:tests/test_rerank.py |
-| 111 | tests/test_rerank.py#L1-L6 |
-| 112 | tests/test_rerank.py#L9-L20 |
-| 113 | tests/test_rerank.py#L23-L30 |
-| 114 | file:.dockerignore |
-| 115 | .dockerignore#L1-L9 |
-| 116 | file:Dockerfile |
-| 117 | Dockerfile#L1-L6 |
-| 118 | Dockerfile#L7-L9 |
-| 119 | file:docker-compose.yml |
-| 120 | docker-compose.yml#L38-L40 |
-| 121 | docker-compose.yml#L1-L7 |
-| 122 | docker-compose.yml#L8-L27 |
-| 123 | docker-compose.yml#L28-L37 |
+| 53 | retrieve.py#L1-L9 |
+| 54 | retrieve.py#L12-L13 |
+| 55 | retrieve.py#L14-L16 |
+| 56 | retrieve.py#L18-L19 |
+| 57 | retrieve.py#L21-L22 |
+| 58 | retrieve.py#L25-L25 |
+| 59 | retrieve.py#L26-L32 |
+| 60 | retrieve.py#L34-L51 |
+| 61 | file:experiments.py |
+| 62 | experiments.py#L1-L9 |
+| 63 | experiments.py#L12-L15 |
+| 64 | experiments.py#L18-L27 |
+| 65 | experiments.py#L30-L67 |
+| 66 | experiments.py#L70-L71 |
+| 67 | file:answer.py |
+| 68 | answer.py#L1-L7 |
+| 69 | answer.py#L10-L11 |
+| 70 | answer.py#L14-L18 |
+| 71 | answer.py#L21-L39 |
+| 72 | answer.py#L42-L42 |
+| 73 | answer.py#L43-L45 |
+| 74 | answer.py#L47-L56 |
+| 75 | answer.py#L59-L59 |
+| 76 | answer.py#L60-L61 |
+| 77 | answer.py#L63-L83 |
+| 78 | file:api.py |
+| 79 | api.py#L1-L9 |
+| 80 | api.py#L12-L51 |
+| 81 | api.py#L54-L54 |
+| 82 | file:ui.py |
+| 83 | ui.py#L1-L4 |
+| 84 | ui.py#L7-L24 |
+| 85 | ui.py#L27-L28 |
+| 86 | file:baseline_run.py |
+| 87 | baseline_run.py#L1-L7 |
+| 88 | baseline_run.py#L10-L25 |
+| 89 | baseline_run.py#L28-L29 |
+| 90 | file:evaluate.py |
+| 91 | evaluate.py#L1-L10 |
+| 92 | evaluate.py#L13-L23 |
+| 93 | evaluate.py#L26-L64 |
+| 94 | evaluate.py#L67-L68 |
+| 95 | file:summarize.py |
+| 96 | summarize.py#L1-L7 |
+| 97 | summarize.py#L10-L12 |
+| 98 | summarize.py#L15-L17 |
+| 99 | summarize.py#L20-L36 |
+| 100 | summarize.py#L39-L51 |
+| 101 | summarize.py#L54-L55 |
+| 102 | file:tests/test_core.py |
+| 103 | tests/test_core.py#L1-L13 |
+| 104 | tests/test_core.py#L16-L18 |
+| 105 | tests/test_core.py#L21-L35 |
+| 106 | tests/test_core.py#L38-L40 |
+| 107 | tests/test_core.py#L43-L49 |
+| 108 | tests/test_core.py#L52-L59 |
+| 109 | tests/test_core.py#L62-L64 |
+| 110 | tests/test_core.py#L67-L74 |
+| 111 | tests/test_core.py#L77-L80 |
+| 112 | tests/test_core.py#L83-L86 |
+| 113 | tests/test_core.py#L88-L110 |
+| 114 | file:tests/test_rerank.py |
+| 115 | tests/test_rerank.py#L1-L6 |
+| 116 | tests/test_rerank.py#L9-L20 |
+| 117 | tests/test_rerank.py#L23-L30 |
+| 118 | file:.dockerignore |
+| 119 | .dockerignore#L1-L9 |
+| 120 | file:Dockerfile |
+| 121 | Dockerfile#L1-L6 |
+| 122 | Dockerfile#L7-L9 |
+| 123 | file:docker-compose.yml |
+| 124 | docker-compose.yml#L38-L40 |
+| 125 | docker-compose.yml#L1-L7 |
+| 126 | docker-compose.yml#L8-L27 |
+| 127 | docker-compose.yml#L28-L37 |
 
 ## Directed evidence
 
@@ -319,7 +329,7 @@
 - experiments.py#L1-L9 → config.py#L8-L17: experiments.py:6 imports config.Config (import)
 - experiments.py#L1-L9 → store.py#L30-L30: experiments.py:7 imports store.Store (import)
 - experiments.py#L1-L9 → store.py#L24-L27: experiments.py:7 imports store.write_json (import)
-- experiments.py#L1-L9 → retrieve.py#L10-L10: experiments.py:8 imports retrieve.Retriever (import)
+- experiments.py#L1-L9 → retrieve.py#L25-L25: experiments.py:8 imports retrieve.Retriever (import)
 - experiments.py#L1-L9 → dataset.py#L8-L19: experiments.py:9 imports dataset.load_questions (import)
 - answer.py#L1-L7 → schemas.py#L18-L23: answer.py:7 imports schemas.Answer (import)
 - answer.py#L1-L7 → schemas.py#L12-L15: answer.py:7 imports schemas.Citation (import)
@@ -327,7 +337,7 @@
 - answer.py#L1-L7 → schemas.py#L5-L5: answer.py:7 imports schemas.REFUSAL (import)
 - api.py#L1-L9 → config.py#L8-L17: api.py:5 imports config.Config (import)
 - api.py#L1-L9 → store.py#L30-L30: api.py:6 imports store.Store (import)
-- api.py#L1-L9 → retrieve.py#L10-L10: api.py:7 imports retrieve.Retriever (import)
+- api.py#L1-L9 → retrieve.py#L25-L25: api.py:7 imports retrieve.Retriever (import)
 - api.py#L1-L9 → answer.py#L42-L42: api.py:8 imports answer.Generator (import)
 - api.py#L1-L9 → answer.py#L59-L59: api.py:8 imports answer.QA (import)
 - api.py#L1-L9 → schemas.py#L8-L9: api.py:9 imports schemas.Ask (import)
@@ -336,7 +346,7 @@
 - evaluate.py#L1-L10 → config.py#L8-L17: evaluate.py:6 imports config.Config (import)
 - evaluate.py#L1-L10 → store.py#L30-L30: evaluate.py:7 imports store.Store (import)
 - evaluate.py#L1-L10 → store.py#L24-L27: evaluate.py:7 imports store.write_json (import)
-- evaluate.py#L1-L10 → retrieve.py#L10-L10: evaluate.py:8 imports retrieve.Retriever (import)
+- evaluate.py#L1-L10 → retrieve.py#L25-L25: evaluate.py:8 imports retrieve.Retriever (import)
 - evaluate.py#L1-L10 → answer.py#L59-L59: evaluate.py:9 imports answer.QA (import)
 - evaluate.py#L1-L10 → answer.py#L42-L42: evaluate.py:9 imports answer.Generator (import)
 - evaluate.py#L1-L10 → dataset.py#L8-L19: evaluate.py:10 imports dataset.load_questions (import)
@@ -358,8 +368,8 @@
 - tests/test_core.py#L1-L13 → summarize.py#L15-L17: tests/test_core.py:13 imports summarize.percentile (import)
 - tests/test_core.py#L88-L110 → config.py#L8-L17: tests/test_core.py:91 imports config.Config (import)
 - tests/test_core.py#L88-L110 → store.py#L30-L30: tests/test_core.py:92 imports store.Store (import)
-- tests/test_core.py#L88-L110 → retrieve.py#L10-L10: tests/test_core.py:93 imports retrieve.Retriever (import)
-- tests/test_rerank.py#L1-L6 → retrieve.py#L10-L10: tests/test_rerank.py:4 imports retrieve.Retriever (import)
+- tests/test_core.py#L88-L110 → retrieve.py#L25-L25: tests/test_core.py:93 imports retrieve.Retriever (import)
+- tests/test_rerank.py#L1-L6 → retrieve.py#L25-L25: tests/test_rerank.py:4 imports retrieve.Retriever (import)
 - tests/test_rerank.py#L1-L6 → answer.py#L59-L59: tests/test_rerank.py:5 imports answer.QA (import)
 - tests/test_rerank.py#L1-L6 → schemas.py#L46-L48: tests/test_rerank.py:6 imports schemas.Draft (import)
 - tests/test_rerank.py#L1-L6 → schemas.py#L41-L43: tests/test_rerank.py:6 imports schemas.Claim (import)
@@ -369,9 +379,10 @@
 - store.py#L37-L70 → ingest.py#L37-L45: store.py:62 nodes = chunk_pages(pages, size) → ingest.py (chunk_pages) (explicit call)
 - store.py#L37-L70 → store.py#L15-L21: store.py:39 spec, name = identity(self.config, size) → store.py (identity) (explicit call)
 - store.py#L37-L70 → store.py#L24-L27: store.py:68 write_json(nodes_path, [n.to_dict() for n in nodes]) → store.py (write_json) (explicit call)
+- retrieve.py#L26-L32 → retrieve.py#L14-L16: retrieve.py:29 self.hybrid = QueryFusionRetriever([ThreadedRetriever(self.dense), ThreadedRetriever(self.sparse)], llm=MockLLM(), → retrieve.py (ThreadedRetriever.__init__) (explicit call)
 - experiments.py#L30-L67 → store.py#L31-L35: experiments.py:36 store = Store(config) → store.py (Store.__init__) (explicit call)
 - experiments.py#L30-L67 → store.py#L24-L27: experiments.py:66 write_json(out/"retrieval.json",{"chunking":chunk_results,"winner":winner,"collection":meta["collection"],"threshold":threshold,"calibration":"in-sample develop → store.py (write_json) (explicit call)
-- experiments.py#L30-L67 → retrieve.py#L11-L17: experiments.py:49 retrieval = Retriever(index,nodes,config.rerank) → retrieve.py (Retriever.__init__) (explicit call)
+- experiments.py#L30-L67 → retrieve.py#L26-L32: experiments.py:49 retrieval = Retriever(index,nodes,config.rerank) → retrieve.py (Retriever.__init__) (explicit call)
 - experiments.py#L30-L67 → dataset.py#L8-L19: experiments.py:37 questions = load_questions(Path("evals/qa.jsonl"), config.data) → dataset.py (load_questions) (explicit call)
 - experiments.py#L30-L67 → experiments.py#L12-L15: experiments.py:50 hits=[hit_rate(retrieval.search(q.question,"vector")[0],q) for q in questions if q.type=="answerable"] → experiments.py (hit_rate) (explicit call)
 - experiments.py#L30-L67 → experiments.py#L18-L27: experiments.py:65 threshold=calibrate(scores) → experiments.py (calibrate) (explicit call)
@@ -382,7 +393,7 @@
 - answer.py#L63-L83 → answer.py#L14-L18: answer.py:80 metrics["cost_usd"] = estimated_cost(usage["input_tokens"], usage["output_tokens"]) → answer.py (estimated_cost) (explicit call)
 - answer.py#L63-L83 → answer.py#L21-L39: answer.py:78 text, cites = render(draft, evidence) if draft is not None else (REFUSAL, []) → answer.py (render) (explicit call)
 - api.py#L12-L51 → store.py#L31-L35: api.py:22 store=Store(cfg) → store.py (Store.__init__) (explicit call)
-- api.py#L12-L51 → retrieve.py#L11-L17: api.py:25 app.state.engine=QA(Retriever(index,nodes,cfg.rerank),Generator(cfg.answer_model),cfg.threshold) → retrieve.py (Retriever.__init__) (explicit call)
+- api.py#L12-L51 → retrieve.py#L26-L32: api.py:25 app.state.engine=QA(Retriever(index,nodes,cfg.rerank),Generator(cfg.answer_model),cfg.threshold) → retrieve.py (Retriever.__init__) (explicit call)
 - api.py#L12-L51 → answer.py#L43-L45: api.py:25 app.state.engine=QA(Retriever(index,nodes,cfg.rerank),Generator(cfg.answer_model),cfg.threshold) → answer.py (Generator.__init__) (explicit call)
 - api.py#L12-L51 → answer.py#L60-L61: api.py:25 app.state.engine=QA(Retriever(index,nodes,cfg.rerank),Generator(cfg.answer_model),cfg.threshold) → answer.py (QA.__init__) (explicit call)
 - api.py#L54-L54 → api.py#L12-L51: api.py:54 app=create_app() → api.py (create_app) (explicit call)
@@ -391,7 +402,7 @@
 - baseline_run.py#L28-L29 → baseline_run.py#L10-L25: baseline_run.py:29 main() → baseline_run.py (main) (explicit call)
 - evaluate.py#L26-L64 → store.py#L31-L35: evaluate.py:38 store=Store(cfg) → store.py (Store.__init__) (explicit call)
 - evaluate.py#L26-L64 → store.py#L24-L27: evaluate.py:56 write_json(out/"runs.json",all_rows) → store.py (write_json) (explicit call)
-- evaluate.py#L26-L64 → retrieve.py#L11-L17: evaluate.py:43 engine=QA(Retriever(index,nodes,cfg.rerank),Generator(cfg.answer_model),cfg.threshold) → retrieve.py (Retriever.__init__) (explicit call)
+- evaluate.py#L26-L64 → retrieve.py#L26-L32: evaluate.py:43 engine=QA(Retriever(index,nodes,cfg.rerank),Generator(cfg.answer_model),cfg.threshold) → retrieve.py (Retriever.__init__) (explicit call)
 - evaluate.py#L26-L64 → answer.py#L60-L61: evaluate.py:43 engine=QA(Retriever(index,nodes,cfg.rerank),Generator(cfg.answer_model),cfg.threshold) → answer.py (QA.__init__) (explicit call)
 - evaluate.py#L26-L64 → answer.py#L43-L45: evaluate.py:43 engine=QA(Retriever(index,nodes,cfg.rerank),Generator(cfg.answer_model),cfg.threshold) → answer.py (Generator.__init__) (explicit call)
 - evaluate.py#L26-L64 → dataset.py#L8-L19: evaluate.py:37 questions=load_questions(Path("evals/qa.jsonl"),cfg.data) → dataset.py (load_questions) (explicit call)
@@ -418,7 +429,7 @@
 - tests/test_core.py#L83-L86 → dataset.py#L8-L19: tests/test_core.py:84 q=load_questions(Path("evals/qa.jsonl"))[0] → dataset.py (load_questions) (explicit call)
 - tests/test_core.py#L83-L86 → experiments.py#L12-L15: tests/test_core.py:86 assert hit_rate([n],q)==1 → experiments.py (hit_rate) (explicit call)
 - tests/test_core.py#L88-L110 → store.py#L31-L35: tests/test_core.py:103 store=Store(cfg,embedding=MockEmbedding(embed_dim=8),client=client) → store.py (Store.__init__) (explicit call)
-- tests/test_core.py#L88-L110 → retrieve.py#L11-L17: tests/test_core.py:107 retrieved,_=Retriever(index,nodes,"unused").search("A123","hybrid") → retrieve.py (Retriever.__init__) (explicit call)
+- tests/test_core.py#L88-L110 → retrieve.py#L26-L32: tests/test_core.py:107 retrieved,_=Retriever(index,nodes,"unused").search("A123","hybrid") → retrieve.py (Retriever.__init__) (explicit call)
 - tests/test_rerank.py#L23-L30 → answer.py#L60-L61: tests/test_rerank.py:27 result,contexts=QA(retriever,generator,0).ask("What is the limit?") → answer.py (QA.__init__) (explicit call)
 - tests/test_rerank.py#L23-L30 → schemas.py#L46-L48: tests/test_rerank.py:26 generator=SimpleNamespace(generate=lambda *args:(Draft(refused=False,claims=[Claim(text="The limit is 20.",evidence_ids=[1])]),{"input_tokens":10,"output_tokens → schemas.py (Draft) (explicit call)
 - tests/test_rerank.py#L23-L30 → schemas.py#L41-L43: tests/test_rerank.py:26 generator=SimpleNamespace(generate=lambda *args:(Draft(refused=False,claims=[Claim(text="The limit is 20.",evidence_ids=[1])]),{"input_tokens":10,"output_tokens → schemas.py (Claim) (explicit call)
@@ -427,17 +438,17 @@
 - schemas.py#L31-L38 → schemas.py#L26-L28: schemas.py:38 gold: list[Gold] → schemas.py:26-28 (Gold) (qualified reference)
 - schemas.py#L46-L48 → schemas.py#L41-L43: schemas.py:48 claims: list[Claim] → schemas.py:41-43 (Claim) (qualified reference)
 - answer.py#L47-L56 → schemas.py#L46-L48: answer.py:53 response_format=Draft) → schemas.py:46-48 (Draft) (qualified reference)
-- answer.py#L63-L83 → retrieve.py#L19-L36: answer.py:65 nodes, metrics = self.retriever.search(question, mode) → retrieve.py:19-36 (Retriever.search) (qualified reference)
+- answer.py#L63-L83 → retrieve.py#L34-L51: answer.py:65 nodes, metrics = self.retriever.search(question, mode) → retrieve.py:34-51 (Retriever.search) (qualified reference)
 - answer.py#L63-L83 → answer.py#L47-L56: answer.py:77 draft, usage = self.generator.generate(question, evidence) → answer.py:47-56 (Generator.generate) (qualified reference)
 - experiments.py#L30-L67 → store.py#L37-L70: experiments.py:42 _,_,meta = store.open(size,build=True) → store.py:37-70 (Store.open) (qualified reference)
-- experiments.py#L30-L67 → retrieve.py#L19-L36: experiments.py:50 hits=[hit_rate(retrieval.search(q.question,"vector")[0],q) for q in questions if q.type=="answerable"] → retrieve.py:19-36 (Retriever.search) (qualified reference)
+- experiments.py#L30-L67 → retrieve.py#L34-L51: experiments.py:50 hits=[hit_rate(retrieval.search(q.question,"vector")[0],q) for q in questions if q.type=="answerable"] → retrieve.py:34-51 (Retriever.search) (qualified reference)
 - api.py#L12-L51 → store.py#L37-L70: api.py:23 index,nodes,_=store.open(cfg.size) → store.py:37-70 (Store.open) (qualified reference)
 - api.py#L12-L51 → answer.py#L63-L83: api.py:46 result,_=app.state.engine.ask(body.question.strip()) → answer.py:63-83 (QA.ask) (qualified reference)
 - evaluate.py#L26-L64 → store.py#L37-L70: evaluate.py:42 index,nodes,meta=store.open(1024 if mode=="vector" else cfg.size) → store.py:37-70 (Store.open) (qualified reference)
 - evaluate.py#L26-L64 → answer.py#L63-L83: evaluate.py:48 answer,evidence=engine.ask(q.question,mode) → answer.py:63-83 (QA.ask) (qualified reference)
 - tests/test_core.py#L88-L110 → store.py#L37-L70: tests/test_core.py:104 index,nodes,meta=store.open(256,build=True) → store.py:37-70 (Store.open) (qualified reference)
-- tests/test_core.py#L88-L110 → retrieve.py#L19-L36: tests/test_core.py:107 retrieved,_=Retriever(index,nodes,"unused").search("A123","hybrid") → retrieve.py:19-36 (Retriever.search) (qualified reference)
-- tests/test_rerank.py#L9-L20 → retrieve.py#L19-L36: tests/test_rerank.py:18 ranked,timing=r.search("query","hybrid_rerank") → retrieve.py:19-36 (Retriever.search) (qualified reference)
+- tests/test_core.py#L88-L110 → retrieve.py#L34-L51: tests/test_core.py:107 retrieved,_=Retriever(index,nodes,"unused").search("A123","hybrid") → retrieve.py:34-51 (Retriever.search) (qualified reference)
+- tests/test_rerank.py#L9-L20 → retrieve.py#L34-L51: tests/test_rerank.py:18 ranked,timing=r.search("query","hybrid_rerank") → retrieve.py:34-51 (Retriever.search) (qualified reference)
 - tests/test_rerank.py#L23-L30 → answer.py#L63-L83: tests/test_rerank.py:27 result,contexts=QA(retriever,generator,0).ask("What is the limit?") → answer.py:63-83 (QA.ask) (qualified reference)
 - tests/test_core.py#L52-L59 → answer.py#L63-L83: tests/test_core.py:58 result,_=QA(retrieval,NoGenerate(),0).ask("Question") → answer.py:63-83 (QA.ask) (qualified reference)
 - download.py#L33-L34 → config.py#L19-L30: download.py:34 print(json.dumps(download(Config.load().data), indent=2)) → config.py:19-30 (Config.load) (qualified reference)
@@ -480,13 +491,22 @@
 - store.py#L1-L12 before store.py#L37-L70: Introduce imports before module definitions.
 - store.py#L30-L30 before store.py#L37-L70: Enclosing class precedes its methods.
 - store.py#L31-L35 before store.py#L37-L70: Introduce initialization before instance consumers.
-- pyproject.toml#L1-L20 before retrieve.py#L1-L7: Declare dependencies before imports.
-- retrieve.py#L1-L7 before retrieve.py#L10-L10: Introduce imports before module definitions.
-- retrieve.py#L1-L7 before retrieve.py#L11-L17: Introduce imports before module definitions.
-- retrieve.py#L10-L10 before retrieve.py#L11-L17: Enclosing class precedes its methods.
-- retrieve.py#L1-L7 before retrieve.py#L19-L36: Introduce imports before module definitions.
-- retrieve.py#L10-L10 before retrieve.py#L19-L36: Enclosing class precedes its methods.
-- retrieve.py#L11-L17 before retrieve.py#L19-L36: Introduce initialization before instance consumers.
+- pyproject.toml#L1-L20 before retrieve.py#L1-L9: Declare dependencies before imports.
+- retrieve.py#L1-L9 before retrieve.py#L12-L13: Introduce imports before module definitions.
+- retrieve.py#L1-L9 before retrieve.py#L14-L16: Introduce imports before module definitions.
+- retrieve.py#L12-L13 before retrieve.py#L14-L16: Enclosing class precedes its methods.
+- retrieve.py#L1-L9 before retrieve.py#L18-L19: Introduce imports before module definitions.
+- retrieve.py#L12-L13 before retrieve.py#L18-L19: Enclosing class precedes its methods.
+- retrieve.py#L14-L16 before retrieve.py#L18-L19: Introduce initialization before instance consumers.
+- retrieve.py#L1-L9 before retrieve.py#L21-L22: Introduce imports before module definitions.
+- retrieve.py#L12-L13 before retrieve.py#L21-L22: Enclosing class precedes its methods.
+- retrieve.py#L14-L16 before retrieve.py#L21-L22: Introduce initialization before instance consumers.
+- retrieve.py#L1-L9 before retrieve.py#L25-L25: Introduce imports before module definitions.
+- retrieve.py#L1-L9 before retrieve.py#L26-L32: Introduce imports before module definitions.
+- retrieve.py#L25-L25 before retrieve.py#L26-L32: Enclosing class precedes its methods.
+- retrieve.py#L1-L9 before retrieve.py#L34-L51: Introduce imports before module definitions.
+- retrieve.py#L25-L25 before retrieve.py#L34-L51: Enclosing class precedes its methods.
+- retrieve.py#L26-L32 before retrieve.py#L34-L51: Introduce initialization before instance consumers.
 - pyproject.toml#L1-L20 before experiments.py#L1-L9: Declare dependencies before imports.
 - experiments.py#L1-L9 before experiments.py#L12-L15: Introduce imports before module definitions.
 - experiments.py#L1-L9 before experiments.py#L18-L27: Introduce imports before module definitions.
@@ -548,8 +568,8 @@
 - download.py#L33-L34 before ingest.py#L20-L34: Downloaded PDFs precede extraction.
 - ingest.py#L20-L34 before ingest.py#L37-L45: Page extraction precedes chunking.
 - ingest.py#L37-L45 before store.py#L37-L70: Chunk creation precedes index construction.
-- store.py#L37-L70 before retrieve.py#L11-L17: Index and shared nodes precede retriever setup.
-- retrieve.py#L19-L36 before experiments.py#L30-L67: Implement retrieval before measuring it.
+- store.py#L37-L70 before retrieve.py#L26-L32: Index and shared nodes precede retriever setup.
+- retrieve.py#L34-L51 before experiments.py#L30-L67: Implement retrieval before measuring it.
 - experiments.py#L18-L27 before answer.py#L63-L83: Threshold calibration precedes applying it.
 - experiments.py#L30-L67 before api.py#L12-L51: Build and calibrate before serving.
 - answer.py#L63-L83 before api.py#L12-L51: Answer engine precedes HTTP adapter.
