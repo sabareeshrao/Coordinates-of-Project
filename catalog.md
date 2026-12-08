@@ -12,14 +12,14 @@ All available projects in the Coordinates-of-Project collection.
 | 4 | nanochat | [Launch](https://sabareeshrao.github.io/Coordinates-of-Project/nanochat/) | 40 | 762 | 44 | 806 |
 | **Subtotal** | **4 projects** | | **97** | **1,780** | **183** | **1,963** |
 
-## AI Agents Projects — 2 / 20 completed
+## AI Agents Projects — 2 / 20 selected builds
 
 [Upstream collection](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents) · Original numbered series 01–20. Completion numbers reflect the order selected by the user; upstream IDs retain the original project numbering.
 
 | Completion | Upstream ID | Project | Status | Open IDE | Domains | Coordinates | Files | Steps |
 |---:|---:|---|---|---|---:|---:|---:|---:|
-| 1 / 20 | 01 | [Web Research Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/01-web-research-agent) | ✅ Completed | [Launch](https://sabareeshrao.github.io/Coordinates-of-Project/web-research-agent/) | 6 | 11 | 4 | 15 |
-| 2 / 20 | 03 | [PDF Q&A Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/03-pdf-qa-agent) | ✅ Completed | [Launch](https://sabareeshrao.github.io/Coordinates-of-Project/pdf-qa-agent/) | 5 | 10 | 4 | 14 |
+| 1 / 20 | 01 | [Deep Research Agent with Verified Citations](https://github.com/sabareeshrao/Coordinates-of-Project/tree/main/deep-research-agent/project) | Implemented · 7 offline tests passed · live evaluation pending | [Launch](https://sabareeshrao.github.io/Coordinates-of-Project/deep-research-agent/) · [Original baseline](https://sabareeshrao.github.io/Coordinates-of-Project/web-research-agent/) | 14 | 90 | 14 | 104 |
+| 2 / 20 | 03 | [PDF Q&A Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/03-pdf-qa-agent) | Baseline IDE completed · enhanced requirements not assessed | [Launch](https://sabareeshrao.github.io/Coordinates-of-Project/pdf-qa-agent/) | 5 | 10 | 4 | 14 |
 | — | 02 | [Code Review Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/02-code-review-agent) | Pending | — | — | — | — | — |
 | — | 04 | [SQL Query Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/04-sql-query-agent) | Pending | — | — | — | — | — |
 | — | 05 | [Email Drafting Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/05-email-drafting-agent) | Pending | — | — | — | — | — |
@@ -45,7 +45,9 @@ The upstream directory also contains [21 — PII Sanitization Agent](https://git
 
 | Completed projects | Domains | Coordinates | Files | Replay steps |
 |---:|---:|---:|---:|---:|
-| 6 | 108 | 1,801 | 191 | 1,992 |
+| 6 | 116 | 1,880 | 201 | 2,081 |
+
+Totals above count the six main catalog entries (four standalone plus two selected agents); the separately retained original Web Research Agent baseline is not double-counted. Project 1 is not marked as a fully measured portfolio completion.
 
 ## Project documentation
 
@@ -55,7 +57,8 @@ The upstream directory also contains [21 — PII Sanitization Agent](https://git
 | nanoGPT | [Coverage](nanogpt/coverage.md) | [Replay plan](nanogpt/replay-plan.js) |
 | GradStudio 2.0 | [Coverage and replay audit](gradstudio/coverage.md) | [Replay data](gradstudio/project-data.js) |
 | nanochat | [Coverage and replay audit](nanochat/coverage.md) | [Upstream history audit](nanochat/history-audit.md) |
-| Web Research Agent | [Coverage and replay audit](web-research-agent/coverage.md) | [Upstream history audit](web-research-agent/history-audit.md) |
+| Deep Research Agent | [Coverage and replay audit](deep-research-agent/coverage.md) | [Authored revision audit](deep-research-agent/history-audit.md) · [Offline CI](https://github.com/sabareeshrao/Coordinates-of-Project/actions/runs/47972602289) |
+| Original Web Research Agent baseline | [Coverage](web-research-agent/coverage.md) | [Upstream history audit](web-research-agent/history-audit.md) |
 | PDF Q&A Agent | [Coverage and replay audit](pdf-qa-agent/coverage.md) | [Upstream history audit](pdf-qa-agent/history-audit.md) |
 
 ## Master specification

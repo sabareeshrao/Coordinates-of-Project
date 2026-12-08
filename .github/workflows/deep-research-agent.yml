@@ -2,7 +2,7 @@ name: Deep research agent offline tests
 on:
   push:
     paths:
-      - 'deep-research-agent/project/**'
+      - 'deep-research-agent/**'
       - '.github/workflows/deep-research-agent.yml'
   workflow_dispatch:
 permissions:
@@ -21,3 +21,25 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install uv
       - run: sh ci.sh
+      - name: Verify pinned source and dependency replay
+        run: node ../verify.cjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: deep-research-agent
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright-core
+      - name: Run real headless Chrome IDE smoke checks
+        run: node browser-smoke.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deep-research-ide-screenshots
+          path: deep-research-agent/qa/
+          if-no-files-found: ignore
