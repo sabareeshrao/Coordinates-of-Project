@@ -87,13 +87,12 @@ def grader_metrics(pairs):
 
 def prepare_pairs(config,store,questions):
     pairs=[]
-    # Deterministic candidate collection; labels intentionally unset.
-    for q in questions:
+    # Stratified candidate collection: 20 direct, 10 multi, 10 negative.
+    selected=[q for q in questions if q["type"]=="answerable"][:10]+[q for q in questions if q["type"]!="answerable"]
+    for q in selected:
         evidence=retrieve(store,q["question"])
         for e in evidence[:2]:
-            pairs.append({"question":q["question"],"evidence":e,"human_relevant":None,"predicted":None})
-            if len(pairs)==40:
-                return pairs
+            pairs.append({"question":q["question"],"type":q["type"],"evidence":e,"human_relevant":None,"predicted":None})
     if len(pairs)!=40:
         raise ValueError("Not enough evidence pairs")
     return pairs

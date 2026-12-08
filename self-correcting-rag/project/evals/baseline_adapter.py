@@ -9,6 +9,11 @@ def main():
     sys.path.insert(0,str(root))
     import os
     os.chdir(root)
+    # Avoid inheriting Day 03's chunk/model settings from dotenv.
+    from dotenv import load_dotenv
+    for key in ("CHUNK_SIZE","DATA_DIR","INDEX_DIR","QDRANT_URL","RERANK_THRESHOLD","EMBED_MODEL","RERANK_MODEL","ANSWER_MODEL"):
+        os.environ.pop(key,None)
+    load_dotenv(root/".env",override=True)
     from config import Config
     from store import Store
     from retrieve import Retriever

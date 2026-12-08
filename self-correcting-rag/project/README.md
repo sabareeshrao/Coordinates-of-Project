@@ -59,3 +59,5 @@ uv run pytest -q
 Use the Day 02 isolated Python executable (Windows: .venv/Scripts/python.exe). Day 02 must have its measured threshold and running Qdrant. The comparison uses a fixed local judge; human review of ten cases is explicitly pending. API comparison sends retrieved public corpus text to the configured provider. Use a separate API-mode .env for grader comparison. The 40 pairs are sampled candidates, not pre-labeled or balanced evidence. Review quality and label balance before measurement.
 
 For a true offline acceptance test, install models/dependencies and index while online, then block external egress for both Ollama and the Python process (not loopback) and run the CLI with local backend, web off. Verify network logs independently. Mock tests check application policy but cannot prove the Ollama daemon's network behavior.
+
+The UI requires explicit API consent before sending the query and retrieved excerpts. The actual graph diagram uses only permitted node transitions. Grader pairs are sampled across direct, multi-passage and unanswerable questions; relevance class balance still needs human review.

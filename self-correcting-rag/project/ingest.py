@@ -1,4 +1,4 @@
-"""Page-preserving corpus ingestion and overlapping token chunks."""
+"""Page-preserving ingestion with offline estimated-token chunks."""
 from collections import Counter
 from hashlib import sha256
 from pypdf import PdfReader

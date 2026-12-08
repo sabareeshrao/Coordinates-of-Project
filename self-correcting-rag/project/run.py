@@ -3,7 +3,8 @@ import argparse
 import json
 from time import perf_counter
 from config import Config, RECURSION_LIMIT
-from models import Models, BudgetExceeded
+from models import Models
+from privacy import approved_query
 from graph import build_graph
 from vectorstore import open_index, retrieve
 from web_search import search_web
@@ -20,6 +21,7 @@ def execute(question, config, store=None, models=None, retrieval=None, web=None,
         retrieval=lambda query:retrieve(store,query)
     if web is None:
         def web(q,c):
+            approved_query(config,q,c)
             models.web_calls+=1
             return search_web(config,q,c)
     graph=build_graph(config,models,retrieval,web)

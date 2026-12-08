@@ -31,10 +31,14 @@ def open_index(config, embeddings=None, digest=None):
     folder=config.indexes/name
     folder.mkdir(parents=True,exist_ok=True)
     path=folder/"vectors.json"
-    if path.exists():
-        store=InMemoryVectorStore.load(str(path),embedding=embeddings)
-        if store.store and all(len(v["vector"])==spec["dimension"] for v in store.store.values()):
-            return store
+    if path.exists() and (folder/"manifest.json").exists():
+        try:
+            meta=json.loads((folder/"manifest.json").read_text())
+            store=InMemoryVectorStore.load(str(path),embedding=embeddings)
+            if all(meta.get(k)==v for k,v in spec.items()) and len(store.store)==meta["chunks"] and store.store and all(len(v["vector"])==spec["dimension"] for v in store.store.values()):
+                return store
+        except (ValueError,KeyError,TypeError,OSError):
+            pass
     chunks,skipped=load_chunks(config)
     store=InMemoryVectorStore(embeddings)
     for i in range(0,len(chunks),32):

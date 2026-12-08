@@ -126,7 +126,11 @@ def build_graph(config, models, retrieve, web):
     for name,func in mapping.items():
         graph.add_node(name,func)
     graph.add_edge(START,"router")
-    destinations={**{name:name for name in mapping if name!="router"},"end":END}
-    for name in mapping:
-        graph.add_conditional_edges(name,next_node,destinations)
+    routes={"router":["retrieve","web","direct"],"retrieve":["grade"],
+            "grade":["generate","rewrite","web","refuse"],"rewrite":["retrieve","web","refuse"],
+            "web":["grade","refuse"],"generate":["ground","generate","refuse"],
+            "ground":["generate","useful","refuse"],"useful":["end","rewrite","refuse"],
+            "direct":["end"],"refuse":["end"]}
+    for name,targets in routes.items():
+        graph.add_conditional_edges(name,next_node,{target:END if target=="end" else target for target in targets})
     return graph.compile()

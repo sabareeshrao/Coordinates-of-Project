@@ -146,3 +146,28 @@ def test_evaluation():
     assert grader_metrics(rows)["precision"]==.5
     assert grader_metrics(rows)["recall"]==.5
     assert summarize([])[0]["accuracy"] is None
+
+
+def test_invalid_grade_ids_fail_closed():
+    class BadGrades(FakeModels):
+        def structured(self,schema,instruction,payload):
+            if schema is GradeBatch:
+                return GradeBatch(grades=[GradeDoc(id=1,relevant=True)]*3)
+            return super().structured(schema,instruction,payload)
+    assert ask(BadGrades()).refused
+
+
+def test_unchanged_query_ends():
+    class SameQuery(FakeModels):
+        def structured(self,schema,instruction,payload):
+            if schema is RewriteQuery:
+                return RewriteQuery(query=payload["query"])
+            return super().structured(schema,instruction,payload)
+    r=ask(SameQuery(weak=99))
+    assert r.refused and "rewrite:unchanged" in r.path
+
+
+def test_web_consent_required_even_when_enabled():
+    def forbidden(*args):
+        raise AssertionError("No consent")
+    assert ask(FakeModels(route="web"),Config(allow_web=True),web=forbidden).path[0]=="route:vectorstore"

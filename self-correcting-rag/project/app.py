@@ -20,9 +20,8 @@ def main():
     cfg=replace(cfg,backend=backend,allow_web=web)
     st.caption("Local privacy mode" if cfg.private else "External provider or search enabled")
     question=st.text_area("Question",max_chars=2000)
-    if st.button("Ask",disabled=not question.strip()):
-        if backend=="api":
-            st.warning("API mode sends question and retrieved document excerpts to the model provider.")
+    api_consent=backend!="api" or st.checkbox("I permit sending this question and retrieved excerpts to the API provider",value=False)
+    if st.button("Ask",disabled=not question.strip() or not api_consent):
         log=st.empty()
         path=[]
         def progress(event):
