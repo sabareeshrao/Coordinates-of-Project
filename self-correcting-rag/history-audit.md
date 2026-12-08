@@ -7,3 +7,7 @@ Original implementation based on three archived notebook patterns. [Pinned refer
 - [451d734](https://github.com/sabareeshrao/Coordinates-of-Project/commit/451d734fbcd1da3cf348770e8e672ec50f83d7f1): explicit route maps, API consent, cache validation and extra correction tests.
 
 The source revision is pinned to 451d734fbcd1da3cf348770e8e672ec50f83d7f1. Prior project implementations and upstream notebooks are unchanged. No within-commit author order claimed.
+
+## V2 dependency-only audit
+
+Added callback, dataclass, test fixture and evaluation artifact prerequisites. 0 prior violations under expanded checks; zero after reordering. 164 saved prefixes preserved. Application source unchanged.

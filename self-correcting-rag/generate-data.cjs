@@ -75,3 +75,65 @@ const counts=Object.fromEntries(D.map(n=>[n,{blocks:[...by.values()].filter(b=>b
 const audit={tracked:Object.keys(files).length+4,files:Object.keys(files).length,domains:D.length,blocks:ids.length,steps:events.length,sourceNonblank:nonblank,coveredNonblank:nonblank,edges:edges.length,hardConstraints:constraints.length,hardViolations:0,residual:0,baselineStaticViolations:edges.filter(e=>ap.get(e.to)>=ap.get(e.from)).length,baselineConstraintViolations:constraints.filter(c=>ap.get(c.before)>=ap.get(c.after)).length,counts,fileSwitches:order.filter((x,i)=>i>0&&by.get(x).path!==by.get(order[i-1]).path).length,historyCommits:3,excluded:[{path:"README.md, results.md, data/SOURCES.md, docs/references.md",reason:"Documentation, attribution and pending results; not executable application source."}],unresolved:["External library internals, nested callbacks, dynamic calls and Day 02 cross-project subprocess are not exhaustively resolved."]};
 return {revision:rev,palette,descriptions,layerPalette,layerDescriptions,manifest,sections:[["01 · Foundations",D.slice(0,5)],["02 · Retrieval and correction",D.slice(5,11)],["03 · Verification and workflow",D.slice(11,16)],["04 · Application and evaluation",D.slice(16)]],phases,edges,constraints,events,audit,previousReplayEvents:[],legacyReplayEvents:{},replayVersion:1};
 };
+
+const v1=module.exports;
+module.exports=(sources,rev)=>(function optimize(d,src){
+const previous=[...d.events],by=new Map(),names=new Map();for(const [p,f] of Object.entries(d.manifest))for(const b of f.blocks){const id=p+"#L"+b.start+"-L"+b.end;by.set(id,{...b,path:p});names.set(p+":"+b.name,id)}const I=(p,n)=>{const id=names.get(p+":"+n);if(!id)throw Error("Missing "+p+":"+n);return id};
+const ek=new Set(d.edges.map(e=>e.from+"|"+e.to)),ck=new Set(d.constraints.map(e=>e.before+"|"+e.after));function edge(p,n,q,m,needle,kind){const a=I(p,n),b=I(q,m),x=by.get(a),y=by.get(b),ls=src[p].text.split("\n").slice(x.start-1,x.end),i=ls.findIndex(l=>l.includes(needle));if(i<0)throw Error("Missing evidence "+p+":"+n+" "+needle);const k=a+"|"+b;if(a===b||ek.has(k))return;ek.add(k);d.edges.push({from:a,to:b,evidence:`${p}:${x.start+i} ${ls[i].trim().slice(0,180)} → ${q}:${y.start}-${y.end} (${m})`,kind,confidence:"high",extractionMethod:"Second audit: explicit typed, callback and configuration references"})}
+function req(p,n,q,m,reason){const a=I(p,n),b=I(q,m),k=a+"|"+b;if(a===b||ck.has(k))return;ck.add(k);d.constraints.push({before:a,after:b,reason})}
+const C="config.py",M="models.py",G="graph.py",S="schemas.py",U="run.py",E="evaluation.py",V="vectorstore.py",T="tests/test_core.py",K="tests/test_index.py";
+for(const x of [
+[C,"Config.load",C,"Config.__post_init__","return cls(","dataclass initialization binding"],
+[G,"Nodes.grade",G,"event","return event(","trace helper"],
+[G,"Nodes.router",G,"DIRECT","not in DIRECT","allowlist reference"],
+[U,"execute",S,"Result","return Result(","terminal result contract"],
+[U,"execute",C,"RECURSION_LIMIT","RECURSION_LIMIT","graph execution limit"],
+[U,"execute",V,"retrieve","lambda query:retrieve","injected retrieval callback"],
+[U,"execute","web_search.py","search_web","return search_web","injected search callback"],
+[M,"Models.structured",C,"MAX_MODEL_CALLS","self.calls >= MAX_MODEL_CALLS","model budget reference"],
+[M,"Models.structured",M,"BudgetExceeded","raise BudgetExceeded","budget exception"],
+[V,"open_index",V,"model_digest","model_digest(config)","local model identity"],
+[T,"test_invalid_grade_ids_fail_closed",T,"FakeModels.structured","super().structured","test fixture override"],
+[T,"test_unchanged_query_ends",T,"FakeModels.structured","super().structured","test fixture override"],
+[K,"test_cache",K,"FakeEmbedding.embed_query","FakeEmbedding()","injected embedding implementation"],
+[K,"test_cache",K,"FakeEmbedding.embed_documents","FakeEmbedding()","injected embedding implementation"],
+])edge(...x);
+for(const x of [
+[C,"Config.__post_init__",M,"get_llm","Teach validated backend and local endpoint before constructing the provider."],
+[C,"Config.__post_init__",M,"get_embeddings","Teach validated local endpoint before constructing embeddings."],
+[C,"Config.load",U,"main","Complete configuration loader before CLI."],
+[C,"Config.load","download.py","execution guard","Downloader uses the environment-selected data directory."],
+[C,"Config.__post_init__",V,"model_digest","Validate loopback endpoint before querying installed model identity."],
+[C,"MAX_MODEL_CALLS",G,"Nodes.router","Introduce global invocation limit before first model node."],
+[M,"Models.metrics",U,"execute","Complete usage accounting before terminal response consumes it."],
+[S,"Result",U,"execute","Define terminal response contract before runner."],
+["privacy.py","approved_query",G,"Nodes.web_search","Introduce guarded external-query policy before fallback node."],
+["web_search.py","search_web",G,"Nodes.web_search","Introduce actual external-search adapter before the injected consumer."],
+[V,"retrieve",G,"Nodes.retrieval","Introduce the underlying ranked retrieval adapter before graph callback."],
+[G,"Nodes.reject",G,"Nodes.generate","Define shared bounded rejection helper before draft validation calls it."],
+[G,"Nodes.reject",G,"Nodes.ground","Define shared bounded rejection helper before hallucination grading calls it."],
+[G,"Nodes.refuse",G,"build_graph","Finish terminal refusal before registering it."],
+[G,"Nodes.direct",G,"build_graph","Finish restricted direct response before registering it."],
+["evals/baseline_adapter.py","execution guard",E,"baseline","Subprocess target must exist before its runner is taught."],
+["download.py","execution guard","evals/baseline_adapter.py","main","Downloaded corpus is also consumed by Day 02; its separate index must already be built."],
+[E,"prepare_pairs",E,"evaluate_pairs","Collect and human-label candidate pairs before evaluation consumes them."],
+[E,"grader_metrics",E,"main","Define grader metric computations before CLI aggregates them."],
+[E,"summarize",E,"main","Define aggregation before the evaluation command."],
+[U,"main","app.py","main","Teach the CLI execution path before the interactive wrapper."],
+["pyproject.toml","tool.pytest.ini_options",T,"imports","Introduce test discovery configuration before test suite."],
+["pyproject.toml","tool.pytest.ini_options",K,"imports","Introduce test discovery configuration before test suite."],
+[K,"FakeEmbedding.embed_query",K,"test_cache","Complete deterministic embedding fixture before cache test."],
+[K,"FakeEmbedding.embed_documents",K,"test_cache","Complete deterministic embedding fixture before cache test."],
+])req(...x);
+const pp=new Map(previous.map((x,i)=>[x,i])),badStatic=d.edges.filter(e=>pp.get(e.to)>=pp.get(e.from)),badHard=d.constraints.filter(e=>pp.get(e.before)>=pp.get(e.after));
+const ids=[...by.keys()],deps=new Map(ids.map(x=>[x,new Set()]));for(const e of d.edges)deps.get(e.from).add(e.to);for(const c of d.constraints)deps.get(c.after).add(c.before);
+const rank=new Map(previous.filter(x=>by.has(x)).map((x,i)=>[x,i])),order=[],done=new Set();while(order.length<ids.length){const ready=ids.filter(x=>!done.has(x)&&[...deps.get(x)].every(y=>done.has(y))).sort((a,b)=>rank.get(a)-rank.get(b));if(!ready.length)throw Error("Cycle "+ids.filter(x=>!done.has(x)).map(x=>by.get(x).name));order.push(ready[0]);done.add(ready[0]);}
+const namesByPath={".gitignore":"01 · Project foundations","pyproject.toml":"01 · Project foundations",".env.example":"01 · Project foundations",".streamlit/config.toml":"01 · Project foundations","data/sources.json":"02 · Corpus and evaluation data","evals/qa.jsonl":"02 · Corpus and evaluation data","evals/router_cases.jsonl":"02 · Corpus and evaluation data","config.py":"03 · Runtime policy and settings","privacy.py":"03 · Runtime policy and settings","schemas.py":"04 · Typed contracts","models.py":"05 · Model adapters and usage","download.py":"06 · Corpus acquisition and ingestion","ingest.py":"06 · Corpus acquisition and ingestion","vectorstore.py":"07 · Local vector cache and retrieval","web_search.py":"08 · Web policy and citations","citations.py":"08 · Web policy and citations","graph.py":"09 · Corrective agent workflow","run.py":"10 · Runtime and tracing","app.py":"11 · Streamlit interface","evals/baseline_adapter.py":"12 · Baseline comparison","evaluation.py":"13 · Evaluation and metrics","tests/test_core.py":"14 · Offline verification","tests/test_index.py":"14 · Offline verification"};
+const events=[],opened=new Set(),phases=[];for(const id of order){const p=by.get(id).path;if(!opened.has(p)){events.push("file:"+p);opened.add(p)}events.push(id);const name=namesByPath[p];if(phases.at(-1)?.name!==name)phases.push({name,ids:[]});phases.at(-1).ids.push(id);}
+const pos=new Map(events.map((x,i)=>[x,i+1]));if(d.edges.some(e=>pos.get(e.to)>=pos.get(e.from))||d.constraints.some(c=>pos.get(c.before)>=pos.get(c.after)))throw Error("Ordering violation");
+let max=0,extra=0;for(let i=0;i<previous.length;i++){if(!pos.has(previous[i]))throw Error("Lost prefix");max=Math.max(max,pos.get(previous[i]));extra=Math.max(extra,max-i-1)}
+d.previousReplayEvents=previous;d.legacyReplayEvents={1:previous};d.legacyIdMap={1:Object.fromEntries(ids.map(x=>[x,x]))};d.replayVersion=2;d.events=events;d.phases=phases;
+const alpha=[...ids].sort((a,b)=>by.get(a).path.localeCompare(by.get(b).path)||by.get(a).start-by.get(b).start),ap=new Map(alpha.map((x,i)=>[x,i]));
+Object.assign(d.audit,{edges:d.edges.length,hardConstraints:d.constraints.length,baselineStaticViolations:d.edges.filter(e=>ap.get(e.to)>=ap.get(e.from)).length,baselineConstraintViolations:d.constraints.filter(c=>ap.get(c.before)>=ap.get(c.after)).length,fileSwitches:order.filter((x,i)=>i&&by.get(x).path!==by.get(order[i-1]).path).length,secondAudit:{priorStatic:badStatic.length,priorProcedural:badHard.length,corrected:[...badStatic,...badHard],prefixes:previous.length+1,maxAdditionalEvents:extra}});
+return d;
+})(v1(sources,rev),sources);

@@ -1,10 +1,10 @@
-# Self-Correcting RAG Agent — Project 3 / 20
+# Self-Correcting RAG Agent — Project 3 / 20 · V2 dependency audit
 
 [Pinned implementation](https://github.com/sabareeshrao/Coordinates-of-Project/tree/451d734fbcd1da3cf348770e8e672ec50f83d7f1/self-correcting-rag/project) · [References](project/docs/references.md) · [History audit](history-audit.md)
 
 - 27 application files, 23 indexed; four documentation exclusions. Repository-level CI workflow is outside project scope. No secrets, downloaded PDFs, model weights or generated vectors included.
 - 21 educational functional domains, 140 coordinates, 163 replay events, 1068/1068 nonblank lines covered. Conservative lexical Python top-level/class methods, nested callbacks stay inside parent block. Exact source blob verifier included.
-- 254 directed source references and 262 structural/procedural prerequisites. Alphabetical order: 76 static and 15 procedural violations. Final sequence: zero mapped violations; 22 file switches. All forward/reverse transitions checked. Runtime correction loops are not directed learning prerequisites. No exhaustive dynamic or library call graph claimed. This is reconstructed order, not authorship chronology.
+- Expanded source references 254 → 259; structural/procedural prerequisites 262 → 287. Prior replay under expanded audit: 0 static and 0 procedural violations. Revised sequence: zero mapped violations; 22 file switches. Runtime correction cycles are separate from learning prerequisites. All coordinate IDs and pinned bytes unchanged. Reconstructed learning sequence, not authoring chronology. All 164 V1 prefixes mapped; up to 0 additional prerequisite events can be revealed. Nested callbacks/external library internals not exhaustively resolved.
 - No real Ollama/API run, blocked-network execution, corpus indexing or live benchmarks verified. Candidate human labels remain unset. Offline CI and Chrome tests tracked in [Actions](https://github.com/sabareeshrao/Coordinates-of-Project/actions/workflows/self-correcting-rag.yml). No measured results fabricated. Chunk sizes use an estimated-token splitter, not exact tokenizer; dependency versions are ranges, not a committed lockfile.
 
 ## Functional domains
@@ -206,49 +206,26 @@
 | tests/test_core.py | Automated tests | Testing | d90e2505769a6a8b0131cfbb368bf72c66c54b78 |
 | tests/test_index.py | Automated tests | Testing | 2d53e6817ed8b0509ffdea9ab9ceee07da171a0d |
 
+## Expanded-audit corrections
+
+No previously mapped ordering violations under the additional checks.
+
 ## Replay phases
 
-- Project setup: 6 coordinates
-- Privacy controls: 1 coordinates
-- Project setup: 1 coordinates
-- Evaluation and metrics: 1 coordinates
-- Privacy controls: 2 coordinates
-- Corpus and evaluation data: 5 coordinates
-- Project setup: 1 coordinates
-- Local vector storage: 1 coordinates
-- Relevance grading: 1 coordinates
-- Loop safeguards: 6 coordinates
-- Privacy controls: 1 coordinates
-- Project setup: 1 coordinates
-- Privacy controls: 2 coordinates
-- Project setup: 1 coordinates
-- Privacy controls: 4 coordinates
-- Data contracts: 1 coordinates
-- Loop safeguards: 1 coordinates
-- Adaptive routing: 1 coordinates
-- Relevance grading: 2 coordinates
-- Query correction: 1 coordinates
-- Grounded answers: 2 coordinates
-- Grounding verification: 1 coordinates
-- Answer verification: 1 coordinates
-- Evaluation and metrics: 1 coordinates
-- Data contracts: 3 coordinates
-- Model integration: 1 coordinates
-- Loop safeguards: 1 coordinates
-- Model integration: 5 coordinates
-- Evaluation and metrics: 1 coordinates
-- Document ingestion: 5 coordinates
-- Local vector storage: 1 coordinates
-- Document ingestion: 1 coordinates
-- Local vector storage: 4 coordinates
-- Web fallback: 2 coordinates
-- Grounded answers: 2 coordinates
-- Agent workflow: 18 coordinates
-- Runtime and tracing: 4 coordinates
-- Streamlit interface: 4 coordinates
-- Corpus and evaluation data: 3 coordinates
-- Comparison and evaluation: 13 coordinates
-- Offline verification: 27 coordinates
+- 01 · Project foundations: 11 coordinates
+- 02 · Corpus and evaluation data: 5 coordinates
+- 03 · Runtime policy and settings: 18 coordinates
+- 04 · Typed contracts: 14 coordinates
+- 05 · Model adapters and usage: 8 coordinates
+- 06 · Corpus acquisition and ingestion: 7 coordinates
+- 07 · Local vector cache and retrieval: 4 coordinates
+- 08 · Web policy and citations: 4 coordinates
+- 09 · Corrective agent workflow: 18 coordinates
+- 10 · Runtime and tracing: 4 coordinates
+- 11 · Streamlit interface: 4 coordinates
+- 12 · Baseline comparison: 3 coordinates
+- 13 · Evaluation and metrics: 13 coordinates
+- 14 · Offline verification: 27 coordinates
 
 ## Replay steps
 
@@ -674,6 +651,11 @@
 - graph.py#L120-L136 → graph.py#L113-L114: graph.py:125 "direct":nodes.direct,"refuse":nodes.refuse} → graph.py:113-114 (Nodes.direct) (graph registration)
 - graph.py#L120-L136 → graph.py#L116-L117: graph.py:125 "direct":nodes.direct,"refuse":nodes.refuse} → graph.py:116-117 (Nodes.refuse) (graph registration)
 - graph.py#L120-L136 → graph.py#L14-L15: graph.py:135 graph.add_conditional_edges(name,next_node,{target:END if target=="end" else target for target in targets}) → graph.py:14-15 (next_node) (graph routing callback)
+- config.py#L52-L62 → config.py#L39-L46: config.py:58 return cls(backend=os.getenv("MODEL_BACKEND","local"), allow_web=web=="true", → config.py:39-46 (Config.__post_init__) (dataclass initialization binding)
+- tests/test_core.py#L151-L157 → tests/test_core.py#L28-L44: tests/test_core.py:156 return super().structured(schema,instruction,payload) → tests/test_core.py:28-44 (FakeModels.structured) (test fixture override)
+- tests/test_core.py#L160-L167 → tests/test_core.py#L28-L44: tests/test_core.py:165 return super().structured(schema,instruction,payload) → tests/test_core.py:28-44 (FakeModels.structured) (test fixture override)
+- tests/test_index.py#L15-L26 → tests/test_index.py#L11-L12: tests/test_index.py:23 store=open_index(cfg,FakeEmbedding(),digest="test") → tests/test_index.py:11-12 (FakeEmbedding.embed_query) (injected embedding implementation)
+- tests/test_index.py#L15-L26 → tests/test_index.py#L9-L10: tests/test_index.py:23 store=open_index(cfg,FakeEmbedding(),digest="test") → tests/test_index.py:9-10 (FakeEmbedding.embed_documents) (injected embedding implementation)
 
 ## Structural/procedural prerequisites
 
@@ -939,3 +921,28 @@
 - pyproject.toml#L18-L19 before tests/test_index.py#L9-L10: Declare development dependencies before tests.
 - pyproject.toml#L18-L19 before tests/test_index.py#L11-L12: Declare development dependencies before tests.
 - pyproject.toml#L18-L19 before tests/test_index.py#L15-L26: Declare development dependencies before tests.
+- config.py#L39-L46 before models.py#L15-L20: Teach validated backend and local endpoint before constructing the provider.
+- config.py#L39-L46 before models.py#L23-L26: Teach validated local endpoint before constructing embeddings.
+- config.py#L52-L62 before run.py#L55-L70: Complete configuration loader before CLI.
+- config.py#L52-L62 before download.py#L33-L34: Downloader uses the environment-selected data directory.
+- config.py#L39-L46 before vectorstore.py#L10-L23: Validate loopback endpoint before querying installed model identity.
+- config.py#L14-L14 before graph.py#L22-L29: Introduce global invocation limit before first model node.
+- models.py#L66-L75 before run.py#L14-L52: Complete usage accounting before terminal response consumes it.
+- schemas.py#L87-L96 before run.py#L14-L52: Define terminal response contract before runner.
+- privacy.py#L23-L30 before graph.py#L71-L79: Introduce guarded external-query policy before fallback node.
+- web_search.py#L7-L21 before graph.py#L71-L79: Introduce actual external-search adapter before the injected consumer.
+- vectorstore.py#L53-L63 before graph.py#L31-L33: Introduce the underlying ranked retrieval adapter before graph callback.
+- graph.py#L91-L95 before graph.py#L81-L89: Define shared bounded rejection helper before draft validation calls it.
+- graph.py#L91-L95 before graph.py#L97-L102: Define shared bounded rejection helper before hallucination grading calls it.
+- graph.py#L116-L117 before graph.py#L120-L136: Finish terminal refusal before registering it.
+- graph.py#L113-L114 before graph.py#L120-L136: Finish restricted direct response before registering it.
+- evals/baseline_adapter.py#L37-L38 before evaluation.py#L30-L42: Subprocess target must exist before its runner is taught.
+- download.py#L33-L34 before evals/baseline_adapter.py#L7-L34: Downloaded corpus is also consumed by Day 02; its separate index must already be built.
+- evaluation.py#L88-L98 before evaluation.py#L101-L109: Collect and human-label candidate pairs before evaluation consumes them.
+- evaluation.py#L75-L85 before evaluation.py#L122-L190: Define grader metric computations before CLI aggregates them.
+- evaluation.py#L55-L72 before evaluation.py#L122-L190: Define aggregation before the evaluation command.
+- run.py#L55-L70 before app.py#L14-L43: Teach the CLI execution path before the interactive wrapper.
+- pyproject.toml#L22-L24 before tests/test_core.py#L1-L13: Introduce test discovery configuration before test suite.
+- pyproject.toml#L22-L24 before tests/test_index.py#L1-L5: Introduce test discovery configuration before test suite.
+- tests/test_index.py#L11-L12 before tests/test_index.py#L15-L26: Complete deterministic embedding fixture before cache test.
+- tests/test_index.py#L9-L10 before tests/test_index.py#L15-L26: Complete deterministic embedding fixture before cache test.
