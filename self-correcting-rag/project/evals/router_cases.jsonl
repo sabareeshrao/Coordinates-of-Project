@@ -1,0 +1,10 @@
+{"question":"What is the AI RMF Govern function?","route":"vectorstore"}
+{"question":"What does AC stand for?","route":"vectorstore"}
+{"question":"What is FISMA?","route":"vectorstore"}
+{"question":"Compare privacy controls and AI risk.","route":"vectorstore"}
+{"question":"What is the latest stock price?","route":"web"}
+{"question":"What is today's weather?","route":"web"}
+{"question":"Who won yesterday's game?","route":"web"}
+{"question":"hello","route":"direct"}
+{"question":"help","route":"direct"}
+{"question":"What can you do?","route":"direct"}

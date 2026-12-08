@@ -1,0 +1,17 @@
+[
+  {
+    "file": "NIST.AI.100-1.pdf",
+    "pages": 48,
+    "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf"
+  },
+  {
+    "file": "NIST.SP.800-37r2.pdf",
+    "pages": 183,
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-37r2.pdf"
+  },
+  {
+    "file": "NIST.SP.800-53r5.pdf",
+    "pages": 492,
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf"
+  }
+]
