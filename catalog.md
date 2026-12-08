@@ -12,14 +12,15 @@ All available projects in the Coordinates-of-Project collection.
 | 4 | nanochat | [Launch](https://sabareeshrao.github.io/Coordinates-of-Project/nanochat/) | 40 | 762 | 44 | 806 |
 | **Subtotal** | **4 projects** | | **97** | **1,780** | **183** | **1,963** |
 
-## AI Agents Projects — 2 / 20 selected builds
+## AI Agents Projects — 3 / 20 selected builds
 
-[Upstream collection](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents) · Original numbered series 01–20. Completion numbers reflect the order selected by the user; upstream IDs retain the original project numbering.
+[Upstream collection](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents) · Selected project plan uses a 20-project denominator. Upstream IDs are shown where applicable; Project 3 uses LangGraph reference notebooks rather than an upstream collection ID.
 
 | Completion | Upstream ID | Project | Status | Open IDE | Domains | Coordinates | Files | Steps |
 |---:|---:|---|---|---|---:|---:|---:|---:|
 | 1 / 20 | 01 | [Deep Research Agent with Verified Citations](https://github.com/sabareeshrao/Coordinates-of-Project/tree/main/deep-research-agent/project) | Implemented · evaluation tooling complete · live benchmarks pending | [Launch](https://sabareeshrao.github.io/Coordinates-of-Project/deep-research-agent/) · [Original baseline](https://sabareeshrao.github.io/Coordinates-of-Project/web-research-agent/) | 14 | 119 | 18 | 137 |
 | 2 / 20 | 03 | [Production-Grade Document Q&A](https://github.com/sabareeshrao/Coordinates-of-Project/tree/main/document-qa/project/) | Implemented · 12 offline tests passed · live benchmarks pending | [Launch](https://sabareeshrao.github.io/Coordinates-of-Project/document-qa/) · [Original baseline](https://sabareeshrao.github.io/Coordinates-of-Project/pdf-qa-agent/) | 17 | 103 | 24 | 127 |
+| 3 / 20 | — (LangGraph) | [Self-Correcting RAG Agent (Local)](https://github.com/sabareeshrao/Coordinates-of-Project/tree/main/self-correcting-rag/project) | Implemented · live validation pending | [Launch](https://sabareeshrao.github.io/Coordinates-of-Project/self-correcting-rag/) | 21 | 140 | 23 | 163 |
 | — | 02 | [Code Review Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/02-code-review-agent) | Pending | — | — | — | — | — |
 | — | 04 | [SQL Query Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/04-sql-query-agent) | Pending | — | — | — | — | — |
 | — | 05 | [Email Drafting Agent](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/main/agents/05-email-drafting-agent) | Pending | — | — | — | — | — |
@@ -45,9 +46,9 @@ The upstream directory also contains [21 — PII Sanitization Agent](https://git
 
 | Completed projects | Domains | Coordinates | Files | Replay steps |
 |---:|---:|---:|---:|---:|
-| 6 | 128 | 2,002 | 225 | 2,227 |
+| 7 | 149 | 2,142 | 248 | 2,390 |
 
-Totals above count the six main catalog entries (four standalone plus two selected agents); the separately retained original Web Research Agent baseline is not double-counted. Project 1 is not marked as a fully measured portfolio completion.
+Totals above count the seven main catalog entries (four standalone plus three selected agents); the separately retained original Web Research Agent baseline is not double-counted. Project 1 is not marked as a fully measured portfolio completion.
 
 ## Project documentation
 
@@ -61,6 +62,8 @@ Totals above count the six main catalog entries (four standalone plus two select
 | Original Web Research Agent baseline | [Coverage](web-research-agent/coverage.md) | [Upstream history audit](web-research-agent/history-audit.md) |
 | Production-Grade Document Q&A | [Coverage and replay audit](document-qa/coverage.md) | [Authored revision audit](document-qa/history-audit.md) |
 | Original PDF Q&A baseline | [Coverage](pdf-qa-agent/coverage.md) | [Upstream history audit](pdf-qa-agent/history-audit.md) |
+
+| Self-Correcting RAG | [Coverage](self-correcting-rag/coverage.md) | [History audit](self-correcting-rag/history-audit.md) |
 
 ## Master specification
 

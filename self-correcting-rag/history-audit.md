@@ -1,0 +1,9 @@
+# Authored project history
+
+Original implementation based on three archived notebook patterns. [Pinned reference review](project/docs/references.md) records notebook commit and scope; no claim of complete history review.
+
+- [318fec6](https://github.com/sabareeshrao/Coordinates-of-Project/commit/318fec630630ea0c72e82599359996c3abde5f8a): authored local graph, corpus reuse, retrieval and privacy safeguards.
+- [99c1f1b](https://github.com/sabareeshrao/Coordinates-of-Project/commit/99c1f1bdf4b6ebc1b45e8c254bff94efe768f03f): comparison tooling, grader evaluation and initial offline tests.
+- [451d734](https://github.com/sabareeshrao/Coordinates-of-Project/commit/451d734fbcd1da3cf348770e8e672ec50f83d7f1): explicit route maps, API consent, cache validation and extra correction tests.
+
+The source revision is pinned to 451d734fbcd1da3cf348770e8e672ec50f83d7f1. Prior project implementations and upstream notebooks are unchanged. No within-commit author order claimed.
