@@ -8,7 +8,8 @@ All available projects in the Coordinates-of-Project collection.
 | 2 | nanoGPT | [Launch](https://sabareeshrao.github.io/Coordinates-of-Project/nanogpt/) | 17 | 140 | 19 | 159 |
 | 3 | GradStudio 2.0 | [Launch](https://sabareeshrao.github.io/Coordinates-of-Project/gradstudio/) | 22 | 237 | 39 | 276 |
 | 4 | nanochat | [Launch](https://sabareeshrao.github.io/Coordinates-of-Project/nanochat/) | 40 | 762 | 44 | 806 |
-| **Total** | **4 projects** | | **97** | **1,780** | **183** | **1,963** |
+| 5 | Web Research Agent | [Launch](https://sabareeshrao.github.io/Coordinates-of-Project/web-research-agent/) | 6 | 11 | 4 | 15 |
+| **Total** | **5 projects** | | **103** | **1,791** | **187** | **1,978** |
 
 ## Project documentation
 
@@ -18,6 +19,7 @@ All available projects in the Coordinates-of-Project collection.
 | nanoGPT | [Coverage](nanogpt/coverage.md) | [Replay plan](nanogpt/replay-plan.js) |
 | GradStudio 2.0 | [Coverage and replay audit](gradstudio/coverage.md) | [Replay data](gradstudio/project-data.js) |
 | nanochat | [Coverage and replay audit](nanochat/coverage.md) | [Upstream history audit](nanochat/history-audit.md) |
+| Web Research Agent | [Coverage and replay audit](web-research-agent/coverage.md) | [Upstream history audit](web-research-agent/history-audit.md) |
 
 ## Master specification
 
