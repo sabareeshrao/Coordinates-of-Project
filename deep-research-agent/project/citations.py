@@ -10,7 +10,7 @@ CITATION = re.compile(r"\[(\d+)\]")
 
 
 def normalize(text):
-    return " ".join(text.split()).casefold()
+    return " ".join(text.split())
 
 
 def grounded_findings(extraction, sources, sub_question):
@@ -63,6 +63,16 @@ def inspect_report(report, sources, factual_indices=None):
     errors = []
     if not sentences or not sources:
         errors.append("No report sentences or grounded sources")
+    if re.search(r"(?im)^\s*#{1,6}\s+sources\s*$", report):
+        errors.append("The draft must not contain a Sources section; code generates it")
+    if re.search(r"https?://|<[^>]*>", report, re.I):
+        errors.append("Use only numbered citations, not raw links or HTML in the draft")
+    for heading in ("summary", "key findings"):
+        if not re.search(r"(?im)^\s*#{1,6}\s+" + heading + r"\s*$", report):
+            errors.append("Missing " + heading + " section")
+    word_count = len(re.findall(r"\b[\w'-]+\b", CITATION.sub("", report)))
+    if not 600 <= word_count <= 1000:
+        errors.append(f"Report must contain 600–1000 words; found {word_count}")
     all_refs = CITATION.findall(report)
     broken = [ref for ref in all_refs if ref not in sources]
     if broken:
@@ -84,8 +94,11 @@ def inspect_report(report, sources, factual_indices=None):
         "broken_citation_rate": len(broken) / len(all_refs) if all_refs else None,
         "factual_sentences": len(factual),
         "source_count": len(sources),
+        "word_count": word_count,
     }
 
 
 def render_sources(sources):
-    return "\n\n## Sources\n" + "\n".join(f"- [{n}] {s['title']} — {s['url']}" for n, s in sources.items())
+    def plain_title(text):
+        return re.sub(r"[\[\]<>\x00-\x1f]", " ", text).strip()
+    return "\n\n## Sources\n" + "\n".join(f"- [{n}] {plain_title(s['title'])} — {s['url']}" for n, s in sources.items())

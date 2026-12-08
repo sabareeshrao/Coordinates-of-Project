@@ -1,7 +1,6 @@
 """Run 15 paired benchmarks; save measured outputs and blind review sheets."""
 import argparse
 import json
-import os
 import random
 import re
 import subprocess
@@ -9,7 +8,7 @@ import time
 from pathlib import Path
 from settings import Settings
 from services import Services
-from models import FactualLabel, Support
+from models import FactualLabel
 from citations import report_sentences
 from run import execute, checkpoint
 

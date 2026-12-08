@@ -3,7 +3,7 @@ from langgraph.graph import START, END, StateGraph
 from langgraph.types import Send
 from langgraph.checkpoint.memory import InMemorySaver
 from models import Plan, Extraction, Reflection, Support, FactualLabel, ResearchState, WorkerState
-from citations import grounded_findings, number_sources, report_sentences, inspect_report, render_sources
+from citations import CITATION, grounded_findings, number_sources, report_sentences, inspect_report, render_sources
 
 
 MAX_EXTRA_ROUNDS = 2
@@ -66,7 +66,6 @@ class ResearchNodes:
         errors, cited, metrics = inspect_report(draft, sources, labels.factual_indices)
         # Include every cited sentence as a potential factual claim, even if the classifier missed it.
         check = {i: (i, sentence, refs) for i, sentence, refs in cited}
-        from citations import CITATION
         for i, sentence in enumerate(sentences):
             refs = CITATION.findall(sentence)
             if refs:

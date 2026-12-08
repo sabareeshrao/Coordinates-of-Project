@@ -69,7 +69,9 @@ class FakeServices:
     def write(self, instructions, payload):
         self.writes += 1
         ref = 99 if self.always_fail or self.writes == 1 else 1
-        return f"## Summary\nThe study found improvement [{ref}].\n\n## What we don't know\nFurther research is needed."
+        sentence = f"The controlled study observed an improvement in its tested population [{ref}]."
+        body = " ".join([sentence] * 65)
+        return f"## Summary\n{sentence}\n\n## Key Findings\n{body}\n\n## What we don't know\nFurther research is needed."
 
     def usage_summary(self):
         return {"estimated_cost_usd": None}
@@ -93,3 +95,20 @@ def test_graph_withholds_failed_report():
     assert result["verdict"] == "failed"
     assert result["report"] == ""
     assert services.writes == 2
+
+
+def test_bad_length_and_direct_url_are_rejected():
+    errors, _, _ = inspect_report("## Summary\nSee https://invented.example [1].\n\n## Key Findings\nA claim [1].\n\n## What we don't know\n", {"1": {}})
+    assert any("600–1000" in e for e in errors)
+    assert any("raw links" in e for e in errors)
+
+
+def test_sqlite_checkpoint_round_trip(tmp_path):
+    from run import inspect
+    db = str(tmp_path / "research.sqlite")
+    with checkpoint(db) as saver:
+        result = execute("Question?", FakeServices(), saver, thread_id="offline-test")
+    with checkpoint(db) as saver:
+        snapshot = inspect(FakeServices(), saver, "offline-test")
+    assert snapshot["verdict"] == "passed"
+    assert "[1]" in snapshot["report"]

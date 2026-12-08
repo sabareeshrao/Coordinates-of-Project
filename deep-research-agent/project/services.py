@@ -15,8 +15,8 @@ def retry(call, attempts=3, sleep=time.sleep):
         try:
             return call()
         except Exception as exc:
-            status = getattr(exc, "status_code", None)
-            retryable = status in (408, 429, 500, 502, 503, 504) or isinstance(exc, (TimeoutError, ConnectionError)) or type(exc).__name__ in ("APITimeoutError", "APIConnectionError", "RateLimitError")
+            status = getattr(exc, "status_code", None) or getattr(getattr(exc, "response", None), "status_code", None)
+            retryable = status in (408, 429, 500, 502, 503, 504) or isinstance(exc, (TimeoutError, ConnectionError)) or type(exc).__name__ in ("APITimeoutError", "APIConnectionError", "RateLimitError", "ReadTimeout", "ConnectTimeout")
             if not retryable or attempt == attempts - 1:
                 raise
             sleep(2 ** attempt)
@@ -25,7 +25,7 @@ def retry(call, attempts=3, sleep=time.sleep):
 def canonical_url(value):
     try:
         p = urlsplit(value)
-        if p.scheme.lower() not in ("http", "https") or not p.hostname or p.username or p.password:
+        if not isinstance(value, str) or any(c.isspace() or c in "<>[]\\\"'" for c in value) or p.scheme.lower() not in ("http", "https") or not p.hostname or p.username or p.password:
             return None
         return urlunsplit((p.scheme.lower(), p.netloc.lower(), p.path or "/", p.query, ""))
     except (ValueError, TypeError):

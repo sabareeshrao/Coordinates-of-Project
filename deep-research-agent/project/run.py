@@ -46,6 +46,8 @@ def execute(question, services, saver, thread_id=None, resume=False, progress=la
                 continue
             if node == "planner":
                 progress(f"Planned {len(value['sub_questions'])} sub-questions")
+                for i, question in enumerate(value["sub_questions"], 1):
+                    progress(f"  {i}. {question}")
             elif node == "research":
                 progress(f"Research branch returned {len(value.get('findings', []))} grounded findings")
             elif node == "reflector":

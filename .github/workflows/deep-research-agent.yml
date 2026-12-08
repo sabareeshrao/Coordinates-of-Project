@@ -1,0 +1,23 @@
+name: Deep research agent offline tests
+on:
+  push:
+    paths:
+      - 'deep-research-agent/project/**'
+      - '.github/workflows/deep-research-agent.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: deep-research-agent/project
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install uv
+      - run: sh ci.sh

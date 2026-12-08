@@ -3,7 +3,7 @@ import argparse
 import json
 from openai import OpenAI
 from settings import Settings
-from services import Services
+from tavily import TavilyClient
 
 
 TOOLS = [{"type": "function", "function": {
@@ -52,8 +52,13 @@ def main():
     model = settings.fast_model.removeprefix("openai:")
     if ":" in model:
         raise ValueError("Scratch implementation requires an OpenAI model")
-    services = Services(settings)
-    print(react(args.question, OpenAI(max_retries=2, timeout=60), services.search, model))
+    search_client = TavilyClient(api_key=settings.tavily_key)
+    def search(query):
+        result = search_client.search(query=query, max_results=5, include_raw_content=True, timeout=45)
+        return [{"url": r.get("url"), "text": r["raw_content"][:4000]}
+                for r in result.get("results", [])
+                if isinstance(r.get("raw_content"), str)]
+    print(react(args.question, OpenAI(max_retries=2, timeout=60), search, model))
 
 
 if __name__ == "__main__":
