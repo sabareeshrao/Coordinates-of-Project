@@ -65,7 +65,7 @@ def inspect_report(report, sources, factual_indices=None):
         errors.append("No report sentences or grounded sources")
     if re.search(r"(?im)^\s*#{1,6}\s+sources\s*$", report):
         errors.append("The draft must not contain a Sources section; code generates it")
-    if re.search(r"https?://|<[^>]*>", report, re.I):
+    if re.search(r"https?://|<[^>]*>|\]\s*\(|^\s*\[[^\]]+\]:", report, re.I | re.M):
         errors.append("Use only numbered citations, not raw links or HTML in the draft")
     for heading in ("summary", "key findings"):
         if not re.search(r"(?im)^\s*#{1,6}\s+" + heading + r"\s*$", report):
@@ -100,5 +100,5 @@ def inspect_report(report, sources, factual_indices=None):
 
 def render_sources(sources):
     def plain_title(text):
-        return re.sub(r"[\[\]<>\x00-\x1f]", " ", text).strip()
+        return re.sub(r"[\[\]<>()*_!`\\\x00-\x1f]", " ", text).strip()
     return "\n\n## Sources\n" + "\n".join(f"- [{n}] {plain_title(s['title'])} — {s['url']}" for n, s in sources.items())

@@ -1,13 +1,13 @@
-# Benchmark results — not measured yet
+# Benchmark results — pending live execution
 
-Run evaluate.py with both environments configured. Do not fill example numbers as results. Record citation coverage, broken citations (only when evidence is available), sampled support rate, sources, latency, token counts, configured cost, and blind 1–5 quality ratings. Manually time three matching questions and label 20 claim/evidence pairs to calibrate the support judge. Keep benchmark data local unless reviewed for sensitive content.
+The evaluation harness now captures baseline search snippets and provider usage without modifying the original agent, applies common citation and support metrics to both systems, and writes paired outputs, blinded review sheets and evidence pairs for human calibration. Run `uv run python summarize_results.py --out results` to generate a measured results table after runs. No results have been fabricated. Real API keys and operator-supplied rates are required. Missing usage/prices are N/A. A separate first-three-question run can use `--limit 3 --out results/initial`.
 
 | Metric | Baseline | Enhanced |
 |---|---|---|
 | Citation coverage | Pending | Pending |
-| Broken-citation rate | Not instrumented | Pending |
-| Supported-citation rate | Not instrumented | Pending |
+| Broken-citation rate | Pending | Pending |
+| Supported-citation rate | Pending | Pending |
 | Sources per report | Pending | Pending |
 | Latency | Pending | Pending |
-| Cost | Not instrumented | Pending |
+| Cost | Pending | Pending |
 | Blind quality | Pending | Pending |

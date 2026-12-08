@@ -1,0 +1,7 @@
+# Optional isolated environment if the original 2024-era pins cannot resolve.
+# Preserves baseline/agent.py exactly; report the installed package versions with results.
+langchain>=1,<2
+langchain-openai>=1,<2
+langchain-tavily>=0.2,<1
+langgraph>=1,<2
+python-dotenv>=1,<2
