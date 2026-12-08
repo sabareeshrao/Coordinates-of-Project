@@ -45,3 +45,17 @@ Index identity includes document hashes, model digest, dimensions and chunk sett
 
 ## Evaluation
 See results.md. Comparisons use the same 30 development questions, web disabled. Reference answers still need human review. Local/API comparison shares local embeddings. Project 2 uses a different retriever/embedding model; results are system-level comparisons, not a controlled single-variable experiment. No fabricated results. Grader relevance labels must be reviewed by a human. See docs/references.md.
+
+### Evaluation commands
+```sh
+uv run python evaluation.py compare --baseline-python ../../document-qa/project/.venv/bin/python --out results/comparison
+uv run python evaluation.py summary --out results/comparison
+uv run python evaluation.py pairs --out results/calibration
+# Review and fill all 40 human_relevant labels in grader_pairs.json.
+uv run python evaluation.py graders --pairs-file results/calibration/grader_pairs.json --out results/calibration
+uv run python evaluation.py router --out results/router
+uv run pytest -q
+```
+Use the Day 02 isolated Python executable (Windows: .venv/Scripts/python.exe). Day 02 must have its measured threshold and running Qdrant. The comparison uses a fixed local judge; human review of ten cases is explicitly pending. API comparison sends retrieved public corpus text to the configured provider. Use a separate API-mode .env for grader comparison. The 40 pairs are sampled candidates, not pre-labeled or balanced evidence. Review quality and label balance before measurement.
+
+For a true offline acceptance test, install models/dependencies and index while online, then block external egress for both Ollama and the Python process (not loopback) and run the CLI with local backend, web off. Verify network logs independently. Mock tests check application policy but cannot prove the Ollama daemon's network behavior.
