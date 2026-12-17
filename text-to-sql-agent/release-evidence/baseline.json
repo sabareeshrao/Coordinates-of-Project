@@ -1,0 +1,83 @@
+{
+  "prior_source_revision": "92041740c85639a89d9af044093fcc843cc363a5",
+  "source_revision": null,
+  "source_dirty": null,
+  "timestamp_utc": "2026-12-17T03:07:19.404913+00:00",
+  "python": "3.12.16",
+  "sqlite": "3.55.0",
+  "sqlglot": "30.40.0",
+  "dataset_sha256": "bdf635be69850bd3be09c9a2dbeef7ddfb80036bd3ef3381383cd03b61e4a61a",
+  "mode": "original_legacy_agent_with_external_guarded_tool",
+  "model": "gpt-4o-mini",
+  "case_ids": [
+    "Q01",
+    "Q02",
+    "Q03",
+    "Q04",
+    "Q05",
+    "Q06",
+    "Q07",
+    "Q08",
+    "Q09",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16",
+    "Q17",
+    "Q18",
+    "Q19",
+    "Q20",
+    "Q21",
+    "Q22",
+    "Q23",
+    "Q24",
+    "Q25",
+    "Q26",
+    "Q27",
+    "Q28",
+    "Q29",
+    "Q30"
+  ],
+  "records": [],
+  "baseline_preserved": true,
+  "metrics": null,
+  "isolated_interpreter_available": true,
+  "isolated_smoke": {
+    "status": "smoke_completed",
+    "legacy_python": "3.12.16",
+    "original_sql_database_tool_output": "[(3503,)]",
+    "denial_output": "Error: Query references a prohibited column.",
+    "tool_trace": [
+      {
+        "candidate_sha256": "b8a061e6c22595b0558d7f6369d53ec4bfb8e880e3bdc739ea71a83603d5ee04",
+        "status": "executed",
+        "sql": "SELECT COUNT(*) FROM Track LIMIT 200",
+        "result": {
+          "columns": [
+            "COUNT(*)"
+          ],
+          "rows": [
+            [
+              3503
+            ]
+          ],
+          "truncated": false
+        },
+        "latency_ms": 189.247
+      },
+      {
+        "candidate_sha256": "597dfdea8ec7117e534191f91eb6bac8786b946afaaf5d5b89a87e6af4f1965f",
+        "status": "refused",
+        "error_code": "column_denied",
+        "message": "Query references a prohibited column.",
+        "latency_ms": 284.548
+      }
+    ],
+    "process_latency_ms": 2031.919
+  },
+  "status": "smoke_only",
+  "reason": "Provider calls not opted in."
+}

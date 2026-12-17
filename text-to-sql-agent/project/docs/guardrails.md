@@ -33,3 +33,15 @@ The grammar is deliberately narrower than SQLite: root UNION/INTERSECT/EXCEPT, r
 - [Python sqlite3](https://docs.python.org/3.12/library/sqlite3.html): URI read-only mode, authorizer, progress handler, connection limits.
 - [SQLite authorizer API](https://www.sqlite.org/c3ref/set_authorizer.html): compile-time authorization and denial.
 - SQLGlot 30.40.0 locked source: `sqlglot.optimizer.qualify.qualify` and `sqlglot.optimizer.scope.traverse_scope` inspected locally; API signatures and behavior verified by tests. Online SQLGlot reference fetch was unavailable.
+
+
+## Scaling to a 2,000-table warehouse — proposed, not implemented
+
+The current SQLite application verifies one immutable 11-table Chinook snapshot (10 approved analytics tables). Sending every warehouse schema to a model does not scale. For a future deployment:
+
+1. Build a versioned catalog of approved tables, reviewed descriptions, metric definitions, column classifications and foreign-key relationships. Filter the catalog by the caller's authorization before indexing or retrieval. Use lexical plus semantic retrieval over **descriptions**, not private sample rows, to propose a small candidate set. Join-path expansion must stay within the authorized catalog; ask for clarification if scope is insufficient.
+2. Give the runtime a dedicated least-privilege **read-only database role** with access only to approved views/columns. Enforce tenant row-level security at the database, not through model-authored WHERE clauses. Do not allow model credentials, role switching, schema DDL, external functions or unrestricted warehouse access. Use identity-aware authentication, separate service roles and secret rotation.
+3. Adapt the deterministic AST validator and independent database compilation to the actual warehouse dialect and permissions. Require query plans/EXPLAIN or dry runs with conservative cost estimates before execution; deny or require approval for high estimated scans/cost, enforce statement timeout, result limits, quotas, concurrency and warehouse budget controls. Monitor sanitized query fingerprints and aggregate outcomes, not private prompts or rows.
+4. Evaluate schema recall, join correctness, authorization/tenant isolation, cost and latency on independent representative workloads and adversarial tests. Audit metadata leakage and query-inference risks. Separate deployment review, data-governance approval and incident/rollback procedures are required.
+
+These are design recommendations; no enterprise warehouse, vector schema index, row-level tenancy or cost estimator is implemented or verified here. The verified local sample guardrails remain deliberately narrow.

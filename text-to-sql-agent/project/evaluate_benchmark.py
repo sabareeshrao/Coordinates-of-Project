@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import platform
 import sqlite3
+import subprocess
 from statistics import mean
 from time import perf_counter
 
@@ -25,13 +26,31 @@ from run_gold import execute_gold, GOLD_RESULTS, load_cases
 from safe_executor import ExecutionRejected, execute_safe, validate_candidate
 from sql_policy import SQLRejected
 
+# Historical predecessor only; stamp() records the current checkout separately.
 SOURCE_REVISION = "92041740c85639a89d9af044093fcc843cc363a5"
 SEED_CORRECTIONS = {"Q01": "SELECT COUNT(TrakId) FROM Track",
                     "Q23": "SELECT InvalidGenreColumn FROM Genre"}
 
 
 def stamp() -> dict:
-    return {"prior_source_revision": SOURCE_REVISION, "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+    """Record actual checkout provenance; never label a copied source as a Git revision."""
+    revision = None
+    dirty = None
+    try:
+        def git(*args):
+            return subprocess.check_output(["git", *args], cwd=ROOT, text=True,
+                                           stderr=subprocess.DEVNULL, timeout=5).strip()
+
+        # An unrelated parent repository or an untracked copied project is not
+        # evidence of this application's revision.
+        git("ls-files", "--error-unmatch", Path(__file__).name)
+        revision = git("rev-parse", "HEAD")
+        dirty = bool(git("status", "--porcelain", "--untracked-files=no", "--", "."))
+    except (OSError, subprocess.SubprocessError):
+        revision = dirty = None
+    return {"prior_source_revision": SOURCE_REVISION,
+            "source_revision": revision, "source_dirty": dirty,
+            "timestamp_utc": datetime.now(timezone.utc).isoformat(),
             "python": platform.python_version(), "sqlite": sqlite3.sqlite_version,
             "sqlglot": sqlglot.__version__}
 

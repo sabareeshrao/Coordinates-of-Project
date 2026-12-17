@@ -131,3 +131,26 @@ Scripted average attempts: 1.074 across 27 answerable cases; 0.967 across all 30
 Exact missing prerequisite: an authorized configured OPENAI_API_KEY and successful provider access. No live model evidence exists. Original baseline source/license verified unchanged; the isolated smoke used the legacy runtime and new external guardrail adapter. Fixture accuracy is intentionally constructed from gold queries and cannot substitute for real model performance. The deterministic local raw/NL rates are the observed finite test set rates, not guarantees against unseen attacks. Failure analysis: two deliberately injected misspelled drafts were corrected; missing credentials preclude analysis of real model mistakes. The benchmark is a development set. No model quality improvement or comparative cost/speed claim is supported.
 
 Machine-readable per-case SQL, results, scoring and trace evidence: [scripted benchmark](evals/evidence/scripted_benchmark.json), [security attack log](evals/evidence/security.json), [baseline status](evals/evidence/baseline_status.json), [enhanced status](evals/evidence/enhanced_live_status.json), [NL provider status](evals/evidence/nl_live_status.json), [pytest log](evals/evidence/test_log.txt), [JUnit](evals/evidence/pytest.xml). Evaluation protocol: [docs/evaluation.md](docs/evaluation.md).
+
+# Batch 7 — Release re-run
+
+After correcting the evaluation provenance stamp, the complete local test suite was rerun: **271 passed in 18.24 sec** (including a new regression for actual Git checkout and unknown-source fallback). All six original baseline blob IDs and all 27 stored reference result sets were independently rechecked. No real provider was configured. These are observed release re-run results, not a model-quality improvement.
+
+| Local deterministic check | Result |
+|---|---:|
+| Reference execution and exact match | 27/27 |
+| Scripted first try / final | 25/27 / 27/27 |
+| Seeded correction recovery | 2/2 |
+| Clarification-only controls | 3/3 |
+| Overall scripted fixture regression | 30/30 |
+| Raw reject-expected attacks denied | 28/28 (26 policy, 2 other validation) |
+| Oversized limit cases safely mitigated | 3/3 |
+| Legitimate false blocks | 0/6 raw controls; 0/27 gold controls |
+| Scripted NL strict refusals; no execution boundary | 12/12; 12/12 |
+| Original isolated SQLDatabase tool | Count 3503; restricted Email denied by external bridge |
+
+Observed scripted service latency for 30 cases: mean 60.741 ms, p50 42.777 ms, p95 189.507 ms; first observed 42.413 ms, subsequent 29 mean 61.373 ms. The 27 answerable cases averaged 1.074 generation attempts, mean 65.632 ms, p50 45.856 ms, p95 189.507 ms. Includes graph and presentation, not network, provider calls, startup or scoring replay. Local runs were made in a source copy outside a Git clone, so the corrected stamp explicitly reports null checkout revision/dirty state rather than guessing. The release audit pins the verified tracked bytes; CI runs on a Git checkout and records the actual HEAD.
+
+Release raw artifacts: [scripted benchmark](../release-evidence/benchmark.json), [security log](../release-evidence/security.json), [isolated baseline smoke](../release-evidence/baseline.json), [test log](../release-evidence/test.log). The earlier per-case evidence remains historical. [Release workflow](https://github.com/sabareeshrao/Coordinates-of-Project/actions/workflows/text-to-sql-agent-ide.yml) reruns tests/evaluations without provider credentials and publishes artifacts with the tested commit.
+
+**Pending:** both live model 30-case benchmarks, real-model 12-case NL attack exercise, live draft/correction probes, actual provider latency and cost, independent human benchmark annotation, external API/UI deployment and production security review. Only a privately configured authorized OpenAI key, a supported model and successful provider access can unblock the live measurements. Run the explicit opt-in commands in [evaluation protocol](docs/evaluation.md); do not publish unreviewed raw provider outputs. No claim of full production readiness.

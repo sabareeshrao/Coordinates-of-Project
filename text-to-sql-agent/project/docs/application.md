@@ -77,7 +77,7 @@ uv run --locked pytest -q tests/test_presentation_api.py::test_demo_endpoint_exa
 uv run --locked pytest -q tests/test_presentation_api.py::test_streamlit_app_round_trip_actual_http_and_guarded_db
 ```
 
-The second test starts an actual loopback Uvicorn HTTP server, exercises the Streamlit AppTest runtime with its real HTTP client, checks the actual table, image element, validated SQL, clarification and invalid-key states. It is a functional framework test, not visual browser QA. The attempted local Chromium check failed because the installed launcher points to a missing browser executable (/usr/lib/chromium/chromium). No visual screenshots are claimed. No provider key was available for live-model verification; the production service has no scripted fallback. No GitHub Pages deployment or IDE is part of Batch 4.
+The second test starts an actual loopback Uvicorn HTTP server, exercises the Streamlit AppTest runtime with its real HTTP client, checks the actual table, image element, validated SQL, clarification and invalid-key states. It is a functional framework test, not visual browser QA. The attempted local Chromium check failed because the installed launcher points to a missing browser executable (/usr/lib/chromium/chromium). No visual screenshots are claimed. No provider key was available for live-model verification; the production service has no scripted fallback. These statements describe the historical Batch 4 run. The final release includes a separate static IDE and a CI real-browser demonstration using the same test fixture; see [release audit](../../implementation-audit.md) and the [workflow](https://github.com/sabareeshrao/Coordinates-of-Project/actions/workflows/text-to-sql-agent-ide.yml).
 
 ## API references
 

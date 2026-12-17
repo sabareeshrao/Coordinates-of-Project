@@ -11,7 +11,7 @@ from db import DEFAULT_DB, SOURCE, verify_snapshot
 from eval_compare import column_alignment, compare_results, same_multiset, same_value
 from evaluate_baseline import run_baseline_benchmark, score_baseline
 from evaluate_benchmark import (fresh_gold, latency_stats, rate, run_benchmark,
-                                run_case, summarize)
+                                run_case, summarize, stamp)
 from run_gold import load_cases
 from security_eval import run_nl_security, run_raw_security
 
@@ -165,3 +165,31 @@ def test_baseline_last_tool_replay_not_prose_scoring():
     record = {"status": "completed", "answer": "Which metric?", "tool_trace": []}
     scored = score_baseline(CASES["Q28"], record, fresh_gold()["Q28"])
     assert scored["clarification_correct"] is None
+
+
+def test_stamp_reports_actual_checkout_or_unknown(monkeypatch):
+    import subprocess
+    import evaluate_benchmark as evaluator
+
+    def fake_git(command, **kwargs):
+        assert command[0] == "git" and kwargs["cwd"] == evaluator.ROOT
+        if command[1] == "ls-files":
+            return "evaluate_benchmark.py\n"
+        if command[1] == "rev-parse":
+            return "a" * 40 + "\n"
+        if command[1] == "status":
+            return " M evaluate_benchmark.py\n"
+        raise AssertionError(command)
+
+    monkeypatch.setattr(subprocess, "check_output", fake_git)
+    report = stamp()
+    assert report["source_revision"] == "a" * 40
+    assert report["source_dirty"] is True
+    assert report["prior_source_revision"] != report["source_revision"]
+
+    def unavailable(*args, **kwargs):
+        raise subprocess.CalledProcessError(1, args[0])
+
+    monkeypatch.setattr(subprocess, "check_output", unavailable)
+    report = stamp()
+    assert report["source_revision"] is None and report["source_dirty"] is None
