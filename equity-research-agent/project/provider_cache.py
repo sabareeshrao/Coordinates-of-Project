@@ -14,7 +14,9 @@ from data_contracts import digest_text, stable_id
 def cache_key(request, grant=None):
     parts=[VERSIONS[request.provider],request.model_dump(mode="json"),grant.fingerprint if grant else None]
     if request.provider=="yfinance":
-        parts.append("historical-market-v2") # old captures lack action/metadata projection
+        parts.append("historical-market-v3") # additional current valuation hints
+    elif request.provider=="tavily":
+        parts.append("news-projection-v2") # excerpt grant and date-exclusion semantics
     return stable_id("cache",*parts)
 
 

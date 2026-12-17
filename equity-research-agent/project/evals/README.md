@@ -18,3 +18,9 @@ Batch 4 adds [historical fixture normalization](batch4-historical-smoke.json)
 and [test evidence](batch4-test-summary.json). All figures are actual results
 from local fictional source artifacts, subprocess fetches, SQLite caching,
 and controlled SDK test doubles. No real market data or provider performance.
+
+Batch 5 adds [peer/news offline smoke](batch5-peer-news-smoke.json)
+and [actual test summary](batch5-test-summary.json), using exact pinned
+fictional source inputs, actual cache/process runs and controlled SDK
+fakes. No model or live provider calls, no market return or analyst
+performance measurements.

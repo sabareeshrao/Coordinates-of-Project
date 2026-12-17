@@ -125,3 +125,48 @@ Final staged-candidate recheck (same environment): uv lock --check --offline and
   Original trial remains Pending (0/2). No cost, token, actual provider
   latency, market return, financial forecast, agent quality or investment
   outcome measured.
+
+## Batch 5 — peer valuation inputs and source-grounded news (2026-12-17)
+
+- **233 passed in 10.98s**, 193 prior + 40 new peer/news cases; zero
+  failures/errors/skips. [Actual test summary](evals/batch5-test-summary.json).
+  Six original baseline files, 96-package lock, 31 original contract
+  fingerprints, exact two-generation fictional dataset and 20 independent
+  expected answers still verify. [Peer selection manifest](fixtures/peer-selection.json)
+  reproducibly verifies 15 authored pairs: only the fictional same-group
+  business descriptions and fiscal/currency metadata support selection.
+- [Actual peer/news offline smoke](evals/batch5-peer-news-smoke.json):
+  33 invocations, 17 actual local fixture fetch attempts, 16 cache hits,
+  0 live provider attempts, 0 SDK HTTP starts. Cached repetitions preserve
+  original source/capture/observation/calculation/article IDs and retrieval
+  time, with new invocation IDs and no new attempt. These are local fictional
+  measurements, not SDK/market/model latency or performance.
+- ALPHA: historical annual P/E and EV/EBITDA 10x/10x, gross/operating/net
+  margin fractions 0.6/0.2/0.1 (existing independent fixture answers);
+  15 comparable metric pairs across USONE/USTWO/USTHREE. BETA latest
+  operating margin exactly 0; 15 comparison pairs. GAMMA negative net
+  income/EBITDA -> both valuation ratios inapplicable (no value); nine
+  margin pairs. DELTA three fiscal periods but valid latest period,
+  15 pairs. ECHO June/EUR stale fiscal data, EUTHREE missing EBITDA,
+  zero comparable metrics; ECHO/USONE incompatible currency and fiscal
+  basis. These are standalone historical source inputs/ratios only,
+  not implied value or a recommendation.
+- ALPHA/GAMMA/ECHO each one attributed fictional recent article, BETA and
+  DELTA zero; ALPHA seven-day window zero. Exact source/record/evidence
+  references, no generic operations update inferred as a catalyst.
+  Business qualitative example retains the original attributed description.
+  Controlled SDK tests filter missing/malformed/stale/future dates and
+  suspicious text, mark date-only/relevance unknown, deduplicate URL/
+  normalized excerpt and flag conflicting versions/coverage; separately
+  authored conflict test retains both exact contradictory source excerpts
+  without inferred resolution. Zero denominator, incompatible basis,
+  future publication, tampered calculation and source projection rejection
+  tested. Fixture output and test fakes are not live provider evidence.
+- Live source verification **Pending**: offline flags, zero grants, no
+  Tavily credential; independently reviewed publisher, vendor and exchange
+  scope/retention rights and authorization for exact local grants are
+  missing. Current authorized valuation hints and Tavily estimated
+  publication/optional separately permitted short snippets would still be
+  unverified, not approved historical facts. Actual original trial Pending
+  (0/2). No live dataset, cost, token usage, provider latency or market
+  performance. See [peer/news policy](docs/peer-news-tools.md).

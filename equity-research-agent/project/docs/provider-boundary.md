@@ -77,8 +77,8 @@ tavily-python **0.8.5**. Verified installed signatures and official references:
 | Adapter | Verified API / decision |
 | --- | --- |
 | yfinance history | [PriceHistory.history](https://ranaroussi.github.io/yfinance/reference/yfinance.price_history.html): inclusive start, exclusive end; gateway converts inclusive end to next date. Pass interval, timeout, raise_errors=True, auto_adjust=False, back_adjust=False, repair=False, actions=False in Batch 3; Batch 4 requests actions only under its additional explicit corporate-action grant, prepost=False; Batch 4 also explicitly uses keepna=True and rounding=False. Only vendor Close split-adjusted convention in live mode; do not claim raw exchange close or verified historical vintage. |
-| yfinance statements | [Ticker.get_income_stmt](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_income_stmt.html): yearly/quarterly freq, as_dict=False, pretty=False. [Ticker.get_history_metadata](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_history_metadata.html) checks returned symbol/venue/currency. Broad get_info not invoked by Batch 3; Batch 4 permits it only under an additional explicit endpoint grant for business metadata, drops all other fields and never approves the current business/currency hint as historical evidence. No filed dates, reporting-currency attestation, exact fiscal starts or original revision metadata available from this statement method. |
-| Tavily | [Search endpoint](https://docs.tavily.com/documentation/api-reference/endpoint/search), [Python SDK reference](https://docs.tavily.com/sdk/python/reference): search with topic=news, basic depth, inclusive application date bounds (end converted to next date for API before-date semantics), max_results, restrict exact approved domains; include_published_date/filter_by_published_date beta parameters via SDK kwargs. Provider's published date may be an estimated last update, so it is not verified vintage. ISO and RFC 2822 UTC timestamps supported, date-only remains unknown time. No raw article, answer, images, usage or extraction request. Only authorized HTTPS source URL and estimated date survive projection; titles/snippets/other fields discarded. |
+| yfinance statements | [Ticker.get_income_stmt](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_income_stmt.html): yearly/quarterly freq, as_dict=False, pretty=False. [Ticker.get_history_metadata](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_history_metadata.html) checks returned symbol/venue/currency. Broad get_info not invoked by Batch 3; Batch 4 permits it under an additional explicit endpoint grant for business metadata; Batch 5 also permits it under a separate valuation metadata grant. Each permission retains only its own projection (current marketCap/enterpriseValue hints if authorized). No current business/currency/valuation hint becomes historical evidence. No filed dates, reporting-currency attestation, exact fiscal starts or original revision metadata available from this statement method. |
+| Tavily | [Search endpoint](https://docs.tavily.com/documentation/api-reference/endpoint/search), [Python SDK reference](https://docs.tavily.com/sdk/python/reference): search with topic=news, basic depth, inclusive application date bounds (end converted to next date for API before-date semantics), max_results, restrict exact approved domains; include_published_date/filter_by_published_date beta parameters via SDK kwargs. Provider's published date may be an estimated last update, so it is not verified vintage. ISO and RFC 2822 UTC timestamps supported, date-only remains unknown time. No raw article, answer, images, usage or extraction request. Default: only authorized HTTPS source URL and estimated date survive projection. Batch 5 permits bounded local title/excerpt only with an additional exact-host excerpt grant; raw content and other fields discarded. Date exclusions diagnosed without retaining rejected data. |
 
 No external article URL is fetched. News rejects unknown or unauthorized hosts,
 userinfo, IP addresses, non-HTTPS, query/fragment, traversal, ports and
@@ -178,7 +178,7 @@ Default TTL: fixture 24h (since cache store; original fictional capture fixed),
 market 1h and news 15min (from original retrieval), shortened to explicit
 grant retention and grant expiry; **no refresh on hit**. Cache keys include
 provider + pinned version, operation, symbol, exchange, currency, interval,
-window, adjustment, cutoff, max results and authorization fingerprint. Batch 4 adds a market projection key version (historical-market-v2) and separate default-deny metadata/action grant flags.
+window, adjustment, cutoff, max results and authorization fingerprint. Batch 4 adds a market projection key version and separate default-deny metadata/action grant flags. Batch 5 uses historical-market-v3 and news-projection-v2 for live entries; new valuation and exact-host excerpt grant scope is included in the fingerprint.
 Never use expired data or stale-on-error fallback, including offline mode:
 offline reconstructs only fictional fixtures. Purge expired on operations,
 clear/purge commands fixed to this cache, not arbitrary directories. Eviction
@@ -202,3 +202,19 @@ rows, never unrelated files. Use a normal Python script with `if __name__ ==
 No live benchmark or API pricing/token/runtime claim. Later batches consume
 the same boundary; no financial interpretation, agent orchestration or report
 implementation in this batch.
+
+## Batch 5 extensions
+
+See [peer/news contracts and source policy](peer-news-tools.md).
+Historical financial requests and cache reuse are unchanged for fixtures.
+Live SourceGrant adds default-disabled valuation_metadata_permitted and
+default-empty news_excerpt_hosts (exact subset of news_hosts); separate
+rights review is required before those projections. Current valuation
+hints are unverified VendorMarketMetadata, not point-in-time rows.
+Tavily projected rows can carry only authorized bounded title/excerpt
+alongside safe source URL, and no original publisher-page retrieval.
+Missing/malformed/stale/future publication or suspicious text can be
+dropped with typed exclusion counts; permission errors remain terminal.
+Exact duplicates and ambiguous source versions are handled by peer/news
+normalizers; unverified responses cannot create approved evidence.
+No actual live source access has been authorized.

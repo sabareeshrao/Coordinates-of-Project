@@ -510,8 +510,8 @@ class HistoricalTools:
                 return TickerRef.fictional(security)
         raise ValueError("Unknown fictional symbol; live requires explicit ticker identity")
 
-    def get_financials(self,ticker,cancel=None):
-        ref=self._ticker(ticker)
+    def _financial_result(self,ref,cancel=None):
+        ref=self._ticker(ref)
         if ref.kind!="issuer": raise ValueError("Financial statements require an issuer")
         currency=ref.trading_currency
         if self.bundle is not None and ref.mode=="fictional":
@@ -519,7 +519,11 @@ class HistoricalTools:
         request=ProviderRequest(provider="fixture" if ref.mode=="fictional" else "yfinance", operation="financials",
             symbol=ref.symbol,exchange=ref.exchange,currency=currency,start=date(self.as_of.year-5,1,1),
             end=self.as_of.date(),as_of=self.as_of,cadence="annual",adjustment="not_applicable")
-        return normalize_financials(self.gateway.execute(request,cancel=cancel),ref,self.bundle)
+        return self.gateway.execute(request,cancel=cancel)
+
+    def get_financials(self,ticker,cancel=None):
+        ref=self._ticker(ticker)
+        return normalize_financials(self._financial_result(ref,cancel),ref,self.bundle)
 
     def get_price_history(self,ticker,period="1y",*,adjustment: Convention="split_adjusted",cancel=None):
         ref=self._ticker(ticker)

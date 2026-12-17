@@ -1,0 +1,232 @@
+{
+  "version": "fictional-peer-selection-v1",
+  "fixture_bundle_sha256": "cb6a9bb41370f2f21de7a6e92f89816767b0a92a42857c4c3739883327eb76ab",
+  "as_of": "2026-11-30T23:59:59Z",
+  "selections": [
+    {
+      "target_symbol": "DEMO-ALPHA",
+      "peer_symbol": "DEMO-USONE",
+      "comparison_group": "fictional-software-USD",
+      "reporting_currency": "USD",
+      "fiscal_end_month": 12,
+      "target_business_id": "business_117228f780a10428ef5f9c78b5f505dd8832e773d2862bfff84201444a9f366f",
+      "peer_business_id": "business_1ae54ee71063b98d02c3a8192c96acf83ddeddea1980b0f22277130ed464afec",
+      "rationale": "author_selected_same_fictional_software_group",
+      "limitations": [
+        "no_independent_sector_taxonomy",
+        "different_issuer_scale",
+        "unknown_capital_structure"
+      ]
+    },
+    {
+      "target_symbol": "DEMO-ALPHA",
+      "peer_symbol": "DEMO-USTWO",
+      "comparison_group": "fictional-software-USD",
+      "reporting_currency": "USD",
+      "fiscal_end_month": 12,
+      "target_business_id": "business_117228f780a10428ef5f9c78b5f505dd8832e773d2862bfff84201444a9f366f",
+      "peer_business_id": "business_da2f5d113ffe9ceebb2e4a6a45794f062cbbd4dff3d5a310164ff46c27429bc0",
+      "rationale": "author_selected_same_fictional_software_group",
+      "limitations": [
+        "no_independent_sector_taxonomy",
+        "different_issuer_scale",
+        "unknown_capital_structure"
+      ]
+    },
+    {
+      "target_symbol": "DEMO-ALPHA",
+      "peer_symbol": "DEMO-USTHREE",
+      "comparison_group": "fictional-software-USD",
+      "reporting_currency": "USD",
+      "fiscal_end_month": 12,
+      "target_business_id": "business_117228f780a10428ef5f9c78b5f505dd8832e773d2862bfff84201444a9f366f",
+      "peer_business_id": "business_16115de4e5f76ecfd72434f3fe508c94310236deec6ec9da492d5974c0cf6854",
+      "rationale": "author_selected_same_fictional_software_group",
+      "limitations": [
+        "no_independent_sector_taxonomy",
+        "different_issuer_scale",
+        "unknown_capital_structure"
+      ]
+    },
+    {
+      "target_symbol": "DEMO-BETA",
+      "peer_symbol": "DEMO-USONE",
+      "comparison_group": "fictional-software-USD",
+      "reporting_currency": "USD",
+      "fiscal_end_month": 12,
+      "target_business_id": "business_4f9a5f338851df4147e4bac0b32180a6a008eddbc475ade4ddcce5b202f273e9",
+      "peer_business_id": "business_1ae54ee71063b98d02c3a8192c96acf83ddeddea1980b0f22277130ed464afec",
+      "rationale": "author_selected_same_fictional_software_group",
+      "limitations": [
+        "no_independent_sector_taxonomy",
+        "different_issuer_scale",
+        "unknown_capital_structure"
+      ]
+    },
+    {
+      "target_symbol": "DEMO-BETA",
+      "peer_symbol": "DEMO-USTWO",
+      "comparison_group": "fictional-software-USD",
+      "reporting_currency": "USD",
+      "fiscal_end_month": 12,
+      "target_business_id": "business_4f9a5f338851df4147e4bac0b32180a6a008eddbc475ade4ddcce5b202f273e9",
+      "peer_business_id": "business_da2f5d113ffe9ceebb2e4a6a45794f062cbbd4dff3d5a310164ff46c27429bc0",
+      "rationale": "author_selected_same_fictional_software_group",
+      "limitations": [
+        "no_independent_sector_taxonomy",
+        "different_issuer_scale",
+        "unknown_capital_structure"
+      ]
+    },
+    {
+      "target_symbol": "DEMO-BETA",
+      "peer_symbol": "DEMO-USTHREE",
+      "comparison_group": "fictional-software-USD",
+      "reporting_currency": "USD",
+      "fiscal_end_month": 12,
+      "target_business_id": "business_4f9a5f338851df4147e4bac0b32180a6a008eddbc475ade4ddcce5b202f273e9",
+      "peer_business_id": "business_16115de4e5f76ecfd72434f3fe508c94310236deec6ec9da492d5974c0cf6854",
+      "rationale": "author_selected_same_fictional_software_group",
+      "limitations": [
+        "no_independent_sector_taxonomy",
+        "different_issuer_scale",
+        "unknown_capital_structure"
+      ]
+    },
+    {
+      "target_symbol": "DEMO-GAMMA",
+      "peer_symbol": "DEMO-USONE",
+      "comparison_group": "fictional-software-USD",
+      "reporting_currency": "USD",
+      "fiscal_end_month": 12,
+      "target_business_id": "business_c718113dd1baf03483bf242930bece5f6c4bfbf7b7bc4a0375c8bcf6d588e7a3",
+      "peer_business_id": "business_1ae54ee71063b98d02c3a8192c96acf83ddeddea1980b0f22277130ed464afec",
+      "rationale": "author_selected_same_fictional_software_group",
+      "limitations": [
+        "no_independent_sector_taxonomy",
+        "different_issuer_scale",
+        "unknown_capital_structure"
+      ]
+    },
+    {
+      "target_symbol": "DEMO-GAMMA",
+      "peer_symbol": "DEMO-USTWO",
+      "comparison_group": "fictional-software-USD",
+      "reporting_currency": "USD",
+      "fiscal_end_month": 12,
+      "target_business_id": "business_c718113dd1baf03483bf242930bece5f6c4bfbf7b7bc4a0375c8bcf6d588e7a3",
+      "peer_business_id": "business_da2f5d113ffe9ceebb2e4a6a45794f062cbbd4dff3d5a310164ff46c27429bc0",
+      "rationale": "author_selected_same_fictional_software_group",
+      "limitations": [
+        "no_independent_sector_taxonomy",
+        "different_issuer_scale",
+        "unknown_capital_structure"
+      ]
+    },
+    {
+      "target_symbol": "DEMO-GAMMA",
+      "peer_symbol": "DEMO-USTHREE",
+      "comparison_group": "fictional-software-USD",
+      "reporting_currency": "USD",
+      "fiscal_end_month": 12,
+      "target_business_id": "business_c718113dd1baf03483bf242930bece5f6c4bfbf7b7bc4a0375c8bcf6d588e7a3",
+      "peer_business_id": "business_16115de4e5f76ecfd72434f3fe508c94310236deec6ec9da492d5974c0cf6854",
+      "rationale": "author_selected_same_fictional_software_group",
+      "limitations": [
+        "no_independent_sector_taxonomy",
+        "different_issuer_scale",
+        "unknown_capital_structure"
+      ]
+    },
+    {
+      "target_symbol": "DEMO-DELTA",
+      "peer_symbol": "DEMO-USONE",
+      "comparison_group": "fictional-software-USD",
+      "reporting_currency": "USD",
+      "fiscal_end_month": 12,
+      "target_business_id": "business_9631a0c041073a12e18936d9f40ee6bca220e8fa28ec94fba22814fe7e2507ca",
+      "peer_business_id": "business_1ae54ee71063b98d02c3a8192c96acf83ddeddea1980b0f22277130ed464afec",
+      "rationale": "author_selected_same_fictional_software_group",
+      "limitations": [
+        "no_independent_sector_taxonomy",
+        "different_issuer_scale",
+        "unknown_capital_structure"
+      ]
+    },
+    {
+      "target_symbol": "DEMO-DELTA",
+      "peer_symbol": "DEMO-USTWO",
+      "comparison_group": "fictional-software-USD",
+      "reporting_currency": "USD",
+      "fiscal_end_month": 12,
+      "target_business_id": "business_9631a0c041073a12e18936d9f40ee6bca220e8fa28ec94fba22814fe7e2507ca",
+      "peer_business_id": "business_da2f5d113ffe9ceebb2e4a6a45794f062cbbd4dff3d5a310164ff46c27429bc0",
+      "rationale": "author_selected_same_fictional_software_group",
+      "limitations": [
+        "no_independent_sector_taxonomy",
+        "different_issuer_scale",
+        "unknown_capital_structure"
+      ]
+    },
+    {
+      "target_symbol": "DEMO-DELTA",
+      "peer_symbol": "DEMO-USTHREE",
+      "comparison_group": "fictional-software-USD",
+      "reporting_currency": "USD",
+      "fiscal_end_month": 12,
+      "target_business_id": "business_9631a0c041073a12e18936d9f40ee6bca220e8fa28ec94fba22814fe7e2507ca",
+      "peer_business_id": "business_16115de4e5f76ecfd72434f3fe508c94310236deec6ec9da492d5974c0cf6854",
+      "rationale": "author_selected_same_fictional_software_group",
+      "limitations": [
+        "no_independent_sector_taxonomy",
+        "different_issuer_scale",
+        "unknown_capital_structure"
+      ]
+    },
+    {
+      "target_symbol": "DEMO-ECHO",
+      "peer_symbol": "DEMO-EUONE",
+      "comparison_group": "fictional-software-EUR",
+      "reporting_currency": "EUR",
+      "fiscal_end_month": 6,
+      "target_business_id": "business_267cd7c9baefd07032fd7e3659c06331fa505d662cc941dd4f2970eb087a2461",
+      "peer_business_id": "business_fbb1a8497b9c1dd32e870a9e4aaa74f950987faa8e359eaf1576bf9b015a01c3",
+      "rationale": "author_selected_same_fictional_software_group",
+      "limitations": [
+        "no_independent_sector_taxonomy",
+        "different_issuer_scale",
+        "unknown_capital_structure"
+      ]
+    },
+    {
+      "target_symbol": "DEMO-ECHO",
+      "peer_symbol": "DEMO-EUTWO",
+      "comparison_group": "fictional-software-EUR",
+      "reporting_currency": "EUR",
+      "fiscal_end_month": 6,
+      "target_business_id": "business_267cd7c9baefd07032fd7e3659c06331fa505d662cc941dd4f2970eb087a2461",
+      "peer_business_id": "business_eaa0d1552123df1b44870e5ac19c5f58aa75edd102c9a2f780fdcd0933a9362d",
+      "rationale": "author_selected_same_fictional_software_group",
+      "limitations": [
+        "no_independent_sector_taxonomy",
+        "different_issuer_scale",
+        "unknown_capital_structure"
+      ]
+    },
+    {
+      "target_symbol": "DEMO-ECHO",
+      "peer_symbol": "DEMO-EUTHREE",
+      "comparison_group": "fictional-software-EUR",
+      "reporting_currency": "EUR",
+      "fiscal_end_month": 6,
+      "target_business_id": "business_267cd7c9baefd07032fd7e3659c06331fa505d662cc941dd4f2970eb087a2461",
+      "peer_business_id": "business_3b82cf89c0b4fe42532e1b08cfd63812e1d3b10a4208ece4b518e39ff3aa9d93",
+      "rationale": "author_selected_same_fictional_software_group",
+      "limitations": [
+        "no_independent_sector_taxonomy",
+        "different_issuer_scale",
+        "unknown_capital_structure"
+      ]
+    }
+  ]
+}

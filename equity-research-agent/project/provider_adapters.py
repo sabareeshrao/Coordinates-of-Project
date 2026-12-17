@@ -12,7 +12,7 @@ from pathlib import Path
 from data_contracts import DataBundle, canonical_json
 from provider_contracts import (
     MAX_ROWS, VENUES, VERSIONS, ProviderFailure, ProviderRequest, RuntimePolicy,
-    SourceGrant, TransportRow, VendorIdentity, VendorMarketMetadata, make_capture, now_utc, safe_news_url,
+    SourceGrant, TransportRow, VendorIdentity, VendorMarketMetadata, NewsExclusion, make_capture, now_utc, safe_news_url, suspicious_news_text,
 )
 
 
@@ -312,24 +312,32 @@ class LiveAdapter:
             meta=dict(instrument_type=instrument,exchange_timezone=zone)
             if request.operation=="financials":
                 meta["business_status"]="not_authorized"
-                if grant.business_metadata_permitted:
+                meta["valuation_status"]="not_authorized"
+                if grant.business_metadata_permitted or grant.valuation_metadata_permitted:
                     info=ticker.get_info()
                     if not isinstance(info,dict) or info.get("symbol")!=request.symbol or (
                         info.get("currency") is not None and info["currency"]!=request.currency):
                         raise ProviderFailure("identity_mismatch")
-                    # All other info fields, including valuation/forecasts, are discarded.
-                    from typing import get_args
-                    from data_contracts import Currency
-                    hint=info.get("financialCurrency")
-                    if hint in get_args(Currency):
-                        meta["reporting_currency_hint"]=hint
-                    description=info.get("longBusinessSummary")
-                    meta["business_status"]="missing"
-                    if isinstance(description,str) and description.strip():
-                        if len(description)>2000:
-                            meta["business_status"]="oversized"
-                        else:
-                            meta.update(business_status="unverified",business_description=description)
+                    # Broad endpoint output is selectively retained; current hints
+                    # are not time-stamped observations and never enter calculations.
+                    if grant.business_metadata_permitted:
+                        from typing import get_args
+                        from data_contracts import Currency
+                        hint=info.get("financialCurrency")
+                        if hint in get_args(Currency):
+                            meta["reporting_currency_hint"]=hint
+                        description=info.get("longBusinessSummary")
+                        meta["business_status"]="missing"
+                        if isinstance(description,str) and description.strip():
+                            if len(description)>2000:
+                                meta["business_status"]="oversized"
+                            else:
+                                meta.update(business_status="unverified",business_description=description)
+                    if grant.valuation_metadata_permitted:
+                        cap=decimal_scalar(info.get("marketCap"))
+                        ev=decimal_scalar(info.get("enterpriseValue"))
+                        meta.update(market_cap_hint=cap,enterprise_value_hint=ev,
+                            valuation_status="unverified" if cap is not None or ev is not None else "missing")
             rows=[]
             if not frame.empty and request.operation=="prices":
                 if len(frame)>MAX_ROWS or "Close" not in frame or not frame.columns.is_unique:
@@ -385,21 +393,49 @@ class LiveAdapter:
                 raise ProviderFailure("malformed")
             if len(result["results"])>request.max_results:
                 raise ProviderFailure("oversized")
+            from collections import Counter
+            from urllib.parse import urlsplit
             rows=[]
+            excluded=Counter()
             for item in result["results"]:
                 if not isinstance(item,dict) or not safe_news_url(item.get("url"),grant.news_hosts):
                     raise ProviderFailure("permission")
                 published=item.get("published_date")
                 if not published:
-                    raise ProviderFailure("malformed")
-                # Date-only values have unknown exact availability; do not invent time.
-                if isinstance(published,str) and len(published)==10:
-                    day=date.fromisoformat(published)
-                    available=None
-                else:
-                    available=parse_at(published)
-                    day=available.date()
-                if not request.start<=day<=request.end or (available and available>request.as_of):
-                    raise ProviderFailure("look_ahead")
-                rows.append(row("news",day,{"url":item["url"]},available))
-            return make_capture(request,now_utc(),rows,"unverified" if rows else "no_results")
+                    excluded["missing_publication"]+=1
+                    continue
+                try:
+                    # Date-only values have unknown exact availability.
+                    if isinstance(published,str) and len(published)==10:
+                        day=date.fromisoformat(published)
+                        available=None
+                    else:
+                        available=parse_at(published)
+                        day=available.date()
+                except (ValueError,TypeError,ProviderFailure):
+                    excluded["malformed_publication"]+=1
+                    continue
+                if day>request.end or (available and available>request.as_of):
+                    excluded["future_publication"]+=1
+                    continue
+                if day<request.start:
+                    excluded["outside_window"]+=1
+                    continue
+                data={"url":item["url"]}
+                # Only separately authorized host content; no raw article fetch.
+                if urlsplit(item["url"]).hostname in grant.news_excerpt_hosts:
+                    for key,field,limit in (("title","title",160),("excerpt","content",240)):
+                        value=item.get(field)
+                        if not isinstance(value,str) or not value.strip():
+                            continue
+                        if suspicious_news_text(value):
+                            excluded["suspicious_text"]+=1
+                            break
+                        data[key]=value[:limit]
+                    else:
+                        rows.append(row("news",day,data,available))
+                        continue
+                    continue
+                rows.append(row("news",day,data,available))
+            diagnostics=tuple(NewsExclusion(code=k,count=v) for k,v in sorted(excluded.items()))
+            return make_capture(request,now_utc(),rows,"unverified" if rows else "no_results",news_exclusions=diagnostics)

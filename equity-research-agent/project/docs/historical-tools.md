@@ -59,13 +59,11 @@ signatures and official references, on 2026-12-17:
   requested identity; exchangeTimezoneName and instrumentType retained as
   current, unverified metadata when valid.
 - [Ticker.get_info](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_info.html):
-  **only** when the separate local grant boolean
-  `business_metadata_permitted=true` explicitly covers the full endpoint.
+  **only** when a separate local business or valuation metadata grant explicitly covers the full endpoint. Business description/currency hint requires `business_metadata_permitted=true`; the independent Batch 5 valuation hint has its own permission.
   Keep only matching symbol/currency check, supported current financialCurrency
   hint and bounded (2,000-character) longBusinessSummary. The current hint
   is not historical reporting-currency proof; the description is unverified
-  and not published. Forecasts, ratings, targets and valuation returned by
-  the broad endpoint are discarded, not retained or consumed. If no grant,
+  and not published. Forecasts, ratings and targets returned by the broad endpoint are discarded. Batch 5 separately gates optional current marketCap/enterpriseValue hints; those do not become historical observations or verified ratios. If no grant,
   business_status=not_authorized; missing/oversized values are explicit.
 - [PriceHistory.history](https://ranaroussi.github.io/yfinance/reference/yfinance.price_history.html):
   `interval="1d", auto_adjust=False, back_adjust=False, repair=False,
@@ -83,7 +81,7 @@ signatures and official references, on 2026-12-17:
 
 Additional grant booleans default false, apply only to their exact yfinance
 operation, and are included in the authorization/cache fingerprint. The
-market-cache key version is bumped to historical-market-v2 so older live
+market-cache key version was bumped in Batch 4 (historical-market-v2), then Batch 5 (historical-market-v3) so older live
 entries cannot be mistaken for captures with new metadata/action semantics.
 Fictional original source/capture IDs and cache scope remain compatible.
 
@@ -115,8 +113,7 @@ field namespace with a local canonical candidate mapping
 Fictional normalized observations are signed exact Decimals serialized as
 decimal strings in reporting currency, unit money, scale million. Negative
 income and actual zero are carried without alteration. Missing fields remain
-the original missing observations with null value/reason. No ratios, margins,
-CAGR or valuation are calculated until later batches. Gross/operating/net
+the original missing observations with null value/reason. The historical tools calculate no margins, CAGR or valuation. Batch 5's separate peer layer calculates scoped annual margin/valuation ratios; the general engine remains later. Gross/operating/net
 margin ingredients therefore refer to the same issuer and exact fiscal period.
 
 Rows sorted by fiscal end; exact repeated source rows deduplicated and
@@ -239,5 +236,4 @@ Reliable adjusted price convention and announcement availability must also
 be verified. Vendor broad endpoints may require more permissions than
 the selected fields. No unauthorized fetch, retention, redistribution
 or real-data substitution. No trading, forecast, recommendation or
-investment-level financial inference. Peer/news tools, formulas,
-planning, reports/UI and IDE are later batches, not implemented here.
+investment-level financial inference. Batch 5 adds a separate [peer/news tool layer](peer-news-tools.md); the general calculation engine, planning, reports/UI and IDE remain later.
