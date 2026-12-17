@@ -58,3 +58,25 @@ $ cd project && env -u OPENAI_API_KEY uv run --locked pytest -q
 $ node browser-smoke.cjs (previous local attempt; verbatim error)
 [pid=70][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found
 Browser test process exited 1 (Chromium wrapper exit 127); real browser smoke Pending.
+
+GitHub Actions supplemental evidence (exact IDE commit 24e9bf01626293d4e87039ab693974eacea878a8)
+Workflow run: https://github.com/sabareeshrao/Coordinates-of-Project/actions/runs/49995525048
+Replay job 154109130969: completed / success; independent AST, Node verifier and regenerated artifact comparison succeeded.
+Browser job 154109131643: completed / success; Chromium installed, actual script and artifact upload succeeded.
+Excerpt of observed runner output:
+2026-12-17T06:52:30.1857973Z PASS real Chrome release acceptance {
+2026-12-17T06:52:30.1863540Z   scopes: 23,
+2026-12-17T06:52:30.1864184Z   coordinates: 802,
+2026-12-17T06:52:30.1864999Z   events: 887,
+2026-12-17T06:52:30.1865520Z   files: 85,
+2026-12-17T06:52:30.1869226Z   creationChecks: 85,
+2026-12-17T06:52:30.1869981Z   clipboardChecks: 802,
+2026-12-17T06:52:30.1870652Z   desktopAndNarrow: true,
+2026-12-17T06:52:30.1871266Z   legacyReleases: 0
+2026-12-17T06:52:30.1871851Z }
+Artifact: https://github.com/sabareeshrao/Coordinates-of-Project/actions/runs/49995525048/artifacts/17089272291
+Downloaded archive digest matches runner:
+d0801a66ef672a2455fb9dfe6cc6cde7aa5023d4e92d361c17bb421607939634  artifact.zip
+0626b0aa80e7a3e5fce6d633bd320899a590fbcbf666c3e453cc58349a9d8c05  desktop.png
+d769961270692231ef7906ecffc06a244832c64da3423bad3c6a0e60b7c554f6  narrow.png
+Inspected both screenshots: 1440x900 and 800x720. Narrow editor tight with all three panes open, map partially visible after pan; explorer hide/resize available. Hover tooltip temporarily covers part of domain labels. No release or GitHub Pages validation asserted.
