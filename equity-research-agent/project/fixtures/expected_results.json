@@ -1,0 +1,26 @@
+{
+  "version": "1.0",
+  "provenance": "Hand-calculated by the implementing assistant from authored scenario literals, independently checked by check_expected.py; no human or provider result.",
+  "expected": {
+    "alpha_revenue_cagr_2021_2025": "0.2",
+    "alpha_gross_margin_2025": "0.6",
+    "alpha_operating_margin_2025": "0.2",
+    "alpha_net_margin_2025": "0.1",
+    "alpha_pe": "10",
+    "alpha_ev_ebitda": "10",
+    "alpha_split_adjusted_price_return": "0.4",
+    "us_benchmark_split_adjusted_price_return": "0.2",
+    "alpha_relative_return_percentage_points": "20",
+    "beta_operating_margin_2025": "0",
+    "beta_net_margin_2023": null,
+    "gamma_pe": null,
+    "gamma_ev_ebitda": null,
+    "delta_fiscal_periods": 3,
+    "beta_news_count": 0,
+    "echo_currency": "EUR",
+    "echo_fiscal_end": "2025-06-30",
+    "echo_us_benchmark_comparable": false,
+    "alpha_split_ratio": "2",
+    "alpha_dividend_per_share": "0.5"
+  }
+}

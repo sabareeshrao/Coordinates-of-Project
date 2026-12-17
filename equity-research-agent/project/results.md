@@ -50,3 +50,24 @@ Original source's documented model/settings: ChatOpenAI gpt-4o-mini, temperature
 No benchmark fixtures, schemas, financial tools, agent logic, reports or IDE are implemented in Batch 1.
 
 Final staged-candidate recheck (same environment): uv lock --check --offline and verify_baseline.py passed; uv run --locked --offline pytest -q --junitxml=/tmp/equity-batch1-pytest.xml reported **19 passed in 3.04s**, zero failures/errors/skips. Sanitized machine-readable aggregate and individual case records: [batch1-test-summary.json](evals/batch1-test-summary.json). Original README's two Markdown hard-line-break spaces are preserved deliberately; whitespace check of new authored files passed.
+
+## Batch 2 — contract and fictional benchmark validation (2026-12-17)
+
+- Verified the published Batch 1 input revision `83a764d073f29b21c94de26e2f6c79819ec885b7`
+  and six unchanged original source/license files. Lock check remains 96 packages.
+- Offline suite: **95 passed in 5.73s**, 19 prior setup tests plus 76 Batch 2
+  schema/fixture tests. Zero failures, errors, skips. Machine-readable
+  [actual test results](evals/batch2-test-summary.json).
+- [Schema manifest](docs/schema-manifest.json): 31 typed public contracts,
+  including data and plan/state/report types, 31 JSON Schema fingerprints.
+- [Fixture manifest](fixtures/manifest.json): 5 primary + 6 peer issuers +
+  2 benchmarks; 422 numeric observation records (413 available, 4 missing,
+  2 failed, 1 stale, 1 unsupported, 1 unverified), 41 source/artifact/provenance
+  records each, 11 business descriptions, 9 fictional news items, 2 corporate
+  actions and 435 approved evidence references. No calculated application outputs.
+- Two fresh generated fixture directories matched each other and versioned
+  hashes byte-for-byte. 20 independent literal expected-answer checks passed.
+  Calculator/agent/report pipeline **not yet implemented**.
+- Live original runs **Pending (0/2)**: authorization, rights and credentials
+  not established. Enhanced and comparator provider metrics and economic
+  accuracy likewise Pending, not claimed from fictional fixtures.
