@@ -1,7 +1,7 @@
 """Independent release browser acceptance of the immutable enhanced application pin.
 
 Uses visible Streamlit controls; run with Playwright and a loopback server.
-The pinned historical smoke helper has a BaseWeb option-role locator mismatch.
+The pinned historical smoke helper predates the locked Streamlit select widget.
 """
 import argparse
 import csv
@@ -36,13 +36,16 @@ def main():
         selector=page.get_by_test_id("stSelectbox")
         box=selector.get_by_role("combobox")
         expect(box).to_be_enabled(timeout=15000)
-        selector.locator('[data-baseweb="select"]').click()
-        # BaseWeb options in locked Streamlit use listbox/menu markup. Choose
-        # the rendered label, not a guessed ARIA option role.
-        page.get_by_text("DOC-003",exact=True).click(timeout=10000)
+        # Locked Streamlit 1.68 ships React Aria, not BaseWeb. The actual
+        # Selectbox frontend exposes Open and the virtual dropdown test ID.
+        selector.get_by_role("button",name="Open",exact=True).click()
+        dropdown=page.get_by_test_id("stSelectboxVirtualDropdown")
+        expect(dropdown).to_be_visible(timeout=10000)
+        dropdown.get_by_text("DOC-003",exact=True).click(timeout=10000)
         expect(page.get_by_text("Combined score withheld",exact=False)).to_be_visible(timeout=15000)
         print("Selected DOC-003: rendered failure card.",flush=True)
         expect(page.get_by_text("type_mismatch",exact=False).first).to_be_visible()
+        page.screenshot(path=str(a.screenshots/"failure-card.png"))
         with page.expect_download() as download:
             page.get_by_role("button",name="Comparison CSV").click()
         csv_path=Path(tmp)/"comparison.csv";download.value.save_as(csv_path)
@@ -56,6 +59,7 @@ def main():
         page.get_by_role("button",name="Clear review").click()
         expect(page.get_by_text("Completed evidence reviews",exact=True)).to_have_count(0)
         page.get_by_text("Local uploads",exact=True).click()
+        print("Demo CSV/ZIP and clear passed.",flush=True)
         uploads=page.locator('input[type="file"]')
         expect(uploads).to_have_count(2,timeout=15000)
         bad=Path(tmp)/"bad.pdf";bad.write_bytes(b"not a pdf")
@@ -71,6 +75,7 @@ def main():
         uploaded=list(csv.DictReader(StringIO(path.read_text())))
         assert [r["Status"] for r in uploaded]==["completed","flagged","failed","completed"]
         assert uploaded[0]["Evidence score"]==rows[0]["Evidence score"]
+        print("Actual upload CSV states and score equality passed.",flush=True)
         page.set_viewport_size({"width":390,"height":844})
         page.get_by_role("combobox").scroll_into_view_if_needed()
         page.screenshot(path=str(a.screenshots/"narrow.png"))
