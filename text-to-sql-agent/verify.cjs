@@ -109,10 +109,10 @@ console.log('PASS',replay.length,'forward and',replay.length,'reverse transition
 // deterministic text measurement. This is logic/geometry QA, not DOM QA.
 const ui=fs.readFileSync(path.join(dir,'code-ide.js'),'utf8');
 new vm.Script(ui);const page=fs.readFileSync(path.join(dir,'index.html'),'utf8');
-for(const file of ['source-01.js','project-data.js','code-ide.js'])assert(page.includes(file+'?v=b6-grouped-'+d.revision.slice(0,12)));
+for(const file of ['source-01.js','project-data.js','code-ide.js'])assert(page.includes(file+'?v=v7-'+d.revision.slice(0,12)));
 function section(start,end){const a=ui.indexOf(start),b=ui.indexOf(end,a+start.length);assert(a>=0&&b>a,start);return ui.slice(a,b)}
 const test=vm.createContext({data:d,sources:Object.fromEntries(Object.entries(s).map(([p,v])=>[p,v.text])),byPath,byId,eventNumbers:pos,replay,blocks:[...byId.values()],paths:[...byPath.keys()],manifest:d.manifest,firstFileStep:fileSteps,groupNames:Object.keys(d.palette),domainTitles:d.domainTitles,overviewSections:d.sections,autoExpandDomain:true,step:0,
- ctx:{font:'',measureText:t=>({width:String(t).length*7})},historyTag:'text-to-sql-agent-code-ide-batch6-grouped-'+d.revision.slice(0,12),replayVersion:d.replayVersion,legacyReplayMaps:{},oldReplayMap:[],v4ReplayMap:[],
+ ctx:{font:'',measureText:t=>({width:String(t).length*7})},historyTag:'text-to-sql-agent-code-ide-v7-'+d.revision.slice(0,12),replayVersion:d.replayVersion,legacyReplayMaps:{},oldReplayMap:[],v4ReplayMap:[],
  domain:p=>d.manifest[p].primary,domainTitle:k=>d.domainTitles[k]||k,base:p=>p.split('/').pop(),esc:text=>String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))});
 vm.runInContext(section('function prefixMigration(events){','const oldReplayMap=')+
  section('function excerpt(b){','const referenceIndex=')+
@@ -151,7 +151,7 @@ for(const [v,old] of Object.entries(legacy)){
   const mappedBlock=byId.get(ids[oid]);assert(mappedBlock,oid);
   if(mappedBlock.path.endsWith('.jsonl')){
    assert(mappedBlock.start<=b.start&&mappedBlock.end>=b.end,oid+' containing grouped range');
-   const original=JSON.parse(s[mappedBlock.path].text.split('\n')[b.start-1]);assert.equal(original.id,b.name);
+   if(b.start===b.end){const original=JSON.parse(s[mappedBlock.path].text.split('\n')[b.start-1]);assert.equal(original.id,b.name);}else assert.equal(mappedBlock.name,b.name);
   }else assert.equal(mappedBlock.name,b.name);
  }
  let max=0,maxExtra=0,distinct=new Set();

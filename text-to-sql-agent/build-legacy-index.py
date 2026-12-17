@@ -13,6 +13,7 @@ RELEASES = [
     ("1", "batch3-preview1", "7a75ce9651d1d1fb3aa7e604a47117d4ec8da1f7", "cec1c875bb0ba13c28d2f5462ec58553db8e11ff"),
     ("2", "batch4-preview1", "9a0701c5b93851bdf31df4a433a7e1800e2bf11d", "685ed174d5ee7252fe68d31b54a8477b5ed9546d"),
     ("3", "batch6-1e7dbec1f3a8", "161426dfaa1aaa03d227c8c7c7d041c332361ca2", "c7fca7957fd54de2d4aa304fffe8f34f1bf42d57"),
+    ("4", "batch6-grouped-1e7dbec1f3a8", "5ef1f20e9e1caf4a1418fc056c8b0f5ea7efb446", "7c528b96150047a5cb3d92b5babc3fa75f8fa7cf"),
 ]
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument("repository",type=pathlib.Path)
@@ -29,4 +30,4 @@ for key,tag,commit,digest in RELEASES:
               "blocks":{p:[{k:x[k] for k in ("start","end","name","kind","domain")} for x in f["blocks"]] for p,f in data["manifest"].items()},
               "primary":{p:f["primary"] for p,f in data["manifest"].items()}}
 a.output.write_text(json.dumps(out,ensure_ascii=False,separators=(",",":"))+"\n")
-print("Verified prior release data blobs and regenerated all three exact prior-prefix inventories.")
+print("Verified prior release data blobs and regenerated all exact prior-prefix inventories.")

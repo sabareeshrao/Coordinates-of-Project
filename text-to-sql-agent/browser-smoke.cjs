@@ -97,9 +97,11 @@ const server=http.createServer((req,res)=>{
       ide.setStep(selected.number);
       document.getElementById('domainToggle').click();
       check(ide.state.scope===selected.domain,'scope isolates selected domain');
+      check(!document.getElementById('domainChip').hidden,'scoped responsibility chip');
       check(ide.state.step===selected.number,'scope does not advance');
       document.getElementById('domainToggle').click();
       check(ide.state.scope===null,'return overview');
+      check(document.getElementById('domainChip').hidden,'overview must hide responsibility chip');
       ide.setStep(2);
       return {coordinates:ranges,events:ide.replay.length,files:ide.paths.length,creationChecks:creations};
     });
@@ -125,10 +127,90 @@ const server=http.createServer((req,res)=>{
     await page.goBack();await page.waitForFunction(()=>window.CODE_IDE.state.step===2);
     await page.goForward();await page.waitForFunction(()=>window.CODE_IDE.state.step===3);
     await page.reload();await page.waitForFunction(()=>window.CODE_IDE?.state.step===3);
+    // Actual mouse/keyboard controls, selection and layout at desktop width.
+    await page.locator('#stepNo').fill('2');await page.locator('#stepNo').press('Enter');
+    await page.waitForFunction(()=>window.CODE_IDE.state.step===2);
+    await page.locator('#fileSearch').focus();await page.keyboard.press('ArrowRight');
+    assert.equal(await page.evaluate(()=>window.CODE_IDE.state.step),2,'typing does not replay');
+    await page.locator('#fileSearch').blur();await page.keyboard.press('ArrowRight');
+    await page.waitForFunction(()=>window.CODE_IDE.state.step===3);
+    await page.keyboard.press('ArrowLeft');await page.waitForFunction(()=>window.CODE_IDE.state.step===2);
+    const canvas=page.locator('#map'), beforeCanvas=await canvas.boundingBox();
+    await page.locator('#legendToggle').click();assert(await page.locator('#colorLegendPanel').isVisible());
+    assert.deepEqual(await canvas.boundingBox(),beforeCanvas,'legend overlay does not move canvas');
+    await page.keyboard.press('Escape');assert(!(await page.locator('#colorLegendPanel').isVisible()));
+    await page.locator('#autoExpandDomainToggle').click();assert.equal(await page.evaluate(()=>window.CODE_IDE.autoExpandDomain),false);
+    await page.locator('#autoExpandDomainToggle').click();assert.equal(await page.evaluate(()=>window.CODE_IDE.autoExpandDomain),true);
+    // Real pointer drag and wheel; no replay advance.
+    const camera=await page.evaluate(()=>window.CODE_IDE.camera);
+    await page.mouse.move(beforeCanvas.x+20,beforeCanvas.y+30);await page.mouse.down();
+    await page.mouse.move(beforeCanvas.x+85,beforeCanvas.y+65,{steps:4});await page.mouse.up();
+    assert.notDeepEqual(await page.evaluate(()=>window.CODE_IDE.camera),camera,'canvas pan');
+    const zoomBefore=await page.evaluate(()=>window.CODE_IDE.camera.zoom);
+    await page.mouse.wheel(0,-160);
+    await page.waitForFunction(z=>window.CODE_IDE.camera.zoom!==z,zoomBefore);
+    assert.equal(await page.evaluate(()=>window.CODE_IDE.state.step),2);
+    await page.locator('#resetMap').click();
+    // Scoped canvas click and double click on actual rendered coordinate.
+    await page.locator('#domainToggle').click();
+    const coordinate=await page.evaluate(()=>{const ide=window.CODE_IDE;ide.draw();const p=ide.hits.find(x=>x.b?.id===ide.state.selected?.id&&!x.connectionBadge);return p?{x:p.x,y:p.y,id:p.b.id}:null});
+    assert(coordinate,'selected coordinate has hit target');
+    const cb=await canvas.boundingBox();
+    await page.mouse.click(cb.x+coordinate.x,cb.y+coordinate.y);
+    assert.equal(await page.evaluate(()=>window.CODE_IDE.state.selected.id),coordinate.id);
+    assert.equal(await page.evaluate(()=>window.CODE_IDE.state.trace),null,'single click no trace');
+    await page.mouse.dblclick(cb.x+coordinate.x,cb.y+coordinate.y);
+    assert.equal(await page.evaluate(()=>window.CODE_IDE.state.trace),coordinate.id,'double click trace');
+    await page.locator('#traceClear').click();assert.equal(await page.evaluate(()=>window.CODE_IDE.state.trace),null);
+    await page.locator('#connectionToggle').click();assert(await page.evaluate(()=>window.CODE_IDE.state.connectionEnabled));
+    await page.locator('#next').click();await page.waitForFunction(()=>window.CODE_IDE.state.step===3);
+    await page.locator('#connectionToggle').click();
+    // Search must preserve introduced row identity. Resize both splitters with real pointer.
     await page.evaluate(()=>{window.CODE_IDE.setStep(window.TEXTTOSQL_DATA.audit.steps);window.CODE_IDE.draw()});
+    await page.locator('#fileSearch').fill('sql_policy.py');
+    assert(await page.locator('#fileList .file').filter({hasText:'sql_policy.py'}).isVisible());
+    await page.locator('#fileSearch').fill('');
+    for(const [selector,delta] of [['#splitter',-70],['#explorerSplitter',30]]){
+      const el=page.locator(selector),b=await el.boundingBox();assert(b);
+      await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.mouse.down();await page.mouse.move(b.x+b.width/2+delta,b.y+b.height/2,{steps:4});await page.mouse.up();
+      const after=await el.boundingBox();assert(Math.abs(after.x-b.x)>3,selector+' changed position');
+    }
+    await page.locator('#toggleFiles').click();assert(!(await page.locator('#explorer').isVisible()));
+    await page.locator('#toggleFiles').click();assert(await page.locator('#explorer').isVisible());
+    // Real browser clipboard for every indexed block, through the actual toolbar
+    // handler. The source range helper is separately checked against pinned bytes.
+    const copied=await page.evaluate(async()=>{
+      const ide=window.CODE_IDE,btn=document.getElementById('copyBlock');
+      const n=ide.state.step;let count=0;
+      for(const block of ide.blocks){
+        ide.choose(block);if(btn.disabled)throw Error('copy disabled '+block.id);
+        await btn.onclick();
+        if(await navigator.clipboard.readText()!==ide.excerpt(block))throw Error('clipboard mismatch '+block.id);
+        if(ide.state.step!==n)throw Error('copy changed replay');
+        count++;
+      }
+      return count;
+    });
+    assert.equal(copied,stats.coordinates,'each coordinate real clipboard');
+    // Restore final event and check inline geometry at a small selected range.
+    await page.evaluate(()=>window.CODE_IDE.setStep(window.TEXTTOSQL_DATA.audit.steps));
+    const geo=await page.evaluate(()=>{
+      const el=document.querySelector('#editor'),b=document.querySelector('#inlineBlockCopy'),lines=[...el.querySelectorAll('.line.selected:not([hidden])')];
+      if(!lines.length||b.hidden)return null;
+      const top=Math.max(lines[0].getBoundingClientRect().top,el.getBoundingClientRect().top);
+      const bottom=Math.min(lines.at(-1).getBoundingClientRect().bottom,el.getBoundingClientRect().top+el.clientHeight);
+      const rect=b.getBoundingClientRect();return {inset:rect.top-top,inside:rect.bottom<=bottom+1};
+    });
+    assert(geo&&Math.abs(geo.inset-4)<=1&&geo.inside,'inline-copy visible highlight geometry');
     await page.screenshot({path:path.join(root,'qa','desktop.png')});
     await page.setViewportSize({width:800,height:720});
     await page.waitForTimeout(150);
+    const narrow=await page.evaluate(()=>({canvas:document.querySelector('#map').clientWidth,editor:document.querySelector('#editor').clientWidth,replay:window.CODE_IDE.state.step,body:document.body.scrollWidth,viewport:innerWidth}));
+    assert(narrow.canvas>80&&narrow.editor>80&&narrow.replay===stats.events&&narrow.body<=narrow.viewport+1,'narrow viewport usable without horizontal document overflow');
+    await page.locator('#legendToggle').click();assert(await page.locator('#colorLegendPanel').isVisible());
+    await page.keyboard.press('Escape');
+    await page.locator('#prev').click();await page.waitForFunction(n=>window.CODE_IDE.state.step===n-1,stats.events);
+    await page.locator('#next').click();await page.waitForFunction(n=>window.CODE_IDE.state.step===n,stats.events);
     await page.screenshot({path:path.join(root,'qa','narrow.png')});
     // Import each real prior localStorage namespace into a new browser context.
     const legacy=JSON.parse(fs.readFileSync(path.join(root,'legacy-preview-index.json'),'utf8'));
@@ -136,10 +218,10 @@ const server=http.createServer((req,res)=>{
       const oldStep=40,oid=old.events.slice(0,oldStep).filter(e=>!e.startsWith('file:')).at(-1),p=oid.split('#L')[0];
       const b=old.blocks[p].find(b=>p+'#L'+b.start+'-L'+b.end===oid);
       const c=await browser.newContext({viewport:{width:1100,height:800}});const q=await c.newPage();q.on('pageerror',e=>errors.push(e.message));
-      await q.addInitScript(({tag,oid,p,b,oldStep,originalReplayVersion})=>{
-        const legacyKey=tag.startsWith('batch6-')?'text-to-sql-agent.code-ide.resume.batch6.'+tag.slice(7):'text-to-sql-agent.code-ide.resume.'+tag;
-        localStorage.setItem(legacyKey,JSON.stringify({tag:'text-to-sql-agent-code-ide-'+tag,replayVersion:originalReplayVersion,step:oldStep,selected:oid,activePath:p,tabs:[p],scope:b.domain,connectionEnabled:false,camera:{yaw:0,pitch:0,zoom:1,panX:0,panY:0}}));
-      },{tag:old.tag,oid,p,b,oldStep,originalReplayVersion:old.originalReplayVersion});
+      await q.addInitScript(({tag,oid,p,b,oldStep})=>{
+        const key=tag.startsWith('batch6-grouped-')?tag.replace('batch6-grouped-','batch6-grouped.'):tag.startsWith('batch6-')?tag.replace('batch6-','batch6.'):tag;
+        localStorage.setItem('text-to-sql-agent.code-ide.resume.'+key,JSON.stringify({tag:'text-to-sql-agent-code-ide-'+tag,replayVersion:tag.startsWith('batch6-grouped-')?4:tag.startsWith('batch6-')?3:1,step:oldStep,selected:oid,activePath:p,tabs:[p],scope:b.domain,connectionEnabled:false,camera:{yaw:0,pitch:0,zoom:1,panX:0,panY:0}}));
+      },{tag:old.tag,oid,p,b,oldStep});
       await q.goto('http://127.0.0.1:'+server.address().port+'/');await q.waitForFunction(()=>Boolean(window.CODE_IDE));
       const outcome=await q.evaluate(({version,oldStep,oid})=>{
         const d=window.TEXTTOSQL_DATA,ide=window.CODE_IDE,pos=new Map(d.events.map((e,i)=>[e,i+1]));
@@ -148,6 +230,6 @@ const server=http.createServer((req,res)=>{
       assert.equal(outcome.step,outcome.expected);assert.equal(outcome.selected,outcome.expectedId);await c.close();
     }
     assert.deepEqual(errors,[]);
-    console.log('PASS real Chrome smoke',stats);
+    console.log('PASS real Chrome release acceptance',{...stats,clipboardChecks:copied,desktopAndNarrow:true,legacyReleases:Object.keys(legacy).length});
   }finally{if(browser)await browser.close();server.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

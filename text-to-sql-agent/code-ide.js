@@ -105,8 +105,8 @@ function highlight(s,path=''){
 let connectionEnabled=false,connectionOrigin=null,connectionReturn=null;let trace=null,step=0,inspecting=false,selected=null,activePath=null,tabs=[],scope=null,yaw=0,pitch=0,zoom=1,panX=0,panY=0,drag=null,hits=[],dirty=true,explorerOpen=true;const cv=$('map'),ctx=cv.getContext('2d');
 const fileList=$('fileList'),editor=$('editor'),tabbar=$('tabs'),mapPane=$('mapPane');const expandedFolders=new Set();let editorLines=[],lastRendered=null;const lastBlockByFile=new Map();
 
-const historyTag='text-to-sql-agent-code-ide-batch6-grouped-'+ref.slice(0,12),resumeKey='text-to-sql-agent.code-ide.resume.batch6-grouped.'+ref.slice(0,12);
-const legacyKeys=['text-to-sql-agent.code-ide.resume.batch6.'+ref.slice(0,12),'text-to-sql-agent.code-ide.resume.batch4-preview1','text-to-sql-agent.code-ide.resume.batch3-preview1'];let historyReady=false,restoringHistory=false,historyTimer=null,historyKey=null;
+const historyTag='text-to-sql-agent-code-ide-v7-'+ref.slice(0,12),resumeKey='text-to-sql-agent.code-ide.resume.v7.'+ref.slice(0,12);
+const legacyKeys=['text-to-sql-agent.code-ide.resume.batch6-grouped.1e7dbec1f3a8','text-to-sql-agent.code-ide.resume.batch6.1e7dbec1f3a8','text-to-sql-agent.code-ide.resume.batch4-preview1','text-to-sql-agent.code-ide.resume.batch3-preview1'];let historyReady=false,restoringHistory=false,historyTimer=null,historyKey=null;
 function navKey(){return JSON.stringify([step,selected?.id||null,activePath,scope,inspecting,connectionEnabled,connectionOrigin?.id||null])}
 function viewSnapshot(){return {tag:historyTag,replayVersion,step,inspecting,selected:selected?.id||null,activePath,tabs:[...tabs],scope,trace:trace?.id||null,connectionEnabled,connectionOrigin:connectionOrigin?.id||null,connectionReturn:null,connectionOverlay:connectionEnabled,camera:{yaw,pitch,zoom,panX,panY},editorTop:editor.scrollTop||0,editorLeft:editor.scrollLeft||0,filesTop:fileList.scrollTop||0,filesLeft:fileList.scrollLeft||0,explorerOpen,folders:[...expandedFolders],key:navKey()}}
 function remember(s){try{localStorage.setItem(resumeKey,JSON.stringify(s))}catch{}}
@@ -346,7 +346,7 @@ function updateDomainToggle(){const name=currentDomain();domainToggle.textConten
 function switchDomain(name){if((name||null)===scope)return;if(name&&!groupNames.includes(name))return;const target=name?(selected?.domain===name?selected:replay.slice(0,step).filter(e=>e.block?.domain===name).at(-1)?.block):null;const file=name&&introducedFileInDomain(name);if(name&&!target&&!file){updateDomainToggle();return}saveCurrentView();trace=null;scope=name||null;resetCamera();if(name&&file&&activePath===file&&!selected){syncSelection(null,file,{rebase:true})}else if(target){syncSelection(target,target.path,{rebase:true})}else if(name&&file){syncSelection(null,file,{rebase:true})}else{invalidate();draw();refresh(false);revealSelectedNode();navigateHistory()}}
 domainToggle.onclick=()=>switchDomain(scope?null:currentDomain());
 function updateDomainChip(){
- const name=connectionOrigin?.domain||scope||currentDomain(),chip=$('domainChip'),color=palette[name],description=domainDescriptions[name];
+ const name=scope?(connectionOrigin?.domain||scope):null,chip=$('domainChip'),color=palette[name],description=domainDescriptions[name];
  if(!name||!color||!description){chip.hidden=true;return}
  const label=domainTitle(name)+' · '+description;
  if(chip.textContent!==label){chip.textContent=label;chip.title=label;chip.style.setProperty('--domain-chip-color',color);chip.style.setProperty('--domain-chip-border',color+'70');chip.style.setProperty('--domain-chip-bg',color+'12')}

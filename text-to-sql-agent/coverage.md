@@ -1,12 +1,12 @@
-# Text-to-SQL Analytics Agent — Batch 6 coverage and dependency audit
+# Text-to-SQL Analytics Agent — V7 coverage and dependency audit
 
-Pinned enhanced revision: [1e7dbec1f3a87bf7d2c301bc38d4c9bb6e55b363](https://github.com/sabareeshrao/Coordinates-of-Project/tree/1e7dbec1f3a87bf7d2c301bc38d4c9bb6e55b363/text-to-sql-agent/project).
-Reconstructed dependency-informed educational sequence, **not** chronological authoring or runtime trace. Application bytes unchanged. See [history](history-audit.md) and [machine-readable source/replay/edges](project-data.js) · [constraints and dependency audit](dependency-audit.json).
+Pinned enhanced revision: [61486f4b27fe6aa173e632fc2f4d6eb421867d2f](https://github.com/sabareeshrao/Coordinates-of-Project/tree/61486f4b27fe6aa173e632fc2f4d6eb421867d2f/text-to-sql-agent/project).
+Reconstructed dependency-informed educational sequence, **not** chronological authoring or runtime trace. Application bytes are exact to this pinned release snapshot. See [history](history-audit.md) and [machine-readable source/replay/edges](project-data.js) · [constraints and dependency audit](dependency-audit.json).
 
 - 73 tracked; 48 indexed; 25 excluded; 0 unreadable.
-- 543 source coordinates + 48 creation events = **591 replay steps**; 24 populated educational domains; 19 mixed files.
-- 5149 physical lines, 4353/4353 nonblank lines covered; zero overlapping or uncovered physical lines in included files.
-- 1235 directed static/semantic evidence pairs; 1300 separate hard constraints (structural/procedural/pedagogical); 0 residual static ordering exceptions; zero hard violations; 0 combined SCCs.
+- 544 source coordinates + 48 creation events = **592 replay steps**; 24 populated educational domains; 19 mixed files.
+- 5196 physical lines, 4393/4393 nonblank lines covered; zero overlapping or uncovered physical lines in included files.
+- 1238 directed static/semantic evidence pairs; 1302 separate hard constraints (structural/procedural/pedagogical); 0 residual static ordering exceptions; zero hard violations; 0 combined SCCs.
 - 64 block-level file switches (lower bound 47, not a global optimum).
 
 ## Functional domain inventory
@@ -27,7 +27,7 @@ Reconstructed dependency-informed educational sequence, **not** chronological au
 | Safe execution / Execute safely | 27 | 1 | 4 | Use read-only SQLite, authorization, deadlines, bounded results and an independent validation boundary. |
 | Correction workflow / Correct and route | 21 | 2 | 3 | Wire the guarded graph and bounded correction, refusing policy violations and terminating failures. |
 | Runtime and diagnostics / Run and inspect | 33 | 3 | 10 | Provide local entrypoints, sanitized diagnostics and opt-in provider probes. |
-| Evaluation / Benchmark and measure | 28 | 2 | 5 | Execute gold and generated results, classify outcomes, aggregate attempts and latency, and record actual evidence. |
+| Evaluation / Benchmark and measure | 29 | 2 | 5 | Execute gold and generated results, classify outcomes, aggregate attempts and latency, and record actual evidence. |
 | Automated tests / Test scaffolding | 44 | 3 | 5 | Provide shared deterministic test fixtures and cross-cutting integration regression controls. |
 | Ambiguity handling / Ask for clarification | 12 | 1 | 5 | Resolve known ambiguous requests without masking unsupported assumptions or executing SQL. |
 | Result presentation / Present real results | 17 | 2 | 4 | Preserve scalar values and nulls, and ground summaries in actual bounded returned rows. |
@@ -57,7 +57,7 @@ Reconstructed dependency-informed educational sequence, **not** chronological au
 
 ## Block kinds
 
-{'config': 42, 'declaration': 115, 'import': 38, 'method': 299, 'type': 49}
+{'config': 42, 'declaration': 115, 'import': 38, 'method': 300, 'type': 49}
 
 ## Complete source range and replay inventory
 
@@ -627,29 +627,29 @@ Git blob `1b81806faa7baa3ece241cb657c651d84f066bbb`; primary **Evaluation**; lay
 | 83–84 | 354 | declaration | Execution guard | Evaluation |
 
 ### evaluate_benchmark.py
-Git blob `b60f34131ef17bd521f4ca19b8fd0e6c0fcce53d`; primary **Evaluation**; layer **Evaluation**; membership Benchmark questions, Runtime and diagnostics, Evaluation, Result comparison; creation step **368**.
+Git blob `39c0e08fe81420af2492e5f809dc3236881c94c6`; primary **Evaluation**; layer **Evaluation**; membership Benchmark questions, Runtime and diagnostics, Evaluation, Result comparison; creation step **368**.
 
 | Lines | Step | Kind | Symbol | Domain |
 |---|---:|---|---|---|
 | 1–2 | 369 | declaration | Module documentation | Evaluation |
-| 3–27 | 380 | import | Imports | Evaluation |
-| 28–28 | 383 | declaration | SOURCE_REVISION | Evaluation |
-| 29–32 | 384 | declaration | SEED_CORRECTIONS | Evaluation |
-| 33–38 | 385 | method | stamp | Runtime and diagnostics |
-| 39–45 | 381 | method | fresh_gold | Benchmark questions |
-| 46–55 | 382 | method | gold_tables | Benchmark questions |
-| 56–57 | 386 | type | ScriptedBenchmarkModel | Evaluation |
-| 58–62 | 387 | method | ScriptedBenchmarkModel.__init__ | Evaluation |
-| 63–67 | 388 | method | ScriptedBenchmarkModel.select | Evaluation |
-| 68–76 | 389 | method | ScriptedBenchmarkModel.generate | Evaluation |
-| 77–146 | 390 | method | run_case | Result comparison |
-| 147–151 | 391 | method | rate | Evaluation |
-| 152–161 | 392 | method | latency_stats | Evaluation |
-| 162–187 | 393 | method | summarize | Evaluation |
-| 188–208 | 394 | method | run_benchmark | Evaluation |
-| 209–213 | 395 | method | write_report | Runtime and diagnostics |
-| 214–226 | 396 | method | main | Runtime and diagnostics |
-| 227–228 | 397 | declaration | Execution guard | Evaluation |
+| 3–29 | 380 | import | Imports | Evaluation |
+| 30–30 | 383 | declaration | SOURCE_REVISION | Evaluation |
+| 31–34 | 384 | declaration | SEED_CORRECTIONS | Evaluation |
+| 35–57 | 385 | method | stamp | Runtime and diagnostics |
+| 58–64 | 381 | method | fresh_gold | Benchmark questions |
+| 65–74 | 382 | method | gold_tables | Benchmark questions |
+| 75–76 | 386 | type | ScriptedBenchmarkModel | Evaluation |
+| 77–81 | 387 | method | ScriptedBenchmarkModel.__init__ | Evaluation |
+| 82–86 | 388 | method | ScriptedBenchmarkModel.select | Evaluation |
+| 87–95 | 389 | method | ScriptedBenchmarkModel.generate | Evaluation |
+| 96–165 | 390 | method | run_case | Result comparison |
+| 166–170 | 391 | method | rate | Evaluation |
+| 171–180 | 392 | method | latency_stats | Evaluation |
+| 181–206 | 393 | method | summarize | Evaluation |
+| 207–227 | 394 | method | run_benchmark | Evaluation |
+| 228–232 | 395 | method | write_report | Runtime and diagnostics |
+| 233–245 | 396 | method | main | Runtime and diagnostics |
+| 246–247 | 397 | declaration | Execution guard | Evaluation |
 
 ### eval_compare.py
 Git blob `13347d959ba58f2c9b7455af101727ea58201196`; primary **Result comparison**; layer **Evaluation**; membership Result comparison; creation step **370**.
@@ -867,7 +867,7 @@ Git blob `0b3e7a356568ad469f96cd4bd7ce7d02e37dd5c6`; primary **Automated tests**
 | 313–336 | 568 | method | test_streamlit_app_round_trip_actual_http_and_guarded_db | Streamlit interface |
 
 ### tests/test_evaluation.py
-Git blob `0ae0d685dc8ec28498012f55e6b0c649f0ee290c`; primary **Automated tests**; layer **Testing**; membership Baseline verification, Evaluation, Automated tests, Result comparison, Security evaluation; creation step **569**.
+Git blob `95073714530d704e38025b3546df646cff35a040`; primary **Automated tests**; layer **Testing**; membership Baseline verification, Evaluation, Automated tests, Result comparison, Security evaluation; creation step **569**.
 
 | Lines | Step | Kind | Symbol | Domain |
 |---|---:|---|---|---|
@@ -892,13 +892,14 @@ Git blob `0ae0d685dc8ec28498012f55e6b0c649f0ee290c`; primary **Automated tests**
 | 135–140 | 588 | method | test_enhanced_and_nl_live_pending_when_credentials_missing | Evaluation |
 | 141–147 | 589 | method | test_baseline_bridge_receives_only_validated_sql | Baseline verification |
 | 148–159 | 590 | method | test_actual_isolated_baseline_tool_smoke_and_pending | Baseline verification |
-| 160–167 | 591 | method | test_baseline_last_tool_replay_not_prose_scoring | Result comparison |
+| 160–169 | 591 | method | test_baseline_last_tool_replay_not_prose_scoring | Result comparison |
+| 170–195 | 592 | method | test_stamp_reports_actual_checkout_or_unknown | Evaluation |
 
 ## Excluded tracked files (none unreadable)
 
 | Path | Blob | Reason |
 |---|---|---|
-| README.md | `b899bb6b9915032ed02340a4a6ae7d7c6fafb619` | Descriptive documentation or attribution; available unchanged in pinned source, not executable coordinates. |
+| README.md | `513b31c8adf418245a6f13aed33cb5edb3a5ec46` | Descriptive documentation or attribution; available unchanged in pinned source, not executable coordinates. |
 | baseline/.env.example | `3cac181dfed1f43a34eb222146d112008d1b6a6e` | Immutable MIT upstream archive, not newly authored application code; provenance, isolated tooling and verification indexed separately. |
 | baseline/LICENSE | `ba0a9475612544a9e47f814358725a54ab355e9f` | Immutable MIT upstream archive, not newly authored application code; provenance, isolated tooling and verification indexed separately. |
 | baseline/README.md | `c8bed930bc4bde56b41f6f3c8bcf287506514c00` | Immutable MIT upstream archive, not newly authored application code; provenance, isolated tooling and verification indexed separately. |
@@ -908,9 +909,9 @@ Git blob `0ae0d685dc8ec28498012f55e6b0c649f0ee290c`; primary **Automated tests**
 | data/CHINOOK-LICENSE.md | `7487a9edc2d42e50d7a38ab1fbdba33ac63230f7` | Descriptive documentation or attribution; available unchanged in pinned source, not executable coordinates. |
 | data/SOURCES.md | `bd152436c5d30308e0a3be5ec9868b63e9c50a39` | Descriptive documentation or attribution; available unchanged in pinned source, not executable coordinates. |
 | data/verified_snapshot.json | `99bab92bace69ae448c4f327b104b60879c1d42c` | Recorded database inspection output, not authored schema. Used separately to ground schema evidence; no database rows embedded. |
-| docs/application.md | `3667b52aff6b4ea030e499fa8a846cd870b001fa` | Descriptive documentation or attribution; available unchanged in pinned source, not executable coordinates. |
-| docs/evaluation.md | `c4fa4ed609337ba2ec31ae554a832cfd3dec5eba` | Descriptive documentation or attribution; available unchanged in pinned source, not executable coordinates. |
-| docs/guardrails.md | `876f179a2a30a64e279d8d312262feb0e1ad12e6` | Descriptive documentation or attribution; available unchanged in pinned source, not executable coordinates. |
+| docs/application.md | `2f9d7e2e0fcf09d0154d3a6803415b42b04d42fb` | Descriptive documentation or attribution; available unchanged in pinned source, not executable coordinates. |
+| docs/evaluation.md | `732a6901bff06182c1d41f25b0d9d51555321015` | Descriptive documentation or attribution; available unchanged in pinned source, not executable coordinates. |
+| docs/guardrails.md | `23041611ab0a8fef49a09762dd78b61f81b01abb` | Descriptive documentation or attribution; available unchanged in pinned source, not executable coordinates. |
 | docs/references.md | `07c9c6031489e1499b5a027bc7389e9865310ae0` | Descriptive documentation or attribution; available unchanged in pinned source, not executable coordinates. |
 | docs/schema-policy.md | `a65034d313bd5dd081a75ced348066ee09e4f8c2` | Descriptive documentation or attribution; available unchanged in pinned source, not executable coordinates. |
 | evals/evidence/baseline_status.json | `a47af649fa53db50a865904bd82631966acb1464` | Recorded test/run evidence, not source; preserved unchanged in pinned application. |
@@ -921,13 +922,13 @@ Git blob `0ae0d685dc8ec28498012f55e6b0c649f0ee290c`; primary **Automated tests**
 | evals/evidence/security.json | `d61bc8882647482b0561e7fb4a4b97cca2182558` | Recorded test/run evidence, not source; preserved unchanged in pinned application. |
 | evals/evidence/test_log.txt | `dacdbf89656202eba808aba8e8311e606c638e15` | Recorded test/run evidence, not source; preserved unchanged in pinned application. |
 | evals/gold_results.json | `f7d0f269c9f6b2db0434669f4945430d84d383f4` | Generated gold execution evidence; authored SQL benchmark and producer are indexed. |
-| results.md | `50be942572ce0a52ce080f49b0094c517817d29d` | Descriptive documentation or attribution; available unchanged in pinned source, not executable coordinates. |
+| results.md | `dde89aea4e7d9d0696567c8c4a288315dfdfd660` | Descriptive documentation or attribution; available unchanged in pinned source, not executable coordinates. |
 | uv.lock | `b580952ade38bf426c1b095e61a3718fb5dc4177` | Generated dependency lock; exact tracked blob accounted for; authored pyproject and isolated freeze indexed. |
 
 ## Dependency audit
 
-Static edge types: {'Explicit import': 280, 'Imported call': 272, 'Imported symbol reference': 126, 'Local call': 208, 'Local reference': 89, 'Type reference': 101, 'Qualified method call': 14, 'Constructor call': 53, 'Graph registration': 10, 'Graph routing callback': 5, 'Fixture dependency': 41, 'Qualified module reference': 6, 'Workflow invocation': 3, 'Default injected factory': 1, 'Default adapter call': 2, 'File artifact reference': 6, 'Schema column reference': 15, 'Gold schema reference': 3}.
-Separate prerequisites: {'procedural': 147, 'structural': 583, 'pedagogical': 570}.
+Static edge types: {'Explicit import': 281, 'Imported call': 273, 'Imported symbol reference': 127, 'Local call': 208, 'Local reference': 89, 'Type reference': 101, 'Qualified method call': 14, 'Constructor call': 53, 'Graph registration': 10, 'Graph routing callback': 5, 'Fixture dependency': 41, 'Qualified module reference': 6, 'Workflow invocation': 3, 'Default injected factory': 1, 'Default adapter call': 2, 'File artifact reference': 6, 'Schema column reference': 15, 'Gold schema reference': 3}.
+Separate prerequisites: {'procedural': 147, 'structural': 584, 'pedagogical': 571}.
 For every edge consumer -> target we check target step < consumer step. For every prerequisite before -> after we check before step < after step. Every edge is in project-data.js and every hard pair and detailed evidence in dependency-audit.json; the verifier checks all actual event positions. Runtime routes are separate, not construction edges.
 
 ### Combined dependency strongly connected components
@@ -1052,8 +1053,9 @@ None.
 
 - batch3-preview1 (7a75ce9651d1d1fb3aa7e604a47117d4ec8da1f7): 374 events, 375 prefixes verified, 346 mapped old coordinate IDs (302 identical IDs), maximum 301 additionally revealed events. 743 mapped current static relationships: 18 previously misordered; 711 mapped current prerequisites: 1 previously misordered. Prior file switches 28.
 - batch4-preview1 (9a0701c5b93851bdf31df4a433a7e1800e2bf11d): 507 events, 508 prefixes verified, 469 mapped old coordinate IDs (439 identical IDs), maximum 301 additionally revealed events. 1005 mapped current static relationships: 18 previously misordered; 1023 mapped current prerequisites: 1 previously misordered. Prior file switches 38.
-- batch6-1e7dbec1f3a8 (161426dfaa1aaa03d227c8c7c7d041c332361ca2): 654 events, 655 prefixes verified, 606 mapped old coordinate IDs (527 identical IDs), maximum 0 additionally revealed events. 1235 mapped current static relationships: 0 previously misordered; 1300 mapped current prerequisites: 0 previously misordered. Prior file switches 64.
-The two original previews used numerical replay version 1 and Batch 6 used version 3; session tags identify the exact legacy event lists. Old JSONL record IDs map to the containing grouped range, so resuming midway reveals the full group. Other IDs map by exact range or qualified symbol/path. New prefixes are the smallest prefix containing all distinct previously introduced mapped events. Additional events are counted against distinct mapped events. Prior relationship order uses the first old event mapped to each grouped range.
+- batch6-1e7dbec1f3a8 (161426dfaa1aaa03d227c8c7c7d041c332361ca2): 654 events, 655 prefixes verified, 606 mapped old coordinate IDs (508 identical IDs), maximum 0 additionally revealed events. 1237 mapped current static relationships: 0 previously misordered; 1300 mapped current prerequisites: 0 previously misordered. Prior file switches 64.
+- batch6-grouped-1e7dbec1f3a8 (5ef1f20e9e1caf4a1418fc056c8b0f5ea7efb446): 591 events, 592 prefixes verified, 543 mapped old coordinate IDs (524 identical IDs), maximum 0 additionally revealed events. 1237 mapped current static relationships: 0 previously misordered; 1300 mapped current prerequisites: 0 previously misordered. Prior file switches 64.
+The two original previews used numerical replay version 1 and the ungrouped/grouped Batch 6 releases used versions 3/4; session tags identify the exact legacy event lists. Old JSONL record IDs map to the containing grouped range, so resuming midway reveals the full group. Other IDs map by exact range or qualified symbol/path. New prefixes are the smallest prefix containing all distinct previously introduced mapped events. Additional events are counted against distinct mapped events. Prior relationship order uses the first old event mapped to each grouped range.
 
 ## Limitations
 

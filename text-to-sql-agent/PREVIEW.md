@@ -1,31 +1,29 @@
-# Day 04 — Code Coordinate IDE, Batch 6
+# Day 04 — Code Coordinate IDE V7
 
-The two interim previews have been superseded by the Batch 6 dependency-informed learning replay. The enhanced application is pinned at `1e7dbec1f3a87bf7d2c301bc38d4c9bb6e55b363`. This IDE is a static, exact-source learning simulation, **not** a working live SQL agent and not the real authoring chronology. Run the local FastAPI/Streamlit application separately using [project/README.md](project/README.md).
+**[Launch the versioned educational IDE](https://sabareeshrao.github.io/Coordinates-of-Project/text-to-sql-agent/?v=7).** This is a static replay of actual enhanced application code, not a live SQL agent, model output or original authoring chronology. Run the real local API/Streamlit application via [project/README.md](project/README.md).
 
-- [Open IDE](index.html) · [Coverage](coverage.html) · [Detailed source and dependency audit](coverage.md) · [History audit](history-audit.md).
-- 73 verified tracked application blobs; 48 indexed files, 25 justified exclusions, zero unreadable. 543 coordinates, 48 file creation events, 591 total events, 24 educational domains, 19 mixed-responsibility files.
-- 4353/4353 nonblank source lines and all 5149 physical lines covered for included files; 1235 evidence-backed directed pairs, 1300 separate prerequisites, no mapped ordering violations. Actual application tests: 270 passed.
-- All 1,538 prefixes from the Batch 3/4 previews and ungrouped Batch 6 release migrated; the 655 Batch 6 prefixes map without unrelated extra events. Maximum additional events across prior previews: 301. The old files are recoverable in their pinned commits; current reproducible scripts replace the provisional generator and verifier.
+The release pin is `61486f4b27fe6aa173e632fc2f4d6eb421867d2f`. 73 tracked application files, 48 indexed, 25 justified exclusions, zero unreadable. 544 coordinates, 48 file creation events, 592 replay steps, 24 populated domains, 19 mixed-domain files. All 5,196 physical lines (4,393 nonblank) covered within the indexed source. 1,238 directed evidence pairs and 1,302 separate prerequisites; zero mapped order violations or combined cycles; 25 unresolved external/dynamic references disclosed.
 
-## Grouped benchmark and attack records
+[Coverage](coverage.html) · [Full dependency audit](coverage.md) · [History audit](history-audit.md) · [Implementation/release acceptance](implementation-audit.md) · [Runtime results](project/results.md).
 
-The same 79 original JSONL records now occupy 16 consecutive responsibility-based coordinates: benchmark questions 30 → 4; raw SQL security fixtures 37 → 8; natural-language security fixtures 12 → 4. No source lines or test cases were removed. One step introduces the entire matching group. Saved selections targeting an old record resolve to that entire containing group. Each remaining coordinate and the application source pin stay unchanged; dependency evidence is reconciled at grouped granularity. See [grouping verification](grouping-verification.log).
+Legacy migration: 2,130 exact prefixes across four actual old releases. Ungrouped and grouped Batch 6 progress maps without additionally revealed events; the Batch 3/4 preview migration can reveal up to 301 additional events. See history and dependency audits for exact mappings.
 
-## Reproduce
+## Reproduce release verification
 
-From text-to-sql-agent/ with the pinned application directory available:
+From `text-to-sql-agent/` in a full Git clone of the release, with Python 3.12 and Node 22:
 
 ```sh
-python3 generate-data.py project /tmp/coordinate-rebuilt
+python release-audit.py project --git
+python generate-data.py project /tmp/coordinate-rebuilt
 for f in source-01.js project-data.js dependency-audit.json coverage.md coverage.html; do
   cmp "$f" "/tmp/coordinate-rebuilt/$f"
 done
 node verify.cjs project
+python build-legacy-index.py .. /tmp/legacy-preview-index.json
+cmp legacy-preview-index.json /tmp/legacy-preview-index.json
 npm install --no-save --no-package-lock playwright-core@1.62.1
 npx playwright-core install chromium
 node browser-smoke.cjs
 ```
 
-The generator uses only Python stdlib and checks all pinned tracked blobs. Never pass a changing application checkout without updating the verified pin. `pinned-inventory.json` and `legacy-preview-index.json` contain exact pinned source and historical replay inventory; no provider keys or database binary. Local browser launch was blocked by a missing Chromium binary; real browser assertions and screenshots have not yet been verified at commit time. Dedicated coordinate-QA CI runs only verification and browser smoke, not publishing or provider calls. See [verification.log](verification.log). Batch 7 must independently verify CI/browser and Pages deployment; completed-project catalog is unchanged.
-
-To reproduce the legacy index from a full clone rather than relying on the compact checked-in inventory, run `python3 build-legacy-index.py ../ /tmp/legacy-preview-index.json` from text-to-sql-agent/ and compare with `cmp legacy-preview-index.json /tmp/legacy-preview-index.json`. The script verifies all three original Git blob identities and extracts the actual preview events/ranges. All three historical inventories are reproducible from their original Git data blobs.
+CI installs the locked Python application dependencies and the separate original baseline dependencies, verifies the pinned official database, executes the test suite and the scripted benchmark/security and baseline smoke, verifies actual Git checkout provenance, runs real Chromium IDE and Streamlit smoke tests, and uploads screenshot/evaluation artifacts. See the [release workflow](https://github.com/sabareeshrao/Coordinates-of-Project/actions/workflows/text-to-sql-agent-ide.yml). The CI demo uses a loopback-only test fixture and never calls a provider. Local Chromium launcher was missing its executable; cloud CI browser assertions are independent of the local offline verifier. No public API/Streamlit launch, secrets, live benchmark or production readiness claim.

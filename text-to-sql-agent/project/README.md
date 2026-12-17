@@ -1,8 +1,55 @@
 # Text-to-SQL Analytics Agent with Guardrails — Project 4 / 20
 
-**Batch 5 of 7 (evaluation and security testing).** The guarded API/UI and evaluation infrastructure are implemented and locally verified. Live scoring remains Pending: no configured provider key. The concurrent interim Batch 4 source replay is available separately; final Code Coordinate IDE integration and publication remain pending.
+**Release V7 — implementation and educational IDE.** Local guarded API/UI, evaluation harness, and source replay are built. Live OpenAI scoring and hosted application operation remain Pending: this release is not a production-readiness certification.
 
-This project will answer music-store analytics questions using the official Chinook SQLite database, an explicit semantic layer, deterministic validation, read-only execution, bounded correction and grounded results. The original LangChain SQL agent is preserved in baseline/ for a separate comparative benchmark.
+This project answers music-store analytics questions using the official Chinook SQLite database, an explicit semantic layer, deterministic validation, read-only execution, bounded correction and grounded results. The original LangChain SQL agent is preserved in baseline/ for a separate comparative benchmark.
+
+
+## Two different deliverables
+
+- **Local analytics application:** Python 3.12, LangGraph, LangChain and OpenAI draft generation, SQLGlot and SQLite guardrails, FastAPI and Streamlit. Runs locally with operator-configured keys; no publicly hosted live backend.
+- **[Code Coordinate IDE (GitHub Pages)](https://sabareeshrao.github.io/Coordinates-of-Project/text-to-sql-agent/?v=7):** a static, source-pinned, reversible learning replay with file creation, exact source excerpts and evidence-backed relationships. It does not call a model or execute SQL. See [coverage](../coverage.md), [history](../history-audit.md) and [release acceptance](../implementation-audit.md).
+
+## Architecture
+
+```mermaid
+flowchart TD
+    U[Streamlit question and key] --> A[Authenticated POST /query]
+    A --> P[Verified catalog and glossary; ambiguity preflight]
+    P -->|Known ambiguity| C[Clarification]
+    P --> S[Structured table selection and approved schema context]
+    S --> G[Structured SQL draft]
+    G -->|Clarification| C
+    G --> V[SQLGlot complete AST and SQLite compile]
+    V -->|Hard policy block| R[Safe refusal]
+    V -->|Fixable error; attempts under 3| G
+    V -->|Approved| X[Independent revalidation and read-only SQLite executor]
+    X -->|Retryable error; attempts under 3| G
+    X -->|Terminal failure or timeout| F[Safe error]
+    X -->|Actual result rows| D[DataFrame and deterministic presenter]
+    D --> H[Optional chart]
+    D --> B[Typed response]
+    H --> B
+    C --> B
+    R --> B
+    F --> B
+    B --> U
+```
+
+The model sees approved metadata, selected sample fields, relevant glossary terms and verified dataset dates; it has no SQL execution tools. Execution permission comes from deterministic policy and independent database authorization, not the prompt. The original upstream baseline stays in a separate dependency environment. See [schema policy](docs/schema-policy.md), [guardrails](docs/guardrails.md) and [evaluation protocol](docs/evaluation.md).
+
+## Baseline versus enhanced
+
+| Evidence | Preserved baseline (legacy LangChain) | Enhanced |
+|---|---|---|
+| Source | Six original source/license blobs verified; external guarded measurement adapter | Authored guarded graph and application |
+| Structured schema selection / glossary | Original toolkit introspection; not the enhanced projection | Approved scope, FK bridges, 15 definitions |
+| Read-only execution | Verified read-only database; instrumented comparison tool routes through safe bridge | AST validation, compile authorization, independent revalidation, deadlines and caps |
+| Actual offline reference execution | Original tool smoke: 3,503 tracks, restricted Email denied via bridge | 27/27 executed reference result sets |
+| Local scripted accuracy | Not comparable; tool smoke only | 25/27 first try, 27/27 final; 2/2 seeded corrections; 3/3 ambiguity cases |
+| Live execution accuracy / attempts / latency / cost | **Pending** | **Pending** |
+
+Scripted tests deliberately supply reference SQL and seeded errors; these are integration regressions, **not model accuracy**. See [results](results.md) for actual denominators, finite red-team outcomes, latency boundary, failure analysis and evidence. For the actual Streamlit demonstration use the release CI's browser screenshot artifact ([workflow runs](https://github.com/sabareeshrao/Coordinates-of-Project/actions/workflows/text-to-sql-agent-ide.yml)); the test fixture supplies Q23 SQL and the real local API, verified SQLite and chart renderer provide the displayed rows. No scripted fallback is enabled in the production service.
 
 ## Reproduce the verified foundation
 
@@ -86,7 +133,7 @@ Open http://127.0.0.1:8501 in your local browser. Enter the configured analytics
 uv run --locked pytest -q tests/test_presentation_api.py
 ```
 
-The prior year's comparison is against recorded data, not current wall-clock time or an extrapolated full year. The local application is **not** the Code Coordinate IDE/GitHub Pages simulation, which remains scheduled for Batch 6.
+The prior year's comparison is against recorded data, not current wall-clock time or an extrapolated full year. The local application is **not** the separately deployed Code Coordinate IDE/GitHub Pages source replay.
 
 ### Original baseline (opt-in, isolated from LangChain v1)
 
@@ -106,7 +153,7 @@ The original CLI prints an answer, not the actual executed SQL/result sets. Batc
 
 ### Security boundary in this batch
 
-The official database is byte-verified and opened using SQLite URI mode=ro; the helper adds query_only. The Batch 3 executor also installs a deny-by-default SQLite authorizer, checks actual table/column identities and functions, caps result rows and size, and installs a monotonic progress-handler deadline. SQLGlot inspects all AST nodes, resolves scopes and validates the rewritten SQL; SQLite compiles both original and rewritten statements before execution. Read-only connection permissions are the primary write guardrail. Prompt instructions and JSON schemas do not confer execution authorization. The local API and UI now use this exact guarded graph; access requires an operator-configured key. No publicly hosted API or Streamlit UI has been deployed. The separately published interim Code Coordinate IDE is a pinned Batch 4 source replay, not a live agent; see [PREVIEW.md](../PREVIEW.md).
+The official database is byte-verified and opened using SQLite URI mode=ro; the helper adds query_only. The Batch 3 executor also installs a deny-by-default SQLite authorizer, checks actual table/column identities and functions, caps result rows and size, and installs a monotonic progress-handler deadline. SQLGlot inspects all AST nodes, resolves scopes and validates the rewritten SQL; SQLite compiles both original and rewritten statements before execution. Read-only connection permissions are the primary write guardrail. Prompt instructions and JSON schemas do not confer execution authorization. The local API and UI now use this exact guarded graph; access requires an operator-configured key. No publicly hosted API or Streamlit UI has been deployed. The published Code Coordinate IDE is a pinned source replay, not a live agent; see [release instructions](../PREVIEW.md).
 
 ### Evaluation and security testing (Batch 5)
 

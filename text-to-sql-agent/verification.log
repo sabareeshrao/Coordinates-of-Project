@@ -1,108 +1,27 @@
-Batch 6 local verification (2026-12-16 America/Chicago; pinned enhanced app 1e7dbec1f3a87bf7d2c301bc38d4c9bb6e55b363)
-Python 3.12.16; Node v24.24.0; Playwright Core 1.62.1.
-$ python generate-data.py project /tmp/coordinate-rebuilt
-{
-  "status": "Batch 6 source and replay audit; production release validation pending Batch 7.",
-  "tracked": 73,
-  "files": 48,
-  "excludedCount": 25,
-  "unreadable": 0,
-  "domains": 24,
-  "blocks": 606,
-  "steps": 654,
-  "sourceLines": 5149,
-  "sourceNonblank": 4353,
-  "coveredNonblank": 4353,
-  "uncoveredRanges": [],
-  "edges": 1259,
-  "edgeKinds": {
-    "Explicit import": 280,
-    "Imported call": 272,
-    "Imported symbol reference": 126,
-    "Local call": 208,
-    "Local reference": 89,
-    "Type reference": 101,
-    "Qualified method call": 14,
-    "Constructor call": 53,
-    "Graph registration": 10,
-    "Graph routing callback": 5,
-    "Fixture dependency": 41,
-    "Qualified module reference": 6,
-    "Workflow invocation": 3,
-    "Default injected factory": 1,
-    "Default adapter call": 2,
-    "File artifact reference": 6,
-    "Schema column reference": 15,
-    "Gold schema reference": 27
-  },
-  "hardConstraints": 1365,
-  "constraintKinds": {
-    "procedural": 210,
-    "structural": 583,
-    "pedagogical": 572
-  },
-  "hardViolations": 0,
-  "residual": 0,
-  "blockKinds": {
-    "config": 105,
-    "declaration": 115,
-    "import": 38,
-    "method": 299,
-    "type": 49
-  },
-  "layers": {
-    "Configuration": 5,
-    "Data": 6,
-    "Storage": 4,
-    "Evaluation": 10,
-    "Runtime": 3,
-    "Contracts": 2,
-    "Validation": 3,
-    "Providers": 1,
-    "Workflow": 3,
-    "Presentation": 3,
-    "Interface": 3,
-    "Testing": 5
-  },
-  "mixedFiles": 19,
-  "fileSwitches": 64,
-  "minimumFileSwitches": 47,
-  "unresolvedCount": 25
-}
-
-$ node verify.cjs project
-PASS pinned tracked blobs: 73 embedded files: 48 exclusions: 25 ranges: 606 nonblank lines: 4353 domains: 24 mixed files: 19
-PASS directed pairs: 1259 static violations: 0 hard constraints: 1365 hard violations: 0
-PASS 654 forward and 654 reverse transitions; file creations: 48
-PASS actual UI line masks and exact excerpt helper for 606 blocks; full source and empty creation for 48 files
+Batch 7 independent local release evidence; exact pin 61486f4b27fe6aa173e632fc2f4d6eb421867d2f
+Copied checkout: Git tree verification must be checked by connector or --git in CI.
+PASS independent source review: 73 blobs; 37 Python ASTs; 300 functions/methods; 49 classes; 5196 physical lines; 4393 nonblank; 544 blocks
+PASS independent graph review: 1238 directed edges, 1302 hard prerequisites, 544 topologically visited blocks, no cycles; guarded execution reached only from validate
+PASS domain and file counts: 24 domains, 48 indexed files, 25 excluded; 592 steps; 25 explicitly unresolved external/dynamic references
+PASS pinned tracked blobs: 73 embedded files: 48 exclusions: 25 ranges: 544 nonblank lines: 4393 domains: 24 mixed files: 19
+PASS 79 JSONL records retained in 16 purpose-based coordinates (63 fewer steps)
+PASS directed pairs: 1238 static violations: 0 hard constraints: 1302 hard violations: 0
+PASS 592 forward and 592 reverse transitions; file creations: 48
+PASS actual UI line masks and exact excerpt helper for 544 blocks; full source and empty creation for 48 files
 PASS prior release batch3-preview1 prefixes 375 selected IDs 346 maximum additionally revealed events 301
 PASS prior release batch4-preview1 prefixes 508 selected IDs 469 maximum additionally revealed events 301
-PASS pure geometry with deterministic text measurement: 1545 stable adjacent layouts, 96 compact creation checks, 654 narrow layout events
+PASS prior release batch6-1e7dbec1f3a8 prefixes 655 selected IDs 606 maximum additionally revealed events 0
+PASS prior release batch6-grouped-1e7dbec1f3a8 prefixes 592 selected IDs 543 maximum additionally revealed events 0
+PASS pure geometry with deterministic text measurement: 1358 stable adjacent layouts, 96 compact creation checks, 592 narrow layout events
 PASS syntax lexer text preservation for all indexed files and Python multiline string ending
-PASS offline verification: 606 coordinates; 654 events; 24 domains; 883 legacy prefixes. Real browser QA is separate.
-
-$ cmp source-01.js project-data.js dependency-audit.json coverage.md coverage.html (each against regenerated counterpart)
-PASS deterministic regeneration: all five generated files byte-identical
-
-$ cd project && uv run --locked pytest -q
+PASS offline verification: 544 coordinates; 592 events; 24 domains; 2130 legacy prefixes. Real browser QA is separate.
+PASS generator regeneration byte-identical (source-01.js, project-data.js, dependency-audit.json, coverage.md, coverage.html)
+PASS all four actual legacy data blobs verified and compact index regenerated
 ........................................................................ [ 26%]
 ........................................................................ [ 53%]
-........................................................................ [ 80%]
-......................................................                   [100%]
-270 passed in 19.33s
-
-$ uv run --locked python verify_baseline.py
-.env.example 3cac181dfed1f43a34eb222146d112008d1b6a6e
-README.md c8bed930bc4bde56b41f6f3c8bcf287506514c00
-agent.py 733ec5feb2ec83dfd9dc798c6e0499dc16b097d0
-metadata.yaml 4c6e1e2c0660522922c1d7cab6cebb038f44abc2
-requirements.txt 70c75037a718149eeb803a089450e54c6a22f8ee
-LICENSE ba0a9475612544a9e47f814358725a54ab355e9f
-$ uv run --locked python run_gold.py --check
-27/27 gold queries executed; 3/3 cases expect clarification
-$ node browser-smoke.cjs (local attempt, exit 1 before opening page)
-browserType.launch: Target page, context or browser has been closed
-[pid=38][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found
-[2m  - [pid=38][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found[22m
-No local screenshots or real browser assertions were produced. Dedicated read-only CI QA workflow added; status pending at commit. Production release verification remains Batch 7.
-PASS historical index regenerated byte-identically from exact two prior release data blobs
+........................................................................ [ 79%]
+.......................................................                  [100%]
+271 passed in 18.24s
+PASS 27/27 gold queries executed; 3/3 expected clarifications; six archived baseline blobs verified
+PASS fresh deterministic benchmarks/security/baseline tool smoke; raw evidence in release-evidence/
+Local real Chromium unavailable (missing /usr/lib/chromium/chromium); real release browser verification requires new CI run.

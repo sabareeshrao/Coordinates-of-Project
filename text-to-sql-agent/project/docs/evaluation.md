@@ -24,7 +24,7 @@ uv run --locked python security_eval.py --live --out results/security_live.json
 uv run --locked python evaluate_baseline.py --live
 ```
 
-See each command's --help for custom output paths. Default reports are local ignored results/ files; only reviewed offline evidence and pending statuses are tracked in evals/evidence/. Never publish credentials or unreviewed model outputs. All source references and data provenance remain as in docs/references.md and data/SOURCES.md. The report stamps the prior committed Batch 4 revision, verified database digest and runtime versions; the new evaluation source and its outputs are committed together in Batch 5.
+See each command's --help for custom output paths. Default reports are local ignored results/ files; only reviewed offline evidence and pending statuses are tracked in evals/evidence/. Never publish credentials or unreviewed model outputs. All source references and data provenance remain as in docs/references.md and data/SOURCES.md. Historical Batch 5 reports record their predecessor revision. Release reports additionally record the actual tracked Git checkout HEAD and tracked project dirty status, or null when Git provenance cannot be established. CI verifies the checked-out inventory separately and artifacts retain the job's commit SHA. All reports record the dataset digest and runtime versions.
 
 ## Result comparison and denominators
 
