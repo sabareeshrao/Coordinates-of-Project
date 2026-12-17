@@ -31,7 +31,7 @@ def main():
         expect(page.get_by_role("button",name="Run evidence review")).to_be_visible(timeout=30000)
         page.get_by_role("button",name="Run evidence review").click()
         expect(page.get_by_text("Completed evidence reviews",exact=True)).to_be_visible(timeout=30000)
-        expect(page.get_by_text("93.3333",exact=False).first).to_be_visible(timeout=30000)
+        expect(page.get_by_text("Evidence score: 93.33333333333333",exact=True)).to_be_visible(timeout=30000)
         page.screenshot(path=str(a.screenshots/"desktop.png"))
         selector=page.get_by_test_id("stSelectbox")
         box=selector.get_by_role("combobox")
@@ -44,7 +44,7 @@ def main():
         dropdown.get_by_text("DOC-003",exact=True).click(timeout=10000)
         expect(page.get_by_text("Combined score withheld",exact=False)).to_be_visible(timeout=15000)
         print("Selected DOC-003: rendered failure card.",flush=True)
-        expect(page.get_by_text("type_mismatch",exact=False).first).to_be_visible()
+        expect(page.get_by_text("type_mismatch",exact=True)).to_be_visible()
         page.screenshot(path=str(a.screenshots/"failure-card.png"))
         with page.expect_download() as download:
             page.get_by_role("button",name="Comparison CSV").click()
