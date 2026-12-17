@@ -256,12 +256,17 @@ class ProviderGateway:
         self._evidence_registry=EvidenceRegistry(task,"scripted_fixture" if settings.mode=="offline" else "tavily_retrieval")
 
     @classmethod
-    def offline(cls, task: Task, settings: RunSettings | None=None):
+    def offline(cls, task: Task, settings: RunSettings | None=None, *, graph_fixtures: bool=False):
         settings=settings or RunSettings()
         if settings.mode!="offline":
             raise AdmissionError("offline_factory_rejects_live_mode")
         _verify_task(task)
-        return cls(task,settings,RolePlan.offline(),UsageLedger("offline",settings.budget),OfflineModels(),OfflineSearch(),_factory=_GATEWAY_FACTORY)
+        if graph_fixtures:
+            from .graph_fixtures import GraphOfflineModels, GraphOfflineSearch
+            models, search = GraphOfflineModels(), GraphOfflineSearch()
+        else:
+            models, search = OfflineModels(), OfflineSearch()
+        return cls(task,settings,RolePlan.offline(),UsageLedger("offline",settings.budget),models,search,_factory=_GATEWAY_FACTORY)
 
     @classmethod
     def live(cls,task,settings,roles,pricing,approval,environment):

@@ -1,0 +1,630 @@
+{
+  "schema_version": 1,
+  "provenance": "scripted_not_measured",
+  "elapsed_ms_omitted_for_determinism": true,
+  "trace": {
+    "report": {
+      "task_id": "T02",
+      "task_fingerprint": "3f78eac5c0a1e5b8a52f765e1a5b7175759fb48f3904877414f6b000f43133c7",
+      "mode": "offline",
+      "drafts": [
+        {
+          "task_id": "T02",
+          "round": 0,
+          "title": "Scripted technical writing example",
+          "claims": [
+            {
+              "text": "B-tree indexes support equality and range searches; a planner may prefer a sequential scan when a predicate returns a substantial fraction of the table.",
+              "citations": [
+                {
+                  "evidence_id": "E-9e9beb7ab6f92bde6094651481628b732545b1c2fdca49a7e23bf561ad7bbef3",
+                  "quote": "B-tree indexes support equality and range searches; a planner may prefer a sequential scan when a predicate returns a substantial fraction of the table."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "task_id": "T02",
+          "round": 1,
+          "title": "Scripted technical writing example",
+          "claims": [
+            {
+              "text": "B-tree indexes support equality and range searches; a planner may prefer a sequential scan when a predicate returns a substantial fraction of the table.",
+              "citations": [
+                {
+                  "evidence_id": "E-9e9beb7ab6f92bde6094651481628b732545b1c2fdca49a7e23bf561ad7bbef3",
+                  "quote": "B-tree indexes support equality and range searches; a planner may prefer a sequential scan when a predicate returns a substantial fraction of the table."
+                }
+              ]
+            },
+            {
+              "text": "Use EXPLAIN ANALYZE to compare estimated and actual rows and buffer accesses; maintain the same query parameters and representative data when comparing plans.",
+              "citations": [
+                {
+                  "evidence_id": "E-c49bd30db1593c7131d398276599b58bd4464f825aa74e741339ac844c0a0d24",
+                  "quote": "Use EXPLAIN ANALYZE to compare estimated and actual rows and buffer accesses; maintain the same query parameters and representative data when comparing plans."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "critiques": [
+        {
+          "task_id": "T02",
+          "round": 0,
+          "draft_fingerprint": "ad4ee41a1ae03598c8a32d9721fcaa68893fa6cd322ed1a7a3b8b6ce13dfc172",
+          "scores": {
+            "correctness": 6,
+            "completeness": 6,
+            "clarity": 6,
+            "evidence": 6,
+            "concision": 6
+          },
+          "issues": [
+            {
+              "id": "I-01",
+              "criterion": "completeness",
+              "quote": "B-tree indexes support equality and range searches; a planner may prefer a sequential scan when a predicate returns a substantial fraction of the table.",
+              "explanation": "Scripted missing-detail example.",
+              "proposed_fix": "Explain the specified requirement with candidate evidence.",
+              "missing_requirement": "Equality and range predicates"
+            }
+          ],
+          "search_queries": [
+            "Equality and range predicates"
+          ]
+        },
+        {
+          "task_id": "T02",
+          "round": 1,
+          "draft_fingerprint": "8ba35e13c318fa1a761b9c5e070e516ff466576a07ab26897a81c0a849a09158",
+          "scores": {
+            "correctness": 6,
+            "completeness": 6,
+            "clarity": 6,
+            "evidence": 6,
+            "concision": 6
+          },
+          "issues": [
+            {
+              "id": "I-01",
+              "criterion": "completeness",
+              "quote": "B-tree indexes support equality and range searches; a planner may prefer a sequential scan when a predicate returns a substantial fraction of the table.",
+              "explanation": "Scripted missing-detail example.",
+              "proposed_fix": "Explain the specified requirement with candidate evidence.",
+              "missing_requirement": "Equality and range predicates"
+            }
+          ],
+          "search_queries": [
+            "Equality and range predicates"
+          ]
+        }
+      ],
+      "revisions": [
+        {
+          "previous_draft_fingerprint": "ad4ee41a1ae03598c8a32d9721fcaa68893fa6cd322ed1a7a3b8b6ce13dfc172",
+          "draft": {
+            "task_id": "T02",
+            "round": 1,
+            "title": "Scripted technical writing example",
+            "claims": [
+              {
+                "text": "B-tree indexes support equality and range searches; a planner may prefer a sequential scan when a predicate returns a substantial fraction of the table.",
+                "citations": [
+                  {
+                    "evidence_id": "E-9e9beb7ab6f92bde6094651481628b732545b1c2fdca49a7e23bf561ad7bbef3",
+                    "quote": "B-tree indexes support equality and range searches; a planner may prefer a sequential scan when a predicate returns a substantial fraction of the table."
+                  }
+                ]
+              },
+              {
+                "text": "Use EXPLAIN ANALYZE to compare estimated and actual rows and buffer accesses; maintain the same query parameters and representative data when comparing plans.",
+                "citations": [
+                  {
+                    "evidence_id": "E-c49bd30db1593c7131d398276599b58bd4464f825aa74e741339ac844c0a0d24",
+                    "quote": "Use EXPLAIN ANALYZE to compare estimated and actual rows and buffer accesses; maintain the same query parameters and representative data when comparing plans."
+                  }
+                ]
+              }
+            ]
+          },
+          "changes": [
+            {
+              "issue_id": "I-01",
+              "description": "Scripted supplement added; resolution is not independently verified."
+            }
+          ]
+        }
+      ],
+      "selected_round": 0,
+      "stop_reason": "diminishing_returns",
+      "usage": {
+        "mode": "offline",
+        "entries": [
+          {
+            "attempt": 1,
+            "operation": "search",
+            "role": null,
+            "request_digest": "81223a8095876d9707f953644cfdf8a64a720bd73bb414ec79e4fea059a74141",
+            "mode": "offline",
+            "status": "ok",
+            "reserved": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "search_credits": 1,
+              "embedding_tokens": 0
+            },
+            "reported": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "search_credits": 1,
+              "embedding_tokens": 0
+            },
+            "measurement": "scripted",
+            "reserved_cost_microusd": 0,
+            "configured_cost_microusd": null
+          },
+          {
+            "attempt": 2,
+            "operation": "search",
+            "role": null,
+            "request_digest": "f93f63bbaad79967e6bf719307e742225c837baaa804a3fe0b1a086ff8175396",
+            "mode": "offline",
+            "status": "ok",
+            "reserved": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "search_credits": 1,
+              "embedding_tokens": 0
+            },
+            "reported": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "search_credits": 1,
+              "embedding_tokens": 0
+            },
+            "measurement": "scripted",
+            "reserved_cost_microusd": 0,
+            "configured_cost_microusd": null
+          },
+          {
+            "attempt": 3,
+            "operation": "search",
+            "role": null,
+            "request_digest": "ebd87d74646c95e31ef968cbb0f9f9dc51431782fa6f85103dc7d16eae40c20c",
+            "mode": "offline",
+            "status": "ok",
+            "reserved": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "search_credits": 1,
+              "embedding_tokens": 0
+            },
+            "reported": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "search_credits": 1,
+              "embedding_tokens": 0
+            },
+            "measurement": "scripted",
+            "reserved_cost_microusd": 0,
+            "configured_cost_microusd": null
+          },
+          {
+            "attempt": 4,
+            "operation": "model",
+            "role": "actor",
+            "request_digest": "20dfb97ceea1794fbe2f8ee47aa4454e43cab006c0b7f95793c163a5cf366324",
+            "mode": "offline",
+            "status": "ok",
+            "reserved": {
+              "input_tokens": 3259,
+              "output_tokens": 1500,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "reported": {
+              "input_tokens": 100,
+              "output_tokens": 40,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "measurement": "scripted",
+            "reserved_cost_microusd": 0,
+            "configured_cost_microusd": null
+          },
+          {
+            "attempt": 5,
+            "operation": "model",
+            "role": "critic",
+            "request_digest": "0c589ab6ce64aef1c49c57551f7f2223d275f32d80e9720b3ce03c630eec95b8",
+            "mode": "offline",
+            "status": "ok",
+            "reserved": {
+              "input_tokens": 4926,
+              "output_tokens": 1500,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "reported": {
+              "input_tokens": 100,
+              "output_tokens": 40,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "measurement": "scripted",
+            "reserved_cost_microusd": 0,
+            "configured_cost_microusd": null
+          },
+          {
+            "attempt": 6,
+            "operation": "search",
+            "role": null,
+            "request_digest": "b1acc030bcdc393e2e92eca4ee09aadcad01525c15297ce6a393b7827aef8013",
+            "mode": "offline",
+            "status": "ok",
+            "reserved": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "search_credits": 1,
+              "embedding_tokens": 0
+            },
+            "reported": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "search_credits": 1,
+              "embedding_tokens": 0
+            },
+            "measurement": "scripted",
+            "reserved_cost_microusd": 0,
+            "configured_cost_microusd": null
+          },
+          {
+            "attempt": 7,
+            "operation": "model",
+            "role": "revisor",
+            "request_digest": "2e13ee090785c02cf1f3569a657d6f2479378badb7b5eacc87fc8790fcbf6054",
+            "mode": "offline",
+            "status": "ok",
+            "reserved": {
+              "input_tokens": 5633,
+              "output_tokens": 1500,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "reported": {
+              "input_tokens": 100,
+              "output_tokens": 40,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "measurement": "scripted",
+            "reserved_cost_microusd": 0,
+            "configured_cost_microusd": null
+          },
+          {
+            "attempt": 8,
+            "operation": "model",
+            "role": "critic",
+            "request_digest": "d695da04c580004d35cd0dcbf7a648b083044726501c2ff76ebf23ae6f12f8d3",
+            "mode": "offline",
+            "status": "ok",
+            "reserved": {
+              "input_tokens": 5759,
+              "output_tokens": 1500,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "reported": {
+              "input_tokens": 100,
+              "output_tokens": 40,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "measurement": "scripted",
+            "reserved_cost_microusd": 0,
+            "configured_cost_microusd": null
+          }
+        ],
+        "attempts_model": 4,
+        "attempts_search": 4,
+        "attempts_embedding": 0,
+        "provider_attempts": 0,
+        "accounted": {
+          "input_tokens": 400,
+          "output_tokens": 160,
+          "search_credits": 4,
+          "embedding_tokens": 0
+        },
+        "reported_live": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "search_credits": 0,
+          "embedding_tokens": 0
+        },
+        "scripted": {
+          "input_tokens": 400,
+          "output_tokens": 160,
+          "search_credits": 4,
+          "embedding_tokens": 0
+        },
+        "unknown_attempts": 0,
+        "accounted_cost_microusd": 0,
+        "configured_live_cost_microusd": null,
+        "deadline_exceeded": false,
+        "blocked": false
+      }
+    },
+    "stop_detail": "diminishing_returns",
+    "rounds": [
+      {
+        "round": 0,
+        "attributions": [
+          {
+            "claim": 1,
+            "reference": 1,
+            "source_id": "S-03a3c0eff1b52e546bf12cc0d34356ba976f804850a050216b69ee0c5a46a304",
+            "evidence_id": "E-9e9beb7ab6f92bde6094651481628b732545b1c2fdca49a7e23bf561ad7bbef3",
+            "url": "https://www.postgresql.org/docs/current/indexes-types.html",
+            "title": "Scripted B-tree fixture",
+            "quote": "B-tree indexes support equality and range searches; a planner may prefer a sequential scan when a predicate returns a substantial fraction of the table.",
+            "origin": "scripted_fixture",
+            "verification": "retrieved_excerpt_match_only"
+          }
+        ],
+        "searches": [
+          {
+            "round": 0,
+            "query": "Explain how PostgreSQL B-tree indexes help a selective query and why a planner might choose a sequential scan instead.",
+            "status": "retrieved",
+            "evidence_ids": [
+              "E-9e9beb7ab6f92bde6094651481628b732545b1c2fdca49a7e23bf561ad7bbef3"
+            ],
+            "new_evidence_ids": [
+              "E-9e9beb7ab6f92bde6094651481628b732545b1c2fdca49a7e23bf561ad7bbef3"
+            ],
+            "rejected": 0,
+            "duplicates": 0,
+            "attempts": [
+              1
+            ],
+            "detail": ""
+          },
+          {
+            "round": 0,
+            "query": "Equality and range predicates",
+            "status": "duplicate_only",
+            "evidence_ids": [
+              "E-9e9beb7ab6f92bde6094651481628b732545b1c2fdca49a7e23bf561ad7bbef3"
+            ],
+            "new_evidence_ids": [],
+            "rejected": 0,
+            "duplicates": 0,
+            "attempts": [
+              2
+            ],
+            "detail": ""
+          },
+          {
+            "round": 0,
+            "query": "Selectivity and planner estimates",
+            "status": "duplicate_only",
+            "evidence_ids": [
+              "E-9e9beb7ab6f92bde6094651481628b732545b1c2fdca49a7e23bf561ad7bbef3"
+            ],
+            "new_evidence_ids": [],
+            "rejected": 0,
+            "duplicates": 0,
+            "attempts": [
+              3
+            ],
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "attributions": [
+          {
+            "claim": 1,
+            "reference": 1,
+            "source_id": "S-03a3c0eff1b52e546bf12cc0d34356ba976f804850a050216b69ee0c5a46a304",
+            "evidence_id": "E-9e9beb7ab6f92bde6094651481628b732545b1c2fdca49a7e23bf561ad7bbef3",
+            "url": "https://www.postgresql.org/docs/current/indexes-types.html",
+            "title": "Scripted B-tree fixture",
+            "quote": "B-tree indexes support equality and range searches; a planner may prefer a sequential scan when a predicate returns a substantial fraction of the table.",
+            "origin": "scripted_fixture",
+            "verification": "retrieved_excerpt_match_only"
+          },
+          {
+            "claim": 2,
+            "reference": 1,
+            "source_id": "S-03a3c0eff1b52e546bf12cc0d34356ba976f804850a050216b69ee0c5a46a304",
+            "evidence_id": "E-c49bd30db1593c7131d398276599b58bd4464f825aa74e741339ac844c0a0d24",
+            "url": "https://www.postgresql.org/docs/current/indexes-types.html",
+            "title": "Scripted supplemental revision fixture",
+            "quote": "Use EXPLAIN ANALYZE to compare estimated and actual rows and buffer accesses; maintain the same query parameters and representative data when comparing plans.",
+            "origin": "scripted_fixture",
+            "verification": "retrieved_excerpt_match_only"
+          }
+        ],
+        "searches": [
+          {
+            "round": 1,
+            "query": "Equality and range predicates",
+            "status": "retrieved",
+            "evidence_ids": [
+              "E-c49bd30db1593c7131d398276599b58bd4464f825aa74e741339ac844c0a0d24"
+            ],
+            "new_evidence_ids": [
+              "E-c49bd30db1593c7131d398276599b58bd4464f825aa74e741339ac844c0a0d24"
+            ],
+            "rejected": 0,
+            "duplicates": 0,
+            "attempts": [
+              6
+            ],
+            "detail": ""
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source_id": "S-03a3c0eff1b52e546bf12cc0d34356ba976f804850a050216b69ee0c5a46a304",
+        "evidence_id": "E-9e9beb7ab6f92bde6094651481628b732545b1c2fdca49a7e23bf561ad7bbef3",
+        "url": "https://www.postgresql.org/docs/current/indexes-types.html",
+        "title": "Scripted B-tree fixture",
+        "excerpt": "B-tree indexes support equality and range searches; a planner may prefer a sequential scan when a predicate returns a substantial fraction of the table.",
+        "origin": "scripted_fixture",
+        "task_id": "T02",
+        "query_digest": "70fe7e0deb3f126f0a5f1dcb4f889c558bbd0b5bd5cc6e412ccb38acad4b25c4"
+      },
+      {
+        "source_id": "S-03a3c0eff1b52e546bf12cc0d34356ba976f804850a050216b69ee0c5a46a304",
+        "evidence_id": "E-c49bd30db1593c7131d398276599b58bd4464f825aa74e741339ac844c0a0d24",
+        "url": "https://www.postgresql.org/docs/current/indexes-types.html",
+        "title": "Scripted supplemental revision fixture",
+        "excerpt": "Use EXPLAIN ANALYZE to compare estimated and actual rows and buffer accesses; maintain the same query parameters and representative data when comparing plans.",
+        "origin": "scripted_fixture",
+        "task_id": "T02",
+        "query_digest": "e16fdc31e751544ca90a65fdb3e75ed14cffa14a22aa4a0d2e3b8631f97f786c"
+      }
+    ],
+    "searches": [
+      {
+        "round": 0,
+        "query": "Explain how PostgreSQL B-tree indexes help a selective query and why a planner might choose a sequential scan instead.",
+        "status": "retrieved",
+        "evidence_ids": [
+          "E-9e9beb7ab6f92bde6094651481628b732545b1c2fdca49a7e23bf561ad7bbef3"
+        ],
+        "new_evidence_ids": [
+          "E-9e9beb7ab6f92bde6094651481628b732545b1c2fdca49a7e23bf561ad7bbef3"
+        ],
+        "rejected": 0,
+        "duplicates": 0,
+        "attempts": [
+          1
+        ],
+        "detail": ""
+      },
+      {
+        "round": 0,
+        "query": "Equality and range predicates",
+        "status": "duplicate_only",
+        "evidence_ids": [
+          "E-9e9beb7ab6f92bde6094651481628b732545b1c2fdca49a7e23bf561ad7bbef3"
+        ],
+        "new_evidence_ids": [],
+        "rejected": 0,
+        "duplicates": 0,
+        "attempts": [
+          2
+        ],
+        "detail": ""
+      },
+      {
+        "round": 0,
+        "query": "Selectivity and planner estimates",
+        "status": "duplicate_only",
+        "evidence_ids": [
+          "E-9e9beb7ab6f92bde6094651481628b732545b1c2fdca49a7e23bf561ad7bbef3"
+        ],
+        "new_evidence_ids": [],
+        "rejected": 0,
+        "duplicates": 0,
+        "attempts": [
+          3
+        ],
+        "detail": ""
+      },
+      {
+        "round": 1,
+        "query": "Equality and range predicates",
+        "status": "retrieved",
+        "evidence_ids": [
+          "E-c49bd30db1593c7131d398276599b58bd4464f825aa74e741339ac844c0a0d24"
+        ],
+        "new_evidence_ids": [
+          "E-c49bd30db1593c7131d398276599b58bd4464f825aa74e741339ac844c0a0d24"
+        ],
+        "rejected": 0,
+        "duplicates": 0,
+        "attempts": [
+          6
+        ],
+        "detail": ""
+      }
+    ],
+    "nodes": [
+      {
+        "stage": "initial_search",
+        "round": 0,
+        "status": "ok",
+        "detail": "",
+        "attempts": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "stage": "actor",
+        "round": 0,
+        "status": "ok",
+        "detail": "",
+        "attempts": [
+          4
+        ]
+      },
+      {
+        "stage": "critic",
+        "round": 0,
+        "status": "ok",
+        "detail": "",
+        "attempts": [
+          5
+        ]
+      },
+      {
+        "stage": "revision_search",
+        "round": 1,
+        "status": "ok",
+        "detail": "",
+        "attempts": [
+          6
+        ]
+      },
+      {
+        "stage": "revisor",
+        "round": 1,
+        "status": "ok",
+        "detail": "",
+        "attempts": [
+          7
+        ]
+      },
+      {
+        "stage": "critic",
+        "round": 1,
+        "status": "ok",
+        "detail": "",
+        "attempts": [
+          8
+        ]
+      },
+      {
+        "stage": "finalize",
+        "round": 1,
+        "status": "ok",
+        "detail": "",
+        "attempts": []
+      }
+    ],
+    "injected_lessons": [],
+    "score_provenance": "scripted_not_measured"
+  }
+}

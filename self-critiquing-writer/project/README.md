@@ -1,8 +1,8 @@
 # Self-Critiquing Technical Writer — Day 06
 
-**Batches 01–02 foundation and provider contracts complete. Full writer graph, memory, live benchmarks, Streamlit UI and Code Coordinate IDE are not yet released.**
+**Batches 01–03 foundation, provider contracts and actual offline writer graph complete. Persistent memory, independent evaluation, live benchmarks, Streamlit UI and Code Coordinate IDE are not yet released.**
 
-A planned LangGraph technical writer that drafts with evidence, receives rubric-based critique, searches to fix problems, revises, and retains deduplicated generalizable lessons across independent tasks. Evaluation uses a separate judge and held-out memory experiment. See [the nine-batch plan](../BATCH-PLAN.md).
+A LangGraph technical writer that drafts with evidence, receives rubric-based critique, searches to fix problems, revises, and retains deduplicated generalizable lessons across independent tasks. Evaluation uses a separate judge and held-out memory experiment. See [the nine-batch plan](../BATCH-PLAN.md).
 
 ## Reproduce the foundation
 
@@ -46,3 +46,25 @@ The project catalog remains unchanged until full Day 06 release acceptance.
 ## Batch 02 — contracts and providers
 
 See [complete contracts and provider details](docs/batch02-contracts.md) and [Batch 02 handoff](../BATCH-02-HANDOFF.md). New deterministic corpus, five role prompts and typed validation, candidate evidence, bounded search and budgeted model adapters. Run `uv run --locked python tools/probe_batch02.py` for the offline scripted probe and `python tools/audit_batch02.py` to reconcile committed results. No new dependencies or lock changes. All results are fixtures/mock tests, not measured writer performance.
+
+## Batch 03 — actual writer loop
+
+Implemented and verified the compiled LangGraph from initial search through Actor, Critic,
+targeted search, Revisor and best-draft finalization. The offline graph runs all 20 pinned
+tasks; it uses scripted scores and separately pinned authored supplemental evidence, not
+live research or measured quality. See [architecture and operations](docs/batch03-graph.md)
+and [task-by-task handoff](../BATCH-03-HANDOFF.md).
+
+```bash
+uv run --locked pytest -q tests/test_batch03_graph.py
+uv run --locked python tools/probe_batch03.py --results-dir /tmp/day06-batch03
+# Single task, full typed result including actual local ledger timings:
+PYTHONPATH=src uv run --locked python -c 'from technical_writer.graph import run_offline; print(run_offline("T01").model_dump_json(indent=2))'
+# Audit committed results:
+python tools/audit_batch03.py
+```
+
+Select only evaluated, evidence-valid drafts. Unscored partial drafts remain visible in
+history but cannot become the best draft. If a requested revision search yields no novel
+candidate evidence, stop with a visible failure and retain the best previous draft; a
+critic that requires no search may revise against existing evidence only.

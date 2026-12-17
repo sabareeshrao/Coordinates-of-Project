@@ -1,0 +1,20 @@
+{
+  "status": "pass",
+  "task_graph_runs": 20,
+  "complete_traces": 3,
+  "stop_reasons": {
+    "quality_threshold": 7,
+    "diminishing_returns": 13
+  },
+  "totals": {
+    "drafts": 40,
+    "critiques": 40,
+    "revisions": 20,
+    "search_attempts": 80,
+    "model_attempts": 80,
+    "provider_attempts": 0
+  },
+  "pytest_passed": 259,
+  "new_batch03_tests": 90,
+  "real_provider_attempts": 0
+}

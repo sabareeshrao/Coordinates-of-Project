@@ -20,3 +20,11 @@ Acquisition T01–T10 obtains lessons. Held-out T11–T20 contains different tas
 `manifest.json` records SHA-256 of the exact JSONL bytes and canonical sorted-key compact UTF-8 JSON for each validated task. The manifest's own SHA-256 is pinned in `src/technical_writer/registry.py`. A changed dataset or manifest requires a deliberate new review and pin (not regenerated automatically at runtime). It is source control integrity, not a cryptographic signature or a substitute for operator authorization.
 
 Batch 01 fixtures validate structure, split, domain membership and tamper rejection. No quality, retrieval, latency, cost or calibration metrics are measured here.
+
+Batch 03 adds `graph-corpus.jsonl`: 20 separately pinned supplemental excerpts (one per
+reviewed task), authored for offline graph regressions and **not fetched documentation**.
+The original Batch 02 corpus and task pins are unchanged. Offline graph search returns
+initial evidence at round 0 and a supplemental excerpt on targeted revision search;
+subsequent repeat results are duplicates, not fabricated novel evidence. Real search
+continues to use the authorized gateway, not these fixtures. Scripted critic trajectories
+exercise threshold, plateau and decline; their values do not establish writing quality.

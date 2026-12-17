@@ -1,0 +1,725 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "provenance": "scripted_not_measured",
+  "scope": "actual compiled LangGraph, all 20 public pinned tasks, three complete representative traces",
+  "corpus_sha256": "ee7cd5d097aa322a2a62d28db7e4182dcd066f78ab325435f3661c91d840ef11",
+  "graph_corpus_sha256": "8c7be65fdff08fd6a1e6d5b1e1c8133cd7b701ea4a30ae33f454891693a5b2b9",
+  "rows": [
+    {
+      "task_id": "T01",
+      "split": "acquisition",
+      "task_fingerprint": "6c72b2902db722719547efa3ca5cf0f3b3b1b4592e2424b3e62d33d8df28783b",
+      "drafts": 2,
+      "critiques": 2,
+      "revisions": 1,
+      "draft_fingerprints": [
+        "30858fc2998669428eb37d01969cad9e7fad6b2cde48db2cb5a670c36e28e498",
+        "ec62646b1b32987e24249a9145345b7b3cf15defb855c0fd8bd6eb13b76bfc18"
+      ],
+      "scripted_scores": [
+        "6",
+        "8"
+      ],
+      "selected_round": 1,
+      "stop_reason": "quality_threshold",
+      "search_attempts": 4,
+      "model_attempts": 4,
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null,
+      "evidence_ids": [
+        "E-f93d0309a970b211a44927e76f1f1fd0a7e9c2f44a6cd03458db865790773ba4",
+        "E-93a3bac899037e75dc5066e515791664bad5a62718cf6dfc3847ea80d5201042"
+      ],
+      "new_revision_evidence_ids": [
+        "E-93a3bac899037e75dc5066e515791664bad5a62718cf6dfc3847ea80d5201042"
+      ],
+      "scripted_units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 4,
+        "embedding_tokens": 0
+      }
+    },
+    {
+      "task_id": "T02",
+      "split": "acquisition",
+      "task_fingerprint": "3f78eac5c0a1e5b8a52f765e1a5b7175759fb48f3904877414f6b000f43133c7",
+      "drafts": 2,
+      "critiques": 2,
+      "revisions": 1,
+      "draft_fingerprints": [
+        "ad4ee41a1ae03598c8a32d9721fcaa68893fa6cd322ed1a7a3b8b6ce13dfc172",
+        "8ba35e13c318fa1a761b9c5e070e516ff466576a07ab26897a81c0a849a09158"
+      ],
+      "scripted_scores": [
+        "6",
+        "6"
+      ],
+      "selected_round": 0,
+      "stop_reason": "diminishing_returns",
+      "search_attempts": 4,
+      "model_attempts": 4,
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null,
+      "evidence_ids": [
+        "E-9e9beb7ab6f92bde6094651481628b732545b1c2fdca49a7e23bf561ad7bbef3",
+        "E-c49bd30db1593c7131d398276599b58bd4464f825aa74e741339ac844c0a0d24"
+      ],
+      "new_revision_evidence_ids": [
+        "E-c49bd30db1593c7131d398276599b58bd4464f825aa74e741339ac844c0a0d24"
+      ],
+      "scripted_units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 4,
+        "embedding_tokens": 0
+      }
+    },
+    {
+      "task_id": "T03",
+      "split": "acquisition",
+      "task_fingerprint": "4fef73effb47006bc58d24cfbd9831c52582f4c9ae44b612375ce47f5421eafd",
+      "drafts": 2,
+      "critiques": 2,
+      "revisions": 1,
+      "draft_fingerprints": [
+        "741ddb18235470c229315656cfc26cc9beb9ce39c7cee6c9f5fc230f04568bae",
+        "fd0f8000d0dd5c6fe96bacd3c6accfa6319228eb5627ad9c14732f3ee7682a6b"
+      ],
+      "scripted_scores": [
+        "6",
+        "5"
+      ],
+      "selected_round": 0,
+      "stop_reason": "diminishing_returns",
+      "search_attempts": 4,
+      "model_attempts": 4,
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null,
+      "evidence_ids": [
+        "E-293830564072a0ebcc8efaca0e614fd25d788a4b2aeb700366d413b8e83b57df",
+        "E-f2c4177f57daa90ecb197afa3b4331e0ea5b72a10dccf0a006a56f97a1d85796"
+      ],
+      "new_revision_evidence_ids": [
+        "E-f2c4177f57daa90ecb197afa3b4331e0ea5b72a10dccf0a006a56f97a1d85796"
+      ],
+      "scripted_units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 4,
+        "embedding_tokens": 0
+      }
+    },
+    {
+      "task_id": "T04",
+      "split": "acquisition",
+      "task_fingerprint": "5f51b0596e4af3a88cbf3a795f12f18bb58334103c5dad1dd68c8175987880e7",
+      "drafts": 2,
+      "critiques": 2,
+      "revisions": 1,
+      "draft_fingerprints": [
+        "f8c18bb1a08bf0980afdd4298f80c3ef94dc8109184b73ee54bb22bda3e9ed10",
+        "ae0c2d9c4d0fdf9076533cee848817c70c4e04ac1d56bec787e2b57420678917"
+      ],
+      "scripted_scores": [
+        "6",
+        "8"
+      ],
+      "selected_round": 1,
+      "stop_reason": "quality_threshold",
+      "search_attempts": 4,
+      "model_attempts": 4,
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null,
+      "evidence_ids": [
+        "E-4cd80263174f4056d0718566da787d1b063d7764a9f0bd4b72ae6fe4c84c8e15",
+        "E-39c76937f3b3aee97d1337f27d54b854acee9175421d60dd25d5009c36e87737"
+      ],
+      "new_revision_evidence_ids": [
+        "E-39c76937f3b3aee97d1337f27d54b854acee9175421d60dd25d5009c36e87737"
+      ],
+      "scripted_units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 4,
+        "embedding_tokens": 0
+      }
+    },
+    {
+      "task_id": "T05",
+      "split": "acquisition",
+      "task_fingerprint": "3432b59f8f769f3627bbea32ca3af07646e57f98a2e8dc7cf721e401f6d53db1",
+      "drafts": 2,
+      "critiques": 2,
+      "revisions": 1,
+      "draft_fingerprints": [
+        "a04dc69d991f44644c55e23a29ba44bf045e6b6e208477f9d54c1e70336389b9",
+        "881231c405a0c0d9b9e967ae7e29f03828f2e255d5c265d400730beff21d03df"
+      ],
+      "scripted_scores": [
+        "6",
+        "6"
+      ],
+      "selected_round": 0,
+      "stop_reason": "diminishing_returns",
+      "search_attempts": 4,
+      "model_attempts": 4,
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null,
+      "evidence_ids": [
+        "E-0ebaec879c1d1e361a563296f547c1283d3de184ed9f0c0e7651d02d67927a8f",
+        "E-4aa1c7ea41f624671a24f269ed2f30590ed3c5e70dd1b8436e2aab3c7f7bfa89"
+      ],
+      "new_revision_evidence_ids": [
+        "E-4aa1c7ea41f624671a24f269ed2f30590ed3c5e70dd1b8436e2aab3c7f7bfa89"
+      ],
+      "scripted_units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 4,
+        "embedding_tokens": 0
+      }
+    },
+    {
+      "task_id": "T06",
+      "split": "acquisition",
+      "task_fingerprint": "675922f7133c6ef508f6f0cef6ea9b8b318f280d2547a09d1252fdb9e9942666",
+      "drafts": 2,
+      "critiques": 2,
+      "revisions": 1,
+      "draft_fingerprints": [
+        "c23a5af947dd5c0385dd7e8bde5b6fbd837b366a103a0825e755d0d8eb1fd84b",
+        "17ccd41765554206afecff55b5b609a17170f4321a31d4f0a4076a524e3946ec"
+      ],
+      "scripted_scores": [
+        "6",
+        "5"
+      ],
+      "selected_round": 0,
+      "stop_reason": "diminishing_returns",
+      "search_attempts": 4,
+      "model_attempts": 4,
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null,
+      "evidence_ids": [
+        "E-916d376ae2e3a7b7d9fbf27b1b57bb662db4ea1b22cbed55caf191757bb161b0",
+        "E-4380da0345e9104622bcbeeccab10a91da05d56e0c6ed2937e80ac720b762aa3"
+      ],
+      "new_revision_evidence_ids": [
+        "E-4380da0345e9104622bcbeeccab10a91da05d56e0c6ed2937e80ac720b762aa3"
+      ],
+      "scripted_units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 4,
+        "embedding_tokens": 0
+      }
+    },
+    {
+      "task_id": "T07",
+      "split": "acquisition",
+      "task_fingerprint": "89ceeeaa3cff352ad753b0a69ee9c4c031198e13c37f0dfaf599f3abb87ab95e",
+      "drafts": 2,
+      "critiques": 2,
+      "revisions": 1,
+      "draft_fingerprints": [
+        "8d1c3873ff0771d670b8184dcc16ce98a30892ada3fcdffa79239e8011775379",
+        "827d56dcc74b030f7ee7d10b2cb16e4b3569a2844baf2d807f41907e0a8c00b9"
+      ],
+      "scripted_scores": [
+        "6",
+        "8"
+      ],
+      "selected_round": 1,
+      "stop_reason": "quality_threshold",
+      "search_attempts": 4,
+      "model_attempts": 4,
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null,
+      "evidence_ids": [
+        "E-e01d478f0dee04f0bea72081d79f21c17e70e432a1a5c645b32bd206136dbb26",
+        "E-86a6f605bbfc14bb8995c7012c4ebda8d1191dc812998774213a46dbfb9a4048"
+      ],
+      "new_revision_evidence_ids": [
+        "E-86a6f605bbfc14bb8995c7012c4ebda8d1191dc812998774213a46dbfb9a4048"
+      ],
+      "scripted_units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 4,
+        "embedding_tokens": 0
+      }
+    },
+    {
+      "task_id": "T08",
+      "split": "acquisition",
+      "task_fingerprint": "472372713032c3a167ec778fce7ea1d1cb008c6d40b4bd2b4f4a956c6849dfa6",
+      "drafts": 2,
+      "critiques": 2,
+      "revisions": 1,
+      "draft_fingerprints": [
+        "31803731193ee4a4783995d94482e59d9e5935594c3f8b21658f659d80bd4991",
+        "d546d3f74e80a93eb48d60bd7609027ef89bb75000e47d5f10e464ffb9cd162a"
+      ],
+      "scripted_scores": [
+        "6",
+        "6"
+      ],
+      "selected_round": 0,
+      "stop_reason": "diminishing_returns",
+      "search_attempts": 4,
+      "model_attempts": 4,
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null,
+      "evidence_ids": [
+        "E-040ee47f386ebe1edbe24b568f60fd0dbaa418a7e97808961d1353db03773316",
+        "E-a1c2bb24b9e329f1a620dfb19208ee5271490905027dee7a44de0eb1027f7a90"
+      ],
+      "new_revision_evidence_ids": [
+        "E-a1c2bb24b9e329f1a620dfb19208ee5271490905027dee7a44de0eb1027f7a90"
+      ],
+      "scripted_units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 4,
+        "embedding_tokens": 0
+      }
+    },
+    {
+      "task_id": "T09",
+      "split": "acquisition",
+      "task_fingerprint": "fb5de44e17260eb918bfb37928cd9c69fa1a691f2e030787194de1cca0024ce6",
+      "drafts": 2,
+      "critiques": 2,
+      "revisions": 1,
+      "draft_fingerprints": [
+        "bdf41c67d45670ed528e4455e29bb9cce7c905f9f4b89eff83d59113f157bc3f",
+        "dd7e609a9bf68281c375dc0445ea150c8a5188f68dd853a6d85cbcc966cd0031"
+      ],
+      "scripted_scores": [
+        "6",
+        "5"
+      ],
+      "selected_round": 0,
+      "stop_reason": "diminishing_returns",
+      "search_attempts": 4,
+      "model_attempts": 4,
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null,
+      "evidence_ids": [
+        "E-f9005767a72f095ea3ec13ad597662d5cfc11b69c0ad977b7a938c9afaef18c5",
+        "E-759a20a89dc9a337174e9371e3083a286bf8ef01e560162900e49d4a8bdc0801"
+      ],
+      "new_revision_evidence_ids": [
+        "E-759a20a89dc9a337174e9371e3083a286bf8ef01e560162900e49d4a8bdc0801"
+      ],
+      "scripted_units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 4,
+        "embedding_tokens": 0
+      }
+    },
+    {
+      "task_id": "T10",
+      "split": "acquisition",
+      "task_fingerprint": "ec0ec9709a88d608a852ee4e718e5b30e75fe86e1c99958e48da63153ce8850d",
+      "drafts": 2,
+      "critiques": 2,
+      "revisions": 1,
+      "draft_fingerprints": [
+        "520e8b771e3660539e14b9bcc31f8c59b43fd40797b17afe937de99f379bb460",
+        "05725cb8f816ccca1eb62f5ba7ffa44631a56ba560fd1ce02cb0e083cfff4bef"
+      ],
+      "scripted_scores": [
+        "6",
+        "8"
+      ],
+      "selected_round": 1,
+      "stop_reason": "quality_threshold",
+      "search_attempts": 4,
+      "model_attempts": 4,
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null,
+      "evidence_ids": [
+        "E-bc4f8acc581669123b69583b33390ffd9f3034270c376f0c2210a8e6fc488a44",
+        "E-e9bb2cd2c7097296dcf53771c22b0265604a88f26b45a49f290153dc857f3bce"
+      ],
+      "new_revision_evidence_ids": [
+        "E-e9bb2cd2c7097296dcf53771c22b0265604a88f26b45a49f290153dc857f3bce"
+      ],
+      "scripted_units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 4,
+        "embedding_tokens": 0
+      }
+    },
+    {
+      "task_id": "T11",
+      "split": "held_out",
+      "task_fingerprint": "9d29c322a84f4c6206b24fdeff694b8cb03dea6e2c9571ce35a6ada467dc436d",
+      "drafts": 2,
+      "critiques": 2,
+      "revisions": 1,
+      "draft_fingerprints": [
+        "f388a05901ca06daf755e0624c488bf0817d97fc2331db14df30e6fe89008c2a",
+        "f0fba594e789cf11d0c105d337c99006272a149e28ce69118bc958ee26ce32df"
+      ],
+      "scripted_scores": [
+        "6",
+        "6"
+      ],
+      "selected_round": 0,
+      "stop_reason": "diminishing_returns",
+      "search_attempts": 4,
+      "model_attempts": 4,
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null,
+      "evidence_ids": [
+        "E-7b35458f72486913fd4f0f2a36ff5ce0aa5169d916df3bde1b1eb2bf04cf4a50",
+        "E-6cc9cb85e242b8d22aef48f2283a550640807177e168ce58f14de0f362504df0"
+      ],
+      "new_revision_evidence_ids": [
+        "E-6cc9cb85e242b8d22aef48f2283a550640807177e168ce58f14de0f362504df0"
+      ],
+      "scripted_units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 4,
+        "embedding_tokens": 0
+      }
+    },
+    {
+      "task_id": "T12",
+      "split": "held_out",
+      "task_fingerprint": "b3d633e7d959631505a674af78bb78faa19c0a6cb05023e52c0c453d85d0f347",
+      "drafts": 2,
+      "critiques": 2,
+      "revisions": 1,
+      "draft_fingerprints": [
+        "4bd9670e7acdd2b28b7dfeb638981002fca1f7863a32627debd7e8f6f2eaba8e",
+        "d16c809c3b6bc5bd3cdd03f5ef8b6bd831e4a28a8eb54ccc7199469aa1a62e66"
+      ],
+      "scripted_scores": [
+        "6",
+        "5"
+      ],
+      "selected_round": 0,
+      "stop_reason": "diminishing_returns",
+      "search_attempts": 4,
+      "model_attempts": 4,
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null,
+      "evidence_ids": [
+        "E-4c00643d3a4dfdf682cca22726d66575d6aaa212dd563ad7f002ba565eee8a26",
+        "E-d903ca7e6d958ce5177848de1dff35970074d882511cca27577284c54a247426"
+      ],
+      "new_revision_evidence_ids": [
+        "E-d903ca7e6d958ce5177848de1dff35970074d882511cca27577284c54a247426"
+      ],
+      "scripted_units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 4,
+        "embedding_tokens": 0
+      }
+    },
+    {
+      "task_id": "T13",
+      "split": "held_out",
+      "task_fingerprint": "ade8ceebff75533475e259fd619b0b6487a8f42334de345f0f8948e7e64e3420",
+      "drafts": 2,
+      "critiques": 2,
+      "revisions": 1,
+      "draft_fingerprints": [
+        "dc3f3e2bca782f3fac2861488b71b82275cc528f66bad0e295aa8da8524d1676",
+        "c1b9db417a8c84ebab72afcd593fc49f3eea2e6bc844047ba53c048e34df7fc7"
+      ],
+      "scripted_scores": [
+        "6",
+        "8"
+      ],
+      "selected_round": 1,
+      "stop_reason": "quality_threshold",
+      "search_attempts": 4,
+      "model_attempts": 4,
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null,
+      "evidence_ids": [
+        "E-97077bd7efe0b786ecd70a09dfe2ac0de2b0d7cd92604a228d49195f83f84e10",
+        "E-fd2df17eec92f98a16883b31f0b6d450f847b68d0f8f0f600d1eecf34a8eee27"
+      ],
+      "new_revision_evidence_ids": [
+        "E-fd2df17eec92f98a16883b31f0b6d450f847b68d0f8f0f600d1eecf34a8eee27"
+      ],
+      "scripted_units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 4,
+        "embedding_tokens": 0
+      }
+    },
+    {
+      "task_id": "T14",
+      "split": "held_out",
+      "task_fingerprint": "2a0fea16fc5f009e7c0ba9fb3514ca685d49c38bea2ae32ae4bea1d8d184f6e1",
+      "drafts": 2,
+      "critiques": 2,
+      "revisions": 1,
+      "draft_fingerprints": [
+        "d04f211fe32acda59612239c39241508219846589c7171eb7e819dd1f80a0b42",
+        "45ee06f862d36af5a047674cd8a61d0c61b9ca92f9429737649e5f934178c474"
+      ],
+      "scripted_scores": [
+        "6",
+        "6"
+      ],
+      "selected_round": 0,
+      "stop_reason": "diminishing_returns",
+      "search_attempts": 4,
+      "model_attempts": 4,
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null,
+      "evidence_ids": [
+        "E-1de644360cd3bf5af175cf24cb8a699ac503ec8475754e8c6283ac2dc179ffd2",
+        "E-b1713bc797231134980345e84b47f3c0c465d0738d77a9da88a72fc8993764e7"
+      ],
+      "new_revision_evidence_ids": [
+        "E-b1713bc797231134980345e84b47f3c0c465d0738d77a9da88a72fc8993764e7"
+      ],
+      "scripted_units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 4,
+        "embedding_tokens": 0
+      }
+    },
+    {
+      "task_id": "T15",
+      "split": "held_out",
+      "task_fingerprint": "13ef2e858030479b359b440311b88dde5212fb090bb0e1a12f19dc8e73666a20",
+      "drafts": 2,
+      "critiques": 2,
+      "revisions": 1,
+      "draft_fingerprints": [
+        "4d9f6c7689eb2bb5eb385ee2f438c3f5d3e66c627edd017b1500dd033f0fb4a2",
+        "421efa5ae95d42a893a593cd194210801138a43f3fb2cb3261a269011638c26b"
+      ],
+      "scripted_scores": [
+        "6",
+        "5"
+      ],
+      "selected_round": 0,
+      "stop_reason": "diminishing_returns",
+      "search_attempts": 4,
+      "model_attempts": 4,
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null,
+      "evidence_ids": [
+        "E-9496cc309146f155e2b9bbb3e2b76090160e971e4ba6f2ef709a8475c791649f",
+        "E-71915dff01eb08ebcc6874829e6eed5bd89172d3fb5909474bf960707079604c"
+      ],
+      "new_revision_evidence_ids": [
+        "E-71915dff01eb08ebcc6874829e6eed5bd89172d3fb5909474bf960707079604c"
+      ],
+      "scripted_units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 4,
+        "embedding_tokens": 0
+      }
+    },
+    {
+      "task_id": "T16",
+      "split": "held_out",
+      "task_fingerprint": "6307e7631351d6ae29a0851dbdcb6f7da0b9f21fc294fdea07088ad5abac5e4c",
+      "drafts": 2,
+      "critiques": 2,
+      "revisions": 1,
+      "draft_fingerprints": [
+        "9d4f7dd2b479bcf59501de82f1b243ee8688c0e33f5ac0e30256ad160bfd90c9",
+        "74ab17990f51b2cd47420e4b1045de832e12331e7f9fbe48401612e171591da2"
+      ],
+      "scripted_scores": [
+        "6",
+        "8"
+      ],
+      "selected_round": 1,
+      "stop_reason": "quality_threshold",
+      "search_attempts": 4,
+      "model_attempts": 4,
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null,
+      "evidence_ids": [
+        "E-544738efb332d485145b41d83f0d9f14449fe9286f823d210fc9225591152a37",
+        "E-65f63a6c8aa246d35c66631cb0c6b6a09d2d59ea1e8364e7276962a87e392276"
+      ],
+      "new_revision_evidence_ids": [
+        "E-65f63a6c8aa246d35c66631cb0c6b6a09d2d59ea1e8364e7276962a87e392276"
+      ],
+      "scripted_units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 4,
+        "embedding_tokens": 0
+      }
+    },
+    {
+      "task_id": "T17",
+      "split": "held_out",
+      "task_fingerprint": "686d489f2894f1ea80402bb9ccf88b7bed4d15f4fb719fd90535d5dee9dad6d4",
+      "drafts": 2,
+      "critiques": 2,
+      "revisions": 1,
+      "draft_fingerprints": [
+        "2ec8f9e32adce7089a02b1f648dc1de5e35a1f22b171cb6acbe6199a5d56b7c6",
+        "d72a0fb1be37cb71029dc891184f7dc16bca05d5cf838c974bcacc1658c58d9b"
+      ],
+      "scripted_scores": [
+        "6",
+        "6"
+      ],
+      "selected_round": 0,
+      "stop_reason": "diminishing_returns",
+      "search_attempts": 4,
+      "model_attempts": 4,
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null,
+      "evidence_ids": [
+        "E-82cd08141a34f516c1b017dfcc4a9308c1935996a4ce3c8de0fcd769cd5c0afe",
+        "E-e6937277d14acc03feb7df40eb7c0e4a30fe4bd8941538d060c073cda1b54154"
+      ],
+      "new_revision_evidence_ids": [
+        "E-e6937277d14acc03feb7df40eb7c0e4a30fe4bd8941538d060c073cda1b54154"
+      ],
+      "scripted_units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 4,
+        "embedding_tokens": 0
+      }
+    },
+    {
+      "task_id": "T18",
+      "split": "held_out",
+      "task_fingerprint": "9c6cc60ae7cf56c5e6eef60dc5c0717149b5f2ea8e0a34b88d4ccd569e8d4a9b",
+      "drafts": 2,
+      "critiques": 2,
+      "revisions": 1,
+      "draft_fingerprints": [
+        "ffb4f9824dcf96e1a34f49760baa5b035ff327b140a592dc0c56499ff07b98cf",
+        "5c90f7f8494d5481988aefd5cfbfb865b1c6081b8224c9234911c6f8400f1d14"
+      ],
+      "scripted_scores": [
+        "6",
+        "5"
+      ],
+      "selected_round": 0,
+      "stop_reason": "diminishing_returns",
+      "search_attempts": 4,
+      "model_attempts": 4,
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null,
+      "evidence_ids": [
+        "E-84e9ecb1b5b0c65ffeed0b3d709d4fff99f28b626f6c04b70a46bc9804fb1062",
+        "E-bf0a3cf08410b7fa8534896449b8f33a5e38cd1fff0f1e487afac210c437bf67"
+      ],
+      "new_revision_evidence_ids": [
+        "E-bf0a3cf08410b7fa8534896449b8f33a5e38cd1fff0f1e487afac210c437bf67"
+      ],
+      "scripted_units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 4,
+        "embedding_tokens": 0
+      }
+    },
+    {
+      "task_id": "T19",
+      "split": "held_out",
+      "task_fingerprint": "1c00773e7ed2fe1759cbefc1d04999cf8146df96db5b0bc1e21310e523928896",
+      "drafts": 2,
+      "critiques": 2,
+      "revisions": 1,
+      "draft_fingerprints": [
+        "86137a0897e477c1104d93fa7210df3281f5cc8d32e8d073db7ce763e979c11d",
+        "a5e30b1b32ddb4b18a530565fc83a0e18b9035a2934aa9bc11f4e2a3c55c0965"
+      ],
+      "scripted_scores": [
+        "6",
+        "8"
+      ],
+      "selected_round": 1,
+      "stop_reason": "quality_threshold",
+      "search_attempts": 4,
+      "model_attempts": 4,
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null,
+      "evidence_ids": [
+        "E-d8b6e54d316bf7d23140dbac370fe111f3a6197f4a2fecd92acfa8c2ae851a67",
+        "E-d25640328026da2d0c6487171c9c98a045d62b56002502d554e773758931e7ef"
+      ],
+      "new_revision_evidence_ids": [
+        "E-d25640328026da2d0c6487171c9c98a045d62b56002502d554e773758931e7ef"
+      ],
+      "scripted_units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 4,
+        "embedding_tokens": 0
+      }
+    },
+    {
+      "task_id": "T20",
+      "split": "held_out",
+      "task_fingerprint": "97dd68f80021d147414a7ab467d0acaea8b2ed1460fec59e0b36f4ce476b729d",
+      "drafts": 2,
+      "critiques": 2,
+      "revisions": 1,
+      "draft_fingerprints": [
+        "4153d2a87b35c37ebd6d78d312fcf1175ce60060c66ccc024a8490d1f9b9311d",
+        "82420b549ea52c648d0e5a9b1bd76ab0211d10ac4f20f8877a1e64c7945d50b4"
+      ],
+      "scripted_scores": [
+        "6",
+        "6"
+      ],
+      "selected_round": 0,
+      "stop_reason": "diminishing_returns",
+      "search_attempts": 4,
+      "model_attempts": 4,
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null,
+      "evidence_ids": [
+        "E-566da8bb5de4812714a405822f0b6dc507ab7c9072f188d9b867c8e8f57a8c3c",
+        "E-8dbf3aa8930de49993b925424f08fcead516a29cb635d479ae72ff7ded392b66"
+      ],
+      "new_revision_evidence_ids": [
+        "E-8dbf3aa8930de49993b925424f08fcead516a29cb635d479ae72ff7ded392b66"
+      ],
+      "scripted_units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 4,
+        "embedding_tokens": 0
+      }
+    }
+  ],
+  "totals": {
+    "drafts": 40,
+    "critiques": 40,
+    "revisions": 20,
+    "search_attempts": 80,
+    "model_attempts": 80,
+    "provider_attempts": 0
+  },
+  "trace_tasks": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "real_provider_cost": null,
+  "human_calibration": "Pending"
+}

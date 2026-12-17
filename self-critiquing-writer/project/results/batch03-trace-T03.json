@@ -1,0 +1,630 @@
+{
+  "schema_version": 1,
+  "provenance": "scripted_not_measured",
+  "elapsed_ms_omitted_for_determinism": true,
+  "trace": {
+    "report": {
+      "task_id": "T03",
+      "task_fingerprint": "4fef73effb47006bc58d24cfbd9831c52582f4c9ae44b612375ce47f5421eafd",
+      "mode": "offline",
+      "drafts": [
+        {
+          "task_id": "T03",
+          "round": 0,
+          "title": "Scripted technical writing example",
+          "claims": [
+            {
+              "text": "Transaction isolation controls which changes concurrent queries can observe; a serialization failure requires retrying the entire transaction rather than only its last statement.",
+              "citations": [
+                {
+                  "evidence_id": "E-293830564072a0ebcc8efaca0e614fd25d788a4b2aeb700366d413b8e83b57df",
+                  "quote": "Transaction isolation controls which changes concurrent queries can observe; a serialization failure requires retrying the entire transaction rather than only its last statement."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "task_id": "T03",
+          "round": 1,
+          "title": "Scripted technical writing example",
+          "claims": [
+            {
+              "text": "Transaction isolation controls which changes concurrent queries can observe; a serialization failure requires retrying the entire transaction rather than only its last statement.",
+              "citations": [
+                {
+                  "evidence_id": "E-293830564072a0ebcc8efaca0e614fd25d788a4b2aeb700366d413b8e83b57df",
+                  "quote": "Transaction isolation controls which changes concurrent queries can observe; a serialization failure requires retrying the entire transaction rather than only its last statement."
+                }
+              ]
+            },
+            {
+              "text": "At Read Committed a new statement can observe another committed transaction; Repeatable Read uses a stable transaction snapshot, while Serializable may abort conflicting transactions.",
+              "citations": [
+                {
+                  "evidence_id": "E-f2c4177f57daa90ecb197afa3b4331e0ea5b72a10dccf0a006a56f97a1d85796",
+                  "quote": "At Read Committed a new statement can observe another committed transaction; Repeatable Read uses a stable transaction snapshot, while Serializable may abort conflicting transactions."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "critiques": [
+        {
+          "task_id": "T03",
+          "round": 0,
+          "draft_fingerprint": "741ddb18235470c229315656cfc26cc9beb9ce39c7cee6c9f5fc230f04568bae",
+          "scores": {
+            "correctness": 6,
+            "completeness": 6,
+            "clarity": 6,
+            "evidence": 6,
+            "concision": 6
+          },
+          "issues": [
+            {
+              "id": "I-01",
+              "criterion": "completeness",
+              "quote": "Transaction isolation controls which changes concurrent queries can observe; a serialization failure requires retrying the entire transaction rather than only its last statement.",
+              "explanation": "Scripted missing-detail example.",
+              "proposed_fix": "Explain the specified requirement with candidate evidence.",
+              "missing_requirement": "Transaction visibility and snapshots"
+            }
+          ],
+          "search_queries": [
+            "Transaction visibility and snapshots"
+          ]
+        },
+        {
+          "task_id": "T03",
+          "round": 1,
+          "draft_fingerprint": "fd0f8000d0dd5c6fe96bacd3c6accfa6319228eb5627ad9c14732f3ee7682a6b",
+          "scores": {
+            "correctness": 5,
+            "completeness": 5,
+            "clarity": 5,
+            "evidence": 5,
+            "concision": 5
+          },
+          "issues": [
+            {
+              "id": "I-01",
+              "criterion": "completeness",
+              "quote": "Transaction isolation controls which changes concurrent queries can observe; a serialization failure requires retrying the entire transaction rather than only its last statement.",
+              "explanation": "Scripted missing-detail example.",
+              "proposed_fix": "Explain the specified requirement with candidate evidence.",
+              "missing_requirement": "Transaction visibility and snapshots"
+            }
+          ],
+          "search_queries": [
+            "Transaction visibility and snapshots"
+          ]
+        }
+      ],
+      "revisions": [
+        {
+          "previous_draft_fingerprint": "741ddb18235470c229315656cfc26cc9beb9ce39c7cee6c9f5fc230f04568bae",
+          "draft": {
+            "task_id": "T03",
+            "round": 1,
+            "title": "Scripted technical writing example",
+            "claims": [
+              {
+                "text": "Transaction isolation controls which changes concurrent queries can observe; a serialization failure requires retrying the entire transaction rather than only its last statement.",
+                "citations": [
+                  {
+                    "evidence_id": "E-293830564072a0ebcc8efaca0e614fd25d788a4b2aeb700366d413b8e83b57df",
+                    "quote": "Transaction isolation controls which changes concurrent queries can observe; a serialization failure requires retrying the entire transaction rather than only its last statement."
+                  }
+                ]
+              },
+              {
+                "text": "At Read Committed a new statement can observe another committed transaction; Repeatable Read uses a stable transaction snapshot, while Serializable may abort conflicting transactions.",
+                "citations": [
+                  {
+                    "evidence_id": "E-f2c4177f57daa90ecb197afa3b4331e0ea5b72a10dccf0a006a56f97a1d85796",
+                    "quote": "At Read Committed a new statement can observe another committed transaction; Repeatable Read uses a stable transaction snapshot, while Serializable may abort conflicting transactions."
+                  }
+                ]
+              }
+            ]
+          },
+          "changes": [
+            {
+              "issue_id": "I-01",
+              "description": "Scripted supplement added; resolution is not independently verified."
+            }
+          ]
+        }
+      ],
+      "selected_round": 0,
+      "stop_reason": "diminishing_returns",
+      "usage": {
+        "mode": "offline",
+        "entries": [
+          {
+            "attempt": 1,
+            "operation": "search",
+            "role": null,
+            "request_digest": "dfde2e22ecc48f67f6a2cdbfa1330949613b369b841ebfa9c4e7fd0049057343",
+            "mode": "offline",
+            "status": "ok",
+            "reserved": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "search_credits": 1,
+              "embedding_tokens": 0
+            },
+            "reported": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "search_credits": 1,
+              "embedding_tokens": 0
+            },
+            "measurement": "scripted",
+            "reserved_cost_microusd": 0,
+            "configured_cost_microusd": null
+          },
+          {
+            "attempt": 2,
+            "operation": "search",
+            "role": null,
+            "request_digest": "11a91256af2bcb6b6eaf6ff3dfcc15afa7b2a411fadb23d72b8785532aa83254",
+            "mode": "offline",
+            "status": "ok",
+            "reserved": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "search_credits": 1,
+              "embedding_tokens": 0
+            },
+            "reported": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "search_credits": 1,
+              "embedding_tokens": 0
+            },
+            "measurement": "scripted",
+            "reserved_cost_microusd": 0,
+            "configured_cost_microusd": null
+          },
+          {
+            "attempt": 3,
+            "operation": "search",
+            "role": null,
+            "request_digest": "91bf95912342be0f5cf9957117b4f2788676aeb5c1a4f7e9e8b8188893ab1f90",
+            "mode": "offline",
+            "status": "ok",
+            "reserved": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "search_credits": 1,
+              "embedding_tokens": 0
+            },
+            "reported": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "search_credits": 1,
+              "embedding_tokens": 0
+            },
+            "measurement": "scripted",
+            "reserved_cost_microusd": 0,
+            "configured_cost_microusd": null
+          },
+          {
+            "attempt": 4,
+            "operation": "model",
+            "role": "actor",
+            "request_digest": "122820bf2930ebe80d4469bcc456c7d429f87dcffd1cdf3b5ca5007ad2cb1dc4",
+            "mode": "offline",
+            "status": "ok",
+            "reserved": {
+              "input_tokens": 3331,
+              "output_tokens": 1500,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "reported": {
+              "input_tokens": 100,
+              "output_tokens": 40,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "measurement": "scripted",
+            "reserved_cost_microusd": 0,
+            "configured_cost_microusd": null
+          },
+          {
+            "attempt": 5,
+            "operation": "model",
+            "role": "critic",
+            "request_digest": "a400f9f46f77c7417d6a72ee3444d264fd35f3813839872a766c51b619d0076a",
+            "mode": "offline",
+            "status": "ok",
+            "reserved": {
+              "input_tokens": 5050,
+              "output_tokens": 1500,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "reported": {
+              "input_tokens": 100,
+              "output_tokens": 40,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "measurement": "scripted",
+            "reserved_cost_microusd": 0,
+            "configured_cost_microusd": null
+          },
+          {
+            "attempt": 6,
+            "operation": "search",
+            "role": null,
+            "request_digest": "5cf8abcb7ddff865a6291a43c8d3059a910c3ea664c804fe065943bd7e9ad785",
+            "mode": "offline",
+            "status": "ok",
+            "reserved": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "search_credits": 1,
+              "embedding_tokens": 0
+            },
+            "reported": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "search_credits": 1,
+              "embedding_tokens": 0
+            },
+            "measurement": "scripted",
+            "reserved_cost_microusd": 0,
+            "configured_cost_microusd": null
+          },
+          {
+            "attempt": 7,
+            "operation": "model",
+            "role": "revisor",
+            "request_digest": "2fe43c4bc44734dfa3935b2e790401ff465f2c7e3006152a4e858db6bb319902",
+            "mode": "offline",
+            "status": "ok",
+            "reserved": {
+              "input_tokens": 5824,
+              "output_tokens": 1500,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "reported": {
+              "input_tokens": 100,
+              "output_tokens": 40,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "measurement": "scripted",
+            "reserved_cost_microusd": 0,
+            "configured_cost_microusd": null
+          },
+          {
+            "attempt": 8,
+            "operation": "model",
+            "role": "critic",
+            "request_digest": "b92416eb34cf4acc8daa86baa84ad43a86deb66c6a032bcbb06df22ede5bda24",
+            "mode": "offline",
+            "status": "ok",
+            "reserved": {
+              "input_tokens": 5960,
+              "output_tokens": 1500,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "reported": {
+              "input_tokens": 100,
+              "output_tokens": 40,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "measurement": "scripted",
+            "reserved_cost_microusd": 0,
+            "configured_cost_microusd": null
+          }
+        ],
+        "attempts_model": 4,
+        "attempts_search": 4,
+        "attempts_embedding": 0,
+        "provider_attempts": 0,
+        "accounted": {
+          "input_tokens": 400,
+          "output_tokens": 160,
+          "search_credits": 4,
+          "embedding_tokens": 0
+        },
+        "reported_live": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "search_credits": 0,
+          "embedding_tokens": 0
+        },
+        "scripted": {
+          "input_tokens": 400,
+          "output_tokens": 160,
+          "search_credits": 4,
+          "embedding_tokens": 0
+        },
+        "unknown_attempts": 0,
+        "accounted_cost_microusd": 0,
+        "configured_live_cost_microusd": null,
+        "deadline_exceeded": false,
+        "blocked": false
+      }
+    },
+    "stop_detail": "diminishing_returns",
+    "rounds": [
+      {
+        "round": 0,
+        "attributions": [
+          {
+            "claim": 1,
+            "reference": 1,
+            "source_id": "S-b8f36f4e41fcadca1b888fb1b84b621d34723778a8f2b69c207544b569e84139",
+            "evidence_id": "E-293830564072a0ebcc8efaca0e614fd25d788a4b2aeb700366d413b8e83b57df",
+            "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+            "title": "Scripted isolation fixture",
+            "quote": "Transaction isolation controls which changes concurrent queries can observe; a serialization failure requires retrying the entire transaction rather than only its last statement.",
+            "origin": "scripted_fixture",
+            "verification": "retrieved_excerpt_match_only"
+          }
+        ],
+        "searches": [
+          {
+            "round": 0,
+            "query": "Explain PostgreSQL transaction isolation levels using a small concurrent inventory example.",
+            "status": "retrieved",
+            "evidence_ids": [
+              "E-293830564072a0ebcc8efaca0e614fd25d788a4b2aeb700366d413b8e83b57df"
+            ],
+            "new_evidence_ids": [
+              "E-293830564072a0ebcc8efaca0e614fd25d788a4b2aeb700366d413b8e83b57df"
+            ],
+            "rejected": 0,
+            "duplicates": 0,
+            "attempts": [
+              1
+            ],
+            "detail": ""
+          },
+          {
+            "round": 0,
+            "query": "Transaction visibility and snapshots",
+            "status": "duplicate_only",
+            "evidence_ids": [
+              "E-293830564072a0ebcc8efaca0e614fd25d788a4b2aeb700366d413b8e83b57df"
+            ],
+            "new_evidence_ids": [],
+            "rejected": 0,
+            "duplicates": 0,
+            "attempts": [
+              2
+            ],
+            "detail": ""
+          },
+          {
+            "round": 0,
+            "query": "Read Committed versus Repeatable Read and Serializable",
+            "status": "duplicate_only",
+            "evidence_ids": [
+              "E-293830564072a0ebcc8efaca0e614fd25d788a4b2aeb700366d413b8e83b57df"
+            ],
+            "new_evidence_ids": [],
+            "rejected": 0,
+            "duplicates": 0,
+            "attempts": [
+              3
+            ],
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "attributions": [
+          {
+            "claim": 1,
+            "reference": 1,
+            "source_id": "S-b8f36f4e41fcadca1b888fb1b84b621d34723778a8f2b69c207544b569e84139",
+            "evidence_id": "E-293830564072a0ebcc8efaca0e614fd25d788a4b2aeb700366d413b8e83b57df",
+            "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+            "title": "Scripted isolation fixture",
+            "quote": "Transaction isolation controls which changes concurrent queries can observe; a serialization failure requires retrying the entire transaction rather than only its last statement.",
+            "origin": "scripted_fixture",
+            "verification": "retrieved_excerpt_match_only"
+          },
+          {
+            "claim": 2,
+            "reference": 1,
+            "source_id": "S-b8f36f4e41fcadca1b888fb1b84b621d34723778a8f2b69c207544b569e84139",
+            "evidence_id": "E-f2c4177f57daa90ecb197afa3b4331e0ea5b72a10dccf0a006a56f97a1d85796",
+            "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+            "title": "Scripted supplemental revision fixture",
+            "quote": "At Read Committed a new statement can observe another committed transaction; Repeatable Read uses a stable transaction snapshot, while Serializable may abort conflicting transactions.",
+            "origin": "scripted_fixture",
+            "verification": "retrieved_excerpt_match_only"
+          }
+        ],
+        "searches": [
+          {
+            "round": 1,
+            "query": "Transaction visibility and snapshots",
+            "status": "retrieved",
+            "evidence_ids": [
+              "E-f2c4177f57daa90ecb197afa3b4331e0ea5b72a10dccf0a006a56f97a1d85796"
+            ],
+            "new_evidence_ids": [
+              "E-f2c4177f57daa90ecb197afa3b4331e0ea5b72a10dccf0a006a56f97a1d85796"
+            ],
+            "rejected": 0,
+            "duplicates": 0,
+            "attempts": [
+              6
+            ],
+            "detail": ""
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "source_id": "S-b8f36f4e41fcadca1b888fb1b84b621d34723778a8f2b69c207544b569e84139",
+        "evidence_id": "E-293830564072a0ebcc8efaca0e614fd25d788a4b2aeb700366d413b8e83b57df",
+        "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+        "title": "Scripted isolation fixture",
+        "excerpt": "Transaction isolation controls which changes concurrent queries can observe; a serialization failure requires retrying the entire transaction rather than only its last statement.",
+        "origin": "scripted_fixture",
+        "task_id": "T03",
+        "query_digest": "6e8f2d086a082bc48eeccb5322a8668d96c2be2cc6469055e80c29e51b76ad71"
+      },
+      {
+        "source_id": "S-b8f36f4e41fcadca1b888fb1b84b621d34723778a8f2b69c207544b569e84139",
+        "evidence_id": "E-f2c4177f57daa90ecb197afa3b4331e0ea5b72a10dccf0a006a56f97a1d85796",
+        "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+        "title": "Scripted supplemental revision fixture",
+        "excerpt": "At Read Committed a new statement can observe another committed transaction; Repeatable Read uses a stable transaction snapshot, while Serializable may abort conflicting transactions.",
+        "origin": "scripted_fixture",
+        "task_id": "T03",
+        "query_digest": "d375ba8998436f97b53fe0ba8184d9ed6ea93a8baa56c458bea00c61b59431d1"
+      }
+    ],
+    "searches": [
+      {
+        "round": 0,
+        "query": "Explain PostgreSQL transaction isolation levels using a small concurrent inventory example.",
+        "status": "retrieved",
+        "evidence_ids": [
+          "E-293830564072a0ebcc8efaca0e614fd25d788a4b2aeb700366d413b8e83b57df"
+        ],
+        "new_evidence_ids": [
+          "E-293830564072a0ebcc8efaca0e614fd25d788a4b2aeb700366d413b8e83b57df"
+        ],
+        "rejected": 0,
+        "duplicates": 0,
+        "attempts": [
+          1
+        ],
+        "detail": ""
+      },
+      {
+        "round": 0,
+        "query": "Transaction visibility and snapshots",
+        "status": "duplicate_only",
+        "evidence_ids": [
+          "E-293830564072a0ebcc8efaca0e614fd25d788a4b2aeb700366d413b8e83b57df"
+        ],
+        "new_evidence_ids": [],
+        "rejected": 0,
+        "duplicates": 0,
+        "attempts": [
+          2
+        ],
+        "detail": ""
+      },
+      {
+        "round": 0,
+        "query": "Read Committed versus Repeatable Read and Serializable",
+        "status": "duplicate_only",
+        "evidence_ids": [
+          "E-293830564072a0ebcc8efaca0e614fd25d788a4b2aeb700366d413b8e83b57df"
+        ],
+        "new_evidence_ids": [],
+        "rejected": 0,
+        "duplicates": 0,
+        "attempts": [
+          3
+        ],
+        "detail": ""
+      },
+      {
+        "round": 1,
+        "query": "Transaction visibility and snapshots",
+        "status": "retrieved",
+        "evidence_ids": [
+          "E-f2c4177f57daa90ecb197afa3b4331e0ea5b72a10dccf0a006a56f97a1d85796"
+        ],
+        "new_evidence_ids": [
+          "E-f2c4177f57daa90ecb197afa3b4331e0ea5b72a10dccf0a006a56f97a1d85796"
+        ],
+        "rejected": 0,
+        "duplicates": 0,
+        "attempts": [
+          6
+        ],
+        "detail": ""
+      }
+    ],
+    "nodes": [
+      {
+        "stage": "initial_search",
+        "round": 0,
+        "status": "ok",
+        "detail": "",
+        "attempts": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "stage": "actor",
+        "round": 0,
+        "status": "ok",
+        "detail": "",
+        "attempts": [
+          4
+        ]
+      },
+      {
+        "stage": "critic",
+        "round": 0,
+        "status": "ok",
+        "detail": "",
+        "attempts": [
+          5
+        ]
+      },
+      {
+        "stage": "revision_search",
+        "round": 1,
+        "status": "ok",
+        "detail": "",
+        "attempts": [
+          6
+        ]
+      },
+      {
+        "stage": "revisor",
+        "round": 1,
+        "status": "ok",
+        "detail": "",
+        "attempts": [
+          7
+        ]
+      },
+      {
+        "stage": "critic",
+        "round": 1,
+        "status": "ok",
+        "detail": "",
+        "attempts": [
+          8
+        ]
+      },
+      {
+        "stage": "finalize",
+        "round": 1,
+        "status": "ok",
+        "detail": "",
+        "attempts": []
+      }
+    ],
+    "injected_lessons": [],
+    "score_provenance": "scripted_not_measured"
+  }
+}

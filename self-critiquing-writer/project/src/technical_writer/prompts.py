@@ -10,7 +10,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from .contracts import (
     Contract, Role, Task, Draft, Claim, Citation, Issue, Critique, RubricScores,
-    Revision, FixRecord, Lesson, JudgeAssessment, Evidence, Round, Seq, digest, checked_text,
+    Revision, FixRecord, Lesson, JudgeAssessment, Evidence, Round, Seq, EvidenceId, digest, checked_text,
 )
 from .evidence import EvidenceRegistry, GroundingError, safe_content, validate_query
 
@@ -115,6 +115,7 @@ class RoleRequest(Contract):
     draft: Draft | None = None
     critique: Critique | None = None
     lessons: Seq[Lesson] = Field(default=(), max_length=5)
+    new_evidence_ids: Seq[EvidenceId] = Field(default=(), max_length=15)
     max_words: int = Field(ge=100, le=700, default=700)
     max_queries: int = Field(ge=0, le=3, default=3)
 
@@ -141,6 +142,13 @@ class RoleRequest(Contract):
         elif self.role == "lesson_extractor":
             if self.draft is None or self.critique is None or self.round != self.draft.round or self.lessons:
                 raise ValueError("extractor requires final draft and its critique")
+        if self.new_evidence_ids:
+            if self.role != "revisor" or len(set(self.new_evidence_ids)) != len(self.new_evidence_ids):
+                raise GroundingError("new evidence belongs only to a revisor")
+            if not set(self.new_evidence_ids) <= {e.evidence_id for e in self.evidence}:
+                raise GroundingError("unknown new evidence ID")
+            if set(self.new_evidence_ids) & {c.evidence_id for claim in self.draft.claims for c in claim.citations}:
+                raise GroundingError("new evidence already cited in previous draft")
         if self.draft:
             registry.validate_draft(self.draft, self.max_words)
         if self.critique:
@@ -167,9 +175,14 @@ class RoleRequest(Contract):
             body["max_queries"] = self.max_queries
             if self.critique:
                 body["critique"] = self.critique.model_dump(mode="json")
+            if self.new_evidence_ids:
+                body["new_evidence_ids"] = self.new_evidence_ids
             if self.lessons:
                 body["lessons"] = [l.rule for l in self.lessons]
-        return (("system", RULES + ROLE_PROMPTS[self.role]),
+        specific = (" Cite at least one newly retrieved evidence ID from new_evidence_ids; "
+                    "do not discard citations from claims that were not targeted by the critique."
+                    if self.new_evidence_ids else "")
+        return (("system", RULES + ROLE_PROMPTS[self.role] + specific),
                 ("human", json.dumps(body, ensure_ascii=False, sort_keys=True, separators=(",", ":"))))
 
 
@@ -198,7 +211,11 @@ def convert_output(request: RoleRequest, payload: object):
             raise GroundingError("revision changelog does not cover exactly the issues")
         if any(not safe_content(c.description) for c in changes):
             raise GroundingError("unsafe revision changelog")
-        return Revision(previous_draft_fingerprint=request.draft.fingerprint, draft=_draft(request, value.draft), changes=changes)
+        draft = _draft(request, value.draft)
+        if request.new_evidence_ids:
+            if not set(request.new_evidence_ids) & {c.evidence_id for claim in draft.claims for c in claim.citations}:
+                raise GroundingError("revision did not cite newly retrieved evidence")
+        return Revision(previous_draft_fingerprint=request.draft.fingerprint, draft=draft, changes=changes)
     if request.role == "judge":
         if not safe_content(value.rationale):
             raise GroundingError("unsafe judge rationale")
