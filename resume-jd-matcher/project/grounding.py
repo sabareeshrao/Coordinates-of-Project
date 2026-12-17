@@ -1,7 +1,7 @@
 """Conservative extraction checks for the approved synthetic document grammar.
 
 This validates source support, not completeness or real-world truth. Rubric verification
-and scoring are separate later batches.
+and scoring are separate Batch 3 checks.
 """
 import hashlib
 import re

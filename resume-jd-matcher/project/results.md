@@ -32,3 +32,19 @@ Locked runtime versions locally checked: Pydantic 2.14.4, Instructor 1.18.0, Ope
 | Matching/scoring/evaluation | Not implemented or measured in Batch 2 |
 
 The fixture outcomes and script audit are reproducible with batch2_probe.py --check. The fixture-only approval rule is deliberate. This is not measured real-world extraction accuracy, comprehensive anonymization, generalized layout/OCR support, provider cost or fairness evidence. See docs/extraction.md.
+
+# Batch 3 measured deterministic matching and evidence verification
+
+| Check | Actual result |
+|---|---|
+| Previous Batch 1–2 tests | 80 passed before changes |
+| New Batch 3 tests | 108 passed (51 canonical-string cases, 16 matching controls, manually calculated unions, bounds, coverage, evidence verification, real local parsing and offline SDK transport) |
+| Entire suite | 188 passed in 11.74s |
+| Integrity and reproduction | 76-package lock verified; 6/6 original Git blobs; 32/32 fixture hashes; 26 approved + 6 review; Batch 2 report reproduced |
+| Scripted scorecards | R001/JD001: 3/3 must-have supported, 2.5/3 verified rubric credit, 93.3333…; nice-to-have 1/2 observed; R001/JD002: 1/2 must-have observed and score null |
+| Date arithmetic | Exact union examples reproduce 31, 46, 31, 22, 20, 29 and 91 days; month/year bounds and unknown endpoints; R008 real parsed overlap 977–1007 total days and 903-day documented relevant role window; R005 missing end → unknown |
+| Verification controls | Fabricated/blank/wrong-document/wrong-view/altered/unrelated/ambiguous or offset-mismatched quotes rejected; no raw invalid quote retained. Custom synthetic injection and tampered view blocked from actual adapter. |
+| Real Instructor/OpenAI SDK, offline HTTP | Typed rubric parsed in one mock HTTP call; mock usage 81 input/12 output, not actual provider metrics |
+| Live extraction and rubric | **Pending — 0 calls**, OPENAI_API_KEY absent; explicit live probe returned provider_auth (exit 2) |
+
+These are local/scripted verification results, not model efficacy, real-world skill matching accuracy, hiring suitability, fairness, cost, latency or a complete evaluation. Formula and limits in docs/scoring.md; sanitized reproducible examples in evals/batch3_scorecards.json.

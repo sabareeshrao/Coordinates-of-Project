@@ -181,6 +181,8 @@ class RubricItem(Contract):
     evidence: list[Evidence] = Field(description="Proposed source evidence; may be empty for unknown.")
     verification: Literal["pending", "verified", "unverified"] = Field(default="pending", description="Separate deterministic evidence review.")
     verified_credit: Fraction | None = Field(default=None, description="Credit only after source and relevance verification.")
+    effective_status: Literal["met", "partial", "unknown"] = "unknown"
+    verification_note: Text | None = None
 
     @model_validator(mode="after")
     def validate_credit(self):
@@ -190,6 +192,12 @@ class RubricItem(Contract):
             raise ValueError("verified evidence requires a source quotation")
         if self.model_status in {"no", "unknown"} and self.verified_credit not in (None, 0):
             raise ValueError("no/unknown cannot earn positive credit")
+        if self.verification == "verified":
+            expected = {"met": 1.0, "partial": 0.5}.get(self.model_status)
+            if expected is None or self.verified_credit != expected or self.effective_status != self.model_status:
+                raise ValueError("verified rubric must reconcile status and credit")
+        elif self.effective_status != "unknown" or self.evidence:
+            raise ValueError("unverified proposals must expose unknown status and no untrusted quotes")
         return self
 
 class Coverage(Contract):
@@ -197,11 +205,14 @@ class Coverage(Contract):
     supported: int = Field(ge=0, description="Evidence-supported criteria.")
     unknown: int = Field(ge=0, description="Criteria with insufficient evidence.")
     fraction: Fraction | None = Field(description="Exact supported share if defined, otherwise null.")
+    observed_fraction: Fraction | None = Field(default=None, description="Observed supported count divided by total, not a definitive coverage score.")
 
     @model_validator(mode="after")
     def validate_counts(self):
-        if self.supported + self.unknown > self.total:
-            raise ValueError("coverage counts exceed total")
+        if self.supported + self.unknown != self.total:
+            raise ValueError("coverage counts must account for all criteria")
+        if self.observed_fraction is not None and (not self.total or abs(self.observed_fraction - self.supported/self.total)>1e-9):
+            raise ValueError("observed fraction must reconcile with count")
         if self.total == 0 or self.unknown:
             if self.fraction is not None:
                 raise ValueError("empty or incomplete coverage has no definitive fraction")
@@ -209,11 +220,56 @@ class Coverage(Contract):
             raise ValueError("fraction must reconcile with coverage counts")
         return self
 
+class MatchDetail(Contract):
+    requirement_id: RequirementId
+    criterion: Text
+    category: Literal["must_have", "nice_to_have"]
+    canonical: Text | None = None
+    method: Literal["exact", "alias", "fuzzy_suggestion", "ambiguous", "no_match", "unknown"]
+    candidate_skill: Text | None = None
+    confidence: Fraction | None = Field(default=None, description="Lexical similarity or exact equivalence; not calibrated probability.")
+    supported: bool
+
+    @model_validator(mode="after")
+    def reconcile_match(self):
+        if self.supported != (self.method in {"exact", "alias"}):
+            raise ValueError("only exact and verified aliases support coverage")
+        if self.supported and (self.canonical is None or self.candidate_skill is None or self.confidence != 1):
+            raise ValueError("supported match needs canonical, source spelling and exact equivalence")
+        if self.method == "fuzzy_suggestion" and (self.candidate_skill is None or self.confidence is None):
+            raise ValueError("fuzzy suggestion requires candidate spelling and similarity")
+        return self
+
+class DurationBounds(Contract):
+    lower_days: int | None = Field(ge=0, description="Conservative union of guaranteed intervals; null when unobserved.")
+    upper_days: int | None = Field(ge=0, description="Possible union bound; null if unbounded/unknown.")
+    incomplete_roles: int = Field(ge=0)
+    partial_roles: int = Field(ge=0)
+
+    @model_validator(mode="after")
+    def order(self):
+        if self.upper_days is not None and (self.lower_days is None or self.upper_days < self.lower_days):
+            raise ValueError("duration bounds out of order")
+        return self
+
+class MinimumExperience(Contract):
+    requested_years: Nonnegative | None
+    status: Literal["not_specified","unknown","window_at_least","window_below","window_straddles"]
+    note: Text
+
+class Strength(Contract):
+    requirement_id: RequirementId
+    note: Text
+
 class Experience(Contract):
     as_of: date = Field(description="Explicit evaluation date, not a silently changing clock.")
     total_years: Nonnegative | None = Field(description="Calculated total if adequately evidenced; null for unknown.")
     relevant_years: Nonnegative | None = Field(description="Calculated evidence-supported relevant years, or null.")
     uncertainty: list[Text] = Field(description="Conditions or missing-date information.")
+    total_bounds: DurationBounds | None = None
+    relevant_role_window_bounds: DurationBounds | None = None
+    relevant_role_indices: list[int] = Field(default_factory=list, description="Zero-based roles with affirmative requirement evidence.")
+    unresolved_relevance_roles: int = Field(default=0, ge=0)
 
     @model_validator(mode="after")
     def reconcile(self):
@@ -249,6 +305,16 @@ class Scorecard(Contract):
     components: list[ScoreComponent]
     score: Annotated[float, Field(ge=0, le=100, allow_inf_nan=False)] | None
     gaps: list[Gap]
+    matches: list[MatchDetail] = Field(default_factory=list)
+    strengths: list[Strength] = Field(default_factory=list)
+    minimum_experience: MinimumExperience | None = None
+    candidate_view_id: Text | None = None
+    job_view_id: Text | None = None
+    scored_requirement_ids: list[RequirementId] = Field(default_factory=list)
+    limitations: list[Text] = Field(default_factory=list)
+    rubric_provider: Text | None = None
+    rubric_input_tokens: int | None = Field(default=None, ge=0)
+    rubric_output_tokens: int | None = Field(default=None, ge=0)
 
     @model_validator(mode="after")
     def reconcile_score(self):
@@ -257,11 +323,36 @@ class Scorecard(Contract):
             raise ValueError("duplicate rubric item")
         if any(e.document_id != self.candidate_document_id for item in self.rubric for e in item.evidence):
             raise ValueError("evidence is from a different candidate document")
+        if any(e.view_id != self.candidate_view_id or e.start_offset is None for item in self.rubric for e in item.evidence):
+            raise ValueError("verified evidence must identify the same canonical view and exact offsets")
+        match_ids = [m.requirement_id for m in self.matches]
+        if len(match_ids) != len(set(match_ids)) or (match_ids and set(ids) != set(match_ids)):
+            raise ValueError("matched criteria and rubric inventory must reconcile")
         if self.score is not None:
             if self.processing.status != "completed" or not self.components or any(c.value is None for c in self.components):
                 raise ValueError("only complete evidence-supported components may produce a score")
-            if any(item.verification != "verified" for item in self.rubric) and any(c.basis == "verified_rubric" and c.weight > 0 for c in self.components):
-                raise ValueError("rubric component needs verified evidence")
+            required = [m.requirement_id for m in self.matches if m.category == "must_have"]
+            if not required or len(required) != len(set(required)) or set(required) != set(self.scored_requirement_ids):
+                raise ValueError("score must use the complete unique must-have inventory")
+            by_id = {item.requirement_id: item for item in self.rubric}
+            if any(i not in by_id or by_id[i].verification != "verified" for i in required):
+                raise ValueError("required rubric items need verified evidence")
+            if self.must_have_coverage is None or self.must_have_coverage.fraction is None or self.must_have_coverage.total != len(required):
+                raise ValueError("score requires definitive must-have coverage")
+            if any(not m.supported for m in self.matches if m.category == "must_have"):
+                raise ValueError("unknown must-have match cannot receive a definitive score")
+            expected_rubric = sum(by_id[i].verified_credit for i in required)/len(required)
+            if len(self.components) != 2:
+                raise ValueError("score uses exactly two documented components")
+            by_basis = {c.basis:c for c in self.components}
+            if set(by_basis) != {"deterministic","verified_rubric"}:
+                raise ValueError("score component bases must be distinct")
+            if abs(by_basis["deterministic"].weight - 0.6)>1e-9 or abs(by_basis["verified_rubric"].weight-0.4)>1e-9:
+                raise ValueError("score weights must match documented 60/40 policy")
+            if abs(by_basis["deterministic"].value-self.must_have_coverage.fraction)>1e-9 or abs(by_basis["verified_rubric"].value-expected_rubric)>1e-9:
+                raise ValueError("score components must reconcile with coverage and required rubric")
+            if not self.candidate_view_id or not self.job_view_id or any(e.view_id != self.candidate_view_id for i in required for e in by_id[i].evidence):
+                raise ValueError("score evidence must identify the canonical source view")
             if abs(sum(c.weight for c in self.components) - 1) > 1e-9:
                 raise ValueError("score component weights must sum to one")
             if abs(self.score - 100 * sum(c.value * c.weight for c in self.components)) > 1e-7:

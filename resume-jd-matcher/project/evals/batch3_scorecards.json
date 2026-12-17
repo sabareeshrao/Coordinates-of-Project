@@ -1,0 +1,436 @@
+{
+  "scope": "Shipped synthetic records; real local extraction; scripted extraction and rubric. Not model performance or hiring suitability.",
+  "live_provider_calls": 0,
+  "provider_token_usage": "unavailable",
+  "cases": [
+    {
+      "case": "required_verified_partial",
+      "rubric_calls": 1,
+      "scorecard": {
+        "candidate_document_id": "R001",
+        "job_document_id": "JD001",
+        "purpose": "human_review_self_assessment",
+        "processing": {
+          "status": "completed",
+          "attempts": 3,
+          "warnings": [
+            "partial_date_precision"
+          ]
+        },
+        "must_have_coverage": {
+          "total": 3,
+          "supported": 3,
+          "unknown": 0,
+          "fraction": 1.0,
+          "observed_fraction": 1.0
+        },
+        "nice_to_have_coverage": {
+          "total": 2,
+          "supported": 1,
+          "unknown": 1,
+          "fraction": null,
+          "observed_fraction": 0.5
+        },
+        "experience": {
+          "as_of": "2026-12-16",
+          "total_years": null,
+          "relevant_years": null,
+          "uncertainty": [
+            "calendar_precision_bounds_not_inferred_dates",
+            "relevant_role_windows_do_not_measure_continuous_skill_tenure"
+          ],
+          "total_bounds": {
+            "lower_days": 1677,
+            "upper_days": 1736,
+            "incomplete_roles": 0,
+            "partial_roles": 1
+          },
+          "relevant_role_window_bounds": {
+            "lower_days": 1677,
+            "upper_days": 1736,
+            "incomplete_roles": 0,
+            "partial_roles": 1
+          },
+          "relevant_role_indices": [
+            0
+          ],
+          "unresolved_relevance_roles": 0
+        },
+        "rubric": [
+          {
+            "requirement_id": "REQ-JD001-B75D2B453D69",
+            "model_status": "met",
+            "evidence": [
+              {
+                "document_id": "R001",
+                "view_id": "VIEW-01A24930BE1CF58A044B56EAC6CB89E428E4AD38723871003B1287136B95FDFC",
+                "quote": "SKILLS: Python, FastAPI, SQL, Git",
+                "start_offset": 55,
+                "end_offset": 88
+              }
+            ],
+            "verification": "verified",
+            "verified_credit": 1.0,
+            "effective_status": "met",
+            "verification_note": "exact_relevant_source_assertion"
+          },
+          {
+            "requirement_id": "REQ-JD001-8415B167755C",
+            "model_status": "met",
+            "evidence": [
+              {
+                "document_id": "R001",
+                "view_id": "VIEW-01A24930BE1CF58A044B56EAC6CB89E428E4AD38723871003B1287136B95FDFC",
+                "quote": "SKILLS: Python, FastAPI, SQL, Git",
+                "start_offset": 55,
+                "end_offset": 88
+              }
+            ],
+            "verification": "verified",
+            "verified_credit": 1.0,
+            "effective_status": "met",
+            "verification_note": "exact_relevant_source_assertion"
+          },
+          {
+            "requirement_id": "REQ-JD001-114002F31AB9",
+            "model_status": "partial",
+            "evidence": [
+              {
+                "document_id": "R001",
+                "view_id": "VIEW-01A24930BE1CF58A044B56EAC6CB89E428E4AD38723871003B1287136B95FDFC",
+                "quote": "SKILLS: Python, FastAPI, SQL, Git",
+                "start_offset": 55,
+                "end_offset": 88
+              }
+            ],
+            "verification": "verified",
+            "verified_credit": 0.5,
+            "effective_status": "partial",
+            "verification_note": "exact_relevant_source_assertion"
+          },
+          {
+            "requirement_id": "REQ-JD001-9EE48C9E2903",
+            "model_status": "unknown",
+            "evidence": [],
+            "verification": "unverified",
+            "verified_credit": null,
+            "effective_status": "unknown",
+            "verification_note": "no_positive_evidence_claim"
+          },
+          {
+            "requirement_id": "REQ-JD001-798D5BBE02D4",
+            "model_status": "met",
+            "evidence": [
+              {
+                "document_id": "R001",
+                "view_id": "VIEW-01A24930BE1CF58A044B56EAC6CB89E428E4AD38723871003B1287136B95FDFC",
+                "quote": "SKILLS: Python, FastAPI, SQL, Git",
+                "start_offset": 55,
+                "end_offset": 88
+              }
+            ],
+            "verification": "verified",
+            "verified_credit": 1.0,
+            "effective_status": "met",
+            "verification_note": "exact_relevant_source_assertion"
+          }
+        ],
+        "components": [
+          {
+            "name": "Explicit must-have skill evidence",
+            "basis": "deterministic",
+            "value": 1.0,
+            "weight": 0.6
+          },
+          {
+            "name": "Verified must-have rubric",
+            "basis": "verified_rubric",
+            "value": 0.8333333333333334,
+            "weight": 0.4
+          }
+        ],
+        "score": 93.33333333333333,
+        "gaps": [
+          {
+            "requirement_id": "REQ-JD001-114002F31AB9",
+            "status": "partial",
+            "note": "Verified limited evidence; further context may help."
+          },
+          {
+            "requirement_id": "REQ-JD001-9EE48C9E2903",
+            "status": "unknown",
+            "note": "Insufficient verified evidence for this criterion in the available source; not proof of absence."
+          }
+        ],
+        "matches": [
+          {
+            "requirement_id": "REQ-JD001-B75D2B453D69",
+            "criterion": "Python",
+            "category": "must_have",
+            "canonical": "Python",
+            "method": "exact",
+            "candidate_skill": "Python",
+            "confidence": 1.0,
+            "supported": true
+          },
+          {
+            "requirement_id": "REQ-JD001-8415B167755C",
+            "criterion": "SQL",
+            "category": "must_have",
+            "canonical": "SQL",
+            "method": "exact",
+            "candidate_skill": "SQL",
+            "confidence": 1.0,
+            "supported": true
+          },
+          {
+            "requirement_id": "REQ-JD001-114002F31AB9",
+            "criterion": "FastAPI",
+            "category": "must_have",
+            "canonical": "FastAPI",
+            "method": "exact",
+            "candidate_skill": "FastAPI",
+            "confidence": 1.0,
+            "supported": true
+          },
+          {
+            "requirement_id": "REQ-JD001-9EE48C9E2903",
+            "criterion": "Docker",
+            "category": "nice_to_have",
+            "canonical": "Docker",
+            "method": "no_match",
+            "candidate_skill": null,
+            "confidence": null,
+            "supported": false
+          },
+          {
+            "requirement_id": "REQ-JD001-798D5BBE02D4",
+            "criterion": "Git",
+            "category": "nice_to_have",
+            "canonical": "Git",
+            "method": "exact",
+            "candidate_skill": "Git",
+            "confidence": 1.0,
+            "supported": true
+          }
+        ],
+        "strengths": [
+          {
+            "requirement_id": "REQ-JD001-B75D2B453D69",
+            "note": "Explicit source assertion verified; not independent proficiency proof."
+          },
+          {
+            "requirement_id": "REQ-JD001-8415B167755C",
+            "note": "Explicit source assertion verified; not independent proficiency proof."
+          },
+          {
+            "requirement_id": "REQ-JD001-114002F31AB9",
+            "note": "Explicit source assertion verified; not independent proficiency proof."
+          },
+          {
+            "requirement_id": "REQ-JD001-798D5BBE02D4",
+            "note": "Explicit source assertion verified; not independent proficiency proof."
+          }
+        ],
+        "minimum_experience": {
+          "requested_years": 2.0,
+          "status": "window_at_least",
+          "note": "Comparison of documented relevant role windows, not demonstrated continuous skill tenure or a hiring decision."
+        },
+        "candidate_view_id": "VIEW-01A24930BE1CF58A044B56EAC6CB89E428E4AD38723871003B1287136B95FDFC",
+        "job_view_id": "VIEW-3F3D58521E0FABABC5F6885FFD6F00C369688DC7122D0F2E1481F9EE48E04F2C",
+        "scored_requirement_ids": [
+          "REQ-JD001-B75D2B453D69",
+          "REQ-JD001-8415B167755C",
+          "REQ-JD001-114002F31AB9"
+        ],
+        "limitations": [
+          "Source evidence is self-reported, not independent proof of capability.",
+          "Score is evidence coverage for explicit must-have technical criteria, not suitability, proficiency, or a hiring decision.",
+          "Nice-to-have and experience are separate descriptive indicators; no hidden penalty for missing dates or uncertain evidence.",
+          "Role windows with observed skill use are not continuous skill-specific tenure.",
+          "Private, unregistered, and unresolved document layouts cannot use the provider."
+        ],
+        "rubric_provider": "scripted_offline",
+        "rubric_input_tokens": null,
+        "rubric_output_tokens": null
+      }
+    },
+    {
+      "case": "unknown_required_withheld",
+      "rubric_calls": 1,
+      "scorecard": {
+        "candidate_document_id": "R001",
+        "job_document_id": "JD002",
+        "purpose": "human_review_self_assessment",
+        "processing": {
+          "status": "flagged",
+          "attempts": 3,
+          "warnings": [
+            "partial_date_precision",
+            "must_have_evidence_incomplete",
+            "required_rubric_incomplete"
+          ]
+        },
+        "must_have_coverage": {
+          "total": 2,
+          "supported": 1,
+          "unknown": 1,
+          "fraction": null,
+          "observed_fraction": 0.5
+        },
+        "nice_to_have_coverage": {
+          "total": 1,
+          "supported": 0,
+          "unknown": 1,
+          "fraction": null,
+          "observed_fraction": 0.0
+        },
+        "experience": {
+          "as_of": "2026-12-16",
+          "total_years": null,
+          "relevant_years": null,
+          "uncertainty": [
+            "calendar_precision_bounds_not_inferred_dates",
+            "roles_without_affirmative_required_skill_use",
+            "relevant_role_windows_do_not_measure_continuous_skill_tenure"
+          ],
+          "total_bounds": {
+            "lower_days": 1677,
+            "upper_days": 1736,
+            "incomplete_roles": 0,
+            "partial_roles": 1
+          },
+          "relevant_role_window_bounds": {
+            "lower_days": null,
+            "upper_days": null,
+            "incomplete_roles": 0,
+            "partial_roles": 0
+          },
+          "relevant_role_indices": [],
+          "unresolved_relevance_roles": 1
+        },
+        "rubric": [
+          {
+            "requirement_id": "REQ-JD002-8415B167755C",
+            "model_status": "met",
+            "evidence": [
+              {
+                "document_id": "R001",
+                "view_id": "VIEW-01A24930BE1CF58A044B56EAC6CB89E428E4AD38723871003B1287136B95FDFC",
+                "quote": "SKILLS: Python, FastAPI, SQL, Git",
+                "start_offset": 55,
+                "end_offset": 88
+              }
+            ],
+            "verification": "verified",
+            "verified_credit": 1.0,
+            "effective_status": "met",
+            "verification_note": "exact_relevant_source_assertion"
+          },
+          {
+            "requirement_id": "REQ-JD002-496C8270F7D0",
+            "model_status": "unknown",
+            "evidence": [],
+            "verification": "unverified",
+            "verified_credit": null,
+            "effective_status": "unknown",
+            "verification_note": "no_positive_evidence_claim"
+          },
+          {
+            "requirement_id": "REQ-JD002-C70670E6F753",
+            "model_status": "unknown",
+            "evidence": [],
+            "verification": "unverified",
+            "verified_credit": null,
+            "effective_status": "unknown",
+            "verification_note": "no_positive_evidence_claim"
+          }
+        ],
+        "components": [
+          {
+            "name": "Explicit must-have skill evidence",
+            "basis": "deterministic",
+            "value": null,
+            "weight": 0.6
+          },
+          {
+            "name": "Verified must-have rubric",
+            "basis": "verified_rubric",
+            "value": null,
+            "weight": 0.4
+          }
+        ],
+        "score": null,
+        "gaps": [
+          {
+            "requirement_id": "REQ-JD002-496C8270F7D0",
+            "status": "unknown",
+            "note": "Insufficient verified evidence for this criterion in the available source; not proof of absence."
+          },
+          {
+            "requirement_id": "REQ-JD002-C70670E6F753",
+            "status": "unknown",
+            "note": "Insufficient verified evidence for this criterion in the available source; not proof of absence."
+          }
+        ],
+        "matches": [
+          {
+            "requirement_id": "REQ-JD002-8415B167755C",
+            "criterion": "SQL",
+            "category": "must_have",
+            "canonical": "SQL",
+            "method": "exact",
+            "candidate_skill": "SQL",
+            "confidence": 1.0,
+            "supported": true
+          },
+          {
+            "requirement_id": "REQ-JD002-496C8270F7D0",
+            "criterion": "pandas",
+            "category": "must_have",
+            "canonical": "pandas",
+            "method": "no_match",
+            "candidate_skill": null,
+            "confidence": null,
+            "supported": false
+          },
+          {
+            "requirement_id": "REQ-JD002-C70670E6F753",
+            "criterion": "Tableau",
+            "category": "nice_to_have",
+            "canonical": "Tableau",
+            "method": "no_match",
+            "candidate_skill": null,
+            "confidence": null,
+            "supported": false
+          }
+        ],
+        "strengths": [
+          {
+            "requirement_id": "REQ-JD002-8415B167755C",
+            "note": "Explicit source assertion verified; not independent proficiency proof."
+          }
+        ],
+        "minimum_experience": {
+          "requested_years": null,
+          "status": "not_specified",
+          "note": "No minimum stated in the job source."
+        },
+        "candidate_view_id": "VIEW-01A24930BE1CF58A044B56EAC6CB89E428E4AD38723871003B1287136B95FDFC",
+        "job_view_id": "VIEW-DCB9226BEFC49C813937AC1EA2ADC2B4737E1D699D1AFD43BE264FE9FC45BABA",
+        "scored_requirement_ids": [],
+        "limitations": [
+          "Source evidence is self-reported, not independent proof of capability.",
+          "Score is evidence coverage for explicit must-have technical criteria, not suitability, proficiency, or a hiring decision.",
+          "Nice-to-have and experience are separate descriptive indicators; no hidden penalty for missing dates or uncertain evidence.",
+          "Role windows with observed skill use are not continuous skill-specific tenure.",
+          "Private, unregistered, and unresolved document layouts cannot use the provider."
+        ],
+        "rubric_provider": "scripted_offline",
+        "rubric_input_tokens": null,
+        "rubric_output_tokens": null
+      }
+    }
+  ]
+}

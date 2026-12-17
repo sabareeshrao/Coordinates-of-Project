@@ -121,11 +121,15 @@ class InstructorProvider:
         return cls(client,os.environ.get("OPENAI_MODEL","gpt-4o-mini"),label="live_openai",authorized=True)
 
     def extract_once(self,view,response_model,feedback):
+        if not self.registry.verify(view):
+            raise ProviderFault(FaultCode.PRIVACY)
+        return self._complete_once(messages_for(view,safe_feedback(feedback) if feedback else ()),response_model)
+
+    def _complete_once(self,messages,response_model):
+        """Internal one-call transport. Callers must verify approved view(s) first."""
         import openai
         from instructor.core.exceptions import InstructorRetryException, IncompleteOutputException
         from instructor.core.hooks import Hooks, HookName
-        if not self.registry.verify(view):
-            raise ProviderFault(FaultCode.PRIVACY)
         observed = {"refused": False, "usage": Usage()}
         def observe(completion):
             # Do not retain the response or error contents, only metadata.
@@ -135,7 +139,7 @@ class InstructorProvider:
         hooks.on(HookName.COMPLETION_RESPONSE, observe)
         try:
             parsed,completion=self.client.create_with_completion(
-                model=self.model,messages=messages_for(view,safe_feedback(feedback) if feedback else ()),response_model=response_model,
+                model=self.model,messages=messages,response_model=response_model,
                 max_retries=0,strict=True,timeout=30,max_completion_tokens=1800,hooks=hooks)
             if refused(completion):
                 raise ProviderFault(FaultCode.REFUSAL,completion_usage(completion))
