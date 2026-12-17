@@ -1,0 +1,7 @@
+# Versioned baseline policy; later batches will implement and validate it.
+config_version = 1
+mode = "offline"
+live_authorized = false
+public_data = "fictional_only"
+provider_trace = false
+publish_raw_provider_payloads = false

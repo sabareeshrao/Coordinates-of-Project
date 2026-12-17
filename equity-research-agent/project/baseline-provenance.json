@@ -1,0 +1,64 @@
+{
+  "repository": "https://github.com/ashishpatel26/500-AI-Agents-Projects",
+  "revision": "e48f78ccf182746d4f01e2093fe2ccd884269656",
+  "source_directory": "agents/11-stock-research-agent",
+  "license": "MIT",
+  "license_from_repository_root": true,
+  "history_scope": "Full cloned repository, path-filtered log and milestone diff; not every unrelated commit",
+  "history": [
+    {
+      "sha": "14c8fed0fe69f1851a6ac6b8d7c362d7943b5c36",
+      "date": "2026-06-06T14:45:45+05:30",
+      "description": "Added agent as part of twenty examples"
+    },
+    {
+      "sha": "7de56703e59528ae076a0d2ce73a4beb9d654792",
+      "date": "2026-06-06T10:31:48Z",
+      "description": "Resolved review blockers; changed agent.py and requirements.txt, removed misleading comparison usage and added a direct dependency"
+    }
+  ],
+  "files": [
+    {
+      "upstream_path": "LICENSE",
+      "local_path": "baseline/LICENSE",
+      "git_blob_sha1": "ba0a9475612544a9e47f814358725a54ab355e9f",
+      "sha256": "2108a479cb7feb84ac89d084bb8f188740751a4495fe2b6b418207224e31c444",
+      "bytes": 1070
+    },
+    {
+      "upstream_path": "agents/11-stock-research-agent/.env.example",
+      "local_path": "baseline/.env.example",
+      "git_blob_sha1": "3cac181dfed1f43a34eb222146d112008d1b6a6e",
+      "sha256": "3dd229e6ca8a0ddeed61367bf511159c44580d976b7d0f679d05c6ae606ce566",
+      "bytes": 40
+    },
+    {
+      "upstream_path": "agents/11-stock-research-agent/README.md",
+      "local_path": "baseline/README.md",
+      "git_blob_sha1": "1d9bfbe897206ca481d0ea21e5d74281ebe51ab7",
+      "sha256": "76a3d4bc9caf2b22a32a06cabe378cb763a8da4eaf02ae38de814739a59dd77d",
+      "bytes": 527
+    },
+    {
+      "upstream_path": "agents/11-stock-research-agent/agent.py",
+      "local_path": "baseline/agent.py",
+      "git_blob_sha1": "c75306d8c32c13b80f66cf734151b73aa447ad75",
+      "sha256": "b63b10e72a59571b49974561a58516d4da024337b43fbb97aefbae369f9ea48d",
+      "bytes": 3745
+    },
+    {
+      "upstream_path": "agents/11-stock-research-agent/metadata.yaml",
+      "local_path": "baseline/metadata.yaml",
+      "git_blob_sha1": "f4099b850a2b52ec85ed68c9d3b59b9082304359",
+      "sha256": "b954b94d8a37f15cdfe08ea13bbf6ad5ab16fc256eb650362b70b7825e3a5189",
+      "bytes": 334
+    },
+    {
+      "upstream_path": "agents/11-stock-research-agent/requirements.txt",
+      "local_path": "baseline/requirements.txt",
+      "git_blob_sha1": "ea997195a0dd6580c8e6b3a072b75fb881fc3981",
+      "sha256": "3d5dd3123bd956fd1be27c9f74ac1959fc98b77b088b1e7591a835be123b4c77",
+      "bytes": 101
+    }
+  ]
+}

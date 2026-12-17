@@ -1,0 +1,106 @@
+{
+  "command": "uv run --locked --offline pytest -q --junitxml=<local-path>",
+  "scope": "offline setup checks; no agent or financial/model benchmark",
+  "tests": 19,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "reported_wall_seconds": 3.047,
+  "test_cases": [
+    {
+      "class": "tests.test_setup",
+      "name": "test_required_imports[langgraph.graph-langgraph]",
+      "time_seconds": 0.367
+    },
+    {
+      "class": "tests.test_setup",
+      "name": "test_required_imports[langchain.agents-langchain]",
+      "time_seconds": 0.258
+    },
+    {
+      "class": "tests.test_setup",
+      "name": "test_required_imports[langchain_openai-langchain-openai]",
+      "time_seconds": 0.728
+    },
+    {
+      "class": "tests.test_setup",
+      "name": "test_required_imports[openai-openai]",
+      "time_seconds": 0.003
+    },
+    {
+      "class": "tests.test_setup",
+      "name": "test_required_imports[pydantic-pydantic]",
+      "time_seconds": 0.004
+    },
+    {
+      "class": "tests.test_setup",
+      "name": "test_required_imports[yfinance-yfinance]",
+      "time_seconds": 0.837
+    },
+    {
+      "class": "tests.test_setup",
+      "name": "test_required_imports[pandas-pandas]",
+      "time_seconds": 0.001
+    },
+    {
+      "class": "tests.test_setup",
+      "name": "test_required_imports[matplotlib-matplotlib]",
+      "time_seconds": 0.117
+    },
+    {
+      "class": "tests.test_setup",
+      "name": "test_required_imports[tavily-tavily-python]",
+      "time_seconds": 0.01
+    },
+    {
+      "class": "tests.test_setup",
+      "name": "test_required_imports[jinja2-jinja2]",
+      "time_seconds": 0.031
+    },
+    {
+      "class": "tests.test_setup",
+      "name": "test_required_imports[dotenv-python-dotenv]",
+      "time_seconds": 0.009
+    },
+    {
+      "class": "tests.test_setup",
+      "name": "test_required_imports[streamlit-streamlit]",
+      "time_seconds": 0.509
+    },
+    {
+      "class": "tests.test_setup",
+      "name": "test_required_imports[reportlab-reportlab]",
+      "time_seconds": 0.003
+    },
+    {
+      "class": "tests.test_setup",
+      "name": "test_required_imports[pypdf-pypdf]",
+      "time_seconds": 0.091
+    },
+    {
+      "class": "tests.test_setup",
+      "name": "test_required_imports[pytest-pytest]",
+      "time_seconds": 0.001
+    },
+    {
+      "class": "tests.test_setup",
+      "name": "test_supported_api_shapes",
+      "time_seconds": 0.001
+    },
+    {
+      "class": "tests.test_setup",
+      "name": "test_graph_library_local_smoke",
+      "time_seconds": 0.006
+    },
+    {
+      "class": "tests.test_setup",
+      "name": "test_pdf_library_local_smoke",
+      "time_seconds": 0.038
+    },
+    {
+      "class": "tests.test_setup",
+      "name": "test_archive_and_offline_defaults",
+      "time_seconds": 0.001
+    }
+  ]
+}

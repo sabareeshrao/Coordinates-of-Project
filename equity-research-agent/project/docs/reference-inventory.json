@@ -1,0 +1,115 @@
+{
+  "review_date": "2026-12-17",
+  "scope": "Original baseline preserved separately; archived notebooks and Agno are reference-only, fetched and inspected, not run or redistributed.",
+  "archived_pointer_revision": "fbcb8a911b626b4373fd4aff9624124e9532987f",
+  "historical_notebook_revision": "23961cff61a42b52525f3b20b4094d8d2fba1744",
+  "langgraph_default_branch_head_observed": "4748a0f968a89d49985f1a5fdada93897e687afe",
+  "langgraph_license": {
+    "identifier": "MIT",
+    "revision": "23961cff61a42b52525f3b20b4094d8d2fba1744",
+    "path": "LICENSE",
+    "git_blob_sha1": "fc0602feecdd6748623c852ab534e1ca612673c7"
+  },
+  "notebooks": [
+    {
+      "name": "Plan-and-Execute",
+      "repository": "https://github.com/langchain-ai/langgraph",
+      "pointer": {
+        "path": "examples/plan-and-execute/plan-and-execute.ipynb",
+        "revision": "fbcb8a911b626b4373fd4aff9624124e9532987f",
+        "git_blob_sha1": "d529446bec25ff2e42e9af77f697c0d152cbf92f"
+      },
+      "historical": {
+        "path": "docs/docs/tutorials/plan-and-execute/plan-and-execute.ipynb",
+        "revision": "23961cff61a42b52525f3b20b4094d8d2fba1744",
+        "git_blob_sha1": "86ae3392cc839c4550c2716341331575ce9c615b",
+        "cell_count": 26
+      },
+      "current_docs_path_result": "404",
+      "executed": false
+    },
+    {
+      "name": "ReWOO",
+      "repository": "https://github.com/langchain-ai/langgraph",
+      "pointer": {
+        "path": "examples/rewoo/rewoo.ipynb",
+        "revision": "fbcb8a911b626b4373fd4aff9624124e9532987f",
+        "git_blob_sha1": "add5406e260d11ed76eb9f3d9b72324ec7458b78"
+      },
+      "historical": {
+        "path": "docs/docs/tutorials/rewoo/rewoo.ipynb",
+        "revision": "23961cff61a42b52525f3b20b4094d8d2fba1744",
+        "git_blob_sha1": "4d898ce3fbbe311bb782ab02997333005e49bd57",
+        "cell_count": 26
+      },
+      "current_docs_path_result": "404",
+      "executed": false
+    },
+    {
+      "name": "LLMCompiler",
+      "repository": "https://github.com/langchain-ai/langgraph",
+      "pointer": {
+        "path": "examples/llm-compiler/LLMCompiler.ipynb",
+        "revision": "fbcb8a911b626b4373fd4aff9624124e9532987f",
+        "git_blob_sha1": "d31905ddf491997919252f9e36b09b3e5acb7d59"
+      },
+      "historical": {
+        "path": "docs/docs/tutorials/llm-compiler/LLMCompiler.ipynb",
+        "revision": "23961cff61a42b52525f3b20b4094d8d2fba1744",
+        "git_blob_sha1": "633c108d49d9fe26ac2d8089d4b28a464f8854f6",
+        "cell_count": 40
+      },
+      "current_docs_path_result": "404",
+      "executed": false
+    }
+  ],
+  "agno": {
+    "repository": "https://github.com/agno-agi/agno",
+    "revision": "913d32f069ad1f7762e12e010662a1cb4a6b2aa8",
+    "path": "cookbook/10_reasoning/agents/finance_agent.py",
+    "git_blob_sha1": "8121e9205fbcf87ca0fca44a89f78d2cc48133e2",
+    "license": "Apache-2.0",
+    "license_blob_sha1": "51032f045aafc8732c072ed31aa96f2994f29081",
+    "previous_path_404": "cookbook/reasoning/agents/finance_agent.py",
+    "docs": "https://docs.agno.com/examples/reasoning/agents/finance-agent",
+    "executed": false
+  },
+  "history_scope": "Targeted GitHub commit search for example addition/fixes and archive-pointer changes, not exhaustive per-file history.",
+  "history": [
+    {
+      "sha": "dfca91c7750a25a34f2284d9699699872c52bd17",
+      "date": "2024-02-09",
+      "note": "Plan-and-Execute example added (merge PR #98)"
+    },
+    {
+      "sha": "32ac2fdacb10e3a8c9f85303e819101039010f59",
+      "date": "2024-04-29",
+      "note": "Plan-and-Execute example fix (#316); also fetched all three historical notebooks at this pin"
+    },
+    {
+      "sha": "f8e81831f056217fba6da1c5a8eb9082dc510bfc",
+      "date": "2024-02-12",
+      "note": "ReWOO addition (merge PR #106)"
+    },
+    {
+      "sha": "cca948169271b47c8b76cf9d23dd59ec2ebd3f40",
+      "date": "2024-03-01",
+      "note": "ReWOO notebook fix"
+    },
+    {
+      "sha": "107e96d245839eeaf1d8a35824a5f34ae702319f",
+      "date": "2024-02-09",
+      "note": "LLMCompiler merge PR #36"
+    },
+    {
+      "sha": "925d01533536d5cdf44b2fcceb82e692d64071c8",
+      "date": "2024-02-12",
+      "note": "LLMCompiler update"
+    },
+    {
+      "sha": "fbcb8a911b626b4373fd4aff9624124e9532987f",
+      "date": "2026-01-26",
+      "note": "Archive notices and moved notebook links (#6720)"
+    }
+  ]
+}
