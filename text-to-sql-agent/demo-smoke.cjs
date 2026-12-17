@@ -33,7 +33,7 @@ async function ready(url,child){
   await page.getByRole('heading',{name:'Chinook Analytics'}).waitFor({timeout:30000});
   await page.getByLabel('Analytics API key',{exact:true}).fill(key);
   await page.getByRole('button',{name:'Run query'}).click();
-  await page.getByTestId('stText').filter({hasText:/174\.24/}).waitFor({timeout:30000});
+  await page.getByText(/174\.24/).first().waitFor({timeout:30000});
   await page.getByRole('heading',{name:'Chart',exact:true}).waitFor({timeout:30000});
   await page.getByText('5 rows returned · Maximum 200 rows').waitFor({timeout:30000});
   // Confirm actual API fixture rows, canonical SQL and chart data independently.
@@ -47,7 +47,7 @@ async function ready(url,child){
   await page.getByText('Clarification needed',{exact:true}).waitFor({timeout:30000});
   await page.getByLabel('Analytics API key',{exact:true}).fill('invalid-demo-key');
   await page.getByRole('button',{name:'Run query'}).click();
-  await page.getByText(/Invalid or missing API key/).waitFor({timeout:30000});
+  await page.getByText(/Invalid or missing analytics API key/).waitFor({timeout:30000});
   assert.deepEqual(errors,[]);
   console.log('PASS real Streamlit browser: actual loopback HTTP, verified rows and chart, clarification, invalid API key; no provider calls.');
  }finally{if(browser)await browser.close();for(const p of children)p.kill('SIGTERM')}
