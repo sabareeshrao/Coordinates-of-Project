@@ -1,0 +1,120 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Day 04 interim source coverage</title><style>body{font:15px system-ui;background:#222429;color:#e0e3e9;max-width:1050px;margin:32px auto;padding:0 16px}a{color:#a3d5ef}table{border-collapse:collapse;width:100%}th,td{padding:8px;border-bottom:1px solid #484b53;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere}code{overflow-wrap:anywhere}</style><h1>Text-to-SQL Agent — Batch 3 preview</h1><p>Source snapshot <code>a5a0798dcdfb708b260764d72e96a961816aebee</code>. Reconstructed learning replay; not actual authoring chronology or runtime trace. The final classification, static-reference audit and deployment acceptance remain planned for Batches 6–7.</p><p>28 indexed files · 346 coordinates · 374 replay steps · 16 domains · 638 conservative static references.</p><h2>Domain inventory</h2><table><tr><th>Domain</th><th>Coordinates</th><th>Primary files</th><th>Members</th></tr><tr><td>Project setup</td><td>7</td><td>4</td><td>4</td></tr><tr><td>Dataset setup</td><td>15</td><td>2</td><td>4</td></tr><tr><td>Read-only database</td><td>11</td><td>1</td><td>2</td></tr><tr><td>Benchmark questions</td><td>31</td><td>1</td><td>2</td></tr><tr><td>Baseline verification</td><td>14</td><td>3</td><td>4</td></tr><tr><td>Data contracts</td><td>19</td><td>1</td><td>1</td></tr><tr><td>Business glossary</td><td>35</td><td>2</td><td>3</td></tr><tr><td>Schema linking</td><td>25</td><td>1</td><td>3</td></tr><tr><td>Model integration</td><td>19</td><td>1</td><td>2</td></tr><tr><td>SQL drafting</td><td>17</td><td>1</td><td>2</td></tr><tr><td>SQL validation</td><td>36</td><td>1</td><td>3</td></tr><tr><td>Safe execution</td><td>25</td><td>1</td><td>2</td></tr><tr><td>Correction workflow</td><td>30</td><td>2</td><td>4</td></tr><tr><td>Runtime and diagnostics</td><td>11</td><td>2</td><td>3</td></tr><tr><td>Evaluation</td><td>26</td><td>2</td><td>5</td></tr><tr><td>Automated tests</td><td>25</td><td>3</td><td>3</td></tr></table><h2>Exclusions, constraints and limits</h2><p>Unmodified upstream baseline, generated lock and result artifacts, attribution and descriptive documentation are excluded from this interim enhanced-source map. Baseline wrappers and provenance remain included. Actual source text is embedded and verified.</p><pre>{
+  &quot;status&quot;: &quot;Interim snapshot after Batch 3; not final Batch 6 audit&quot;,
+  &quot;tracked&quot;: 45,
+  &quot;files&quot;: 28,
+  &quot;domains&quot;: 16,
+  &quot;blocks&quot;: 346,
+  &quot;steps&quot;: 374,
+  &quot;sourceNonblank&quot;: 2540,
+  &quot;coveredNonblank&quot;: 2540,
+  &quot;edges&quot;: 638,
+  &quot;hardConstraints&quot;: 307,
+  &quot;hardViolations&quot;: 0,
+  &quot;residual&quot;: 0,
+  &quot;counts&quot;: {
+    &quot;Project setup&quot;: {
+      &quot;blocks&quot;: 7,
+      &quot;primary&quot;: 4,
+      &quot;members&quot;: 4
+    },
+    &quot;Dataset setup&quot;: {
+      &quot;blocks&quot;: 15,
+      &quot;primary&quot;: 2,
+      &quot;members&quot;: 4
+    },
+    &quot;Read-only database&quot;: {
+      &quot;blocks&quot;: 11,
+      &quot;primary&quot;: 1,
+      &quot;members&quot;: 2
+    },
+    &quot;Benchmark questions&quot;: {
+      &quot;blocks&quot;: 31,
+      &quot;primary&quot;: 1,
+      &quot;members&quot;: 2
+    },
+    &quot;Baseline verification&quot;: {
+      &quot;blocks&quot;: 14,
+      &quot;primary&quot;: 3,
+      &quot;members&quot;: 4
+    },
+    &quot;Data contracts&quot;: {
+      &quot;blocks&quot;: 19,
+      &quot;primary&quot;: 1,
+      &quot;members&quot;: 1
+    },
+    &quot;Business glossary&quot;: {
+      &quot;blocks&quot;: 35,
+      &quot;primary&quot;: 2,
+      &quot;members&quot;: 3
+    },
+    &quot;Schema linking&quot;: {
+      &quot;blocks&quot;: 25,
+      &quot;primary&quot;: 1,
+      &quot;members&quot;: 3
+    },
+    &quot;Model integration&quot;: {
+      &quot;blocks&quot;: 19,
+      &quot;primary&quot;: 1,
+      &quot;members&quot;: 2
+    },
+    &quot;SQL drafting&quot;: {
+      &quot;blocks&quot;: 17,
+      &quot;primary&quot;: 1,
+      &quot;members&quot;: 2
+    },
+    &quot;SQL validation&quot;: {
+      &quot;blocks&quot;: 36,
+      &quot;primary&quot;: 1,
+      &quot;members&quot;: 3
+    },
+    &quot;Safe execution&quot;: {
+      &quot;blocks&quot;: 25,
+      &quot;primary&quot;: 1,
+      &quot;members&quot;: 2
+    },
+    &quot;Correction workflow&quot;: {
+      &quot;blocks&quot;: 30,
+      &quot;primary&quot;: 2,
+      &quot;members&quot;: 4
+    },
+    &quot;Runtime and diagnostics&quot;: {
+      &quot;blocks&quot;: 11,
+      &quot;primary&quot;: 2,
+      &quot;members&quot;: 3
+    },
+    &quot;Evaluation&quot;: {
+      &quot;blocks&quot;: 26,
+      &quot;primary&quot;: 2,
+      &quot;members&quot;: 5
+    },
+    &quot;Automated tests&quot;: {
+      &quot;blocks&quot;: 25,
+      &quot;primary&quot;: 3,
+      &quot;members&quot;: 3
+    }
+  },
+  &quot;fileSwitches&quot;: 28,
+  &quot;excluded&quot;: [
+    &quot;README.md&quot;,
+    &quot;baseline/.env.example&quot;,
+    &quot;baseline/LICENSE&quot;,
+    &quot;baseline/README.md&quot;,
+    &quot;baseline/agent.py&quot;,
+    &quot;baseline/metadata.yaml&quot;,
+    &quot;baseline/requirements.txt&quot;,
+    &quot;baseline-resolved.txt&quot;,
+    &quot;data/CHINOOK-LICENSE.md&quot;,
+    &quot;data/SOURCES.md&quot;,
+    &quot;data/verified_snapshot.json&quot;,
+    &quot;docs/guardrails.md&quot;,
+    &quot;docs/references.md&quot;,
+    &quot;docs/schema-policy.md&quot;,
+    &quot;evals/gold_results.json&quot;,
+    &quot;results.md&quot;,
+    &quot;uv.lock&quot;
+  ],
+  &quot;unresolved&quot;: [
+    &quot;Class member dispatch, nested imports, dynamic calls, configuration consumers and full semantic/relationship review deferred to Batch 6.&quot;
+  ],
+  &quot;residualEdges&quot;: []
+}</pre><p><a href="index.html">Back to simulation</a></p></html>
