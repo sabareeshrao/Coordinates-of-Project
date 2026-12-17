@@ -1,7 +1,7 @@
-"""Provider-disabled settings and explicit future live admission prerequisites.
+"""Provider settings and local live prerequisites.
 
-This batch contains no network adapter. A successful preflight is not permission
-to invoke a provider. Batch 02 must enforce the scope and budgets before every call.
+A successful preflight is not provider admission; Batch 02 ProviderGateway separately
+requires a reviewed exact operation, role/pricing plan and budget ledger.
 """
 
 from __future__ import annotations
@@ -49,7 +49,7 @@ class RunSettings(BaseModel):
     authorize_live: bool = False
     task_id: str | None = None
     task_fingerprint: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
-    # Explicit operator-selected roles/price manifest are future adapter settings.
+    # The distinct provider gateway verifies role/price manifests and request approvals.
     approved_cost_cents: int | None = Field(default=None, ge=1, le=200)
     budget: BudgetLimits = Field(default_factory=BudgetLimits)
 
@@ -70,8 +70,8 @@ def preflight(settings: RunSettings, environment: Mapping[str, str]) -> Prefligh
 
     Offline neither reads keys nor honors environment-selected live modes. Live
     requires explicit consent, a reviewed exact benchmark task and a cost cap.
-    Pricing/model/endpoint verification and provider request enforcement are
-    deliberately deferred to the next batch.
+    Pricing/model/request admission and provider enforcement occur independently
+    in the provider gateway. This function never enables the network.
     """
     if settings.mode == "offline":
         return PreflightResult(mode="offline", status="offline_ready")

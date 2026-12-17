@@ -1,4 +1,6 @@
-# Provider scope and run policy (Batch 01 design + local preflight)
+# Provider scope and run policy
+
+**Batch 02 update:** The live gateway, exact operation approval, metering ledger, real SDK adapters and deterministic offline fixtures are now implemented. The local preflight remains zero-network; see [Batch 02 contract and operational details](batch02-contracts.md). This retained Batch 01 section specifies the original admission policy; statements about 'future' adapters refer to the Batch 01 design, now implemented to the extent documented in Batch 02. Actual authorized provider connectivity is still Pending.
 
 The application defaults to explicit **offline** mode; all foundational tests operate with network blocked inside test processes. No actual model, embedding or search adapter is present in this batch. A real network call must not be inferred from available environment variables, a public repository, or permission to build/commit the project. Package registry downloads for dependency installation are distinct from model/search service calls.
 

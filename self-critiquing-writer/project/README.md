@@ -1,6 +1,6 @@
 # Self-Critiquing Technical Writer — Day 06
 
-**Batch 01 foundation complete. Full application, live benchmarks, Streamlit UI and Code Coordinate IDE are not yet released.**
+**Batches 01–02 foundation and provider contracts complete. Full writer graph, memory, live benchmarks, Streamlit UI and Code Coordinate IDE are not yet released.**
 
 A planned LangGraph technical writer that drafts with evidence, receives rubric-based critique, searches to fix problems, revises, and retains deduplicated generalizable lessons across independent tasks. Evaluation uses a separate judge and held-out memory experiment. See [the nine-batch plan](../BATCH-PLAN.md).
 
@@ -38,6 +38,11 @@ Run the independent artifact checker from project/: `python tools/audit_foundati
 | [tests/](tests/) | Validation tests, failure probes and actual provider-free stack smoke tests |
 | [results/](results/) | Actual local preflight, pytest XML, package/run summary and independent audit |
 
-The tests forbid Python socket egress and instantiate no provider adapters. They use a small actual compiled LangGraph with synthetic state, verify imported SDK interfaces, and produce a PNG in memory using matplotlib. That verifies the foundation, not the full writer. No actual model/search request was executed, no fabricated judge scores or costs, no calibration labels. With valid local settings the preflight only reports configuration readiness; external execution remains disabled until Batch 02 implements actual provider checks and budgets under operator authorization. Live upstream notebook runs have separate provider and compatibility prerequisites.
+The Batch 01 tests forbid Python socket egress and instantiate no provider adapters. Batch 02 additionally exercises real locked SDKs with dummy keys plus mocked transport and the complete deterministic role-contract probe. They use a small actual compiled LangGraph with synthetic state, verify imported SDK interfaces, and produce a PNG in memory using matplotlib. That verifies the foundation, not the full writer. No actual model/search request was executed, no fabricated judge scores or costs, no calibration labels. With valid local settings the preflight only reports configuration readiness; external execution requires the separate Batch 02 exact-task/operation approval, model/price review, budget and credential checks; real provider execution remains unauthorized. Live upstream notebook runs have separate provider and compatibility prerequisites.
 
 The project catalog remains unchanged until full Day 06 release acceptance.
+
+
+## Batch 02 — contracts and providers
+
+See [complete contracts and provider details](docs/batch02-contracts.md) and [Batch 02 handoff](../BATCH-02-HANDOFF.md). New deterministic corpus, five role prompts and typed validation, candidate evidence, bounded search and budgeted model adapters. Run `uv run --locked python tools/probe_batch02.py` for the offline scripted probe and `python tools/audit_batch02.py` to reconcile committed results. No new dependencies or lock changes. All results are fixtures/mock tests, not measured writer performance.

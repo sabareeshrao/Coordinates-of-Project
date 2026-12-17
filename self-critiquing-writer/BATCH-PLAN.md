@@ -1,6 +1,6 @@
 # Day 06 — Self-Critiquing Technical Writer — implementation plan
 
-Status: **Batch 01 foundation complete locally** — see [Batch 01 handoff](BATCH-01-HANDOFF.md). Live provider execution remains Pending; later batches are not implemented. This plan is not evidence of a finished or released application. The completed-project catalog remains unchanged until acceptance.
+Status: **Batches 01–02 foundation and provider contracts complete locally** — see [Batch 01 handoff](BATCH-01-HANDOFF.md) and [Batch 02 handoff](BATCH-02-HANDOFF.md). Live provider execution remains Pending; Batches 03–09 are not implemented. This plan is not evidence of a finished or released application. The completed-project catalog remains unchanged until acceptance.
 
 ## Goal and boundaries
 

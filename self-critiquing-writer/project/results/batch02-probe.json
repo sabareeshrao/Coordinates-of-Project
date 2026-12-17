@@ -1,0 +1,540 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "provenance": "scripted_fixtures_not_measured_quality",
+  "scope": "manual role contract probe, not graph or persisted memory",
+  "prompt_version": "day06-v2-role-prompts-1",
+  "corpus_sha256": "ee7cd5d097aa322a2a62d28db7e4182dcd066f78ab325435f3661c91d840ef11",
+  "tasks": [
+    {
+      "task_id": "T01",
+      "split": "acquisition",
+      "draft_round": 0,
+      "revision_round": 1,
+      "draft_fingerprint": "30858fc2998669428eb37d01969cad9e7fad6b2cde48db2cb5a670c36e28e498",
+      "revision_fingerprint": "fbc435fe49525c6e1867e482fa58a2b161264786fb3e95298fbdfa7106730b41",
+      "critic_scripted_score": "6",
+      "judge_scripted_score": "6",
+      "attribution_count": 1,
+      "candidate_evidence_ids": [
+        "E-f93d0309a970b211a44927e76f1f1fd0a7e9c2f44a6cd03458db865790773ba4"
+      ],
+      "change_count": 1,
+      "lesson_candidate_count": 1,
+      "model_attempts": 5,
+      "search_attempts": 2,
+      "scripted_units": {
+        "input_tokens": 500,
+        "output_tokens": 200,
+        "search_credits": 2,
+        "embedding_tokens": 0
+      },
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null
+    },
+    {
+      "task_id": "T02",
+      "split": "acquisition",
+      "draft_round": 0,
+      "revision_round": 1,
+      "draft_fingerprint": "ad4ee41a1ae03598c8a32d9721fcaa68893fa6cd322ed1a7a3b8b6ce13dfc172",
+      "revision_fingerprint": "0f8520a0f1a2acc51811baaf1b4f99ebc1e9ebcff2161f8025b4a45c5b239bab",
+      "critic_scripted_score": "6",
+      "judge_scripted_score": "6",
+      "attribution_count": 1,
+      "candidate_evidence_ids": [
+        "E-9e9beb7ab6f92bde6094651481628b732545b1c2fdca49a7e23bf561ad7bbef3"
+      ],
+      "change_count": 1,
+      "lesson_candidate_count": 1,
+      "model_attempts": 5,
+      "search_attempts": 2,
+      "scripted_units": {
+        "input_tokens": 500,
+        "output_tokens": 200,
+        "search_credits": 2,
+        "embedding_tokens": 0
+      },
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null
+    },
+    {
+      "task_id": "T03",
+      "split": "acquisition",
+      "draft_round": 0,
+      "revision_round": 1,
+      "draft_fingerprint": "741ddb18235470c229315656cfc26cc9beb9ce39c7cee6c9f5fc230f04568bae",
+      "revision_fingerprint": "dbc1cd3e7271f761d81fe30ee5bdac7c3b538b95684e90953b12f5eb2a79bf65",
+      "critic_scripted_score": "6",
+      "judge_scripted_score": "6",
+      "attribution_count": 1,
+      "candidate_evidence_ids": [
+        "E-293830564072a0ebcc8efaca0e614fd25d788a4b2aeb700366d413b8e83b57df"
+      ],
+      "change_count": 1,
+      "lesson_candidate_count": 1,
+      "model_attempts": 5,
+      "search_attempts": 2,
+      "scripted_units": {
+        "input_tokens": 500,
+        "output_tokens": 200,
+        "search_credits": 2,
+        "embedding_tokens": 0
+      },
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null
+    },
+    {
+      "task_id": "T04",
+      "split": "acquisition",
+      "draft_round": 0,
+      "revision_round": 1,
+      "draft_fingerprint": "f8c18bb1a08bf0980afdd4298f80c3ef94dc8109184b73ee54bb22bda3e9ed10",
+      "revision_fingerprint": "34882b2c9f3dfbe3db42e7af39efadfe0129144a292be70b04785a66b9a29569",
+      "critic_scripted_score": "6",
+      "judge_scripted_score": "6",
+      "attribution_count": 1,
+      "candidate_evidence_ids": [
+        "E-4cd80263174f4056d0718566da787d1b063d7764a9f0bd4b72ae6fe4c84c8e15"
+      ],
+      "change_count": 1,
+      "lesson_candidate_count": 1,
+      "model_attempts": 5,
+      "search_attempts": 2,
+      "scripted_units": {
+        "input_tokens": 500,
+        "output_tokens": 200,
+        "search_credits": 2,
+        "embedding_tokens": 0
+      },
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null
+    },
+    {
+      "task_id": "T05",
+      "split": "acquisition",
+      "draft_round": 0,
+      "revision_round": 1,
+      "draft_fingerprint": "a04dc69d991f44644c55e23a29ba44bf045e6b6e208477f9d54c1e70336389b9",
+      "revision_fingerprint": "127555f08f464678c315d50c4bf32c705fc21245f640678fe10c80f2d42add23",
+      "critic_scripted_score": "6",
+      "judge_scripted_score": "6",
+      "attribution_count": 1,
+      "candidate_evidence_ids": [
+        "E-0ebaec879c1d1e361a563296f547c1283d3de184ed9f0c0e7651d02d67927a8f"
+      ],
+      "change_count": 1,
+      "lesson_candidate_count": 1,
+      "model_attempts": 5,
+      "search_attempts": 2,
+      "scripted_units": {
+        "input_tokens": 500,
+        "output_tokens": 200,
+        "search_credits": 2,
+        "embedding_tokens": 0
+      },
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null
+    },
+    {
+      "task_id": "T06",
+      "split": "acquisition",
+      "draft_round": 0,
+      "revision_round": 1,
+      "draft_fingerprint": "c23a5af947dd5c0385dd7e8bde5b6fbd837b366a103a0825e755d0d8eb1fd84b",
+      "revision_fingerprint": "19337b142392636d213878cf124718434986c89c6a9749fac94f4898dd1b40de",
+      "critic_scripted_score": "6",
+      "judge_scripted_score": "6",
+      "attribution_count": 1,
+      "candidate_evidence_ids": [
+        "E-916d376ae2e3a7b7d9fbf27b1b57bb662db4ea1b22cbed55caf191757bb161b0"
+      ],
+      "change_count": 1,
+      "lesson_candidate_count": 1,
+      "model_attempts": 5,
+      "search_attempts": 2,
+      "scripted_units": {
+        "input_tokens": 500,
+        "output_tokens": 200,
+        "search_credits": 2,
+        "embedding_tokens": 0
+      },
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null
+    },
+    {
+      "task_id": "T07",
+      "split": "acquisition",
+      "draft_round": 0,
+      "revision_round": 1,
+      "draft_fingerprint": "8d1c3873ff0771d670b8184dcc16ce98a30892ada3fcdffa79239e8011775379",
+      "revision_fingerprint": "da89fb1ceb80d9ca2b2ae6b05e213bd9c1acaa9a61606d2b3067d7a788feaf95",
+      "critic_scripted_score": "6",
+      "judge_scripted_score": "6",
+      "attribution_count": 1,
+      "candidate_evidence_ids": [
+        "E-e01d478f0dee04f0bea72081d79f21c17e70e432a1a5c645b32bd206136dbb26"
+      ],
+      "change_count": 1,
+      "lesson_candidate_count": 1,
+      "model_attempts": 5,
+      "search_attempts": 2,
+      "scripted_units": {
+        "input_tokens": 500,
+        "output_tokens": 200,
+        "search_credits": 2,
+        "embedding_tokens": 0
+      },
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null
+    },
+    {
+      "task_id": "T08",
+      "split": "acquisition",
+      "draft_round": 0,
+      "revision_round": 1,
+      "draft_fingerprint": "31803731193ee4a4783995d94482e59d9e5935594c3f8b21658f659d80bd4991",
+      "revision_fingerprint": "639564ffc053150fefca83d892b02c831cb22e35772d702756089a4df945104d",
+      "critic_scripted_score": "6",
+      "judge_scripted_score": "6",
+      "attribution_count": 1,
+      "candidate_evidence_ids": [
+        "E-040ee47f386ebe1edbe24b568f60fd0dbaa418a7e97808961d1353db03773316"
+      ],
+      "change_count": 1,
+      "lesson_candidate_count": 1,
+      "model_attempts": 5,
+      "search_attempts": 2,
+      "scripted_units": {
+        "input_tokens": 500,
+        "output_tokens": 200,
+        "search_credits": 2,
+        "embedding_tokens": 0
+      },
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null
+    },
+    {
+      "task_id": "T09",
+      "split": "acquisition",
+      "draft_round": 0,
+      "revision_round": 1,
+      "draft_fingerprint": "bdf41c67d45670ed528e4455e29bb9cce7c905f9f4b89eff83d59113f157bc3f",
+      "revision_fingerprint": "802054e4baec56f37047d873f6b506bb0bf74703f17480d0cbc3cb143d327872",
+      "critic_scripted_score": "6",
+      "judge_scripted_score": "6",
+      "attribution_count": 1,
+      "candidate_evidence_ids": [
+        "E-f9005767a72f095ea3ec13ad597662d5cfc11b69c0ad977b7a938c9afaef18c5"
+      ],
+      "change_count": 1,
+      "lesson_candidate_count": 1,
+      "model_attempts": 5,
+      "search_attempts": 2,
+      "scripted_units": {
+        "input_tokens": 500,
+        "output_tokens": 200,
+        "search_credits": 2,
+        "embedding_tokens": 0
+      },
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null
+    },
+    {
+      "task_id": "T10",
+      "split": "acquisition",
+      "draft_round": 0,
+      "revision_round": 1,
+      "draft_fingerprint": "520e8b771e3660539e14b9bcc31f8c59b43fd40797b17afe937de99f379bb460",
+      "revision_fingerprint": "16ca6f9da7c757e5fc188170e2b3809dd862e71ac19f294ef4f17b5607744f19",
+      "critic_scripted_score": "6",
+      "judge_scripted_score": "6",
+      "attribution_count": 1,
+      "candidate_evidence_ids": [
+        "E-bc4f8acc581669123b69583b33390ffd9f3034270c376f0c2210a8e6fc488a44"
+      ],
+      "change_count": 1,
+      "lesson_candidate_count": 1,
+      "model_attempts": 5,
+      "search_attempts": 2,
+      "scripted_units": {
+        "input_tokens": 500,
+        "output_tokens": 200,
+        "search_credits": 2,
+        "embedding_tokens": 0
+      },
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null
+    },
+    {
+      "task_id": "T11",
+      "split": "held_out",
+      "draft_round": 0,
+      "revision_round": 1,
+      "draft_fingerprint": "f388a05901ca06daf755e0624c488bf0817d97fc2331db14df30e6fe89008c2a",
+      "revision_fingerprint": "811d8532c5a8e3a4f91203a603c00f79e6810f51e097da7c60d353d5a28eae9b",
+      "critic_scripted_score": "6",
+      "judge_scripted_score": "6",
+      "attribution_count": 1,
+      "candidate_evidence_ids": [
+        "E-7b35458f72486913fd4f0f2a36ff5ce0aa5169d916df3bde1b1eb2bf04cf4a50"
+      ],
+      "change_count": 1,
+      "lesson_candidate_count": 0,
+      "model_attempts": 4,
+      "search_attempts": 2,
+      "scripted_units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 2,
+        "embedding_tokens": 0
+      },
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null
+    },
+    {
+      "task_id": "T12",
+      "split": "held_out",
+      "draft_round": 0,
+      "revision_round": 1,
+      "draft_fingerprint": "4bd9670e7acdd2b28b7dfeb638981002fca1f7863a32627debd7e8f6f2eaba8e",
+      "revision_fingerprint": "8e69dcca78f8d6e055ca9fd9281dbe60df2f5f47f39837cd89b7d3273f88a779",
+      "critic_scripted_score": "6",
+      "judge_scripted_score": "6",
+      "attribution_count": 1,
+      "candidate_evidence_ids": [
+        "E-4c00643d3a4dfdf682cca22726d66575d6aaa212dd563ad7f002ba565eee8a26"
+      ],
+      "change_count": 1,
+      "lesson_candidate_count": 0,
+      "model_attempts": 4,
+      "search_attempts": 2,
+      "scripted_units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 2,
+        "embedding_tokens": 0
+      },
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null
+    },
+    {
+      "task_id": "T13",
+      "split": "held_out",
+      "draft_round": 0,
+      "revision_round": 1,
+      "draft_fingerprint": "dc3f3e2bca782f3fac2861488b71b82275cc528f66bad0e295aa8da8524d1676",
+      "revision_fingerprint": "761cbda65da3f20443074605a2667315a542223cf885c4069ef09fdfbefbd55a",
+      "critic_scripted_score": "6",
+      "judge_scripted_score": "6",
+      "attribution_count": 1,
+      "candidate_evidence_ids": [
+        "E-97077bd7efe0b786ecd70a09dfe2ac0de2b0d7cd92604a228d49195f83f84e10"
+      ],
+      "change_count": 1,
+      "lesson_candidate_count": 0,
+      "model_attempts": 4,
+      "search_attempts": 2,
+      "scripted_units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 2,
+        "embedding_tokens": 0
+      },
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null
+    },
+    {
+      "task_id": "T14",
+      "split": "held_out",
+      "draft_round": 0,
+      "revision_round": 1,
+      "draft_fingerprint": "d04f211fe32acda59612239c39241508219846589c7171eb7e819dd1f80a0b42",
+      "revision_fingerprint": "ed2aaef2f279982f9b0e97a377c070b97eaa2ff1f8f3c801a141a207c0eb54e5",
+      "critic_scripted_score": "6",
+      "judge_scripted_score": "6",
+      "attribution_count": 1,
+      "candidate_evidence_ids": [
+        "E-1de644360cd3bf5af175cf24cb8a699ac503ec8475754e8c6283ac2dc179ffd2"
+      ],
+      "change_count": 1,
+      "lesson_candidate_count": 0,
+      "model_attempts": 4,
+      "search_attempts": 2,
+      "scripted_units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 2,
+        "embedding_tokens": 0
+      },
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null
+    },
+    {
+      "task_id": "T15",
+      "split": "held_out",
+      "draft_round": 0,
+      "revision_round": 1,
+      "draft_fingerprint": "4d9f6c7689eb2bb5eb385ee2f438c3f5d3e66c627edd017b1500dd033f0fb4a2",
+      "revision_fingerprint": "9b1ebc3bc27e2b4f3ae280293052716e10e6c33157228cf3fed853015db23c59",
+      "critic_scripted_score": "6",
+      "judge_scripted_score": "6",
+      "attribution_count": 1,
+      "candidate_evidence_ids": [
+        "E-9496cc309146f155e2b9bbb3e2b76090160e971e4ba6f2ef709a8475c791649f"
+      ],
+      "change_count": 1,
+      "lesson_candidate_count": 0,
+      "model_attempts": 4,
+      "search_attempts": 2,
+      "scripted_units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 2,
+        "embedding_tokens": 0
+      },
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null
+    },
+    {
+      "task_id": "T16",
+      "split": "held_out",
+      "draft_round": 0,
+      "revision_round": 1,
+      "draft_fingerprint": "9d4f7dd2b479bcf59501de82f1b243ee8688c0e33f5ac0e30256ad160bfd90c9",
+      "revision_fingerprint": "061af74c897f9cbb74af59948ce1f8de16d3808598a95bb6122c158034cae25b",
+      "critic_scripted_score": "6",
+      "judge_scripted_score": "6",
+      "attribution_count": 1,
+      "candidate_evidence_ids": [
+        "E-544738efb332d485145b41d83f0d9f14449fe9286f823d210fc9225591152a37"
+      ],
+      "change_count": 1,
+      "lesson_candidate_count": 0,
+      "model_attempts": 4,
+      "search_attempts": 2,
+      "scripted_units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 2,
+        "embedding_tokens": 0
+      },
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null
+    },
+    {
+      "task_id": "T17",
+      "split": "held_out",
+      "draft_round": 0,
+      "revision_round": 1,
+      "draft_fingerprint": "2ec8f9e32adce7089a02b1f648dc1de5e35a1f22b171cb6acbe6199a5d56b7c6",
+      "revision_fingerprint": "79249aef77c39263973b60eedb74479b8a13a1387878cef3664d7b12258eee41",
+      "critic_scripted_score": "6",
+      "judge_scripted_score": "6",
+      "attribution_count": 1,
+      "candidate_evidence_ids": [
+        "E-82cd08141a34f516c1b017dfcc4a9308c1935996a4ce3c8de0fcd769cd5c0afe"
+      ],
+      "change_count": 1,
+      "lesson_candidate_count": 0,
+      "model_attempts": 4,
+      "search_attempts": 2,
+      "scripted_units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 2,
+        "embedding_tokens": 0
+      },
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null
+    },
+    {
+      "task_id": "T18",
+      "split": "held_out",
+      "draft_round": 0,
+      "revision_round": 1,
+      "draft_fingerprint": "ffb4f9824dcf96e1a34f49760baa5b035ff327b140a592dc0c56499ff07b98cf",
+      "revision_fingerprint": "d025f3b27c5351fcbdd46969e9358d387a214cea36f63b6cceb3cfd48f4bf79f",
+      "critic_scripted_score": "6",
+      "judge_scripted_score": "6",
+      "attribution_count": 1,
+      "candidate_evidence_ids": [
+        "E-84e9ecb1b5b0c65ffeed0b3d709d4fff99f28b626f6c04b70a46bc9804fb1062"
+      ],
+      "change_count": 1,
+      "lesson_candidate_count": 0,
+      "model_attempts": 4,
+      "search_attempts": 2,
+      "scripted_units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 2,
+        "embedding_tokens": 0
+      },
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null
+    },
+    {
+      "task_id": "T19",
+      "split": "held_out",
+      "draft_round": 0,
+      "revision_round": 1,
+      "draft_fingerprint": "86137a0897e477c1104d93fa7210df3281f5cc8d32e8d073db7ce763e979c11d",
+      "revision_fingerprint": "549b49b0f4a23d304971d9ae842b5c8fceddf0a53ff2f911603317da0af04e8d",
+      "critic_scripted_score": "6",
+      "judge_scripted_score": "6",
+      "attribution_count": 1,
+      "candidate_evidence_ids": [
+        "E-d8b6e54d316bf7d23140dbac370fe111f3a6197f4a2fecd92acfa8c2ae851a67"
+      ],
+      "change_count": 1,
+      "lesson_candidate_count": 0,
+      "model_attempts": 4,
+      "search_attempts": 2,
+      "scripted_units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 2,
+        "embedding_tokens": 0
+      },
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null
+    },
+    {
+      "task_id": "T20",
+      "split": "held_out",
+      "draft_round": 0,
+      "revision_round": 1,
+      "draft_fingerprint": "4153d2a87b35c37ebd6d78d312fcf1175ce60060c66ccc024a8490d1f9b9311d",
+      "revision_fingerprint": "5ff6a65898efe35d7b3f74746c8a8ba8628cf787618f48a3d7143753ae56cdf7",
+      "critic_scripted_score": "6",
+      "judge_scripted_score": "6",
+      "attribution_count": 1,
+      "candidate_evidence_ids": [
+        "E-566da8bb5de4812714a405822f0b6dc507ab7c9072f188d9b867c8e8f57a8c3c"
+      ],
+      "change_count": 1,
+      "lesson_candidate_count": 0,
+      "model_attempts": 4,
+      "search_attempts": 2,
+      "scripted_units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 2,
+        "embedding_tokens": 0
+      },
+      "provider_attempts": 0,
+      "configured_live_cost_microusd": null
+    }
+  ],
+  "totals": {
+    "model_attempts": 90,
+    "search_attempts": 40,
+    "attribution_count": 20,
+    "change_count": 20,
+    "lesson_candidate_count": 10,
+    "provider_attempts": 0
+  },
+  "real_provider_cost": null,
+  "human_calibration": "Pending"
+}

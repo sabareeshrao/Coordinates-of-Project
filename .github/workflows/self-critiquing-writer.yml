@@ -1,4 +1,4 @@
-name: Day 06 technical writer foundation
+name: Day 06 technical writer foundation and providers
 on:
   push:
     paths:
@@ -37,7 +37,11 @@ jobs:
         run: |
           out="${RUNNER_TEMP}/day06-foundation"
           mkdir -p "$out"
-          uv run --locked pytest -q --junitxml="$out/batch01-pytest.xml"
+          uv run --locked pytest -q tests/test_registry.py tests/test_settings.py tests/test_rubric.py tests/test_stack.py --junitxml="$out/batch01-pytest.xml"
+          uv run --locked pytest -q --junitxml="$out/batch02-pytest.xml"
+          uv run --locked python tools/probe_batch02.py > "$out/batch02-probe.json"
+          cmp "$out/batch02-probe.json" results/batch02-probe.json
+          python tools/audit_batch02.py --results-dir "$out" > "$out/batch02-audit.json"
           (cd baseline && uv run --locked python preflight.py) > "$out/baseline-preflight.json"
           PYTHONPATH=src uv run --locked python -m technical_writer.preflight > "$out/offline-preflight.json"
           rc=0
