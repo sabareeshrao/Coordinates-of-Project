@@ -33,3 +33,20 @@ The exact gold results are in evals/gold_results.json. Example Q23 below is the 
 Source definition: SUM(InvoiceLine.UnitPrice × InvoiceLine.Quantity), calendar years derived from latest InvoiceDate, ranked by latest-year revenue with deterministic GenreId tie-breaking. The 2013 dataset ends on December 22; totals represent observed data, not extrapolated full-year activity.
 
 No LLM calls were made. No benchmark improvements, attack pass rates or public application deployment are claimed.
+
+# Batch 2 — Schema linking and SQL drafting
+
+| Check | Actual result |
+|---|---|
+| Prior committed foundation | All 29 Batch 1 blobs matched local bytes before changes; preserved baseline verified |
+| Gold references | 27/27 re-executed and matched; three ambiguity expectations retained |
+| Analytics scope | 10 of 11 source tables approved; explicit column policy |
+| Glossary | 15 definitions validated against approved actual columns |
+| Dataset date | 2013-12-22; latest year 2013, previous year 2012 |
+| Test suite | 73 passed: 14 foundation and 59 new deterministic tests |
+| Ten easy cases (Q01–Q10) | Deterministic test doubles exercise the draft contract; not actual generated SQL accuracy |
+| Three ambiguous cases (Q28–Q30) | Scripted clarifications exercise the contract; not actual model judgment |
+| Live generation probe (Q01–Q10) | **Blocked: 0/10 live attempts**, no OPENAI_API_KEY; no provider calls |
+| SQL security/accuracy evaluation | Not run; Batch 2 generates unvalidated drafts, never executes model SQL |
+
+The deterministic tests cover selected-table normalization, required joins, privacy projection, real metadata and sample reads, date semantics, glossary overlap/synonyms, strict output handling, safe failures and absence of any model SQL execution path. No provider quality or execution-accuracy claim is supported by these tests. Batch 1 results above remain historical.

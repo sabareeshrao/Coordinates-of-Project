@@ -1,0 +1,105 @@
+version: 1
+terms:
+  - id: revenue
+    term: Revenue and customer spend
+    keywords: [revenue, sales revenue, sales amount, total spend, lifetime spend, spend, spending, spent, money earned]
+    definition: >-
+      Revenue or spend is SUM(InvoiceLine.UnitPrice * InvoiceLine.Quantity).
+      Use recorded invoice-line price, not catalog Track.UnitPrice; join Invoice to attribute sales to dates or customer IDs.
+      Round displayed money to two decimal places and use an explicit deterministic tie-breaker for ranks.
+    columns: [InvoiceLine.UnitPrice, InvoiceLine.Quantity]
+  - id: average_invoice_revenue
+    term: Average revenue per invoice
+    keywords: [average revenue per invoice, average invoice revenue, average invoice amount, average invoice spend]
+    definition: >-
+      First sum InvoiceLine.UnitPrice * InvoiceLine.Quantity per Invoice.InvoiceId, then average those invoice totals.
+      Never average individual line items as a substitute for invoice averages. Round to cents.
+    columns: [Invoice.InvoiceId, InvoiceLine.InvoiceId, InvoiceLine.UnitPrice, InvoiceLine.Quantity]
+  - id: customer_country
+    term: Customer country
+    keywords: [customer country, customer countries, country of customer, customer location country, country, countries]
+    definition: >-
+      Customer country is Customer.Country. In the absence of an explicit billing-country request, country in customer analytics means Customer.Country.
+      Join Invoice.CustomerId to Customer.CustomerId for sales by customer country.
+    columns: [Customer.Country, Customer.CustomerId]
+  - id: billing_country
+    term: Billing country
+    keywords: [billing country, billing countries, invoice billing country]
+    definition: >-
+      Billing country is Invoice.BillingCountry, recorded on each invoice. It is distinct from Customer.Country.
+    columns: [Invoice.BillingCountry]
+  - id: active_customer
+    term: Active customer
+    keywords: [active customer, active customers, active buyer, active buyers, customer activity]
+    definition: >-
+      An active customer has at least one Invoice in the preceding 12 months.
+      As-of date defaults to date(MAX(Invoice.InvoiceDate)); include dates on or before as-of and strictly after
+      date(as_of, '-12 months'). Count distinct Invoice.CustomerId. If an earlier as-of date is requested, apply the same window at that date.
+    columns: [Invoice.InvoiceDate, Invoice.CustomerId]
+  - id: units_sold
+    term: Purchased units
+    keywords: [units sold, units purchased, purchased units, total units, total units were purchased, sold the most units, sales volume, quantity sold]
+    definition: >-
+      Units purchased is SUM(InvoiceLine.Quantity), not the count of invoice-line rows.
+      Join InvoiceLine.TrackId to Track.TrackId for music attributes.
+    columns: [InvoiceLine.Quantity]
+  - id: invoice_count
+    term: Invoice count
+    keywords: [invoice count, invoice counts, number of invoices, how many invoices, order count, number of orders]
+    definition: >-
+      Count distinct Invoice.InvoiceId when joins might duplicate records. A single-table count of invoices may use COUNT(*).
+      This is not line count or purchased units.
+    columns: [Invoice.InvoiceId]
+  - id: catalog_track_count
+    term: Catalog track count
+    keywords: [catalog track count, catalog tracks, tracks in the catalog, tracks are in the catalog, number of catalog tracks, track count]
+    definition: >-
+      Count Track.TrackId for catalog size, not sold units. For empty parent groups use a LEFT JOIN and COUNT(Track.TrackId).
+      Playlist counts instead count PlaylistTrack membership rows.
+    columns: [Track.TrackId]
+  - id: catalog_price
+    term: Listed track price
+    keywords: [listed track price, listed price, list price, catalog price, highest-priced catalog tracks, track price]
+    definition: >-
+      Listed price is Track.UnitPrice. It is not the historical UnitPrice of a purchased invoice line.
+    columns: [Track.UnitPrice]
+  - id: track_duration
+    term: Track duration
+    keywords: [track duration, duration, longest duration, longest track, longest tracks, milliseconds]
+    definition: >-
+      Track.Milliseconds is duration in milliseconds; divide by 1000.0 for seconds. For ranked results use Track.TrackId to break ties.
+    columns: [Track.Milliseconds, Track.TrackId]
+  - id: album_artist
+    term: Album artist
+    keywords: [album artist, album artists, recording artist, performing artist]
+    definition: >-
+      Attribute a track to its album artist via Track.AlbumId = Album.AlbumId and Album.ArtistId = Artist.ArtistId.
+      Do not treat Track.Composer as the artist join key.
+    columns: [Track.AlbumId, Album.AlbumId, Album.ArtistId, Artist.ArtistId]
+  - id: playlist_tracks
+    term: Playlist track membership
+    keywords: [playlist track count, playlist tracks, playlist membership, playlists contain the most tracks, tracks per playlist]
+    definition: >-
+      Count PlaylistTrack.TrackId per Playlist.PlaylistId, using a LEFT JOIN to preserve empty playlists when requested.
+      The same track can belong to several playlists. Distinguish same-name playlists by ID.
+    columns: [Playlist.PlaylistId, PlaylistTrack.PlaylistId, PlaylistTrack.TrackId]
+  - id: latest_year
+    term: Most recent calendar year
+    keywords: [most recent calendar year, latest calendar year, most recent year, latest year, current data year]
+    definition: >-
+      The latest calendar year in the dataset is the year of MAX(Invoice.InvoiceDate), not the wall-clock calendar year.
+      Compare recorded totals within each year without extrapolating incomplete data.
+    columns: [Invoice.InvoiceDate]
+  - id: previous_year
+    term: Prior calendar year
+    keywords: [preceding calendar year, previous calendar year, prior calendar year, previous year, prior year, year before, preceding year]
+    definition: >-
+      Unless explicitly specified, previous year means the calendar year before the latest data year computed from Invoice.InvoiceDate.
+      Use prior-year recorded data rather than today's date.
+    columns: [Invoice.InvoiceDate]
+  - id: missing_composer
+    term: Missing composer
+    keywords: [no composer recorded, missing composer, blank composer, null composer]
+    definition: >-
+      A missing composer is Track.Composer IS NULL OR TRIM(Track.Composer) = ''. Count track records that meet that condition.
+    columns: [Track.Composer]
