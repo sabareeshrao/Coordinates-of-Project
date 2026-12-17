@@ -1,0 +1,2531 @@
+{
+  "plan": {
+    "$defs": {
+      "BudgetLimits": {
+        "additionalProperties": false,
+        "description": "Conservative requested per-task upper bounds, not measured usage.",
+        "properties": {
+          "max_revisions": {
+            "default": 3,
+            "maximum": 3,
+            "minimum": 0,
+            "title": "Max Revisions",
+            "type": "integer"
+          },
+          "initial_searches": {
+            "default": 3,
+            "maximum": 3,
+            "minimum": 0,
+            "title": "Initial Searches",
+            "type": "integer"
+          },
+          "searches_per_revision": {
+            "default": 3,
+            "maximum": 3,
+            "minimum": 0,
+            "title": "Searches Per Revision",
+            "type": "integer"
+          },
+          "max_search_calls": {
+            "default": 12,
+            "maximum": 12,
+            "minimum": 0,
+            "title": "Max Search Calls",
+            "type": "integer"
+          },
+          "max_results_per_search": {
+            "default": 5,
+            "maximum": 5,
+            "minimum": 1,
+            "title": "Max Results Per Search",
+            "type": "integer"
+          },
+          "max_model_attempts": {
+            "default": 24,
+            "maximum": 24,
+            "minimum": 1,
+            "title": "Max Model Attempts",
+            "type": "integer"
+          },
+          "max_embedding_attempts": {
+            "default": 12,
+            "maximum": 12,
+            "minimum": 0,
+            "title": "Max Embedding Attempts",
+            "type": "integer"
+          },
+          "max_retries_per_operation": {
+            "default": 1,
+            "maximum": 1,
+            "minimum": 0,
+            "title": "Max Retries Per Operation",
+            "type": "integer"
+          },
+          "max_input_tokens": {
+            "default": 120000,
+            "maximum": 120000,
+            "minimum": 1,
+            "title": "Max Input Tokens",
+            "type": "integer"
+          },
+          "max_output_tokens": {
+            "default": 20000,
+            "maximum": 20000,
+            "minimum": 1,
+            "title": "Max Output Tokens",
+            "type": "integer"
+          },
+          "max_draft_words": {
+            "default": 700,
+            "maximum": 700,
+            "minimum": 100,
+            "title": "Max Draft Words",
+            "type": "integer"
+          },
+          "request_timeout_seconds": {
+            "default": 30,
+            "maximum": 30,
+            "minimum": 1,
+            "title": "Request Timeout Seconds",
+            "type": "integer"
+          },
+          "task_timeout_seconds": {
+            "default": 300,
+            "maximum": 300,
+            "minimum": 1,
+            "title": "Task Timeout Seconds",
+            "type": "integer"
+          },
+          "max_cost_cents": {
+            "default": 200,
+            "maximum": 200,
+            "minimum": 1,
+            "title": "Max Cost Cents",
+            "type": "integer"
+          }
+        },
+        "title": "BudgetLimits",
+        "type": "object"
+      },
+      "EmbeddingRate": {
+        "additionalProperties": false,
+        "properties": {
+          "model": {
+            "enum": [
+              "text-embedding-3-small",
+              "text-embedding-3-large"
+            ],
+            "title": "Model",
+            "type": "string"
+          },
+          "input_microusd_per_million": {
+            "exclusiveMinimum": 0,
+            "maximum": 100000000000,
+            "title": "Input Microusd Per Million",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "model",
+          "input_microusd_per_million"
+        ],
+        "title": "EmbeddingRate",
+        "type": "object"
+      },
+      "EmbeddingSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "model": {
+            "default": "scripted-hash-v1",
+            "enum": [
+              "scripted-hash-v1",
+              "text-embedding-3-small",
+              "text-embedding-3-large"
+            ],
+            "title": "Model",
+            "type": "string"
+          },
+          "dimensions": {
+            "default": 128,
+            "maximum": 3072,
+            "minimum": 64,
+            "title": "Dimensions",
+            "type": "integer"
+          }
+        },
+        "title": "EmbeddingSpec",
+        "type": "object"
+      },
+      "MemoryConfig": {
+        "additionalProperties": false,
+        "properties": {
+          "namespace": {
+            "pattern": "^[a-z][a-z0-9_-]{0,39}$",
+            "title": "Namespace",
+            "type": "string"
+          },
+          "embedding": {
+            "$ref": "#/$defs/EmbeddingSpec"
+          },
+          "max_lessons": {
+            "default": 64,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Max Lessons",
+            "type": "integer"
+          },
+          "dedupe_threshold": {
+            "default": 0.9,
+            "maximum": 1.0,
+            "minimum": 0.7,
+            "title": "Dedupe Threshold",
+            "type": "number"
+          },
+          "retrieval_floor": {
+            "default": 0.01,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Retrieval Floor",
+            "type": "number"
+          }
+        },
+        "required": [
+          "namespace"
+        ],
+        "title": "MemoryConfig",
+        "type": "object"
+      },
+      "ModelRate": {
+        "additionalProperties": false,
+        "properties": {
+          "model": {
+            "pattern": "^gpt-[A-Za-z0-9._-]{1,100}$",
+            "title": "Model",
+            "type": "string"
+          },
+          "input_microusd_per_million": {
+            "exclusiveMinimum": 0,
+            "maximum": 100000000000,
+            "title": "Input Microusd Per Million",
+            "type": "integer"
+          },
+          "output_microusd_per_million": {
+            "exclusiveMinimum": 0,
+            "maximum": 100000000000,
+            "title": "Output Microusd Per Million",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "model",
+          "input_microusd_per_million",
+          "output_microusd_per_million"
+        ],
+        "title": "ModelRate",
+        "type": "object"
+      },
+      "ModelSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "role": {
+            "enum": [
+              "actor",
+              "critic",
+              "revisor",
+              "judge",
+              "lesson_extractor"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "model": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,100}$",
+            "title": "Model",
+            "type": "string"
+          },
+          "max_input_tokens": {
+            "maximum": 24000,
+            "minimum": 512,
+            "title": "Max Input Tokens",
+            "type": "integer"
+          },
+          "max_output_tokens": {
+            "maximum": 4000,
+            "minimum": 64,
+            "title": "Max Output Tokens",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "role",
+          "model",
+          "max_input_tokens",
+          "max_output_tokens"
+        ],
+        "title": "ModelSpec",
+        "type": "object"
+      },
+      "PriceBook": {
+        "additionalProperties": false,
+        "description": "Operator-reviewed dated price basis; calculation, not invoice verification.",
+        "properties": {
+          "checked_date": {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "title": "Checked Date",
+            "type": "string"
+          },
+          "openai_source": {
+            "title": "Openai Source",
+            "type": "string"
+          },
+          "tavily_source": {
+            "title": "Tavily Source",
+            "type": "string"
+          },
+          "model_rates": {
+            "items": {
+              "$ref": "#/$defs/ModelRate"
+            },
+            "maxItems": 5,
+            "minItems": 1,
+            "title": "Model Rates",
+            "type": "array"
+          },
+          "embedding_rates": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/EmbeddingRate"
+            },
+            "maxItems": 2,
+            "title": "Embedding Rates",
+            "type": "array"
+          },
+          "basic_search_credit_microusd": {
+            "exclusiveMinimum": 0,
+            "maximum": 10000000,
+            "title": "Basic Search Credit Microusd",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "checked_date",
+          "openai_source",
+          "tavily_source",
+          "model_rates",
+          "basic_search_credit_microusd"
+        ],
+        "title": "PriceBook",
+        "type": "object"
+      },
+      "RolePlan": {
+        "additionalProperties": false,
+        "properties": {
+          "specs": {
+            "items": {
+              "$ref": "#/$defs/ModelSpec"
+            },
+            "maxItems": 5,
+            "minItems": 5,
+            "title": "Specs",
+            "type": "array"
+          }
+        },
+        "required": [
+          "specs"
+        ],
+        "title": "RolePlan",
+        "type": "object"
+      },
+      "Slot": {
+        "additionalProperties": false,
+        "properties": {
+          "arm": {
+            "enum": [
+              "normal",
+              "forced",
+              "acquisition",
+              "memory_off",
+              "memory_on"
+            ],
+            "title": "Arm",
+            "type": "string"
+          },
+          "task_id": {
+            "pattern": "^T(?:0[1-9]|1[0-9]|20)$",
+            "title": "Task Id",
+            "type": "string"
+          },
+          "task_fingerprint": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Task Fingerprint",
+            "type": "string"
+          }
+        },
+        "required": [
+          "arm",
+          "task_id",
+          "task_fingerprint"
+        ],
+        "title": "Slot",
+        "type": "object"
+      },
+      "SourcePin": {
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "title": "SourcePin",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "schema_version": {
+        "const": 1,
+        "default": 1,
+        "title": "Schema Version",
+        "type": "integer"
+      },
+      "mode": {
+        "enum": [
+          "offline",
+          "live"
+        ],
+        "title": "Mode",
+        "type": "string"
+      },
+      "seed": {
+        "maximum": 4294967295,
+        "minimum": 0,
+        "title": "Seed",
+        "type": "integer"
+      },
+      "source": {
+        "items": {
+          "$ref": "#/$defs/SourcePin"
+        },
+        "title": "Source",
+        "type": "array"
+      },
+      "rubric_sha256": {
+        "default": "0a214e0bf7977f53f256027ac7c6417a213f206e270780ccecf84d7ba1f47056",
+        "pattern": "^[a-f0-9]{64}$",
+        "title": "Rubric Sha256",
+        "type": "string"
+      },
+      "budget": {
+        "$ref": "#/$defs/BudgetLimits"
+      },
+      "judge_budget": {
+        "$ref": "#/$defs/BudgetLimits"
+      },
+      "roles": {
+        "$ref": "#/$defs/RolePlan"
+      },
+      "judge_model": {
+        "$ref": "#/$defs/ModelSpec"
+      },
+      "price_basis": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/PriceBook"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "memory_config": {
+        "$ref": "#/$defs/MemoryConfig"
+      },
+      "schedule": {
+        "items": {
+          "$ref": "#/$defs/Slot"
+        },
+        "maxItems": 70,
+        "minItems": 70,
+        "title": "Schedule",
+        "type": "array"
+      },
+      "provenance": {
+        "enum": [
+          "scripted_not_measured",
+          "provider_reported_not_human_verified"
+        ],
+        "title": "Provenance",
+        "type": "string"
+      }
+    },
+    "required": [
+      "mode",
+      "seed",
+      "source",
+      "budget",
+      "judge_budget",
+      "roles",
+      "judge_model",
+      "memory_config",
+      "schedule",
+      "provenance"
+    ],
+    "title": "ExperimentPlan",
+    "type": "object"
+  },
+  "raw_run": {
+    "$defs": {
+      "Attribution": {
+        "additionalProperties": false,
+        "properties": {
+          "claim": {
+            "minimum": 1,
+            "title": "Claim",
+            "type": "integer"
+          },
+          "reference": {
+            "minimum": 1,
+            "title": "Reference",
+            "type": "integer"
+          },
+          "source_id": {
+            "pattern": "^S-[a-f0-9]{64}$",
+            "title": "Source Id",
+            "type": "string"
+          },
+          "evidence_id": {
+            "pattern": "^E-[a-f0-9]{64}$",
+            "title": "Evidence Id",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "quote": {
+            "title": "Quote",
+            "type": "string"
+          },
+          "origin": {
+            "enum": [
+              "scripted_fixture",
+              "tavily_retrieval"
+            ],
+            "title": "Origin",
+            "type": "string"
+          },
+          "verification": {
+            "const": "retrieved_excerpt_match_only",
+            "title": "Verification",
+            "type": "string"
+          }
+        },
+        "required": [
+          "claim",
+          "reference",
+          "source_id",
+          "evidence_id",
+          "url",
+          "title",
+          "quote",
+          "origin",
+          "verification"
+        ],
+        "title": "Attribution",
+        "type": "object"
+      },
+      "Candidate": {
+        "additionalProperties": false,
+        "properties": {
+          "rule": {
+            "title": "Rule",
+            "type": "string"
+          },
+          "family": {
+            "title": "Family",
+            "type": "string"
+          },
+          "origin": {
+            "enum": [
+              "scripted_fixture",
+              "live_model"
+            ],
+            "title": "Origin",
+            "type": "string"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/$defs/IssueSource"
+            },
+            "maxItems": 48,
+            "minItems": 2,
+            "title": "Sources",
+            "type": "array"
+          }
+        },
+        "required": [
+          "rule",
+          "family",
+          "origin",
+          "sources"
+        ],
+        "title": "Candidate",
+        "type": "object"
+      },
+      "CaseMapping": {
+        "additionalProperties": false,
+        "properties": {
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "task_id": {
+            "pattern": "^T(?:0[1-9]|1[0-9]|20)$",
+            "title": "Task Id",
+            "type": "string"
+          },
+          "task_fingerprint": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Task Fingerprint",
+            "type": "string"
+          },
+          "source_round": {
+            "maximum": 3,
+            "minimum": 0,
+            "title": "Source Round",
+            "type": "integer"
+          },
+          "source_draft_fingerprint": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Source Draft Fingerprint",
+            "type": "string"
+          },
+          "writer_run_id": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Writer Run Id",
+            "type": "string"
+          },
+          "critic_scores": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/RubricScores"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "writer_usage": {
+            "$ref": "#/$defs/UsageSummary"
+          },
+          "writer_selected": {
+            "title": "Writer Selected",
+            "type": "boolean"
+          },
+          "writer_stop_reason": {
+            "title": "Writer Stop Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "case_id",
+          "task_id",
+          "task_fingerprint",
+          "source_round",
+          "source_draft_fingerprint",
+          "writer_run_id",
+          "critic_scores",
+          "writer_usage",
+          "writer_selected",
+          "writer_stop_reason"
+        ],
+        "title": "CaseMapping",
+        "type": "object"
+      },
+      "Citation": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence_id": {
+            "pattern": "^E-[a-f0-9]{64}$",
+            "title": "Evidence Id",
+            "type": "string"
+          },
+          "quote": {
+            "title": "Quote",
+            "type": "string"
+          }
+        },
+        "required": [
+          "evidence_id",
+          "quote"
+        ],
+        "title": "Citation",
+        "type": "object"
+      },
+      "Claim": {
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/$defs/Citation"
+            },
+            "maxItems": 5,
+            "title": "Citations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "text",
+          "citations"
+        ],
+        "title": "Claim",
+        "type": "object"
+      },
+      "CriterionNote": {
+        "additionalProperties": false,
+        "properties": {
+          "criterion": {
+            "enum": [
+              "correctness",
+              "completeness",
+              "clarity",
+              "evidence",
+              "concision"
+            ],
+            "title": "Criterion",
+            "type": "string"
+          },
+          "rationale": {
+            "title": "Rationale",
+            "type": "string"
+          },
+          "quote": {
+            "title": "Quote",
+            "type": "string"
+          },
+          "missing_requirement": {
+            "title": "Missing Requirement",
+            "type": "string"
+          },
+          "evidence_ids": {
+            "items": {
+              "pattern": "^E-[a-f0-9]{64}$",
+              "type": "string"
+            },
+            "maxItems": 10,
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "evidence_status": {
+            "enum": [
+              "candidate_support",
+              "insufficient",
+              "unassessable"
+            ],
+            "title": "Evidence Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "criterion",
+          "rationale",
+          "quote",
+          "missing_requirement",
+          "evidence_ids",
+          "evidence_status"
+        ],
+        "title": "CriterionNote",
+        "type": "object"
+      },
+      "Critique": {
+        "additionalProperties": false,
+        "properties": {
+          "task_id": {
+            "pattern": "^T(?:0[1-9]|1[0-9]|20)$",
+            "title": "Task Id",
+            "type": "string"
+          },
+          "round": {
+            "maximum": 3,
+            "minimum": 0,
+            "title": "Round",
+            "type": "integer"
+          },
+          "draft_fingerprint": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Draft Fingerprint",
+            "type": "string"
+          },
+          "scores": {
+            "$ref": "#/$defs/RubricScores"
+          },
+          "issues": {
+            "items": {
+              "$ref": "#/$defs/Issue"
+            },
+            "maxItems": 12,
+            "title": "Issues",
+            "type": "array"
+          },
+          "search_queries": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 3,
+            "title": "Search Queries",
+            "type": "array"
+          }
+        },
+        "required": [
+          "task_id",
+          "round",
+          "draft_fingerprint",
+          "scores",
+          "issues",
+          "search_queries"
+        ],
+        "title": "Critique",
+        "type": "object"
+      },
+      "Draft": {
+        "additionalProperties": false,
+        "properties": {
+          "task_id": {
+            "pattern": "^T(?:0[1-9]|1[0-9]|20)$",
+            "title": "Task Id",
+            "type": "string"
+          },
+          "round": {
+            "maximum": 3,
+            "minimum": 0,
+            "title": "Round",
+            "type": "integer"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "claims": {
+            "items": {
+              "$ref": "#/$defs/Claim"
+            },
+            "maxItems": 24,
+            "minItems": 1,
+            "title": "Claims",
+            "type": "array"
+          }
+        },
+        "required": [
+          "task_id",
+          "round",
+          "title",
+          "claims"
+        ],
+        "title": "Draft",
+        "type": "object"
+      },
+      "Evidence": {
+        "additionalProperties": false,
+        "properties": {
+          "source_id": {
+            "pattern": "^S-[a-f0-9]{64}$",
+            "title": "Source Id",
+            "type": "string"
+          },
+          "evidence_id": {
+            "pattern": "^E-[a-f0-9]{64}$",
+            "title": "Evidence Id",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "excerpt": {
+            "title": "Excerpt",
+            "type": "string"
+          },
+          "origin": {
+            "enum": [
+              "scripted_fixture",
+              "tavily_retrieval"
+            ],
+            "title": "Origin",
+            "type": "string"
+          },
+          "task_id": {
+            "pattern": "^T(?:0[1-9]|1[0-9]|20)$",
+            "title": "Task Id",
+            "type": "string"
+          },
+          "query_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Query Digest",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_id",
+          "evidence_id",
+          "url",
+          "title",
+          "excerpt",
+          "origin",
+          "task_id",
+          "query_digest"
+        ],
+        "title": "Evidence",
+        "type": "object"
+      },
+      "ExtractionResult": {
+        "additionalProperties": false,
+        "properties": {
+          "candidates": {
+            "items": {
+              "$ref": "#/$defs/Candidate"
+            },
+            "maxItems": 3,
+            "title": "Candidates",
+            "type": "array"
+          },
+          "rejected": {
+            "minimum": 0,
+            "title": "Rejected",
+            "type": "integer"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "candidates",
+          "rejected",
+          "status"
+        ],
+        "title": "ExtractionResult",
+        "type": "object"
+      },
+      "FixRecord": {
+        "additionalProperties": false,
+        "properties": {
+          "issue_id": {
+            "pattern": "^I-[0-9]{2}$",
+            "title": "Issue Id",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          }
+        },
+        "required": [
+          "issue_id",
+          "description"
+        ],
+        "title": "FixRecord",
+        "type": "object"
+      },
+      "GraphResult": {
+        "additionalProperties": false,
+        "properties": {
+          "report": {
+            "$ref": "#/$defs/RunReport"
+          },
+          "stop_detail": {
+            "title": "Stop Detail",
+            "type": "string"
+          },
+          "rounds": {
+            "items": {
+              "$ref": "#/$defs/RoundHistory"
+            },
+            "title": "Rounds",
+            "type": "array"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/$defs/Evidence"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "searches": {
+            "items": {
+              "$ref": "#/$defs/SearchTrace"
+            },
+            "title": "Searches",
+            "type": "array"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/$defs/NodeTrace"
+            },
+            "title": "Nodes",
+            "type": "array"
+          },
+          "injected_lessons": {
+            "items": {
+              "$ref": "#/$defs/Lesson"
+            },
+            "title": "Injected Lessons",
+            "type": "array"
+          },
+          "score_provenance": {
+            "enum": [
+              "scripted_not_measured",
+              "in_loop_critic_not_independent"
+            ],
+            "title": "Score Provenance",
+            "type": "string"
+          }
+        },
+        "required": [
+          "report",
+          "stop_detail",
+          "rounds",
+          "evidence",
+          "searches",
+          "nodes",
+          "injected_lessons",
+          "score_provenance"
+        ],
+        "title": "GraphResult",
+        "type": "object"
+      },
+      "IndependentAssessment": {
+        "additionalProperties": false,
+        "properties": {
+          "draft_fingerprint": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Draft Fingerprint",
+            "type": "string"
+          },
+          "scores": {
+            "$ref": "#/$defs/RubricScores"
+          },
+          "rationale": {
+            "title": "Rationale",
+            "type": "string"
+          },
+          "notes": {
+            "items": {
+              "$ref": "#/$defs/CriterionNote"
+            },
+            "maxItems": 5,
+            "minItems": 5,
+            "title": "Notes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "draft_fingerprint",
+          "scores",
+          "rationale",
+          "notes"
+        ],
+        "title": "IndependentAssessment",
+        "type": "object"
+      },
+      "Issue": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "pattern": "^I-[0-9]{2}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "criterion": {
+            "enum": [
+              "correctness",
+              "completeness",
+              "clarity",
+              "evidence",
+              "concision"
+            ],
+            "title": "Criterion",
+            "type": "string"
+          },
+          "quote": {
+            "title": "Quote",
+            "type": "string"
+          },
+          "explanation": {
+            "title": "Explanation",
+            "type": "string"
+          },
+          "proposed_fix": {
+            "title": "Proposed Fix",
+            "type": "string"
+          },
+          "missing_requirement": {
+            "title": "Missing Requirement",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "criterion",
+          "quote",
+          "explanation",
+          "proposed_fix",
+          "missing_requirement"
+        ],
+        "title": "Issue",
+        "type": "object"
+      },
+      "IssueSource": {
+        "additionalProperties": false,
+        "properties": {
+          "task_id": {
+            "pattern": "^T(?:0[1-9]|1[0-9]|20)$",
+            "title": "Task Id",
+            "type": "string"
+          },
+          "task_fingerprint": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Task Fingerprint",
+            "type": "string"
+          },
+          "round": {
+            "maximum": 3,
+            "minimum": 0,
+            "title": "Round",
+            "type": "integer"
+          },
+          "critique_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Critique Digest",
+            "type": "string"
+          },
+          "draft_fingerprint": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Draft Fingerprint",
+            "type": "string"
+          },
+          "issue_id": {
+            "pattern": "^I-[0-9]{2}$",
+            "title": "Issue Id",
+            "type": "string"
+          },
+          "issue_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Issue Digest",
+            "type": "string"
+          },
+          "criterion": {
+            "enum": [
+              "correctness",
+              "completeness",
+              "clarity",
+              "evidence",
+              "concision"
+            ],
+            "title": "Criterion",
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id",
+          "task_fingerprint",
+          "round",
+          "critique_digest",
+          "draft_fingerprint",
+          "issue_id",
+          "issue_digest",
+          "criterion"
+        ],
+        "title": "IssueSource",
+        "type": "object"
+      },
+      "JudgeRating": {
+        "additionalProperties": false,
+        "properties": {
+          "case_id": {
+            "pattern": "^B-[a-f0-9]{64}$",
+            "title": "Case Id",
+            "type": "string"
+          },
+          "draft_fingerprint": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Draft Fingerprint",
+            "type": "string"
+          },
+          "blinded_domain_fingerprint": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Blinded Domain Fingerprint",
+            "type": "string"
+          },
+          "rubric_version": {
+            "const": "day06-rubric-v1",
+            "default": "day06-rubric-v1",
+            "title": "Rubric Version",
+            "type": "string"
+          },
+          "rubric_sha256": {
+            "default": "0a214e0bf7977f53f256027ac7c6417a213f206e270780ccecf84d7ba1f47056",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Rubric Sha256",
+            "type": "string"
+          },
+          "protocol": {
+            "const": "day06-independent-judge-v1",
+            "default": "day06-independent-judge-v1",
+            "title": "Protocol",
+            "type": "string"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "request_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Request Digest",
+            "type": "string"
+          },
+          "configuration_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Configuration Digest",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "budget",
+              "failure",
+              "admission_rejected"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "provenance": {
+            "enum": [
+              "scripted_not_measured",
+              "provider_reported_not_human_verified"
+            ],
+            "title": "Provenance",
+            "type": "string"
+          },
+          "assessment": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/IndependentAssessment"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "case_id",
+          "draft_fingerprint",
+          "blinded_domain_fingerprint",
+          "model",
+          "request_digest",
+          "configuration_digest",
+          "status",
+          "detail",
+          "provenance",
+          "assessment"
+        ],
+        "title": "JudgeRating",
+        "type": "object"
+      },
+      "JudgeRecord": {
+        "additionalProperties": false,
+        "properties": {
+          "rating": {
+            "$ref": "#/$defs/JudgeRating"
+          },
+          "usage": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/UsageSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "model_spec": {
+            "$ref": "#/$defs/ModelSpec"
+          }
+        },
+        "required": [
+          "rating",
+          "usage",
+          "model_spec"
+        ],
+        "title": "JudgeRecord",
+        "type": "object"
+      },
+      "Lesson": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "pattern": "^L-[a-f0-9]{64}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "rule": {
+            "title": "Rule",
+            "type": "string"
+          },
+          "family": {
+            "title": "Family",
+            "type": "string"
+          },
+          "source_task_ids": {
+            "items": {
+              "pattern": "^T(?:0[1-9]|1[0-9]|20)$",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Source Task Ids",
+            "type": "array"
+          },
+          "source_issue_ids": {
+            "items": {
+              "pattern": "^I-[0-9]{2}$",
+              "type": "string"
+            },
+            "maxItems": 12,
+            "minItems": 1,
+            "title": "Source Issue Ids",
+            "type": "array"
+          },
+          "support_count": {
+            "maximum": 20,
+            "minimum": 1,
+            "title": "Support Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "rule",
+          "family",
+          "source_task_ids",
+          "source_issue_ids",
+          "support_count"
+        ],
+        "title": "Lesson",
+        "type": "object"
+      },
+      "MemoryRun": {
+        "additionalProperties": false,
+        "properties": {
+          "graph": {
+            "$ref": "#/$defs/GraphResult"
+          },
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "snapshot_digest": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snapshot Digest"
+          },
+          "after_digest": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "After Digest"
+          },
+          "retrieved": {
+            "items": {
+              "$ref": "#/$defs/RetrievedLesson"
+            },
+            "maxItems": 5,
+            "title": "Retrieved",
+            "type": "array"
+          },
+          "extraction": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ExtractionResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "updates": {
+            "items": {
+              "$ref": "#/$defs/UpdateResult"
+            },
+            "maxItems": 3,
+            "title": "Updates",
+            "type": "array"
+          },
+          "learning_status": {
+            "title": "Learning Status",
+            "type": "string"
+          },
+          "usage": {
+            "$ref": "#/$defs/UsageSummary"
+          }
+        },
+        "required": [
+          "graph",
+          "enabled",
+          "snapshot_digest",
+          "after_digest",
+          "retrieved",
+          "extraction",
+          "updates",
+          "learning_status",
+          "usage"
+        ],
+        "title": "MemoryRun",
+        "type": "object"
+      },
+      "ModelSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "role": {
+            "enum": [
+              "actor",
+              "critic",
+              "revisor",
+              "judge",
+              "lesson_extractor"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "model": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,100}$",
+            "title": "Model",
+            "type": "string"
+          },
+          "max_input_tokens": {
+            "maximum": 24000,
+            "minimum": 512,
+            "title": "Max Input Tokens",
+            "type": "integer"
+          },
+          "max_output_tokens": {
+            "maximum": 4000,
+            "minimum": 64,
+            "title": "Max Output Tokens",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "role",
+          "model",
+          "max_input_tokens",
+          "max_output_tokens"
+        ],
+        "title": "ModelSpec",
+        "type": "object"
+      },
+      "NodeTrace": {
+        "additionalProperties": false,
+        "properties": {
+          "stage": {
+            "enum": [
+              "initial_search",
+              "actor",
+              "critic",
+              "revision_search",
+              "revisor",
+              "finalize"
+            ],
+            "title": "Stage",
+            "type": "string"
+          },
+          "round": {
+            "maximum": 3,
+            "minimum": 0,
+            "title": "Round",
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "failure",
+              "budget"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          },
+          "attempts": {
+            "default": [],
+            "items": {
+              "type": "integer"
+            },
+            "title": "Attempts",
+            "type": "array"
+          }
+        },
+        "required": [
+          "stage",
+          "round",
+          "status"
+        ],
+        "title": "NodeTrace",
+        "type": "object"
+      },
+      "PublicCase": {
+        "additionalProperties": false,
+        "properties": {
+          "case_id": {
+            "pattern": "^B-[a-f0-9]{64}$",
+            "title": "Case Id",
+            "type": "string"
+          },
+          "draft_fingerprint": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Draft Fingerprint",
+            "type": "string"
+          },
+          "rubric_version": {
+            "const": "day06-rubric-v1",
+            "default": "day06-rubric-v1",
+            "title": "Rubric Version",
+            "type": "string"
+          },
+          "rubric_sha256": {
+            "default": "0a214e0bf7977f53f256027ac7c6417a213f206e270780ccecf84d7ba1f47056",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Rubric Sha256",
+            "type": "string"
+          },
+          "payload_json": {
+            "title": "Payload Json",
+            "type": "string"
+          }
+        },
+        "required": [
+          "case_id",
+          "draft_fingerprint",
+          "payload_json"
+        ],
+        "title": "PublicCase",
+        "type": "object"
+      },
+      "RetrievedLesson": {
+        "additionalProperties": false,
+        "properties": {
+          "memory_id": {
+            "title": "Memory Id",
+            "type": "string"
+          },
+          "lesson": {
+            "$ref": "#/$defs/Lesson"
+          },
+          "score": {
+            "maximum": 1.0,
+            "minimum": -1.0,
+            "title": "Score",
+            "type": "number"
+          },
+          "scope": {
+            "enum": [
+              "global",
+              "family"
+            ],
+            "title": "Scope",
+            "type": "string"
+          }
+        },
+        "required": [
+          "memory_id",
+          "lesson",
+          "score",
+          "scope"
+        ],
+        "title": "RetrievedLesson",
+        "type": "object"
+      },
+      "Revision": {
+        "additionalProperties": false,
+        "properties": {
+          "previous_draft_fingerprint": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Previous Draft Fingerprint",
+            "type": "string"
+          },
+          "draft": {
+            "$ref": "#/$defs/Draft"
+          },
+          "changes": {
+            "items": {
+              "$ref": "#/$defs/FixRecord"
+            },
+            "maxItems": 12,
+            "minItems": 1,
+            "title": "Changes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "previous_draft_fingerprint",
+          "draft",
+          "changes"
+        ],
+        "title": "Revision",
+        "type": "object"
+      },
+      "RoundHistory": {
+        "additionalProperties": false,
+        "properties": {
+          "draft": {
+            "$ref": "#/$defs/Draft"
+          },
+          "critique": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Critique"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Revision"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "attributions": {
+            "items": {
+              "$ref": "#/$defs/Attribution"
+            },
+            "title": "Attributions",
+            "type": "array"
+          },
+          "searches": {
+            "items": {
+              "$ref": "#/$defs/SearchTrace"
+            },
+            "title": "Searches",
+            "type": "array"
+          }
+        },
+        "required": [
+          "draft",
+          "critique",
+          "revision",
+          "attributions",
+          "searches"
+        ],
+        "title": "RoundHistory",
+        "type": "object"
+      },
+      "RubricScores": {
+        "additionalProperties": false,
+        "properties": {
+          "correctness": {
+            "maximum": 10,
+            "minimum": 1,
+            "title": "Correctness",
+            "type": "integer"
+          },
+          "completeness": {
+            "maximum": 10,
+            "minimum": 1,
+            "title": "Completeness",
+            "type": "integer"
+          },
+          "clarity": {
+            "maximum": 10,
+            "minimum": 1,
+            "title": "Clarity",
+            "type": "integer"
+          },
+          "evidence": {
+            "maximum": 10,
+            "minimum": 1,
+            "title": "Evidence",
+            "type": "integer"
+          },
+          "concision": {
+            "maximum": 10,
+            "minimum": 1,
+            "title": "Concision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "correctness",
+          "completeness",
+          "clarity",
+          "evidence",
+          "concision"
+        ],
+        "title": "RubricScores",
+        "type": "object"
+      },
+      "RunManifest": {
+        "additionalProperties": false,
+        "properties": {
+          "plan_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Plan Digest",
+            "type": "string"
+          },
+          "slot": {
+            "$ref": "#/$defs/Slot"
+          },
+          "snapshot_digest": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snapshot Digest"
+          },
+          "policy": {
+            "enum": [
+              "normal",
+              "forced_rounds"
+            ],
+            "title": "Policy",
+            "type": "string"
+          },
+          "ordinal": {
+            "exclusiveMaximum": 70,
+            "minimum": 0,
+            "title": "Ordinal",
+            "type": "integer"
+          },
+          "authorization_digest": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Authorization Digest"
+          }
+        },
+        "required": [
+          "plan_digest",
+          "slot",
+          "snapshot_digest",
+          "policy",
+          "ordinal"
+        ],
+        "title": "RunManifest",
+        "type": "object"
+      },
+      "RunReport": {
+        "additionalProperties": false,
+        "properties": {
+          "task_id": {
+            "pattern": "^T(?:0[1-9]|1[0-9]|20)$",
+            "title": "Task Id",
+            "type": "string"
+          },
+          "task_fingerprint": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Task Fingerprint",
+            "type": "string"
+          },
+          "mode": {
+            "enum": [
+              "offline",
+              "live"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "drafts": {
+            "items": {
+              "$ref": "#/$defs/Draft"
+            },
+            "maxItems": 4,
+            "title": "Drafts",
+            "type": "array"
+          },
+          "critiques": {
+            "items": {
+              "$ref": "#/$defs/Critique"
+            },
+            "maxItems": 4,
+            "title": "Critiques",
+            "type": "array"
+          },
+          "revisions": {
+            "items": {
+              "$ref": "#/$defs/Revision"
+            },
+            "maxItems": 3,
+            "title": "Revisions",
+            "type": "array"
+          },
+          "selected_round": {
+            "anyOf": [
+              {
+                "maximum": 3,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selected Round"
+          },
+          "stop_reason": {
+            "enum": [
+              "quality_threshold",
+              "diminishing_returns",
+              "revision_cap",
+              "budget",
+              "failure",
+              "not_started"
+            ],
+            "title": "Stop Reason",
+            "type": "string"
+          },
+          "usage": {
+            "$ref": "#/$defs/UsageSummary"
+          }
+        },
+        "required": [
+          "task_id",
+          "task_fingerprint",
+          "mode",
+          "drafts",
+          "critiques",
+          "revisions",
+          "selected_round",
+          "stop_reason",
+          "usage"
+        ],
+        "title": "RunReport",
+        "type": "object"
+      },
+      "ScoredDraft": {
+        "additionalProperties": false,
+        "properties": {
+          "public": {
+            "$ref": "#/$defs/PublicCase"
+          },
+          "mapping": {
+            "$ref": "#/$defs/CaseMapping"
+          },
+          "record": {
+            "$ref": "#/$defs/JudgeRecord"
+          }
+        },
+        "required": [
+          "public",
+          "mapping",
+          "record"
+        ],
+        "title": "ScoredDraft",
+        "type": "object"
+      },
+      "SearchTrace": {
+        "additionalProperties": false,
+        "properties": {
+          "round": {
+            "maximum": 3,
+            "minimum": 0,
+            "title": "Round",
+            "type": "integer"
+          },
+          "query": {
+            "title": "Query",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "retrieved",
+              "duplicate_only",
+              "empty",
+              "failed",
+              "budget",
+              "no_queries"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "evidence_ids": {
+            "default": [],
+            "items": {
+              "pattern": "^E-[a-f0-9]{64}$",
+              "type": "string"
+            },
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "new_evidence_ids": {
+            "default": [],
+            "items": {
+              "pattern": "^E-[a-f0-9]{64}$",
+              "type": "string"
+            },
+            "title": "New Evidence Ids",
+            "type": "array"
+          },
+          "rejected": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Rejected",
+            "type": "integer"
+          },
+          "duplicates": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Duplicates",
+            "type": "integer"
+          },
+          "attempts": {
+            "default": [],
+            "items": {
+              "type": "integer"
+            },
+            "title": "Attempts",
+            "type": "array"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "required": [
+          "round",
+          "query",
+          "status"
+        ],
+        "title": "SearchTrace",
+        "type": "object"
+      },
+      "Slot": {
+        "additionalProperties": false,
+        "properties": {
+          "arm": {
+            "enum": [
+              "normal",
+              "forced",
+              "acquisition",
+              "memory_off",
+              "memory_on"
+            ],
+            "title": "Arm",
+            "type": "string"
+          },
+          "task_id": {
+            "pattern": "^T(?:0[1-9]|1[0-9]|20)$",
+            "title": "Task Id",
+            "type": "string"
+          },
+          "task_fingerprint": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Task Fingerprint",
+            "type": "string"
+          }
+        },
+        "required": [
+          "arm",
+          "task_id",
+          "task_fingerprint"
+        ],
+        "title": "Slot",
+        "type": "object"
+      },
+      "Units": {
+        "additionalProperties": false,
+        "properties": {
+          "input_tokens": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Input Tokens",
+            "type": "integer"
+          },
+          "output_tokens": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Output Tokens",
+            "type": "integer"
+          },
+          "search_credits": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Search Credits",
+            "type": "integer"
+          },
+          "embedding_tokens": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Embedding Tokens",
+            "type": "integer"
+          }
+        },
+        "title": "Units",
+        "type": "object"
+      },
+      "UpdateResult": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "added",
+              "exact_merge",
+              "similarity_merge",
+              "unchanged",
+              "capacity_rejected",
+              "rejected_duplicate"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "lesson_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lesson Id"
+          },
+          "similarity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Similarity"
+          },
+          "snapshot_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Snapshot Digest",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "lesson_id",
+          "similarity",
+          "snapshot_digest"
+        ],
+        "title": "UpdateResult",
+        "type": "object"
+      },
+      "UsageEntry": {
+        "additionalProperties": false,
+        "properties": {
+          "attempt": {
+            "minimum": 1,
+            "title": "Attempt",
+            "type": "integer"
+          },
+          "operation": {
+            "enum": [
+              "model",
+              "search",
+              "embedding"
+            ],
+            "title": "Operation",
+            "type": "string"
+          },
+          "role": {
+            "anyOf": [
+              {
+                "enum": [
+                  "actor",
+                  "critic",
+                  "revisor",
+                  "judge",
+                  "lesson_extractor"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          },
+          "request_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Request Digest",
+            "type": "string"
+          },
+          "mode": {
+            "enum": [
+              "offline",
+              "live"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "transient_error",
+              "permanent_error",
+              "invalid_output",
+              "unknown_usage",
+              "budget_overrun",
+              "deadline"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "reserved": {
+            "$ref": "#/$defs/Units"
+          },
+          "reported": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Units"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "measurement": {
+            "enum": [
+              "scripted",
+              "provider_reported",
+              "unavailable"
+            ],
+            "title": "Measurement",
+            "type": "string"
+          },
+          "reserved_cost_microusd": {
+            "minimum": 0,
+            "title": "Reserved Cost Microusd",
+            "type": "integer"
+          },
+          "configured_cost_microusd": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Configured Cost Microusd"
+          },
+          "elapsed_ms": {
+            "minimum": 0,
+            "title": "Elapsed Ms",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "attempt",
+          "operation",
+          "role",
+          "request_digest",
+          "mode",
+          "status",
+          "reserved",
+          "reported",
+          "measurement",
+          "reserved_cost_microusd",
+          "configured_cost_microusd",
+          "elapsed_ms"
+        ],
+        "title": "UsageEntry",
+        "type": "object"
+      },
+      "UsageSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "enum": [
+              "offline",
+              "live"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "entries": {
+            "items": {
+              "$ref": "#/$defs/UsageEntry"
+            },
+            "title": "Entries",
+            "type": "array"
+          },
+          "attempts_model": {
+            "minimum": 0,
+            "title": "Attempts Model",
+            "type": "integer"
+          },
+          "attempts_search": {
+            "minimum": 0,
+            "title": "Attempts Search",
+            "type": "integer"
+          },
+          "attempts_embedding": {
+            "minimum": 0,
+            "title": "Attempts Embedding",
+            "type": "integer"
+          },
+          "provider_attempts": {
+            "minimum": 0,
+            "title": "Provider Attempts",
+            "type": "integer"
+          },
+          "accounted": {
+            "$ref": "#/$defs/Units"
+          },
+          "reported_live": {
+            "$ref": "#/$defs/Units"
+          },
+          "scripted": {
+            "$ref": "#/$defs/Units"
+          },
+          "unknown_attempts": {
+            "minimum": 0,
+            "title": "Unknown Attempts",
+            "type": "integer"
+          },
+          "accounted_cost_microusd": {
+            "minimum": 0,
+            "title": "Accounted Cost Microusd",
+            "type": "integer"
+          },
+          "configured_live_cost_microusd": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Configured Live Cost Microusd"
+          },
+          "deadline_exceeded": {
+            "title": "Deadline Exceeded",
+            "type": "boolean"
+          },
+          "blocked": {
+            "title": "Blocked",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "mode",
+          "entries",
+          "attempts_model",
+          "attempts_search",
+          "attempts_embedding",
+          "provider_attempts",
+          "accounted",
+          "reported_live",
+          "scripted",
+          "unknown_attempts",
+          "accounted_cost_microusd",
+          "configured_live_cost_microusd",
+          "deadline_exceeded",
+          "blocked"
+        ],
+        "title": "UsageSummary",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "manifest": {
+        "$ref": "#/$defs/RunManifest"
+      },
+      "graph": {
+        "$ref": "#/$defs/GraphResult"
+      },
+      "memory": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/MemoryRun"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "writer_usage": {
+        "$ref": "#/$defs/UsageSummary"
+      },
+      "judged": {
+        "items": {
+          "$ref": "#/$defs/ScoredDraft"
+        },
+        "title": "Judged",
+        "type": "array"
+      },
+      "writer_wall_ms": {
+        "minimum": 0,
+        "title": "Writer Wall Ms",
+        "type": "integer"
+      },
+      "judge_wall_ms": {
+        "minimum": 0,
+        "title": "Judge Wall Ms",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "manifest",
+      "graph",
+      "memory",
+      "writer_usage",
+      "judged",
+      "writer_wall_ms",
+      "judge_wall_ms"
+    ],
+    "title": "RawRun",
+    "type": "object"
+  },
+  "authorization": {
+    "$defs": {
+      "ArmGrant": {
+        "additionalProperties": false,
+        "properties": {
+          "slot_key": {
+            "title": "Slot Key",
+            "type": "string"
+          },
+          "expected_snapshot_digest": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Expected Snapshot Digest"
+          },
+          "writer": {
+            "$ref": "#/$defs/LiveApproval"
+          },
+          "judges": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/JudgeGrant"
+            },
+            "maxItems": 4,
+            "title": "Judges",
+            "type": "array"
+          }
+        },
+        "required": [
+          "slot_key",
+          "writer"
+        ],
+        "title": "ArmGrant",
+        "type": "object"
+      },
+      "JudgeGrant": {
+        "additionalProperties": false,
+        "properties": {
+          "round": {
+            "maximum": 3,
+            "minimum": 0,
+            "title": "Round",
+            "type": "integer"
+          },
+          "blind_fingerprint": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Blind Fingerprint",
+            "type": "string"
+          },
+          "approval": {
+            "$ref": "#/$defs/LiveApproval"
+          }
+        },
+        "required": [
+          "round",
+          "blind_fingerprint",
+          "approval"
+        ],
+        "title": "JudgeGrant",
+        "type": "object"
+      },
+      "LiveApproval": {
+        "additionalProperties": false,
+        "properties": {
+          "task_fingerprint": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Task Fingerprint",
+            "type": "string"
+          },
+          "role_plan_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Role Plan Digest",
+            "type": "string"
+          },
+          "price_book_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Price Book Digest",
+            "type": "string"
+          },
+          "budget_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Budget Digest",
+            "type": "string"
+          },
+          "approved_cost_cents": {
+            "maximum": 200,
+            "minimum": 1,
+            "title": "Approved Cost Cents",
+            "type": "integer"
+          },
+          "operations": {
+            "items": {
+              "$ref": "#/$defs/OperationApproval"
+            },
+            "maxItems": 48,
+            "minItems": 1,
+            "title": "Operations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "task_fingerprint",
+          "role_plan_digest",
+          "price_book_digest",
+          "budget_digest",
+          "approved_cost_cents",
+          "operations"
+        ],
+        "title": "LiveApproval",
+        "type": "object"
+      },
+      "OperationApproval": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "model",
+              "search",
+              "embedding"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "request_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Request Digest",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "request_digest"
+        ],
+        "title": "OperationApproval",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "plan_digest": {
+        "pattern": "^[a-f0-9]{64}$",
+        "title": "Plan Digest",
+        "type": "string"
+      },
+      "explicitly_authorized": {
+        "const": true,
+        "title": "Explicitly Authorized",
+        "type": "boolean"
+      },
+      "max_total_cents": {
+        "maximum": 70000,
+        "minimum": 1,
+        "title": "Max Total Cents",
+        "type": "integer"
+      },
+      "grants": {
+        "items": {
+          "$ref": "#/$defs/ArmGrant"
+        },
+        "maxItems": 70,
+        "minItems": 1,
+        "title": "Grants",
+        "type": "array"
+      }
+    },
+    "required": [
+      "plan_digest",
+      "explicitly_authorized",
+      "max_total_cents",
+      "grants"
+    ],
+    "title": "ExperimentAuthorization",
+    "type": "object"
+  }
+}

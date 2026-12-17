@@ -1,6 +1,6 @@
 # Self-Critiquing Technical Writer — Day 06
 
-**Batches 01–05 foundation, provider contracts, actual offline writer graph, durable lesson memory and independent judge/calibration pipeline complete offline. Genuine human calibration, live benchmarks, Streamlit UI and Code Coordinate IDE remain Pending/later batches.**
+**Batches 01–06 foundation, provider contracts, actual offline writer graph, durable lesson memory, independent judge/calibration pipeline and evaluation harness complete offline. Genuine human calibration, live benchmarks, Streamlit UI and Code Coordinate IDE remain Pending/later batches.**
 
 A LangGraph technical writer that drafts with evidence, receives rubric-based critique, searches to fix problems, revises, and retains deduplicated generalizable lessons across independent tasks. Evaluation uses a separate judge and held-out memory experiment. See [the nine-batch plan](../BATCH-PLAN.md).
 
@@ -114,3 +114,27 @@ reverse-schedule evaluations. The worksheet and blank label template are separat
 from ratings and the operator-only source mapping. No human ratings have been
 submitted and no real API call has been made. Calibration returns Pending and
 null metrics rather than passing off scripted scores as human agreement.
+
+
+## Batch 06 — evaluation and measurement
+
+Run the complete pinned offline experiment: normal/forced revision policies
+over the same 20 tasks, ten acquisition runs and ten paired held-out memory
+OFF/ON tasks. The actual graph performs 70 scheduled writer runs; independent
+judge runs after completion, never selecting a draft or training memory.
+See [results.md](results.md), [full experimental results](results/batch06-results.md),
+[operator and reproducibility guide](docs/batch06-evaluation.md), and
+[task-by-task handoff](../BATCH-06-HANDOFF.md).
+
+```bash
+uv run --locked python tools/probe_batch06.py --results-dir /tmp/day06-batch06
+uv run --locked pytest -q tests/test_batch06_experiment.py
+python tools/audit_batch06.py
+uv run --locked python tools/probe_batch06.py --live-preflight
+# Expected Pending, exit 2; this command never calls a provider.
+```
+
+The independent judge fixture does not establish real quality or human agreement;
+the memory fixture does not manufacture a positive lift. Actual local latency is
+recorded; offline provider-reported tokens and live prices/costs are null. Full
+raw records are gzip JSONL; see the manifest for the exact source and task hashes.

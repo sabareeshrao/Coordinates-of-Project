@@ -22,6 +22,7 @@ from .registry import load_pinned_registry
 from .settings import RunSettings
 
 StopReason = Literal["quality_threshold", "diminishing_returns", "revision_cap", "budget", "failure"]
+WriterPolicy = Literal["normal", "forced_rounds"]
 Stage = Literal["initial_search", "actor", "critic", "revision_search", "revisor", "finalize"]
 
 
@@ -159,8 +160,10 @@ def _check_preservation(previous: Draft, critique: Critique, revised: Draft) -> 
         raise GroundingError("revision discarded unrelated valid evidence")
 
 
-def compile_writer(gateway: ProviderGateway):
+def compile_writer(gateway: ProviderGateway, *, policy: WriterPolicy = "normal"):
     """Compile the real graph; callers should use run_writer for fresh-run checks."""
+    if policy not in ("normal", "forced_rounds"):
+        raise AdmissionError("unknown_writer_policy")
     budget = gateway.settings.budget
 
     def attempts(before):
@@ -244,7 +247,16 @@ def compile_writer(gateway: ProviderGateway):
                 validate_critique(result, state["drafts"][-1], state["task"], budget.searches_per_revision)
                 critiques = (*state["critiques"], result)
                 stop = score_stop(critiques, budget.max_revisions)
-                patch = {"critiques": critiques, "stop_reason": stop, "stop_detail": stop or ""}
+                detail = stop or ""
+                if policy == "forced_rounds":
+                    # Benchmark only: never override the cap, evidence, budget or failure guards.
+                    if result.round >= budget.max_revisions:
+                        stop = detail = "revision_cap"
+                    elif not result.issues:
+                        stop, detail = "failure", "forced_no_grounded_issues"
+                    else:
+                        stop, detail = None, ""
+                patch = {"critiques": critiques, "stop_reason": stop, "stop_detail": detail}
             else:
                 _check_preservation(state["drafts"][-1], state["critiques"][-1], result.draft)
                 gateway.attribution(result.draft)
@@ -291,8 +303,11 @@ def compile_writer(gateway: ProviderGateway):
     return graph.compile()
 
 
-def run_writer(gateway: ProviderGateway, *, lessons: tuple[Lesson, ...] = ()) -> GraphResult:
+def run_writer(gateway: ProviderGateway, *, lessons: tuple[Lesson, ...] = (),
+               policy: WriterPolicy = "normal") -> GraphResult:
     """Invoke one bounded run. No persisted lessons or provider authorization here."""
+    if policy not in ("normal", "forced_rounds"):
+        raise AdmissionError("unknown_writer_policy")
     if any(e.operation != "embedding" for e in gateway.ledger.entries) or gateway.evidence_records or getattr(gateway, "_writer_started", False):
         raise AdmissionError("writer_requires_fresh_gateway")
     if len(lessons) > 5 or len({lesson.id for lesson in lessons}) != len(lessons):
@@ -309,7 +324,7 @@ def run_writer(gateway: ProviderGateway, *, lessons: tuple[Lesson, ...] = ()) ->
         "round": 0, "stop_reason": None, "stop_detail": "", "result": None}
     # LangSmith tracing is explicitly disabled even if the shell enabled it.
     with tracing_context(enabled=False):
-        result = compile_writer(gateway).invoke(initial, config={"recursion_limit": 32})["result"]
+        result = compile_writer(gateway, policy=policy).invoke(initial, config={"recursion_limit": 32})["result"]
     if result is None:
         raise RuntimeError("writer_graph_did_not_finalize")
     gateway._writer_result = result

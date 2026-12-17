@@ -258,12 +258,18 @@ class ProviderGateway:
         self._evidence_registry=EvidenceRegistry(task,"scripted_fixture" if settings.mode=="offline" else "tavily_retrieval")
 
     @classmethod
-    def offline(cls, task: Task, settings: RunSettings | None=None, *, graph_fixtures: bool=False, memory_fixtures: bool=False):
+    def offline(cls, task: Task, settings: RunSettings | None=None, *, graph_fixtures: bool=False, memory_fixtures: bool=False, experiment_fixtures: bool=False):
         settings=settings or RunSettings()
         if settings.mode!="offline":
             raise AdmissionError("offline_factory_rejects_live_mode")
         _verify_task(task)
-        if memory_fixtures:
+        if experiment_fixtures and (memory_fixtures or graph_fixtures):
+            raise AdmissionError("ambiguous_offline_fixture_selection")
+        if experiment_fixtures:
+            from .experiment_fixtures import ExperimentOfflineModels
+            from .graph_fixtures import GraphOfflineSearch
+            models, search = ExperimentOfflineModels(), GraphOfflineSearch()
+        elif memory_fixtures:
             from .memory_fixtures import MemoryOfflineModels
             from .graph_fixtures import GraphOfflineSearch
             models, search = MemoryOfflineModels(), GraphOfflineSearch()

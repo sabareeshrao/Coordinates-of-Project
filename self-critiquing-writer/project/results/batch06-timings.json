@@ -1,0 +1,406 @@
+{
+  "provenance": "observed_local_wall_clock",
+  "not_deterministic": true,
+  "arms": {
+    "normal": {
+      "writer_wall_ms": {
+        "n": 20,
+        "mean": 35.2,
+        "sample_sd": 6.71682883,
+        "min": 27,
+        "max": 52
+      },
+      "judge_wall_ms": {
+        "n": 20,
+        "mean": 35.5,
+        "sample_sd": 5.21637099,
+        "min": 28,
+        "max": 49
+      },
+      "writer_usage": {
+        "attempts": 160,
+        "model_attempts": 80,
+        "search_attempts": 80,
+        "embedding_attempts": 0,
+        "provider_attempts": 0,
+        "unknown_usage_attempts": 0,
+        "scripted_units": {
+          "input_tokens": 8000,
+          "output_tokens": 3200,
+          "search_credits": 80,
+          "embedding_tokens": 0
+        },
+        "reported_live_units": null,
+        "live_usage_complete": false,
+        "configured_live_cost_microusd": null,
+        "actual_billed_cost_microusd": null,
+        "reserved_live_cost_microusd": null,
+        "configured_cost_by_operation_microusd": {
+          "model": null,
+          "search": null,
+          "embedding": null
+        },
+        "observed_attempt_latency_ms": {
+          "n": 160,
+          "mean": 1.6375,
+          "sample_sd": 1.73925271,
+          "min": 0,
+          "max": 8
+        },
+        "live_attempt_latency_ms": null
+      },
+      "judge_usage": {
+        "attempts": 40,
+        "model_attempts": 40,
+        "search_attempts": 0,
+        "embedding_attempts": 0,
+        "provider_attempts": 0,
+        "unknown_usage_attempts": 0,
+        "scripted_units": {
+          "input_tokens": 4400,
+          "output_tokens": 3600,
+          "search_credits": 0,
+          "embedding_tokens": 0
+        },
+        "reported_live_units": null,
+        "live_usage_complete": false,
+        "configured_live_cost_microusd": null,
+        "actual_billed_cost_microusd": null,
+        "reserved_live_cost_microusd": null,
+        "configured_cost_by_operation_microusd": {
+          "model": null,
+          "search": null,
+          "embedding": null
+        },
+        "observed_attempt_latency_ms": {
+          "n": 40,
+          "mean": 0.05,
+          "sample_sd": 0.22072143,
+          "min": 0,
+          "max": 1
+        },
+        "live_attempt_latency_ms": null
+      }
+    },
+    "forced": {
+      "writer_wall_ms": {
+        "n": 20,
+        "mean": 49.85,
+        "sample_sd": 10.59928002,
+        "min": 42,
+        "max": 84
+      },
+      "judge_wall_ms": {
+        "n": 20,
+        "mean": 78.05,
+        "sample_sd": 20.5617811,
+        "min": 61,
+        "max": 157
+      },
+      "writer_usage": {
+        "attempts": 240,
+        "model_attempts": 160,
+        "search_attempts": 80,
+        "embedding_attempts": 0,
+        "provider_attempts": 0,
+        "unknown_usage_attempts": 0,
+        "scripted_units": {
+          "input_tokens": 16000,
+          "output_tokens": 6400,
+          "search_credits": 80,
+          "embedding_tokens": 0
+        },
+        "reported_live_units": null,
+        "live_usage_complete": false,
+        "configured_live_cost_microusd": null,
+        "actual_billed_cost_microusd": null,
+        "reserved_live_cost_microusd": null,
+        "configured_cost_by_operation_microusd": {
+          "model": null,
+          "search": null,
+          "embedding": null
+        },
+        "observed_attempt_latency_ms": {
+          "n": 240,
+          "mean": 1.05,
+          "sample_sd": 1.58100651,
+          "min": 0,
+          "max": 10
+        },
+        "live_attempt_latency_ms": null
+      },
+      "judge_usage": {
+        "attempts": 80,
+        "model_attempts": 80,
+        "search_attempts": 0,
+        "embedding_attempts": 0,
+        "provider_attempts": 0,
+        "unknown_usage_attempts": 0,
+        "scripted_units": {
+          "input_tokens": 8800,
+          "output_tokens": 7200,
+          "search_credits": 0,
+          "embedding_tokens": 0
+        },
+        "reported_live_units": null,
+        "live_usage_complete": false,
+        "configured_live_cost_microusd": null,
+        "actual_billed_cost_microusd": null,
+        "reserved_live_cost_microusd": null,
+        "configured_cost_by_operation_microusd": {
+          "model": null,
+          "search": null,
+          "embedding": null
+        },
+        "observed_attempt_latency_ms": {
+          "n": 80,
+          "mean": 0.025,
+          "sample_sd": 0.15710998,
+          "min": 0,
+          "max": 1
+        },
+        "live_attempt_latency_ms": null
+      }
+    },
+    "acquisition": {
+      "writer_wall_ms": {
+        "n": 10,
+        "mean": 353.8,
+        "sample_sd": 109.65379864,
+        "min": 182,
+        "max": 501
+      },
+      "judge_wall_ms": {
+        "n": 10,
+        "mean": 0,
+        "sample_sd": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "writer_usage": {
+        "attempts": 109,
+        "model_attempts": 50,
+        "search_attempts": 40,
+        "embedding_attempts": 19,
+        "provider_attempts": 0,
+        "unknown_usage_attempts": 0,
+        "scripted_units": {
+          "input_tokens": 5000,
+          "output_tokens": 2000,
+          "search_credits": 40,
+          "embedding_tokens": 763
+        },
+        "reported_live_units": null,
+        "live_usage_complete": false,
+        "configured_live_cost_microusd": null,
+        "actual_billed_cost_microusd": null,
+        "reserved_live_cost_microusd": null,
+        "configured_cost_by_operation_microusd": {
+          "model": null,
+          "search": null,
+          "embedding": null
+        },
+        "observed_attempt_latency_ms": {
+          "n": 109,
+          "mean": 1.27522936,
+          "sample_sd": 1.86026461,
+          "min": 0,
+          "max": 11
+        },
+        "live_attempt_latency_ms": null
+      },
+      "judge_usage": {
+        "attempts": 0,
+        "model_attempts": 0,
+        "search_attempts": 0,
+        "embedding_attempts": 0,
+        "provider_attempts": 0,
+        "unknown_usage_attempts": 0,
+        "scripted_units": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "search_credits": 0,
+          "embedding_tokens": 0
+        },
+        "reported_live_units": null,
+        "live_usage_complete": false,
+        "configured_live_cost_microusd": null,
+        "actual_billed_cost_microusd": null,
+        "reserved_live_cost_microusd": null,
+        "configured_cost_by_operation_microusd": {
+          "model": null,
+          "search": null,
+          "embedding": null
+        },
+        "observed_attempt_latency_ms": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null,
+          "min": null,
+          "max": null
+        },
+        "live_attempt_latency_ms": null
+      }
+    },
+    "memory_off": {
+      "writer_wall_ms": {
+        "n": 10,
+        "mean": 33.8,
+        "sample_sd": 5.02880591,
+        "min": 29,
+        "max": 42
+      },
+      "judge_wall_ms": {
+        "n": 10,
+        "mean": 35.5,
+        "sample_sd": 8.43603382,
+        "min": 29,
+        "max": 55
+      },
+      "writer_usage": {
+        "attempts": 80,
+        "model_attempts": 40,
+        "search_attempts": 40,
+        "embedding_attempts": 0,
+        "provider_attempts": 0,
+        "unknown_usage_attempts": 0,
+        "scripted_units": {
+          "input_tokens": 4000,
+          "output_tokens": 1600,
+          "search_credits": 40,
+          "embedding_tokens": 0
+        },
+        "reported_live_units": null,
+        "live_usage_complete": false,
+        "configured_live_cost_microusd": null,
+        "actual_billed_cost_microusd": null,
+        "reserved_live_cost_microusd": null,
+        "configured_cost_by_operation_microusd": {
+          "model": null,
+          "search": null,
+          "embedding": null
+        },
+        "observed_attempt_latency_ms": {
+          "n": 80,
+          "mean": 1.3625,
+          "sample_sd": 1.44295539,
+          "min": 0,
+          "max": 5
+        },
+        "live_attempt_latency_ms": null
+      },
+      "judge_usage": {
+        "attempts": 20,
+        "model_attempts": 20,
+        "search_attempts": 0,
+        "embedding_attempts": 0,
+        "provider_attempts": 0,
+        "unknown_usage_attempts": 0,
+        "scripted_units": {
+          "input_tokens": 2200,
+          "output_tokens": 1800,
+          "search_credits": 0,
+          "embedding_tokens": 0
+        },
+        "reported_live_units": null,
+        "live_usage_complete": false,
+        "configured_live_cost_microusd": null,
+        "actual_billed_cost_microusd": null,
+        "reserved_live_cost_microusd": null,
+        "configured_cost_by_operation_microusd": {
+          "model": null,
+          "search": null,
+          "embedding": null
+        },
+        "observed_attempt_latency_ms": {
+          "n": 20,
+          "mean": 0,
+          "sample_sd": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "live_attempt_latency_ms": null
+      }
+    },
+    "memory_on": {
+      "writer_wall_ms": {
+        "n": 10,
+        "mean": 187,
+        "sample_sd": 14.1027972,
+        "min": 159,
+        "max": 212
+      },
+      "judge_wall_ms": {
+        "n": 10,
+        "mean": 34.4,
+        "sample_sd": 5.48128128,
+        "min": 28,
+        "max": 44
+      },
+      "writer_usage": {
+        "attempts": 90,
+        "model_attempts": 40,
+        "search_attempts": 40,
+        "embedding_attempts": 10,
+        "provider_attempts": 0,
+        "unknown_usage_attempts": 0,
+        "scripted_units": {
+          "input_tokens": 4000,
+          "output_tokens": 1600,
+          "search_credits": 40,
+          "embedding_tokens": 517
+        },
+        "reported_live_units": null,
+        "live_usage_complete": false,
+        "configured_live_cost_microusd": null,
+        "actual_billed_cost_microusd": null,
+        "reserved_live_cost_microusd": null,
+        "configured_cost_by_operation_microusd": {
+          "model": null,
+          "search": null,
+          "embedding": null
+        },
+        "observed_attempt_latency_ms": {
+          "n": 90,
+          "mean": 1.23333333,
+          "sample_sd": 1.4614907,
+          "min": 0,
+          "max": 5
+        },
+        "live_attempt_latency_ms": null
+      },
+      "judge_usage": {
+        "attempts": 20,
+        "model_attempts": 20,
+        "search_attempts": 0,
+        "embedding_attempts": 0,
+        "provider_attempts": 0,
+        "unknown_usage_attempts": 0,
+        "scripted_units": {
+          "input_tokens": 2200,
+          "output_tokens": 1800,
+          "search_credits": 0,
+          "embedding_tokens": 0
+        },
+        "reported_live_units": null,
+        "live_usage_complete": false,
+        "configured_live_cost_microusd": null,
+        "actual_billed_cost_microusd": null,
+        "reserved_live_cost_microusd": null,
+        "configured_cost_by_operation_microusd": {
+          "model": null,
+          "search": null,
+          "embedding": null
+        },
+        "observed_attempt_latency_ms": {
+          "n": 20,
+          "mean": 0,
+          "sample_sd": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "live_attempt_latency_ms": null
+      }
+    }
+  }
+}

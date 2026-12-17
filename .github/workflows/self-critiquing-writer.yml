@@ -1,4 +1,4 @@
-name: Day 06 technical writer foundation, writer graph, lesson memory and independent judge
+name: Day 06 technical writer foundation, graph, memory, judge and evaluation
 on:
   push:
     paths:
@@ -38,10 +38,11 @@ jobs:
           out="${RUNNER_TEMP}/day06-foundation"
           mkdir -p "$out"
           uv run --locked pytest -q tests/test_registry.py tests/test_settings.py tests/test_rubric.py tests/test_stack.py --junitxml="$out/batch01-pytest.xml"
-          uv run --locked pytest -q --ignore=tests/test_batch03_graph.py --ignore=tests/test_batch04_memory.py --ignore=tests/test_batch05_judge.py --junitxml="$out/batch02-pytest.xml"
-          uv run --locked pytest -q --ignore=tests/test_batch04_memory.py --ignore=tests/test_batch05_judge.py --junitxml="$out/batch03-pytest.xml"
-          uv run --locked pytest -q --ignore=tests/test_batch05_judge.py --junitxml="$out/batch04-pytest.xml"
-          uv run --locked pytest -q --junitxml="$out/batch05-pytest.xml"
+          uv run --locked pytest -q --ignore=tests/test_batch03_graph.py --ignore=tests/test_batch04_memory.py --ignore=tests/test_batch05_judge.py --ignore=tests/test_batch06_experiment.py --junitxml="$out/batch02-pytest.xml"
+          uv run --locked pytest -q --ignore=tests/test_batch04_memory.py --ignore=tests/test_batch05_judge.py --ignore=tests/test_batch06_experiment.py --junitxml="$out/batch03-pytest.xml"
+          uv run --locked pytest -q --ignore=tests/test_batch05_judge.py --ignore=tests/test_batch06_experiment.py --junitxml="$out/batch04-pytest.xml"
+          uv run --locked pytest -q --ignore=tests/test_batch06_experiment.py --junitxml="$out/batch05-pytest.xml"
+          uv run --locked pytest -q --junitxml="$out/batch06-pytest.xml"
           uv run --locked python tools/probe_batch02.py > "$out/batch02-probe.json"
           cmp "$out/batch02-probe.json" results/batch02-probe.json
           python tools/audit_batch02.py --results-dir "$out" > "$out/batch02-audit.json"
@@ -61,6 +62,19 @@ jobs:
           done
           python tools/audit_batch05.py --results-dir "$out" > "$out/batch05-audit.json"
           uv run --locked python tools/calibrate_batch05.py --worksheet "$out/batch05-worksheet.json" --labels "$out/batch05-human-labels-template.json" --ratings "$out/batch05-judge-primary.jsonl" > "$out/batch05-calibration-cli.json"
+          uv run --locked python tools/probe_batch06.py --results-dir "$out"
+          for name in batch06-manifest.json batch06-frozen.json batch06-results.json batch06-results.md batch06-live-preflight.json batch06-schemas.json; do
+            cmp "$out/$name" "results/$name"
+          done
+          gzip -dc "$out/batch06-run-index.jsonl.gz" > "$out/batch06-index-reproduced.jsonl"
+          gzip -dc results/batch06-run-index.jsonl.gz > "$out/batch06-index-committed.jsonl"
+          cmp "$out/batch06-index-reproduced.jsonl" "$out/batch06-index-committed.jsonl"
+          python tools/audit_batch06.py --results-dir "$out" > "$out/batch06-audit.json"
+          rc=0
+          uv run --locked python tools/probe_batch06.py --live-preflight > "$out/batch06-live-preflight-cli.json" || rc=$?
+          test "$rc" = 2
+          cmp "$out/batch06-live-preflight-cli.json" "$out/batch06-live-preflight.json"
+          rm "$out/batch06-index-reproduced.jsonl" "$out/batch06-index-committed.jsonl"
           (cd baseline && uv run --locked python preflight.py) > "$out/baseline-preflight.json"
           PYTHONPATH=src uv run --locked python -m technical_writer.preflight > "$out/offline-preflight.json"
           rc=0

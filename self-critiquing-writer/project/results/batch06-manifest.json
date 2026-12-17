@@ -1,0 +1,603 @@
+{
+  "plan": {
+    "schema_version": 1,
+    "mode": "offline",
+    "seed": 20261217,
+    "source": [
+      {
+        "path": "src/technical_writer/__init__.py",
+        "sha256": "d14b9b943760b3505ee408fab3f118ff214d4c5536479b660aa46da43d1db3a1"
+      },
+      {
+        "path": "src/technical_writer/budget.py",
+        "sha256": "773c175e3d2204cca22bb57b16ae85d84b8ad3232a74607a5e93e945a14a34dd"
+      },
+      {
+        "path": "src/technical_writer/calibration.py",
+        "sha256": "96ce6026abdec0e62b28fbf3550b290d7b22201d3848ffc12bd5e482942c81cb"
+      },
+      {
+        "path": "src/technical_writer/contracts.py",
+        "sha256": "7015a52e905db8c2d44e17f1721128f4e5a8dff0d48bf27f5340c245ea04ec69"
+      },
+      {
+        "path": "src/technical_writer/embeddings.py",
+        "sha256": "768c006173f94ea68378dde4674b998ac36ce98a7e6b2941ec643a5238743193"
+      },
+      {
+        "path": "src/technical_writer/evidence.py",
+        "sha256": "fda3607eec1d91547904d9e96ab519616ca03eb9f906bc1ca96e9d5c3522ec44"
+      },
+      {
+        "path": "src/technical_writer/experiment.py",
+        "sha256": "72c71e39da64133b9a717a901dd4560646064925f12dbc14d155028ac6072e04"
+      },
+      {
+        "path": "src/technical_writer/experiment_charts.py",
+        "sha256": "4f08b7018a084df8c0036a7258641a982a611f80aa8cdcee0c9ea6ef44158d4f"
+      },
+      {
+        "path": "src/technical_writer/experiment_fixtures.py",
+        "sha256": "23ba055eeddfa4b066f5a99b3c70c7b33ac45ef72b5eeb152e3ab4a8f9a680d2"
+      },
+      {
+        "path": "src/technical_writer/experiment_live.py",
+        "sha256": "1bd4afc3dd72bb1ff2b228d03b096e099773b927cc11513814541eec6d518b97"
+      },
+      {
+        "path": "src/technical_writer/experiment_metrics.py",
+        "sha256": "928d66fcaab262542240b9c880e9384064ff398d1ca56d62fbecd791a13bda76"
+      },
+      {
+        "path": "src/technical_writer/fixtures.py",
+        "sha256": "c4457145ae7e203db4e7d465461ae44601d1709f85862c205161c5db46d69648"
+      },
+      {
+        "path": "src/technical_writer/graph.py",
+        "sha256": "fa93e731a0b7ef6286c62dbcf11c9bc600222458a1b3569b9fee9aab88b47656"
+      },
+      {
+        "path": "src/technical_writer/graph_fixtures.py",
+        "sha256": "4baa2ad1b6ab49756dd62d569c3e37256a9f82a495b654e5768beb4edc0f14e6"
+      },
+      {
+        "path": "src/technical_writer/judge.py",
+        "sha256": "0ed44147145ffce3e8ef3276d355c944323f7a6f5a6d1a2c3131972d947823e4"
+      },
+      {
+        "path": "src/technical_writer/judge_contracts.py",
+        "sha256": "fba6b5c484b9a529049b7b6152711804598c063fed321e43656e71c78758e2f7"
+      },
+      {
+        "path": "src/technical_writer/judge_fixtures.py",
+        "sha256": "cbd7a1b59e9f001de8b998e5e646a39724e18eae5d9759b09bbbf1cddd02a3d0"
+      },
+      {
+        "path": "src/technical_writer/judge_metrics.py",
+        "sha256": "6c01d7185e3d70adc5074202e24eb588e54d44ac22353c0f2f32208d450a4c15"
+      },
+      {
+        "path": "src/technical_writer/lesson_extraction.py",
+        "sha256": "3dc0969a84043f798cdbb3bda40db81b14388900e8c2513d8301e725ee946730"
+      },
+      {
+        "path": "src/technical_writer/lesson_schema.py",
+        "sha256": "16b2bd700cf5146f31532f21b8b1930b7c135010938a70b8e35f9cebd32f2b8f"
+      },
+      {
+        "path": "src/technical_writer/memory.py",
+        "sha256": "d31c11aa3c62aa44e998e652ea2eb327c6b3b014119aadae9abece99f49348a3"
+      },
+      {
+        "path": "src/technical_writer/memory_fixtures.py",
+        "sha256": "6dcdb389d503603c7d7541d3f79ea5c274ce7bddbc2201ed89706f2417ac21ad"
+      },
+      {
+        "path": "src/technical_writer/memory_store.py",
+        "sha256": "85e83b5e41403222aa82111304ca0fbf0f8df7366304087f04e6e3554c36b64a"
+      },
+      {
+        "path": "src/technical_writer/preflight.py",
+        "sha256": "0dadc956b4d6c694724499398cac7bc0f772dc2fb87b475f5daff736ca756112"
+      },
+      {
+        "path": "src/technical_writer/prompts.py",
+        "sha256": "823770be5631eea3879d80d92a667bbeecf2a7609c65fe8fd26ee33b81db63ea"
+      },
+      {
+        "path": "src/technical_writer/providers.py",
+        "sha256": "b0d43bcd68e78e4670696783d11898a93a3005cdae7aba9540ca45c108d30977"
+      },
+      {
+        "path": "src/technical_writer/registry.py",
+        "sha256": "9ca21ba4cec898a3f73622bbeb25473c8ef9321f153f8785da7b6c97af19e5ca"
+      },
+      {
+        "path": "src/technical_writer/rubric.py",
+        "sha256": "9394c30c74254594f29e83980fe50edb752b90eeb36237d6f95c21aaa93da57d"
+      },
+      {
+        "path": "src/technical_writer/settings.py",
+        "sha256": "ee775168faf6dd5e7de3b286036edb3ad4c71d50502a19218e1733f43fdc10ae"
+      },
+      {
+        "path": "pyproject.toml",
+        "sha256": "78f6438bedfb24a39fbfbbbd79a7b9a4764ccbf0fc115067ca9f5018ee04dd1e"
+      },
+      {
+        "path": "uv.lock",
+        "sha256": "942baba9ec2316b6f33e59ca0042dda2093bf787da86663c0e0ef0dfbebbb59a"
+      },
+      {
+        "path": "rubric.md",
+        "sha256": "0a214e0bf7977f53f256027ac7c6417a213f206e270780ccecf84d7ba1f47056"
+      },
+      {
+        "path": "tools/probe_batch06.py",
+        "sha256": "2d057c9536adaf2699ac26e71dd6267e5b1d27949a7b1137e89fd7cab6ee15c0"
+      },
+      {
+        "path": "tools/audit_batch06.py",
+        "sha256": "7db4b8e09e2f2c35c0547f7a7756b534eb126fc6da666db7741be80071c3dada"
+      },
+      {
+        "path": "tests/test_batch06_experiment.py",
+        "sha256": "583fce54e1af7270452f214869e1c746bbdf1e294427639708329db7ce18f61a"
+      },
+      {
+        "path": "evals/corpus.jsonl",
+        "sha256": "ee7cd5d097aa322a2a62d28db7e4182dcd066f78ab325435f3661c91d840ef11"
+      },
+      {
+        "path": "evals/graph-corpus.jsonl",
+        "sha256": "8c7be65fdff08fd6a1e6d5b1e1c8133cd7b701ea4a30ae33f454891693a5b2b9"
+      },
+      {
+        "path": "evals/manifest.json",
+        "sha256": "60ddbd3f37f2adb4c12f09868e7508a555a7323bc9ccab0a18f662f435ee5e02"
+      },
+      {
+        "path": "evals/tasks.jsonl",
+        "sha256": "67a2abb2da79682586bb2521163ce579ca8892fc00441c1769be06aed2954fae"
+      }
+    ],
+    "rubric_sha256": "0a214e0bf7977f53f256027ac7c6417a213f206e270780ccecf84d7ba1f47056",
+    "budget": {
+      "max_revisions": 3,
+      "initial_searches": 3,
+      "searches_per_revision": 3,
+      "max_search_calls": 12,
+      "max_results_per_search": 5,
+      "max_model_attempts": 24,
+      "max_embedding_attempts": 12,
+      "max_retries_per_operation": 1,
+      "max_input_tokens": 120000,
+      "max_output_tokens": 20000,
+      "max_draft_words": 700,
+      "request_timeout_seconds": 30,
+      "task_timeout_seconds": 300,
+      "max_cost_cents": 200
+    },
+    "judge_budget": {
+      "max_revisions": 3,
+      "initial_searches": 3,
+      "searches_per_revision": 3,
+      "max_search_calls": 12,
+      "max_results_per_search": 5,
+      "max_model_attempts": 2,
+      "max_embedding_attempts": 12,
+      "max_retries_per_operation": 1,
+      "max_input_tokens": 120000,
+      "max_output_tokens": 20000,
+      "max_draft_words": 700,
+      "request_timeout_seconds": 30,
+      "task_timeout_seconds": 300,
+      "max_cost_cents": 200
+    },
+    "roles": {
+      "specs": [
+        {
+          "role": "actor",
+          "model": "scripted-actor",
+          "max_input_tokens": 24000,
+          "max_output_tokens": 1500
+        },
+        {
+          "role": "critic",
+          "model": "scripted-critic",
+          "max_input_tokens": 24000,
+          "max_output_tokens": 1500
+        },
+        {
+          "role": "revisor",
+          "model": "scripted-revisor",
+          "max_input_tokens": 24000,
+          "max_output_tokens": 1500
+        },
+        {
+          "role": "judge",
+          "model": "scripted-judge",
+          "max_input_tokens": 24000,
+          "max_output_tokens": 1500
+        },
+        {
+          "role": "lesson_extractor",
+          "model": "scripted-lesson_extractor",
+          "max_input_tokens": 24000,
+          "max_output_tokens": 1500
+        }
+      ]
+    },
+    "judge_model": {
+      "role": "judge",
+      "model": "scripted-independent-judge-v1",
+      "max_input_tokens": 24000,
+      "max_output_tokens": 3000
+    },
+    "price_basis": null,
+    "memory_config": {
+      "namespace": "batch06",
+      "embedding": {
+        "model": "scripted-hash-v1",
+        "dimensions": 128
+      },
+      "max_lessons": 64,
+      "dedupe_threshold": 0.9,
+      "retrieval_floor": 0.01
+    },
+    "schedule": [
+      {
+        "arm": "forced",
+        "task_id": "T01",
+        "task_fingerprint": "6c72b2902db722719547efa3ca5cf0f3b3b1b4592e2424b3e62d33d8df28783b"
+      },
+      {
+        "arm": "normal",
+        "task_id": "T01",
+        "task_fingerprint": "6c72b2902db722719547efa3ca5cf0f3b3b1b4592e2424b3e62d33d8df28783b"
+      },
+      {
+        "arm": "normal",
+        "task_id": "T02",
+        "task_fingerprint": "3f78eac5c0a1e5b8a52f765e1a5b7175759fb48f3904877414f6b000f43133c7"
+      },
+      {
+        "arm": "forced",
+        "task_id": "T02",
+        "task_fingerprint": "3f78eac5c0a1e5b8a52f765e1a5b7175759fb48f3904877414f6b000f43133c7"
+      },
+      {
+        "arm": "normal",
+        "task_id": "T03",
+        "task_fingerprint": "4fef73effb47006bc58d24cfbd9831c52582f4c9ae44b612375ce47f5421eafd"
+      },
+      {
+        "arm": "forced",
+        "task_id": "T03",
+        "task_fingerprint": "4fef73effb47006bc58d24cfbd9831c52582f4c9ae44b612375ce47f5421eafd"
+      },
+      {
+        "arm": "forced",
+        "task_id": "T04",
+        "task_fingerprint": "5f51b0596e4af3a88cbf3a795f12f18bb58334103c5dad1dd68c8175987880e7"
+      },
+      {
+        "arm": "normal",
+        "task_id": "T04",
+        "task_fingerprint": "5f51b0596e4af3a88cbf3a795f12f18bb58334103c5dad1dd68c8175987880e7"
+      },
+      {
+        "arm": "normal",
+        "task_id": "T05",
+        "task_fingerprint": "3432b59f8f769f3627bbea32ca3af07646e57f98a2e8dc7cf721e401f6d53db1"
+      },
+      {
+        "arm": "forced",
+        "task_id": "T05",
+        "task_fingerprint": "3432b59f8f769f3627bbea32ca3af07646e57f98a2e8dc7cf721e401f6d53db1"
+      },
+      {
+        "arm": "normal",
+        "task_id": "T06",
+        "task_fingerprint": "675922f7133c6ef508f6f0cef6ea9b8b318f280d2547a09d1252fdb9e9942666"
+      },
+      {
+        "arm": "forced",
+        "task_id": "T06",
+        "task_fingerprint": "675922f7133c6ef508f6f0cef6ea9b8b318f280d2547a09d1252fdb9e9942666"
+      },
+      {
+        "arm": "forced",
+        "task_id": "T07",
+        "task_fingerprint": "89ceeeaa3cff352ad753b0a69ee9c4c031198e13c37f0dfaf599f3abb87ab95e"
+      },
+      {
+        "arm": "normal",
+        "task_id": "T07",
+        "task_fingerprint": "89ceeeaa3cff352ad753b0a69ee9c4c031198e13c37f0dfaf599f3abb87ab95e"
+      },
+      {
+        "arm": "forced",
+        "task_id": "T08",
+        "task_fingerprint": "472372713032c3a167ec778fce7ea1d1cb008c6d40b4bd2b4f4a956c6849dfa6"
+      },
+      {
+        "arm": "normal",
+        "task_id": "T08",
+        "task_fingerprint": "472372713032c3a167ec778fce7ea1d1cb008c6d40b4bd2b4f4a956c6849dfa6"
+      },
+      {
+        "arm": "normal",
+        "task_id": "T09",
+        "task_fingerprint": "fb5de44e17260eb918bfb37928cd9c69fa1a691f2e030787194de1cca0024ce6"
+      },
+      {
+        "arm": "forced",
+        "task_id": "T09",
+        "task_fingerprint": "fb5de44e17260eb918bfb37928cd9c69fa1a691f2e030787194de1cca0024ce6"
+      },
+      {
+        "arm": "forced",
+        "task_id": "T10",
+        "task_fingerprint": "ec0ec9709a88d608a852ee4e718e5b30e75fe86e1c99958e48da63153ce8850d"
+      },
+      {
+        "arm": "normal",
+        "task_id": "T10",
+        "task_fingerprint": "ec0ec9709a88d608a852ee4e718e5b30e75fe86e1c99958e48da63153ce8850d"
+      },
+      {
+        "arm": "forced",
+        "task_id": "T11",
+        "task_fingerprint": "9d29c322a84f4c6206b24fdeff694b8cb03dea6e2c9571ce35a6ada467dc436d"
+      },
+      {
+        "arm": "normal",
+        "task_id": "T11",
+        "task_fingerprint": "9d29c322a84f4c6206b24fdeff694b8cb03dea6e2c9571ce35a6ada467dc436d"
+      },
+      {
+        "arm": "normal",
+        "task_id": "T12",
+        "task_fingerprint": "b3d633e7d959631505a674af78bb78faa19c0a6cb05023e52c0c453d85d0f347"
+      },
+      {
+        "arm": "forced",
+        "task_id": "T12",
+        "task_fingerprint": "b3d633e7d959631505a674af78bb78faa19c0a6cb05023e52c0c453d85d0f347"
+      },
+      {
+        "arm": "normal",
+        "task_id": "T13",
+        "task_fingerprint": "ade8ceebff75533475e259fd619b0b6487a8f42334de345f0f8948e7e64e3420"
+      },
+      {
+        "arm": "forced",
+        "task_id": "T13",
+        "task_fingerprint": "ade8ceebff75533475e259fd619b0b6487a8f42334de345f0f8948e7e64e3420"
+      },
+      {
+        "arm": "normal",
+        "task_id": "T14",
+        "task_fingerprint": "2a0fea16fc5f009e7c0ba9fb3514ca685d49c38bea2ae32ae4bea1d8d184f6e1"
+      },
+      {
+        "arm": "forced",
+        "task_id": "T14",
+        "task_fingerprint": "2a0fea16fc5f009e7c0ba9fb3514ca685d49c38bea2ae32ae4bea1d8d184f6e1"
+      },
+      {
+        "arm": "normal",
+        "task_id": "T15",
+        "task_fingerprint": "13ef2e858030479b359b440311b88dde5212fb090bb0e1a12f19dc8e73666a20"
+      },
+      {
+        "arm": "forced",
+        "task_id": "T15",
+        "task_fingerprint": "13ef2e858030479b359b440311b88dde5212fb090bb0e1a12f19dc8e73666a20"
+      },
+      {
+        "arm": "forced",
+        "task_id": "T16",
+        "task_fingerprint": "6307e7631351d6ae29a0851dbdcb6f7da0b9f21fc294fdea07088ad5abac5e4c"
+      },
+      {
+        "arm": "normal",
+        "task_id": "T16",
+        "task_fingerprint": "6307e7631351d6ae29a0851dbdcb6f7da0b9f21fc294fdea07088ad5abac5e4c"
+      },
+      {
+        "arm": "forced",
+        "task_id": "T17",
+        "task_fingerprint": "686d489f2894f1ea80402bb9ccf88b7bed4d15f4fb719fd90535d5dee9dad6d4"
+      },
+      {
+        "arm": "normal",
+        "task_id": "T17",
+        "task_fingerprint": "686d489f2894f1ea80402bb9ccf88b7bed4d15f4fb719fd90535d5dee9dad6d4"
+      },
+      {
+        "arm": "normal",
+        "task_id": "T18",
+        "task_fingerprint": "9c6cc60ae7cf56c5e6eef60dc5c0717149b5f2ea8e0a34b88d4ccd569e8d4a9b"
+      },
+      {
+        "arm": "forced",
+        "task_id": "T18",
+        "task_fingerprint": "9c6cc60ae7cf56c5e6eef60dc5c0717149b5f2ea8e0a34b88d4ccd569e8d4a9b"
+      },
+      {
+        "arm": "normal",
+        "task_id": "T19",
+        "task_fingerprint": "1c00773e7ed2fe1759cbefc1d04999cf8146df96db5b0bc1e21310e523928896"
+      },
+      {
+        "arm": "forced",
+        "task_id": "T19",
+        "task_fingerprint": "1c00773e7ed2fe1759cbefc1d04999cf8146df96db5b0bc1e21310e523928896"
+      },
+      {
+        "arm": "forced",
+        "task_id": "T20",
+        "task_fingerprint": "97dd68f80021d147414a7ab467d0acaea8b2ed1460fec59e0b36f4ce476b729d"
+      },
+      {
+        "arm": "normal",
+        "task_id": "T20",
+        "task_fingerprint": "97dd68f80021d147414a7ab467d0acaea8b2ed1460fec59e0b36f4ce476b729d"
+      },
+      {
+        "arm": "acquisition",
+        "task_id": "T01",
+        "task_fingerprint": "6c72b2902db722719547efa3ca5cf0f3b3b1b4592e2424b3e62d33d8df28783b"
+      },
+      {
+        "arm": "acquisition",
+        "task_id": "T02",
+        "task_fingerprint": "3f78eac5c0a1e5b8a52f765e1a5b7175759fb48f3904877414f6b000f43133c7"
+      },
+      {
+        "arm": "acquisition",
+        "task_id": "T03",
+        "task_fingerprint": "4fef73effb47006bc58d24cfbd9831c52582f4c9ae44b612375ce47f5421eafd"
+      },
+      {
+        "arm": "acquisition",
+        "task_id": "T04",
+        "task_fingerprint": "5f51b0596e4af3a88cbf3a795f12f18bb58334103c5dad1dd68c8175987880e7"
+      },
+      {
+        "arm": "acquisition",
+        "task_id": "T05",
+        "task_fingerprint": "3432b59f8f769f3627bbea32ca3af07646e57f98a2e8dc7cf721e401f6d53db1"
+      },
+      {
+        "arm": "acquisition",
+        "task_id": "T06",
+        "task_fingerprint": "675922f7133c6ef508f6f0cef6ea9b8b318f280d2547a09d1252fdb9e9942666"
+      },
+      {
+        "arm": "acquisition",
+        "task_id": "T07",
+        "task_fingerprint": "89ceeeaa3cff352ad753b0a69ee9c4c031198e13c37f0dfaf599f3abb87ab95e"
+      },
+      {
+        "arm": "acquisition",
+        "task_id": "T08",
+        "task_fingerprint": "472372713032c3a167ec778fce7ea1d1cb008c6d40b4bd2b4f4a956c6849dfa6"
+      },
+      {
+        "arm": "acquisition",
+        "task_id": "T09",
+        "task_fingerprint": "fb5de44e17260eb918bfb37928cd9c69fa1a691f2e030787194de1cca0024ce6"
+      },
+      {
+        "arm": "acquisition",
+        "task_id": "T10",
+        "task_fingerprint": "ec0ec9709a88d608a852ee4e718e5b30e75fe86e1c99958e48da63153ce8850d"
+      },
+      {
+        "arm": "memory_off",
+        "task_id": "T11",
+        "task_fingerprint": "9d29c322a84f4c6206b24fdeff694b8cb03dea6e2c9571ce35a6ada467dc436d"
+      },
+      {
+        "arm": "memory_on",
+        "task_id": "T11",
+        "task_fingerprint": "9d29c322a84f4c6206b24fdeff694b8cb03dea6e2c9571ce35a6ada467dc436d"
+      },
+      {
+        "arm": "memory_on",
+        "task_id": "T12",
+        "task_fingerprint": "b3d633e7d959631505a674af78bb78faa19c0a6cb05023e52c0c453d85d0f347"
+      },
+      {
+        "arm": "memory_off",
+        "task_id": "T12",
+        "task_fingerprint": "b3d633e7d959631505a674af78bb78faa19c0a6cb05023e52c0c453d85d0f347"
+      },
+      {
+        "arm": "memory_on",
+        "task_id": "T13",
+        "task_fingerprint": "ade8ceebff75533475e259fd619b0b6487a8f42334de345f0f8948e7e64e3420"
+      },
+      {
+        "arm": "memory_off",
+        "task_id": "T13",
+        "task_fingerprint": "ade8ceebff75533475e259fd619b0b6487a8f42334de345f0f8948e7e64e3420"
+      },
+      {
+        "arm": "memory_on",
+        "task_id": "T14",
+        "task_fingerprint": "2a0fea16fc5f009e7c0ba9fb3514ca685d49c38bea2ae32ae4bea1d8d184f6e1"
+      },
+      {
+        "arm": "memory_off",
+        "task_id": "T14",
+        "task_fingerprint": "2a0fea16fc5f009e7c0ba9fb3514ca685d49c38bea2ae32ae4bea1d8d184f6e1"
+      },
+      {
+        "arm": "memory_off",
+        "task_id": "T15",
+        "task_fingerprint": "13ef2e858030479b359b440311b88dde5212fb090bb0e1a12f19dc8e73666a20"
+      },
+      {
+        "arm": "memory_on",
+        "task_id": "T15",
+        "task_fingerprint": "13ef2e858030479b359b440311b88dde5212fb090bb0e1a12f19dc8e73666a20"
+      },
+      {
+        "arm": "memory_on",
+        "task_id": "T16",
+        "task_fingerprint": "6307e7631351d6ae29a0851dbdcb6f7da0b9f21fc294fdea07088ad5abac5e4c"
+      },
+      {
+        "arm": "memory_off",
+        "task_id": "T16",
+        "task_fingerprint": "6307e7631351d6ae29a0851dbdcb6f7da0b9f21fc294fdea07088ad5abac5e4c"
+      },
+      {
+        "arm": "memory_on",
+        "task_id": "T17",
+        "task_fingerprint": "686d489f2894f1ea80402bb9ccf88b7bed4d15f4fb719fd90535d5dee9dad6d4"
+      },
+      {
+        "arm": "memory_off",
+        "task_id": "T17",
+        "task_fingerprint": "686d489f2894f1ea80402bb9ccf88b7bed4d15f4fb719fd90535d5dee9dad6d4"
+      },
+      {
+        "arm": "memory_on",
+        "task_id": "T18",
+        "task_fingerprint": "9c6cc60ae7cf56c5e6eef60dc5c0717149b5f2ea8e0a34b88d4ccd569e8d4a9b"
+      },
+      {
+        "arm": "memory_off",
+        "task_id": "T18",
+        "task_fingerprint": "9c6cc60ae7cf56c5e6eef60dc5c0717149b5f2ea8e0a34b88d4ccd569e8d4a9b"
+      },
+      {
+        "arm": "memory_on",
+        "task_id": "T19",
+        "task_fingerprint": "1c00773e7ed2fe1759cbefc1d04999cf8146df96db5b0bc1e21310e523928896"
+      },
+      {
+        "arm": "memory_off",
+        "task_id": "T19",
+        "task_fingerprint": "1c00773e7ed2fe1759cbefc1d04999cf8146df96db5b0bc1e21310e523928896"
+      },
+      {
+        "arm": "memory_off",
+        "task_id": "T20",
+        "task_fingerprint": "97dd68f80021d147414a7ab467d0acaea8b2ed1460fec59e0b36f4ce476b729d"
+      },
+      {
+        "arm": "memory_on",
+        "task_id": "T20",
+        "task_fingerprint": "97dd68f80021d147414a7ab467d0acaea8b2ed1460fec59e0b36f4ce476b729d"
+      }
+    ],
+    "provenance": "scripted_not_measured"
+  },
+  "sha256": "3d5f292744e5ce8b136861bc135657d4400fd6a22844fc47ec3e64c0251a37df"
+}
