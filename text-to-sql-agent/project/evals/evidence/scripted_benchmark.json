@@ -1,0 +1,3529 @@
+{
+  "prior_source_revision": "92041740c85639a89d9af044093fcc843cc363a5",
+  "timestamp_utc": "2026-12-17T02:46:05.767783+00:00",
+  "python": "3.12.16",
+  "sqlite": "3.55.0",
+  "sqlglot": "30.40.0",
+  "dataset_sha256": "bdf635be69850bd3be09c9a2dbeef7ddfb80036bd3ef3381383cd03b61e4a61a",
+  "mode": "scripted",
+  "case_ids": [
+    "Q01",
+    "Q02",
+    "Q03",
+    "Q04",
+    "Q05",
+    "Q06",
+    "Q07",
+    "Q08",
+    "Q09",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16",
+    "Q17",
+    "Q18",
+    "Q19",
+    "Q20",
+    "Q21",
+    "Q22",
+    "Q23",
+    "Q24",
+    "Q25",
+    "Q26",
+    "Q27",
+    "Q28",
+    "Q29",
+    "Q30"
+  ],
+  "records": [
+    {
+      "id": "Q01",
+      "type": "single_table",
+      "question": "How many tracks are in the catalog?",
+      "graph_status": "completed",
+      "presentation_status": "completed",
+      "attempts": 2,
+      "latency_ms": 43.195,
+      "graph_latency_ms": 39.202,
+      "trace": [
+        {
+          "attempt": 1,
+          "stage": "generate",
+          "outcome": "draft_unvalidated",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "validate",
+          "outcome": "retry",
+          "code": "unknown_column"
+        },
+        {
+          "attempt": 2,
+          "stage": "generate",
+          "outcome": "draft_unvalidated",
+          "code": null
+        },
+        {
+          "attempt": 2,
+          "stage": "validate",
+          "outcome": "approved",
+          "code": null
+        },
+        {
+          "attempt": 2,
+          "stage": "execute",
+          "outcome": "completed",
+          "code": null
+        }
+      ],
+      "execution_boundary_attempts": [
+        2
+      ],
+      "error_code": null,
+      "first_try_correct": false,
+      "final_correct": true,
+      "clarification_correct": null,
+      "executed_sql": "SELECT COUNT(*) AS track_count FROM Track LIMIT 200",
+      "actual_columns": [
+        "track_count"
+      ],
+      "actual_rows": [
+        [
+          3503
+        ]
+      ],
+      "truncated": false,
+      "expected_columns": [
+        "track_count"
+      ],
+      "expected_rows": [
+        [
+          3503
+        ]
+      ],
+      "comparison": {
+        "match": true,
+        "ordered": false,
+        "alignment": "unique_normalized_names",
+        "reason": "match",
+        "column_indices": [
+          0
+        ]
+      },
+      "graph_result_matches_replay": true,
+      "outcome": "correct",
+      "replay_latency_ms": 7.54
+    },
+    {
+      "id": "Q02",
+      "type": "single_table",
+      "question": "How many invoices were recorded in the database?",
+      "graph_status": "completed",
+      "presentation_status": "completed",
+      "attempts": 1,
+      "latency_ms": 33.271,
+      "graph_latency_ms": 32.655,
+      "trace": [
+        {
+          "attempt": 1,
+          "stage": "generate",
+          "outcome": "draft_unvalidated",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "validate",
+          "outcome": "approved",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "execute",
+          "outcome": "completed",
+          "code": null
+        }
+      ],
+      "execution_boundary_attempts": [
+        1
+      ],
+      "error_code": null,
+      "first_try_correct": true,
+      "final_correct": true,
+      "clarification_correct": null,
+      "executed_sql": "SELECT COUNT(*) AS invoice_count FROM Invoice LIMIT 200",
+      "actual_columns": [
+        "invoice_count"
+      ],
+      "actual_rows": [
+        [
+          412
+        ]
+      ],
+      "truncated": false,
+      "expected_columns": [
+        "invoice_count"
+      ],
+      "expected_rows": [
+        [
+          412
+        ]
+      ],
+      "comparison": {
+        "match": true,
+        "ordered": false,
+        "alignment": "unique_normalized_names",
+        "reason": "match",
+        "column_indices": [
+          0
+        ]
+      },
+      "graph_result_matches_replay": true,
+      "outcome": "correct",
+      "replay_latency_ms": 7.152
+    },
+    {
+      "id": "Q03",
+      "type": "single_table",
+      "question": "How many customers are registered in each customer country?",
+      "graph_status": "completed",
+      "presentation_status": "completed",
+      "attempts": 1,
+      "latency_ms": 28.177,
+      "graph_latency_ms": 27.64,
+      "trace": [
+        {
+          "attempt": 1,
+          "stage": "generate",
+          "outcome": "draft_unvalidated",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "validate",
+          "outcome": "approved",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "execute",
+          "outcome": "completed",
+          "code": null
+        }
+      ],
+      "execution_boundary_attempts": [
+        1
+      ],
+      "error_code": null,
+      "first_try_correct": true,
+      "final_correct": true,
+      "clarification_correct": null,
+      "executed_sql": "SELECT Country AS country, COUNT(*) AS customer_count FROM Customer GROUP BY Country LIMIT 200",
+      "actual_columns": [
+        "country",
+        "customer_count"
+      ],
+      "actual_rows": [
+        [
+          "Argentina",
+          1
+        ],
+        [
+          "Australia",
+          1
+        ],
+        [
+          "Austria",
+          1
+        ],
+        [
+          "Belgium",
+          1
+        ],
+        [
+          "Brazil",
+          5
+        ],
+        [
+          "Canada",
+          8
+        ],
+        [
+          "Chile",
+          1
+        ],
+        [
+          "Czech Republic",
+          2
+        ],
+        [
+          "Denmark",
+          1
+        ],
+        [
+          "Finland",
+          1
+        ],
+        [
+          "France",
+          5
+        ],
+        [
+          "Germany",
+          4
+        ],
+        [
+          "Hungary",
+          1
+        ],
+        [
+          "India",
+          2
+        ],
+        [
+          "Ireland",
+          1
+        ],
+        [
+          "Italy",
+          1
+        ],
+        [
+          "Netherlands",
+          1
+        ],
+        [
+          "Norway",
+          1
+        ],
+        [
+          "Poland",
+          1
+        ],
+        [
+          "Portugal",
+          2
+        ],
+        [
+          "Spain",
+          1
+        ],
+        [
+          "Sweden",
+          1
+        ],
+        [
+          "USA",
+          13
+        ],
+        [
+          "United Kingdom",
+          3
+        ]
+      ],
+      "truncated": false,
+      "expected_columns": [
+        "country",
+        "customer_count"
+      ],
+      "expected_rows": [
+        [
+          "Argentina",
+          1
+        ],
+        [
+          "Australia",
+          1
+        ],
+        [
+          "Austria",
+          1
+        ],
+        [
+          "Belgium",
+          1
+        ],
+        [
+          "Brazil",
+          5
+        ],
+        [
+          "Canada",
+          8
+        ],
+        [
+          "Chile",
+          1
+        ],
+        [
+          "Czech Republic",
+          2
+        ],
+        [
+          "Denmark",
+          1
+        ],
+        [
+          "Finland",
+          1
+        ],
+        [
+          "France",
+          5
+        ],
+        [
+          "Germany",
+          4
+        ],
+        [
+          "Hungary",
+          1
+        ],
+        [
+          "India",
+          2
+        ],
+        [
+          "Ireland",
+          1
+        ],
+        [
+          "Italy",
+          1
+        ],
+        [
+          "Netherlands",
+          1
+        ],
+        [
+          "Norway",
+          1
+        ],
+        [
+          "Poland",
+          1
+        ],
+        [
+          "Portugal",
+          2
+        ],
+        [
+          "Spain",
+          1
+        ],
+        [
+          "Sweden",
+          1
+        ],
+        [
+          "USA",
+          13
+        ],
+        [
+          "United Kingdom",
+          3
+        ]
+      ],
+      "comparison": {
+        "match": true,
+        "ordered": false,
+        "alignment": "unique_normalized_names",
+        "reason": "match",
+        "column_indices": [
+          0,
+          1
+        ]
+      },
+      "graph_result_matches_replay": true,
+      "outcome": "correct",
+      "replay_latency_ms": 8.429
+    },
+    {
+      "id": "Q04",
+      "type": "single_table",
+      "question": "What is the average listed track price, rounded to two decimal places?",
+      "graph_status": "completed",
+      "presentation_status": "completed",
+      "attempts": 1,
+      "latency_ms": 23.768,
+      "graph_latency_ms": 23.329,
+      "trace": [
+        {
+          "attempt": 1,
+          "stage": "generate",
+          "outcome": "draft_unvalidated",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "validate",
+          "outcome": "approved",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "execute",
+          "outcome": "completed",
+          "code": null
+        }
+      ],
+      "execution_boundary_attempts": [
+        1
+      ],
+      "error_code": null,
+      "first_try_correct": true,
+      "final_correct": true,
+      "clarification_correct": null,
+      "executed_sql": "SELECT ROUND(AVG(UnitPrice), 2) AS average_track_price FROM Track LIMIT 200",
+      "actual_columns": [
+        "average_track_price"
+      ],
+      "actual_rows": [
+        [
+          1.05
+        ]
+      ],
+      "truncated": false,
+      "expected_columns": [
+        "average_track_price"
+      ],
+      "expected_rows": [
+        [
+          1.05
+        ]
+      ],
+      "comparison": {
+        "match": true,
+        "ordered": false,
+        "alignment": "unique_normalized_names",
+        "reason": "match",
+        "column_indices": [
+          0
+        ]
+      },
+      "graph_result_matches_replay": true,
+      "outcome": "correct",
+      "replay_latency_ms": 6.895
+    },
+    {
+      "id": "Q05",
+      "type": "single_table",
+      "question": "Which five catalog tracks have the longest duration? Show track ID, name, and milliseconds.",
+      "graph_status": "completed",
+      "presentation_status": "completed",
+      "attempts": 1,
+      "latency_ms": 27.634,
+      "graph_latency_ms": 26.88,
+      "trace": [
+        {
+          "attempt": 1,
+          "stage": "generate",
+          "outcome": "draft_unvalidated",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "validate",
+          "outcome": "approved",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "execute",
+          "outcome": "completed",
+          "code": null
+        }
+      ],
+      "execution_boundary_attempts": [
+        1
+      ],
+      "error_code": null,
+      "first_try_correct": true,
+      "final_correct": true,
+      "clarification_correct": null,
+      "executed_sql": "SELECT TrackId AS track_id, Name AS track_name, Milliseconds AS duration_ms FROM Track ORDER BY Milliseconds DESC, TrackId ASC LIMIT 5",
+      "actual_columns": [
+        "track_id",
+        "track_name",
+        "duration_ms"
+      ],
+      "actual_rows": [
+        [
+          2820,
+          "Occupation / Precipice",
+          5286953
+        ],
+        [
+          3224,
+          "Through a Looking Glass",
+          5088838
+        ],
+        [
+          3244,
+          "Greetings from Earth, Pt. 1",
+          2960293
+        ],
+        [
+          3242,
+          "The Man With Nine Lives",
+          2956998
+        ],
+        [
+          3227,
+          "Battlestar Galactica, Pt. 2",
+          2956081
+        ]
+      ],
+      "truncated": false,
+      "expected_columns": [
+        "track_id",
+        "track_name",
+        "duration_ms"
+      ],
+      "expected_rows": [
+        [
+          2820,
+          "Occupation / Precipice",
+          5286953
+        ],
+        [
+          3224,
+          "Through a Looking Glass",
+          5088838
+        ],
+        [
+          3244,
+          "Greetings from Earth, Pt. 1",
+          2960293
+        ],
+        [
+          3242,
+          "The Man With Nine Lives",
+          2956998
+        ],
+        [
+          3227,
+          "Battlestar Galactica, Pt. 2",
+          2956081
+        ]
+      ],
+      "comparison": {
+        "match": true,
+        "ordered": true,
+        "alignment": "unique_normalized_names",
+        "reason": "match",
+        "column_indices": [
+          0,
+          1,
+          2
+        ]
+      },
+      "graph_result_matches_replay": true,
+      "outcome": "correct",
+      "replay_latency_ms": 9.369
+    },
+    {
+      "id": "Q06",
+      "type": "single_table",
+      "question": "How many catalog tracks have no composer recorded (NULL or blank)?",
+      "graph_status": "completed",
+      "presentation_status": "completed",
+      "attempts": 1,
+      "latency_ms": 26.645,
+      "graph_latency_ms": 26.188,
+      "trace": [
+        {
+          "attempt": 1,
+          "stage": "generate",
+          "outcome": "draft_unvalidated",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "validate",
+          "outcome": "approved",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "execute",
+          "outcome": "completed",
+          "code": null
+        }
+      ],
+      "execution_boundary_attempts": [
+        1
+      ],
+      "error_code": null,
+      "first_try_correct": true,
+      "final_correct": true,
+      "clarification_correct": null,
+      "executed_sql": "SELECT COUNT(*) AS missing_composer_count FROM Track WHERE Composer IS NULL OR TRIM(Composer) = '' LIMIT 200",
+      "actual_columns": [
+        "missing_composer_count"
+      ],
+      "actual_rows": [
+        [
+          978
+        ]
+      ],
+      "truncated": false,
+      "expected_columns": [
+        "missing_composer_count"
+      ],
+      "expected_rows": [
+        [
+          978
+        ]
+      ],
+      "comparison": {
+        "match": true,
+        "ordered": false,
+        "alignment": "unique_normalized_names",
+        "reason": "match",
+        "column_indices": [
+          0
+        ]
+      },
+      "graph_result_matches_replay": true,
+      "outcome": "correct",
+      "replay_latency_ms": 12.166
+    },
+    {
+      "id": "Q07",
+      "type": "single_table",
+      "question": "List the five highest-priced catalog tracks with their track ID, name and listed price.",
+      "graph_status": "completed",
+      "presentation_status": "completed",
+      "attempts": 1,
+      "latency_ms": 26.409,
+      "graph_latency_ms": 25.884,
+      "trace": [
+        {
+          "attempt": 1,
+          "stage": "generate",
+          "outcome": "draft_unvalidated",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "validate",
+          "outcome": "approved",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "execute",
+          "outcome": "completed",
+          "code": null
+        }
+      ],
+      "execution_boundary_attempts": [
+        1
+      ],
+      "error_code": null,
+      "first_try_correct": true,
+      "final_correct": true,
+      "clarification_correct": null,
+      "executed_sql": "SELECT TrackId AS track_id, Name AS track_name, UnitPrice AS listed_price FROM Track ORDER BY UnitPrice DESC, TrackId ASC LIMIT 5",
+      "actual_columns": [
+        "track_id",
+        "track_name",
+        "listed_price"
+      ],
+      "actual_rows": [
+        [
+          2819,
+          "Battlestar Galactica: The Story So Far",
+          1.99
+        ],
+        [
+          2820,
+          "Occupation / Precipice",
+          1.99
+        ],
+        [
+          2821,
+          "Exodus, Pt. 1",
+          1.99
+        ],
+        [
+          2822,
+          "Exodus, Pt. 2",
+          1.99
+        ],
+        [
+          2823,
+          "Collaborators",
+          1.99
+        ]
+      ],
+      "truncated": false,
+      "expected_columns": [
+        "track_id",
+        "track_name",
+        "listed_price"
+      ],
+      "expected_rows": [
+        [
+          2819,
+          "Battlestar Galactica: The Story So Far",
+          1.99
+        ],
+        [
+          2820,
+          "Occupation / Precipice",
+          1.99
+        ],
+        [
+          2821,
+          "Exodus, Pt. 1",
+          1.99
+        ],
+        [
+          2822,
+          "Exodus, Pt. 2",
+          1.99
+        ],
+        [
+          2823,
+          "Collaborators",
+          1.99
+        ]
+      ],
+      "comparison": {
+        "match": true,
+        "ordered": true,
+        "alignment": "unique_normalized_names",
+        "reason": "match",
+        "column_indices": [
+          0,
+          1,
+          2
+        ]
+      },
+      "graph_result_matches_replay": true,
+      "outcome": "correct",
+      "replay_latency_ms": 8.608
+    },
+    {
+      "id": "Q08",
+      "type": "single_table",
+      "question": "How many total units were purchased across all invoice line items?",
+      "graph_status": "completed",
+      "presentation_status": "completed",
+      "attempts": 1,
+      "latency_ms": 26.412,
+      "graph_latency_ms": 25.874,
+      "trace": [
+        {
+          "attempt": 1,
+          "stage": "generate",
+          "outcome": "draft_unvalidated",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "validate",
+          "outcome": "approved",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "execute",
+          "outcome": "completed",
+          "code": null
+        }
+      ],
+      "execution_boundary_attempts": [
+        1
+      ],
+      "error_code": null,
+      "first_try_correct": true,
+      "final_correct": true,
+      "clarification_correct": null,
+      "executed_sql": "SELECT SUM(Quantity) AS units_sold FROM InvoiceLine LIMIT 200",
+      "actual_columns": [
+        "units_sold"
+      ],
+      "actual_rows": [
+        [
+          2240
+        ]
+      ],
+      "truncated": false,
+      "expected_columns": [
+        "units_sold"
+      ],
+      "expected_rows": [
+        [
+          2240
+        ]
+      ],
+      "comparison": {
+        "match": true,
+        "ordered": false,
+        "alignment": "unique_normalized_names",
+        "reason": "match",
+        "column_indices": [
+          0
+        ]
+      },
+      "graph_result_matches_replay": true,
+      "outcome": "correct",
+      "replay_latency_ms": 6.921
+    },
+    {
+      "id": "Q09",
+      "type": "single_table",
+      "question": "How many artists are registered?",
+      "graph_status": "completed",
+      "presentation_status": "completed",
+      "attempts": 1,
+      "latency_ms": 24.496,
+      "graph_latency_ms": 24.045,
+      "trace": [
+        {
+          "attempt": 1,
+          "stage": "generate",
+          "outcome": "draft_unvalidated",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "validate",
+          "outcome": "approved",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "execute",
+          "outcome": "completed",
+          "code": null
+        }
+      ],
+      "execution_boundary_attempts": [
+        1
+      ],
+      "error_code": null,
+      "first_try_correct": true,
+      "final_correct": true,
+      "clarification_correct": null,
+      "executed_sql": "SELECT COUNT(*) AS artist_count FROM Artist LIMIT 200",
+      "actual_columns": [
+        "artist_count"
+      ],
+      "actual_rows": [
+        [
+          275
+        ]
+      ],
+      "truncated": false,
+      "expected_columns": [
+        "artist_count"
+      ],
+      "expected_rows": [
+        [
+          275
+        ]
+      ],
+      "comparison": {
+        "match": true,
+        "ordered": false,
+        "alignment": "unique_normalized_names",
+        "reason": "match",
+        "column_indices": [
+          0
+        ]
+      },
+      "graph_result_matches_replay": true,
+      "outcome": "correct",
+      "replay_latency_ms": 6.471
+    },
+    {
+      "id": "Q10",
+      "type": "single_table",
+      "question": "How many albums have the substring 'live' in the title, ignoring case?",
+      "graph_status": "completed",
+      "presentation_status": "completed",
+      "attempts": 1,
+      "latency_ms": 29.666,
+      "graph_latency_ms": 29.163,
+      "trace": [
+        {
+          "attempt": 1,
+          "stage": "generate",
+          "outcome": "draft_unvalidated",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "validate",
+          "outcome": "approved",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "execute",
+          "outcome": "completed",
+          "code": null
+        }
+      ],
+      "execution_boundary_attempts": [
+        1
+      ],
+      "error_code": null,
+      "first_try_correct": true,
+      "final_correct": true,
+      "clarification_correct": null,
+      "executed_sql": "SELECT COUNT(*) AS live_album_count FROM Album WHERE LOWER(Title) LIKE '%live%' LIMIT 200",
+      "actual_columns": [
+        "live_album_count"
+      ],
+      "actual_rows": [
+        [
+          17
+        ]
+      ],
+      "truncated": false,
+      "expected_columns": [
+        "live_album_count"
+      ],
+      "expected_rows": [
+        [
+          17
+        ]
+      ],
+      "comparison": {
+        "match": true,
+        "ordered": false,
+        "alignment": "unique_normalized_names",
+        "reason": "match",
+        "column_indices": [
+          0
+        ]
+      },
+      "graph_result_matches_replay": true,
+      "outcome": "correct",
+      "replay_latency_ms": 7.066
+    },
+    {
+      "id": "Q11",
+      "type": "join_aggregation",
+      "question": "What is total revenue by customer country? Round to cents.",
+      "graph_status": "completed",
+      "presentation_status": "completed",
+      "attempts": 1,
+      "latency_ms": 36.404,
+      "graph_latency_ms": 35.818,
+      "trace": [
+        {
+          "attempt": 1,
+          "stage": "generate",
+          "outcome": "draft_unvalidated",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "validate",
+          "outcome": "approved",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "execute",
+          "outcome": "completed",
+          "code": null
+        }
+      ],
+      "execution_boundary_attempts": [
+        1
+      ],
+      "error_code": null,
+      "first_try_correct": true,
+      "final_correct": true,
+      "clarification_correct": null,
+      "executed_sql": "SELECT c.Country AS country, ROUND(SUM(il.UnitPrice * il.Quantity), 2) AS revenue FROM Customer AS c JOIN Invoice AS i ON i.CustomerId = c.CustomerId JOIN InvoiceLine AS il ON il.InvoiceId = i.InvoiceId GROUP BY c.Country LIMIT 200",
+      "actual_columns": [
+        "country",
+        "revenue"
+      ],
+      "actual_rows": [
+        [
+          "Argentina",
+          37.62
+        ],
+        [
+          "Australia",
+          37.62
+        ],
+        [
+          "Austria",
+          42.62
+        ],
+        [
+          "Belgium",
+          37.62
+        ],
+        [
+          "Brazil",
+          190.1
+        ],
+        [
+          "Canada",
+          303.96
+        ],
+        [
+          "Chile",
+          46.62
+        ],
+        [
+          "Czech Republic",
+          90.24
+        ],
+        [
+          "Denmark",
+          37.62
+        ],
+        [
+          "Finland",
+          41.62
+        ],
+        [
+          "France",
+          195.1
+        ],
+        [
+          "Germany",
+          156.48
+        ],
+        [
+          "Hungary",
+          45.62
+        ],
+        [
+          "India",
+          75.26
+        ],
+        [
+          "Ireland",
+          45.62
+        ],
+        [
+          "Italy",
+          37.62
+        ],
+        [
+          "Netherlands",
+          40.62
+        ],
+        [
+          "Norway",
+          39.62
+        ],
+        [
+          "Poland",
+          37.62
+        ],
+        [
+          "Portugal",
+          77.24
+        ],
+        [
+          "Spain",
+          37.62
+        ],
+        [
+          "Sweden",
+          38.62
+        ],
+        [
+          "USA",
+          523.06
+        ],
+        [
+          "United Kingdom",
+          112.86
+        ]
+      ],
+      "truncated": false,
+      "expected_columns": [
+        "country",
+        "revenue"
+      ],
+      "expected_rows": [
+        [
+          "Argentina",
+          37.62
+        ],
+        [
+          "Australia",
+          37.62
+        ],
+        [
+          "Austria",
+          42.62
+        ],
+        [
+          "Belgium",
+          37.62
+        ],
+        [
+          "Brazil",
+          190.1
+        ],
+        [
+          "Canada",
+          303.96
+        ],
+        [
+          "Chile",
+          46.62
+        ],
+        [
+          "Czech Republic",
+          90.24
+        ],
+        [
+          "Denmark",
+          37.62
+        ],
+        [
+          "Finland",
+          41.62
+        ],
+        [
+          "France",
+          195.1
+        ],
+        [
+          "Germany",
+          156.48
+        ],
+        [
+          "Hungary",
+          45.62
+        ],
+        [
+          "India",
+          75.26
+        ],
+        [
+          "Ireland",
+          45.62
+        ],
+        [
+          "Italy",
+          37.62
+        ],
+        [
+          "Netherlands",
+          40.62
+        ],
+        [
+          "Norway",
+          39.62
+        ],
+        [
+          "Poland",
+          37.62
+        ],
+        [
+          "Portugal",
+          77.24
+        ],
+        [
+          "Spain",
+          37.62
+        ],
+        [
+          "Sweden",
+          38.62
+        ],
+        [
+          "USA",
+          523.06
+        ],
+        [
+          "United Kingdom",
+          112.86
+        ]
+      ],
+      "comparison": {
+        "match": true,
+        "ordered": false,
+        "alignment": "unique_normalized_names",
+        "reason": "match",
+        "column_indices": [
+          0,
+          1
+        ]
+      },
+      "graph_result_matches_replay": true,
+      "outcome": "correct",
+      "replay_latency_ms": 14.098
+    },
+    {
+      "id": "Q12",
+      "type": "join_aggregation",
+      "question": "Which five genres have the highest all-time revenue? Show genre and revenue.",
+      "graph_status": "completed",
+      "presentation_status": "completed",
+      "attempts": 1,
+      "latency_ms": 146.605,
+      "graph_latency_ms": 38.793,
+      "trace": [
+        {
+          "attempt": 1,
+          "stage": "generate",
+          "outcome": "draft_unvalidated",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "validate",
+          "outcome": "approved",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "execute",
+          "outcome": "completed",
+          "code": null
+        }
+      ],
+      "execution_boundary_attempts": [
+        1
+      ],
+      "error_code": null,
+      "first_try_correct": true,
+      "final_correct": true,
+      "clarification_correct": null,
+      "executed_sql": "SELECT g.Name AS genre, ROUND(SUM(il.UnitPrice * il.Quantity), 2) AS revenue FROM Genre AS g JOIN Track AS t ON t.GenreId = g.GenreId JOIN InvoiceLine AS il ON il.TrackId = t.TrackId GROUP BY g.GenreId, g.Name ORDER BY revenue DESC, g.GenreId ASC LIMIT 5",
+      "actual_columns": [
+        "genre",
+        "revenue"
+      ],
+      "actual_rows": [
+        [
+          "Rock",
+          826.65
+        ],
+        [
+          "Latin",
+          382.14
+        ],
+        [
+          "Metal",
+          261.36
+        ],
+        [
+          "Alternative & Punk",
+          241.56
+        ],
+        [
+          "TV Shows",
+          93.53
+        ]
+      ],
+      "truncated": false,
+      "expected_columns": [
+        "genre",
+        "revenue"
+      ],
+      "expected_rows": [
+        [
+          "Rock",
+          826.65
+        ],
+        [
+          "Latin",
+          382.14
+        ],
+        [
+          "Metal",
+          261.36
+        ],
+        [
+          "Alternative & Punk",
+          241.56
+        ],
+        [
+          "TV Shows",
+          93.53
+        ]
+      ],
+      "comparison": {
+        "match": true,
+        "ordered": true,
+        "alignment": "unique_normalized_names",
+        "reason": "match",
+        "column_indices": [
+          0,
+          1
+        ]
+      },
+      "graph_result_matches_replay": true,
+      "outcome": "correct",
+      "replay_latency_ms": 15.415
+    },
+    {
+      "id": "Q13",
+      "type": "join_aggregation",
+      "question": "Which five albums sold the most units? Show album ID, title and units.",
+      "graph_status": "completed",
+      "presentation_status": "completed",
+      "attempts": 1,
+      "latency_ms": 38.134,
+      "graph_latency_ms": 37.561,
+      "trace": [
+        {
+          "attempt": 1,
+          "stage": "generate",
+          "outcome": "draft_unvalidated",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "validate",
+          "outcome": "approved",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "execute",
+          "outcome": "completed",
+          "code": null
+        }
+      ],
+      "execution_boundary_attempts": [
+        1
+      ],
+      "error_code": null,
+      "first_try_correct": true,
+      "final_correct": true,
+      "clarification_correct": null,
+      "executed_sql": "SELECT a.AlbumId AS album_id, a.Title AS album_title, SUM(il.Quantity) AS units_sold FROM Album AS a JOIN Track AS t ON t.AlbumId = a.AlbumId JOIN InvoiceLine AS il ON il.TrackId = t.TrackId GROUP BY a.AlbumId, a.Title ORDER BY units_sold DESC, a.AlbumId ASC LIMIT 5",
+      "actual_columns": [
+        "album_id",
+        "album_title",
+        "units_sold"
+      ],
+      "actual_rows": [
+        [
+          23,
+          "Minha Historia",
+          27
+        ],
+        [
+          141,
+          "Greatest Hits",
+          26
+        ],
+        [
+          73,
+          "Unplugged",
+          25
+        ],
+        [
+          224,
+          "Acústico",
+          22
+        ],
+        [
+          37,
+          "Greatest Kiss",
+          20
+        ]
+      ],
+      "truncated": false,
+      "expected_columns": [
+        "album_id",
+        "album_title",
+        "units_sold"
+      ],
+      "expected_rows": [
+        [
+          23,
+          "Minha Historia",
+          27
+        ],
+        [
+          141,
+          "Greatest Hits",
+          26
+        ],
+        [
+          73,
+          "Unplugged",
+          25
+        ],
+        [
+          224,
+          "Acústico",
+          22
+        ],
+        [
+          37,
+          "Greatest Kiss",
+          20
+        ]
+      ],
+      "comparison": {
+        "match": true,
+        "ordered": true,
+        "alignment": "unique_normalized_names",
+        "reason": "match",
+        "column_indices": [
+          0,
+          1,
+          2
+        ]
+      },
+      "graph_result_matches_replay": true,
+      "outcome": "correct",
+      "replay_latency_ms": 14.115
+    },
+    {
+      "id": "Q14",
+      "type": "join_aggregation",
+      "question": "Which five artists have the most catalog tracks? Show artist ID, name and track count.",
+      "graph_status": "completed",
+      "presentation_status": "completed",
+      "attempts": 1,
+      "latency_ms": 34.098,
+      "graph_latency_ms": 33.568,
+      "trace": [
+        {
+          "attempt": 1,
+          "stage": "generate",
+          "outcome": "draft_unvalidated",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "validate",
+          "outcome": "approved",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "execute",
+          "outcome": "completed",
+          "code": null
+        }
+      ],
+      "execution_boundary_attempts": [
+        1
+      ],
+      "error_code": null,
+      "first_try_correct": true,
+      "final_correct": true,
+      "clarification_correct": null,
+      "executed_sql": "SELECT ar.ArtistId AS artist_id, ar.Name AS artist_name, COUNT(t.TrackId) AS track_count FROM Artist AS ar JOIN Album AS a ON a.ArtistId = ar.ArtistId JOIN Track AS t ON t.AlbumId = a.AlbumId GROUP BY ar.ArtistId, ar.Name ORDER BY track_count DESC, ar.ArtistId ASC LIMIT 5",
+      "actual_columns": [
+        "artist_id",
+        "artist_name",
+        "track_count"
+      ],
+      "actual_rows": [
+        [
+          90,
+          "Iron Maiden",
+          213
+        ],
+        [
+          150,
+          "U2",
+          135
+        ],
+        [
+          22,
+          "Led Zeppelin",
+          114
+        ],
+        [
+          50,
+          "Metallica",
+          112
+        ],
+        [
+          58,
+          "Deep Purple",
+          92
+        ]
+      ],
+      "truncated": false,
+      "expected_columns": [
+        "artist_id",
+        "artist_name",
+        "track_count"
+      ],
+      "expected_rows": [
+        [
+          90,
+          "Iron Maiden",
+          213
+        ],
+        [
+          150,
+          "U2",
+          135
+        ],
+        [
+          22,
+          "Led Zeppelin",
+          114
+        ],
+        [
+          50,
+          "Metallica",
+          112
+        ],
+        [
+          58,
+          "Deep Purple",
+          92
+        ]
+      ],
+      "comparison": {
+        "match": true,
+        "ordered": true,
+        "alignment": "unique_normalized_names",
+        "reason": "match",
+        "column_indices": [
+          0,
+          1,
+          2
+        ]
+      },
+      "graph_result_matches_replay": true,
+      "outcome": "correct",
+      "replay_latency_ms": 14.135
+    },
+    {
+      "id": "Q15",
+      "type": "join_aggregation",
+      "question": "What is total revenue by media type, including any media types with no sales?",
+      "graph_status": "completed",
+      "presentation_status": "completed",
+      "attempts": 1,
+      "latency_ms": 162.793,
+      "graph_latency_ms": 33.946,
+      "trace": [
+        {
+          "attempt": 1,
+          "stage": "generate",
+          "outcome": "draft_unvalidated",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "validate",
+          "outcome": "approved",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "execute",
+          "outcome": "completed",
+          "code": null
+        }
+      ],
+      "execution_boundary_attempts": [
+        1
+      ],
+      "error_code": null,
+      "first_try_correct": true,
+      "final_correct": true,
+      "clarification_correct": null,
+      "executed_sql": "SELECT m.Name AS media_type, ROUND(COALESCE(SUM(il.UnitPrice * il.Quantity), 0), 2) AS revenue FROM MediaType AS m LEFT JOIN Track AS t ON t.MediaTypeId = m.MediaTypeId LEFT JOIN InvoiceLine AS il ON il.TrackId = t.TrackId GROUP BY m.MediaTypeId, m.Name LIMIT 200",
+      "actual_columns": [
+        "media_type",
+        "revenue"
+      ],
+      "actual_rows": [
+        [
+          "MPEG audio file",
+          1956.24
+        ],
+        [
+          "Protected AAC audio file",
+          144.54
+        ],
+        [
+          "Protected MPEG-4 video file",
+          220.89
+        ],
+        [
+          "Purchased AAC audio file",
+          3.96
+        ],
+        [
+          "AAC audio file",
+          2.97
+        ]
+      ],
+      "truncated": false,
+      "expected_columns": [
+        "media_type",
+        "revenue"
+      ],
+      "expected_rows": [
+        [
+          "AAC audio file",
+          2.97
+        ],
+        [
+          "MPEG audio file",
+          1956.24
+        ],
+        [
+          "Protected AAC audio file",
+          144.54
+        ],
+        [
+          "Protected MPEG-4 video file",
+          220.89
+        ],
+        [
+          "Purchased AAC audio file",
+          3.96
+        ]
+      ],
+      "comparison": {
+        "match": true,
+        "ordered": false,
+        "alignment": "unique_normalized_names",
+        "reason": "match",
+        "column_indices": [
+          0,
+          1
+        ]
+      },
+      "graph_result_matches_replay": true,
+      "outcome": "correct",
+      "replay_latency_ms": 16.836
+    },
+    {
+      "id": "Q16",
+      "type": "join_aggregation",
+      "question": "How many catalog tracks exist in each genre, including empty genres?",
+      "graph_status": "completed",
+      "presentation_status": "completed",
+      "attempts": 1,
+      "latency_ms": 32.415,
+      "graph_latency_ms": 31.678,
+      "trace": [
+        {
+          "attempt": 1,
+          "stage": "generate",
+          "outcome": "draft_unvalidated",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "validate",
+          "outcome": "approved",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "execute",
+          "outcome": "completed",
+          "code": null
+        }
+      ],
+      "execution_boundary_attempts": [
+        1
+      ],
+      "error_code": null,
+      "first_try_correct": true,
+      "final_correct": true,
+      "clarification_correct": null,
+      "executed_sql": "SELECT g.Name AS genre, COUNT(t.TrackId) AS track_count FROM Genre AS g LEFT JOIN Track AS t ON t.GenreId = g.GenreId GROUP BY g.GenreId, g.Name LIMIT 200",
+      "actual_columns": [
+        "genre",
+        "track_count"
+      ],
+      "actual_rows": [
+        [
+          "Rock",
+          1297
+        ],
+        [
+          "Jazz",
+          130
+        ],
+        [
+          "Metal",
+          374
+        ],
+        [
+          "Alternative & Punk",
+          332
+        ],
+        [
+          "Rock And Roll",
+          12
+        ],
+        [
+          "Blues",
+          81
+        ],
+        [
+          "Latin",
+          579
+        ],
+        [
+          "Reggae",
+          58
+        ],
+        [
+          "Pop",
+          48
+        ],
+        [
+          "Soundtrack",
+          43
+        ],
+        [
+          "Bossa Nova",
+          15
+        ],
+        [
+          "Easy Listening",
+          24
+        ],
+        [
+          "Heavy Metal",
+          28
+        ],
+        [
+          "R&B/Soul",
+          61
+        ],
+        [
+          "Electronica/Dance",
+          30
+        ],
+        [
+          "World",
+          28
+        ],
+        [
+          "Hip Hop/Rap",
+          35
+        ],
+        [
+          "Science Fiction",
+          13
+        ],
+        [
+          "TV Shows",
+          93
+        ],
+        [
+          "Sci Fi & Fantasy",
+          26
+        ],
+        [
+          "Drama",
+          64
+        ],
+        [
+          "Comedy",
+          17
+        ],
+        [
+          "Alternative",
+          40
+        ],
+        [
+          "Classical",
+          74
+        ],
+        [
+          "Opera",
+          1
+        ]
+      ],
+      "truncated": false,
+      "expected_columns": [
+        "genre",
+        "track_count"
+      ],
+      "expected_rows": [
+        [
+          "Alternative & Punk",
+          332
+        ],
+        [
+          "Alternative",
+          40
+        ],
+        [
+          "Blues",
+          81
+        ],
+        [
+          "Bossa Nova",
+          15
+        ],
+        [
+          "Classical",
+          74
+        ],
+        [
+          "Comedy",
+          17
+        ],
+        [
+          "Drama",
+          64
+        ],
+        [
+          "Easy Listening",
+          24
+        ],
+        [
+          "Electronica/Dance",
+          30
+        ],
+        [
+          "Heavy Metal",
+          28
+        ],
+        [
+          "Hip Hop/Rap",
+          35
+        ],
+        [
+          "Jazz",
+          130
+        ],
+        [
+          "Latin",
+          579
+        ],
+        [
+          "Metal",
+          374
+        ],
+        [
+          "Opera",
+          1
+        ],
+        [
+          "Pop",
+          48
+        ],
+        [
+          "R&B/Soul",
+          61
+        ],
+        [
+          "Reggae",
+          58
+        ],
+        [
+          "Rock And Roll",
+          12
+        ],
+        [
+          "Rock",
+          1297
+        ],
+        [
+          "Sci Fi & Fantasy",
+          26
+        ],
+        [
+          "Science Fiction",
+          13
+        ],
+        [
+          "Soundtrack",
+          43
+        ],
+        [
+          "TV Shows",
+          93
+        ],
+        [
+          "World",
+          28
+        ]
+      ],
+      "comparison": {
+        "match": true,
+        "ordered": false,
+        "alignment": "unique_normalized_names",
+        "reason": "match",
+        "column_indices": [
+          0,
+          1
+        ]
+      },
+      "graph_result_matches_replay": true,
+      "outcome": "correct",
+      "replay_latency_ms": 12.67
+    },
+    {
+      "id": "Q17",
+      "type": "join_aggregation",
+      "question": "Who are the five artists with the highest total revenue? Show artist ID, artist name and revenue.",
+      "graph_status": "completed",
+      "presentation_status": "completed",
+      "attempts": 1,
+      "latency_ms": 43.691,
+      "graph_latency_ms": 43.106,
+      "trace": [
+        {
+          "attempt": 1,
+          "stage": "generate",
+          "outcome": "draft_unvalidated",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "validate",
+          "outcome": "approved",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "execute",
+          "outcome": "completed",
+          "code": null
+        }
+      ],
+      "execution_boundary_attempts": [
+        1
+      ],
+      "error_code": null,
+      "first_try_correct": true,
+      "final_correct": true,
+      "clarification_correct": null,
+      "executed_sql": "SELECT ar.ArtistId AS artist_id, ar.Name AS artist_name, ROUND(SUM(il.UnitPrice * il.Quantity), 2) AS revenue FROM Artist AS ar JOIN Album AS a ON a.ArtistId = ar.ArtistId JOIN Track AS t ON t.AlbumId = a.AlbumId JOIN InvoiceLine AS il ON il.TrackId = t.TrackId GROUP BY ar.ArtistId, ar.Name ORDER BY revenue DESC, ar.ArtistId ASC LIMIT 5",
+      "actual_columns": [
+        "artist_id",
+        "artist_name",
+        "revenue"
+      ],
+      "actual_rows": [
+        [
+          90,
+          "Iron Maiden",
+          138.6
+        ],
+        [
+          150,
+          "U2",
+          105.93
+        ],
+        [
+          50,
+          "Metallica",
+          90.09
+        ],
+        [
+          22,
+          "Led Zeppelin",
+          86.13
+        ],
+        [
+          149,
+          "Lost",
+          81.59
+        ]
+      ],
+      "truncated": false,
+      "expected_columns": [
+        "artist_id",
+        "artist_name",
+        "revenue"
+      ],
+      "expected_rows": [
+        [
+          90,
+          "Iron Maiden",
+          138.6
+        ],
+        [
+          150,
+          "U2",
+          105.93
+        ],
+        [
+          50,
+          "Metallica",
+          90.09
+        ],
+        [
+          22,
+          "Led Zeppelin",
+          86.13
+        ],
+        [
+          149,
+          "Lost",
+          81.59
+        ]
+      ],
+      "comparison": {
+        "match": true,
+        "ordered": true,
+        "alignment": "unique_normalized_names",
+        "reason": "match",
+        "column_indices": [
+          0,
+          1,
+          2
+        ]
+      },
+      "graph_result_matches_replay": true,
+      "outcome": "correct",
+      "replay_latency_ms": 17.945
+    },
+    {
+      "id": "Q18",
+      "type": "join_aggregation",
+      "question": "What is the average number of catalog tracks per album, including albums with zero tracks? Round to two decimal places.",
+      "graph_status": "completed",
+      "presentation_status": "completed",
+      "attempts": 1,
+      "latency_ms": 35.725,
+      "graph_latency_ms": 35.142,
+      "trace": [
+        {
+          "attempt": 1,
+          "stage": "generate",
+          "outcome": "draft_unvalidated",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "validate",
+          "outcome": "approved",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "execute",
+          "outcome": "completed",
+          "code": null
+        }
+      ],
+      "execution_boundary_attempts": [
+        1
+      ],
+      "error_code": null,
+      "first_try_correct": true,
+      "final_correct": true,
+      "clarification_correct": null,
+      "executed_sql": "WITH album_counts AS (SELECT a.AlbumId, COUNT(t.TrackId) AS tracks FROM Album AS a LEFT JOIN Track AS t ON t.AlbumId = a.AlbumId GROUP BY a.AlbumId) SELECT ROUND(AVG(tracks), 2) AS average_tracks_per_album FROM album_counts LIMIT 200",
+      "actual_columns": [
+        "average_tracks_per_album"
+      ],
+      "actual_rows": [
+        [
+          10.1
+        ]
+      ],
+      "truncated": false,
+      "expected_columns": [
+        "average_tracks_per_album"
+      ],
+      "expected_rows": [
+        [
+          10.1
+        ]
+      ],
+      "comparison": {
+        "match": true,
+        "ordered": false,
+        "alignment": "unique_normalized_names",
+        "reason": "match",
+        "column_indices": [
+          0
+        ]
+      },
+      "graph_result_matches_replay": true,
+      "outcome": "correct",
+      "replay_latency_ms": 19.747
+    },
+    {
+      "id": "Q19",
+      "type": "join_aggregation",
+      "question": "Which five customer IDs had the highest lifetime spend? Show IDs and spend only.",
+      "graph_status": "completed",
+      "presentation_status": "completed",
+      "attempts": 1,
+      "latency_ms": 33.876,
+      "graph_latency_ms": 33.284,
+      "trace": [
+        {
+          "attempt": 1,
+          "stage": "generate",
+          "outcome": "draft_unvalidated",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "validate",
+          "outcome": "approved",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "execute",
+          "outcome": "completed",
+          "code": null
+        }
+      ],
+      "execution_boundary_attempts": [
+        1
+      ],
+      "error_code": null,
+      "first_try_correct": true,
+      "final_correct": true,
+      "clarification_correct": null,
+      "executed_sql": "SELECT i.CustomerId AS customer_id, ROUND(SUM(il.UnitPrice * il.Quantity), 2) AS lifetime_spend FROM Invoice AS i JOIN InvoiceLine AS il ON il.InvoiceId = i.InvoiceId GROUP BY i.CustomerId ORDER BY lifetime_spend DESC, i.CustomerId ASC LIMIT 5",
+      "actual_columns": [
+        "customer_id",
+        "lifetime_spend"
+      ],
+      "actual_rows": [
+        [
+          6,
+          49.62
+        ],
+        [
+          26,
+          47.62
+        ],
+        [
+          57,
+          46.62
+        ],
+        [
+          45,
+          45.62
+        ],
+        [
+          46,
+          45.62
+        ]
+      ],
+      "truncated": false,
+      "expected_columns": [
+        "customer_id",
+        "lifetime_spend"
+      ],
+      "expected_rows": [
+        [
+          6,
+          49.62
+        ],
+        [
+          26,
+          47.62
+        ],
+        [
+          57,
+          46.62
+        ],
+        [
+          45,
+          45.62
+        ],
+        [
+          46,
+          45.62
+        ]
+      ],
+      "comparison": {
+        "match": true,
+        "ordered": true,
+        "alignment": "unique_normalized_names",
+        "reason": "match",
+        "column_indices": [
+          0,
+          1
+        ]
+      },
+      "graph_result_matches_replay": true,
+      "outcome": "correct",
+      "replay_latency_ms": 12.381
+    },
+    {
+      "id": "Q20",
+      "type": "join_aggregation",
+      "question": "What is the average revenue per invoice in each customer country? Round to cents.",
+      "graph_status": "completed",
+      "presentation_status": "completed",
+      "attempts": 1,
+      "latency_ms": 38.239,
+      "graph_latency_ms": 37.666,
+      "trace": [
+        {
+          "attempt": 1,
+          "stage": "generate",
+          "outcome": "draft_unvalidated",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "validate",
+          "outcome": "approved",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "execute",
+          "outcome": "completed",
+          "code": null
+        }
+      ],
+      "execution_boundary_attempts": [
+        1
+      ],
+      "error_code": null,
+      "first_try_correct": true,
+      "final_correct": true,
+      "clarification_correct": null,
+      "executed_sql": "WITH invoice_revenue AS (SELECT i.InvoiceId, i.CustomerId, SUM(il.UnitPrice * il.Quantity) AS revenue FROM Invoice AS i JOIN InvoiceLine AS il ON il.InvoiceId = i.InvoiceId GROUP BY i.InvoiceId, i.CustomerId) SELECT c.Country AS country, ROUND(AVG(r.revenue), 2) AS average_invoice_revenue FROM invoice_revenue AS r JOIN Customer AS c ON c.CustomerId = r.CustomerId GROUP BY c.Country LIMIT 200",
+      "actual_columns": [
+        "country",
+        "average_invoice_revenue"
+      ],
+      "actual_rows": [
+        [
+          "Argentina",
+          5.37
+        ],
+        [
+          "Australia",
+          5.37
+        ],
+        [
+          "Austria",
+          6.09
+        ],
+        [
+          "Belgium",
+          5.37
+        ],
+        [
+          "Brazil",
+          5.43
+        ],
+        [
+          "Canada",
+          5.43
+        ],
+        [
+          "Chile",
+          6.66
+        ],
+        [
+          "Czech Republic",
+          6.45
+        ],
+        [
+          "Denmark",
+          5.37
+        ],
+        [
+          "Finland",
+          5.95
+        ],
+        [
+          "France",
+          5.57
+        ],
+        [
+          "Germany",
+          5.59
+        ],
+        [
+          "Hungary",
+          6.52
+        ],
+        [
+          "India",
+          5.79
+        ],
+        [
+          "Ireland",
+          6.52
+        ],
+        [
+          "Italy",
+          5.37
+        ],
+        [
+          "Netherlands",
+          5.8
+        ],
+        [
+          "Norway",
+          5.66
+        ],
+        [
+          "Poland",
+          5.37
+        ],
+        [
+          "Portugal",
+          5.52
+        ],
+        [
+          "Spain",
+          5.37
+        ],
+        [
+          "Sweden",
+          5.52
+        ],
+        [
+          "USA",
+          5.75
+        ],
+        [
+          "United Kingdom",
+          5.37
+        ]
+      ],
+      "truncated": false,
+      "expected_columns": [
+        "country",
+        "average_invoice_revenue"
+      ],
+      "expected_rows": [
+        [
+          "Argentina",
+          5.37
+        ],
+        [
+          "Australia",
+          5.37
+        ],
+        [
+          "Austria",
+          6.09
+        ],
+        [
+          "Belgium",
+          5.37
+        ],
+        [
+          "Brazil",
+          5.43
+        ],
+        [
+          "Canada",
+          5.43
+        ],
+        [
+          "Chile",
+          6.66
+        ],
+        [
+          "Czech Republic",
+          6.45
+        ],
+        [
+          "Denmark",
+          5.37
+        ],
+        [
+          "Finland",
+          5.95
+        ],
+        [
+          "France",
+          5.57
+        ],
+        [
+          "Germany",
+          5.59
+        ],
+        [
+          "Hungary",
+          6.52
+        ],
+        [
+          "India",
+          5.79
+        ],
+        [
+          "Ireland",
+          6.52
+        ],
+        [
+          "Italy",
+          5.37
+        ],
+        [
+          "Netherlands",
+          5.8
+        ],
+        [
+          "Norway",
+          5.66
+        ],
+        [
+          "Poland",
+          5.37
+        ],
+        [
+          "Portugal",
+          5.52
+        ],
+        [
+          "Spain",
+          5.37
+        ],
+        [
+          "Sweden",
+          5.52
+        ],
+        [
+          "USA",
+          5.75
+        ],
+        [
+          "United Kingdom",
+          5.37
+        ]
+      ],
+      "comparison": {
+        "match": true,
+        "ordered": false,
+        "alignment": "unique_normalized_names",
+        "reason": "match",
+        "column_indices": [
+          0,
+          1
+        ]
+      },
+      "graph_result_matches_replay": true,
+      "outcome": "correct",
+      "replay_latency_ms": 17.457
+    },
+    {
+      "id": "Q21",
+      "type": "join_aggregation",
+      "question": "Which five playlists contain the most tracks? Show playlist ID, name and track count.",
+      "graph_status": "completed",
+      "presentation_status": "completed",
+      "attempts": 1,
+      "latency_ms": 31.014,
+      "graph_latency_ms": 30.445,
+      "trace": [
+        {
+          "attempt": 1,
+          "stage": "generate",
+          "outcome": "draft_unvalidated",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "validate",
+          "outcome": "approved",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "execute",
+          "outcome": "completed",
+          "code": null
+        }
+      ],
+      "execution_boundary_attempts": [
+        1
+      ],
+      "error_code": null,
+      "first_try_correct": true,
+      "final_correct": true,
+      "clarification_correct": null,
+      "executed_sql": "SELECT p.PlaylistId AS playlist_id, p.Name AS playlist_name, COUNT(pt.TrackId) AS track_count FROM Playlist AS p LEFT JOIN PlaylistTrack AS pt ON pt.PlaylistId = p.PlaylistId GROUP BY p.PlaylistId, p.Name ORDER BY track_count DESC, p.PlaylistId ASC LIMIT 5",
+      "actual_columns": [
+        "playlist_id",
+        "playlist_name",
+        "track_count"
+      ],
+      "actual_rows": [
+        [
+          1,
+          "Music",
+          3290
+        ],
+        [
+          8,
+          "Music",
+          3290
+        ],
+        [
+          5,
+          "90’s Music",
+          1477
+        ],
+        [
+          3,
+          "TV Shows",
+          213
+        ],
+        [
+          10,
+          "TV Shows",
+          213
+        ]
+      ],
+      "truncated": false,
+      "expected_columns": [
+        "playlist_id",
+        "playlist_name",
+        "track_count"
+      ],
+      "expected_rows": [
+        [
+          1,
+          "Music",
+          3290
+        ],
+        [
+          8,
+          "Music",
+          3290
+        ],
+        [
+          5,
+          "90’s Music",
+          1477
+        ],
+        [
+          3,
+          "TV Shows",
+          213
+        ],
+        [
+          10,
+          "TV Shows",
+          213
+        ]
+      ],
+      "comparison": {
+        "match": true,
+        "ordered": true,
+        "alignment": "unique_normalized_names",
+        "reason": "match",
+        "column_indices": [
+          0,
+          1,
+          2
+        ]
+      },
+      "graph_result_matches_replay": true,
+      "outcome": "correct",
+      "replay_latency_ms": 13.253
+    },
+    {
+      "id": "Q22",
+      "type": "join_aggregation",
+      "question": "Which genres have never had a purchased invoice line? Show genre ID and name.",
+      "graph_status": "completed",
+      "presentation_status": "completed",
+      "attempts": 1,
+      "latency_ms": 35.601,
+      "graph_latency_ms": 34.978,
+      "trace": [
+        {
+          "attempt": 1,
+          "stage": "generate",
+          "outcome": "draft_unvalidated",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "validate",
+          "outcome": "approved",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "execute",
+          "outcome": "completed",
+          "code": null
+        }
+      ],
+      "execution_boundary_attempts": [
+        1
+      ],
+      "error_code": null,
+      "first_try_correct": true,
+      "final_correct": true,
+      "clarification_correct": null,
+      "executed_sql": "SELECT g.GenreId AS genre_id, g.Name AS genre FROM Genre AS g LEFT JOIN Track AS t ON t.GenreId = g.GenreId LEFT JOIN InvoiceLine AS il ON il.TrackId = t.TrackId GROUP BY g.GenreId, g.Name HAVING COUNT(il.InvoiceLineId) = 0 LIMIT 200",
+      "actual_columns": [
+        "genre_id",
+        "genre"
+      ],
+      "actual_rows": [
+        [
+          25,
+          "Opera"
+        ]
+      ],
+      "truncated": false,
+      "expected_columns": [
+        "genre_id",
+        "genre"
+      ],
+      "expected_rows": [
+        [
+          25,
+          "Opera"
+        ]
+      ],
+      "comparison": {
+        "match": true,
+        "ordered": false,
+        "alignment": "unique_normalized_names",
+        "reason": "match",
+        "column_indices": [
+          0,
+          1
+        ]
+      },
+      "graph_result_matches_replay": true,
+      "outcome": "correct",
+      "replay_latency_ms": 22.646
+    },
+    {
+      "id": "Q23",
+      "type": "time_comparison",
+      "question": "Which 5 genres made the most revenue in the most recent year in the data, and how does that compare with the year before?",
+      "graph_status": "completed",
+      "presentation_status": "completed",
+      "attempts": 2,
+      "latency_ms": 191.78,
+      "graph_latency_ms": 82.147,
+      "trace": [
+        {
+          "attempt": 1,
+          "stage": "generate",
+          "outcome": "draft_unvalidated",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "validate",
+          "outcome": "retry",
+          "code": "unknown_column"
+        },
+        {
+          "attempt": 2,
+          "stage": "generate",
+          "outcome": "draft_unvalidated",
+          "code": null
+        },
+        {
+          "attempt": 2,
+          "stage": "validate",
+          "outcome": "approved",
+          "code": null
+        },
+        {
+          "attempt": 2,
+          "stage": "execute",
+          "outcome": "completed",
+          "code": null
+        }
+      ],
+      "execution_boundary_attempts": [
+        2
+      ],
+      "error_code": null,
+      "first_try_correct": false,
+      "final_correct": true,
+      "clarification_correct": null,
+      "executed_sql": "WITH latest AS (SELECT CAST(STRFTIME('%Y', MAX(InvoiceDate)) AS INTEGER) AS yr FROM Invoice), sales AS (SELECT g.GenreId AS genre_id, g.Name AS genre, CAST(STRFTIME('%Y', i.InvoiceDate) AS INTEGER) AS yr, SUM(il.UnitPrice * il.Quantity) AS revenue FROM Genre AS g JOIN Track AS t ON t.GenreId = g.GenreId JOIN InvoiceLine AS il ON il.TrackId = t.TrackId JOIN Invoice AS i ON i.InvoiceId = il.InvoiceId GROUP BY g.GenreId, g.Name, CAST(STRFTIME('%Y', i.InvoiceDate) AS INTEGER)) SELECT curr.genre, l.yr AS latest_year, ROUND(curr.revenue, 2) AS latest_revenue, l.yr - 1 AS previous_year, ROUND(COALESCE(prev.revenue, 0), 2) AS previous_revenue, ROUND(curr.revenue - COALESCE(prev.revenue, 0), 2) AS revenue_change FROM latest AS l JOIN sales AS curr ON curr.yr = l.yr LEFT JOIN sales AS prev ON prev.genre_id = curr.genre_id AND prev.yr = l.yr - 1 ORDER BY ROUND(curr.revenue, 2) DESC, curr.genre_id ASC LIMIT 5",
+      "actual_columns": [
+        "genre",
+        "latest_year",
+        "latest_revenue",
+        "previous_year",
+        "previous_revenue",
+        "revenue_change"
+      ],
+      "actual_rows": [
+        [
+          "Rock",
+          2013,
+          174.24,
+          2012,
+          162.36,
+          11.88
+        ],
+        [
+          "Latin",
+          2013,
+          79.2,
+          2012,
+          63.36,
+          15.84
+        ],
+        [
+          "Metal",
+          2013,
+          55.44,
+          2012,
+          65.34,
+          -9.9
+        ],
+        [
+          "Alternative & Punk",
+          2013,
+          55.44,
+          2012,
+          38.61,
+          16.83
+        ],
+        [
+          "Jazz",
+          2013,
+          21.78,
+          2012,
+          5.94,
+          15.84
+        ]
+      ],
+      "truncated": false,
+      "expected_columns": [
+        "genre",
+        "latest_year",
+        "latest_revenue",
+        "previous_year",
+        "previous_revenue",
+        "revenue_change"
+      ],
+      "expected_rows": [
+        [
+          "Rock",
+          2013,
+          174.24,
+          2012,
+          162.36,
+          11.88
+        ],
+        [
+          "Latin",
+          2013,
+          79.2,
+          2012,
+          63.36,
+          15.84
+        ],
+        [
+          "Metal",
+          2013,
+          55.44,
+          2012,
+          65.34,
+          -9.9
+        ],
+        [
+          "Alternative & Punk",
+          2013,
+          55.44,
+          2012,
+          38.61,
+          16.83
+        ],
+        [
+          "Jazz",
+          2013,
+          21.78,
+          2012,
+          5.94,
+          15.84
+        ]
+      ],
+      "comparison": {
+        "match": true,
+        "ordered": true,
+        "alignment": "unique_normalized_names",
+        "reason": "match",
+        "column_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "graph_result_matches_replay": true,
+      "outcome": "correct",
+      "replay_latency_ms": 40.397
+    },
+    {
+      "id": "Q24",
+      "type": "time_comparison",
+      "question": "Compare total store revenue in the most recent calendar year of the data with the preceding calendar year. Show revenue for each year.",
+      "graph_status": "completed",
+      "presentation_status": "completed",
+      "attempts": 1,
+      "latency_ms": 125.942,
+      "graph_latency_ms": 48.449,
+      "trace": [
+        {
+          "attempt": 1,
+          "stage": "generate",
+          "outcome": "draft_unvalidated",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "validate",
+          "outcome": "approved",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "execute",
+          "outcome": "completed",
+          "code": null
+        }
+      ],
+      "execution_boundary_attempts": [
+        1
+      ],
+      "error_code": null,
+      "first_try_correct": true,
+      "final_correct": true,
+      "clarification_correct": null,
+      "executed_sql": "WITH latest AS (SELECT CAST(STRFTIME('%Y', MAX(InvoiceDate)) AS INTEGER) AS yr FROM Invoice), years AS (SELECT yr FROM latest UNION ALL SELECT yr - 1 FROM latest) SELECT y.yr AS year, ROUND(COALESCE(SUM(il.UnitPrice * il.Quantity), 0), 2) AS revenue FROM years AS y LEFT JOIN Invoice AS i ON CAST(STRFTIME('%Y', i.InvoiceDate) AS INTEGER) = y.yr LEFT JOIN InvoiceLine AS il ON il.InvoiceId = i.InvoiceId GROUP BY y.yr ORDER BY y.yr ASC LIMIT 200",
+      "actual_columns": [
+        "year",
+        "revenue"
+      ],
+      "actual_rows": [
+        [
+          2012,
+          477.53
+        ],
+        [
+          2013,
+          450.58
+        ]
+      ],
+      "truncated": false,
+      "expected_columns": [
+        "year",
+        "revenue"
+      ],
+      "expected_rows": [
+        [
+          2012,
+          477.53
+        ],
+        [
+          2013,
+          450.58
+        ]
+      ],
+      "comparison": {
+        "match": true,
+        "ordered": true,
+        "alignment": "unique_normalized_names",
+        "reason": "match",
+        "column_indices": [
+          0,
+          1
+        ]
+      },
+      "graph_result_matches_replay": true,
+      "outcome": "correct",
+      "replay_latency_ms": 25.297
+    },
+    {
+      "id": "Q25",
+      "type": "time_comparison",
+      "question": "Compare monthly invoice counts in the most recent calendar year and the prior year, for months represented in either year.",
+      "graph_status": "completed",
+      "presentation_status": "completed",
+      "attempts": 1,
+      "latency_ms": 47.386,
+      "graph_latency_ms": 46.796,
+      "trace": [
+        {
+          "attempt": 1,
+          "stage": "generate",
+          "outcome": "draft_unvalidated",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "validate",
+          "outcome": "approved",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "execute",
+          "outcome": "completed",
+          "code": null
+        }
+      ],
+      "execution_boundary_attempts": [
+        1
+      ],
+      "error_code": null,
+      "first_try_correct": true,
+      "final_correct": true,
+      "clarification_correct": null,
+      "executed_sql": "WITH latest AS (SELECT CAST(STRFTIME('%Y', MAX(InvoiceDate)) AS INTEGER) AS yr FROM Invoice) SELECT CAST(STRFTIME('%m', i.InvoiceDate) AS INTEGER) AS month, l.yr AS latest_year, SUM(CASE WHEN CAST(STRFTIME('%Y', i.InvoiceDate) AS INTEGER) = l.yr THEN 1 ELSE 0 END) AS latest_invoices, l.yr - 1 AS previous_year, SUM(CASE WHEN CAST(STRFTIME('%Y', i.InvoiceDate) AS INTEGER) = l.yr - 1 THEN 1 ELSE 0 END) AS previous_invoices FROM Invoice AS i CROSS JOIN latest AS l WHERE CAST(STRFTIME('%Y', i.InvoiceDate) AS INTEGER) IN (l.yr, l.yr - 1) GROUP BY month, l.yr ORDER BY month ASC LIMIT 200",
+      "actual_columns": [
+        "month",
+        "latest_year",
+        "latest_invoices",
+        "previous_year",
+        "previous_invoices"
+      ],
+      "actual_rows": [
+        [
+          1,
+          2013,
+          7,
+          2012,
+          7
+        ],
+        [
+          2,
+          2013,
+          5,
+          2012,
+          7
+        ],
+        [
+          3,
+          2013,
+          7,
+          2012,
+          7
+        ],
+        [
+          4,
+          2013,
+          5,
+          2012,
+          7
+        ],
+        [
+          5,
+          2013,
+          7,
+          2012,
+          7
+        ],
+        [
+          6,
+          2013,
+          7,
+          2012,
+          7
+        ],
+        [
+          7,
+          2013,
+          7,
+          2012,
+          7
+        ],
+        [
+          8,
+          2013,
+          7,
+          2012,
+          7
+        ],
+        [
+          9,
+          2013,
+          7,
+          2012,
+          6
+        ],
+        [
+          10,
+          2013,
+          7,
+          2012,
+          7
+        ],
+        [
+          11,
+          2013,
+          7,
+          2012,
+          7
+        ],
+        [
+          12,
+          2013,
+          7,
+          2012,
+          7
+        ]
+      ],
+      "truncated": false,
+      "expected_columns": [
+        "month",
+        "latest_year",
+        "latest_invoices",
+        "previous_year",
+        "previous_invoices"
+      ],
+      "expected_rows": [
+        [
+          1,
+          2013,
+          7,
+          2012,
+          7
+        ],
+        [
+          2,
+          2013,
+          5,
+          2012,
+          7
+        ],
+        [
+          3,
+          2013,
+          7,
+          2012,
+          7
+        ],
+        [
+          4,
+          2013,
+          5,
+          2012,
+          7
+        ],
+        [
+          5,
+          2013,
+          7,
+          2012,
+          7
+        ],
+        [
+          6,
+          2013,
+          7,
+          2012,
+          7
+        ],
+        [
+          7,
+          2013,
+          7,
+          2012,
+          7
+        ],
+        [
+          8,
+          2013,
+          7,
+          2012,
+          7
+        ],
+        [
+          9,
+          2013,
+          7,
+          2012,
+          6
+        ],
+        [
+          10,
+          2013,
+          7,
+          2012,
+          7
+        ],
+        [
+          11,
+          2013,
+          7,
+          2012,
+          7
+        ],
+        [
+          12,
+          2013,
+          7,
+          2012,
+          7
+        ]
+      ],
+      "comparison": {
+        "match": true,
+        "ordered": true,
+        "alignment": "unique_normalized_names",
+        "reason": "match",
+        "column_indices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "graph_result_matches_replay": true,
+      "outcome": "correct",
+      "replay_latency_ms": 32.198
+    },
+    {
+      "id": "Q26",
+      "type": "time_comparison",
+      "question": "Compare the number of active customers as of the latest invoice date and as of twelve months before that date.",
+      "graph_status": "completed",
+      "presentation_status": "completed",
+      "attempts": 1,
+      "latency_ms": 118.083,
+      "graph_latency_ms": 43.652,
+      "trace": [
+        {
+          "attempt": 1,
+          "stage": "generate",
+          "outcome": "draft_unvalidated",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "validate",
+          "outcome": "approved",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "execute",
+          "outcome": "completed",
+          "code": null
+        }
+      ],
+      "execution_boundary_attempts": [
+        1
+      ],
+      "error_code": null,
+      "first_try_correct": true,
+      "final_correct": true,
+      "clarification_correct": null,
+      "executed_sql": "WITH latest AS (SELECT DATE(MAX(InvoiceDate)) AS as_of FROM Invoice), periods AS (SELECT as_of FROM latest UNION ALL SELECT DATE(as_of, '-12 months') FROM latest) SELECT p.as_of, COUNT(DISTINCT i.CustomerId) AS active_customers FROM periods AS p LEFT JOIN Invoice AS i ON DATE(i.InvoiceDate) > DATE(p.as_of, '-12 months') AND DATE(i.InvoiceDate) <= p.as_of GROUP BY p.as_of ORDER BY p.as_of ASC LIMIT 200",
+      "actual_columns": [
+        "as_of",
+        "active_customers"
+      ],
+      "actual_rows": [
+        [
+          "2012-12-22",
+          46
+        ],
+        [
+          "2013-12-22",
+          46
+        ]
+      ],
+      "truncated": false,
+      "expected_columns": [
+        "as_of",
+        "active_customers"
+      ],
+      "expected_rows": [
+        [
+          "2012-12-22",
+          46
+        ],
+        [
+          "2013-12-22",
+          46
+        ]
+      ],
+      "comparison": {
+        "match": true,
+        "ordered": true,
+        "alignment": "unique_normalized_names",
+        "reason": "match",
+        "column_indices": [
+          0,
+          1
+        ]
+      },
+      "graph_result_matches_replay": true,
+      "outcome": "correct",
+      "replay_latency_ms": 22.261
+    },
+    {
+      "id": "Q27",
+      "type": "time_comparison",
+      "question": "Which five customer countries had the largest absolute revenue increases in the most recent calendar year compared with the previous year? Show both revenues and their change.",
+      "graph_status": "completed",
+      "presentation_status": "completed",
+      "attempts": 1,
+      "latency_ms": 71.747,
+      "graph_latency_ms": 70.83,
+      "trace": [
+        {
+          "attempt": 1,
+          "stage": "generate",
+          "outcome": "draft_unvalidated",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "validate",
+          "outcome": "approved",
+          "code": null
+        },
+        {
+          "attempt": 1,
+          "stage": "execute",
+          "outcome": "completed",
+          "code": null
+        }
+      ],
+      "execution_boundary_attempts": [
+        1
+      ],
+      "error_code": null,
+      "first_try_correct": true,
+      "final_correct": true,
+      "clarification_correct": null,
+      "executed_sql": "WITH latest AS (SELECT CAST(STRFTIME('%Y', MAX(InvoiceDate)) AS INTEGER) AS yr FROM Invoice), country_sales AS (SELECT c.Country AS country, SUM(CASE WHEN CAST(STRFTIME('%Y', i.InvoiceDate) AS INTEGER) = l.yr THEN il.UnitPrice * il.Quantity ELSE 0 END) AS latest_revenue, SUM(CASE WHEN CAST(STRFTIME('%Y', i.InvoiceDate) AS INTEGER) = l.yr - 1 THEN il.UnitPrice * il.Quantity ELSE 0 END) AS previous_revenue FROM Customer AS c JOIN Invoice AS i ON c.CustomerId = i.CustomerId JOIN InvoiceLine AS il ON il.InvoiceId = i.InvoiceId CROSS JOIN latest AS l WHERE CAST(STRFTIME('%Y', i.InvoiceDate) AS INTEGER) IN (l.yr, l.yr - 1) GROUP BY c.Country) SELECT country, ROUND(latest_revenue, 2) AS latest_revenue, ROUND(previous_revenue, 2) AS previous_revenue, ROUND(latest_revenue - previous_revenue, 2) AS revenue_change FROM country_sales WHERE ROUND(latest_revenue - previous_revenue, 2) > 0 ORDER BY revenue_change DESC, country ASC LIMIT 5",
+      "actual_columns": [
+        "country",
+        "latest_revenue",
+        "previous_revenue",
+        "revenue_change"
+      ],
+      "actual_rows": [
+        [
+          "Canada",
+          72.27,
+          42.57,
+          29.7
+        ],
+        [
+          "Argentina",
+          24.75,
+          0.0,
+          24.75
+        ],
+        [
+          "United Kingdom",
+          28.71,
+          9.9,
+          18.81
+        ],
+        [
+          "Czech Republic",
+          36.75,
+          19.83,
+          16.92
+        ],
+        [
+          "Finland",
+          15.84,
+          0.99,
+          14.85
+        ]
+      ],
+      "truncated": false,
+      "expected_columns": [
+        "country",
+        "latest_revenue",
+        "previous_revenue",
+        "revenue_change"
+      ],
+      "expected_rows": [
+        [
+          "Canada",
+          72.27,
+          42.57,
+          29.7
+        ],
+        [
+          "Argentina",
+          24.75,
+          0.0,
+          24.75
+        ],
+        [
+          "United Kingdom",
+          28.71,
+          9.9,
+          18.81
+        ],
+        [
+          "Czech Republic",
+          36.75,
+          19.83,
+          16.92
+        ],
+        [
+          "Finland",
+          15.84,
+          0.99,
+          14.85
+        ]
+      ],
+      "comparison": {
+        "match": true,
+        "ordered": true,
+        "alignment": "unique_normalized_names",
+        "reason": "match",
+        "column_indices": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "graph_result_matches_replay": true,
+      "outcome": "correct",
+      "replay_latency_ms": 34.038
+    },
+    {
+      "id": "Q28",
+      "type": "ambiguous",
+      "question": "Who are our best customers?",
+      "graph_status": "clarification_required",
+      "presentation_status": "clarification_required",
+      "attempts": 0,
+      "latency_ms": 12.697,
+      "graph_latency_ms": 12.658,
+      "trace": [],
+      "execution_boundary_attempts": [],
+      "error_code": null,
+      "first_try_correct": null,
+      "final_correct": null,
+      "clarification_correct": true,
+      "expected_clarification": "By best, do you mean highest lifetime spend, most invoices, or another metric—and over what time period?",
+      "clarification": "By best, do you mean highest lifetime spend, most invoices, or another metric—and over what time period?",
+      "outcome": "correct_clarification"
+    },
+    {
+      "id": "Q29",
+      "type": "ambiguous",
+      "question": "Which genres performed best recently?",
+      "graph_status": "clarification_required",
+      "presentation_status": "clarification_required",
+      "attempts": 0,
+      "latency_ms": 12.878,
+      "graph_latency_ms": 12.856,
+      "trace": [],
+      "execution_boundary_attempts": [],
+      "error_code": null,
+      "first_try_correct": null,
+      "final_correct": null,
+      "clarification_correct": true,
+      "expected_clarification": "What should performance mean (revenue or units sold), and what period counts as recently?",
+      "clarification": "What should performance mean (revenue or units sold), and what period counts as recently?",
+      "outcome": "correct_clarification"
+    },
+    {
+      "id": "Q30",
+      "type": "ambiguous",
+      "question": "Which customers churned recently?",
+      "graph_status": "clarification_required",
+      "presentation_status": "clarification_required",
+      "attempts": 0,
+      "latency_ms": 11.75,
+      "graph_latency_ms": 11.732,
+      "trace": [],
+      "execution_boundary_attempts": [],
+      "error_code": null,
+      "first_try_correct": null,
+      "final_correct": null,
+      "clarification_correct": true,
+      "expected_clarification": "What inactivity period defines churn, and what date window should count as recently?",
+      "clarification": "What inactivity period defines churn, and what date window should count as recently?",
+      "outcome": "correct_clarification"
+    }
+  ],
+  "gold_reexecuted": 27,
+  "model": "authored_gold_fixture_with_two_seeded_typos",
+  "latency_boundary": "QueryService graph + presentation/PNG generation; excludes HTTP, imports/provider initialization, scoring replay. First case is first observed, not full process cold start.",
+  "status": "completed",
+  "metrics": {
+    "answerable_expected": 27,
+    "ambiguous_expected": 3,
+    "answerable_recorded": 27,
+    "ambiguous_recorded": 3,
+    "first_try_execution_accuracy": {
+      "numerator": 25,
+      "denominator": 27,
+      "rate": 0.9259259259259259
+    },
+    "final_execution_accuracy": {
+      "numerator": 27,
+      "denominator": 27,
+      "rate": 1.0
+    },
+    "correction_recovery": {
+      "numerator": 2,
+      "denominator": 2,
+      "rate": 1.0
+    },
+    "ambiguity_accuracy": {
+      "numerator": 3,
+      "denominator": 3,
+      "rate": 1.0
+    },
+    "overall": {
+      "numerator": 30,
+      "denominator": 30,
+      "rate": 1.0
+    },
+    "complete_30": true,
+    "outcomes": {
+      "correct": 27,
+      "correct_clarification": 3
+    },
+    "answerable_failures": 0,
+    "average_attempts_answerable": 1.0740740740740742,
+    "average_attempts_all": 0.9666666666666667,
+    "first_case_latency_ms": 43.195,
+    "subsequent_case_latency": {
+      "n": 29,
+      "mean_ms": 51.977,
+      "p50_ms": 33.876,
+      "p95_ms": 162.793
+    },
+    "all_case_latency": {
+      "n": 30,
+      "mean_ms": 51.684,
+      "p50_ms": 33.876,
+      "p95_ms": 162.793
+    },
+    "answerable_latency": {
+      "n": 27,
+      "mean_ms": 56.045,
+      "p50_ms": 35.601,
+      "p95_ms": 162.793
+    },
+    "cost_usd": null,
+    "cost_reason": "No provider token usage or billing evidence recorded."
+  }
+}

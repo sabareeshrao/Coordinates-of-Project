@@ -1,6 +1,6 @@
 # Text-to-SQL Analytics Agent with Guardrails — Project 4 / 20
 
-**Batch 4 of 7 (presentation, API and UI).** The foundation, guarded graph, grounded presenter, authenticated FastAPI service and Streamlit application are implemented. Live scoring, Code Coordinate IDE and publication remain pending.
+**Batch 5 of 7 (evaluation and security testing).** The guarded API/UI and evaluation infrastructure are implemented and locally verified. Live scoring remains Pending: no configured provider key. The concurrent interim Batch 4 source replay is available separately; final Code Coordinate IDE integration and publication remain pending.
 
 This project will answer music-store analytics questions using the official Chinook SQLite database, an explicit semantic layer, deterministic validation, read-only execution, bounded correction and grounded results. The original LangChain SQL agent is preserved in baseline/ for a separate comparative benchmark.
 
@@ -22,7 +22,7 @@ Copy .env.example to .env locally to configure the API and optional live provide
 - [30-case benchmark](evals/sql_eval.jsonl) and [executed gold rows](evals/gold_results.json).
 - [References and upstream history](docs/references.md).
 - [Measured foundation results and pending live evaluations](results.md).
-- [Batch 1 handoff](../BATCH-01-HANDOFF.md), [Batch 2 handoff](../BATCH-02-HANDOFF.md), [Batch 3 handoff](../BATCH-03-HANDOFF.md), [Batch 4 handoff](../BATCH-04-HANDOFF.md).
+- [Batch 1 handoff](../BATCH-01-HANDOFF.md), [Batch 2 handoff](../BATCH-02-HANDOFF.md), [Batch 3 handoff](../BATCH-03-HANDOFF.md), [Batch 4 handoff](../BATCH-04-HANDOFF.md), [Batch 5 handoff](../BATCH-05-HANDOFF.md).
 - [API, UI and presentation usage](docs/application.md).
 - [Schema and privacy policy](docs/schema-policy.md), [SQL execution policy](docs/guardrails.md) and [business glossary](glossary.yaml).
 
@@ -102,8 +102,21 @@ uv run --locked python baseline_run.py --python baseline/.venv/bin/python --run
 
 On Windows use baseline/.venv/Scripts/python.exe. baseline-resolved.txt records the observed installed versions in the isolated Batch 1 environment (a freeze for reproducibility evidence, not a cross-platform lock). The original baseline requirements and source were not edited. The initial five cases are Q01, Q03, Q12, Q23 and Q28, representing single-table, aggregation, joins, time comparison and ambiguity. Actual external provider calls may transmit public synthetic database schema/sample information; use only this sample and run explicitly with consent. Tracing is disabled by the probe.
 
-The original CLI prints an answer, not the actual executed SQL/result sets. A separate instrumentation harness is required in Batch 5 for meaningful execution-accuracy comparison; do not score answer prose as SQL. Results go to ignored local results/ to avoid publishing raw provider outputs. The five live runs are pending due to absent OPENAI_API_KEY.
+The original CLI prints an answer, not the actual executed SQL/result sets. Batch 5 supplies a separate guarded instrumentation harness for actual SQL tool result-set comparison; do not score answer prose as SQL. Results go to ignored local results/ to avoid publishing raw provider outputs. The five live runs are pending due to absent OPENAI_API_KEY.
 
 ### Security boundary in this batch
 
-The official database is byte-verified and opened using SQLite URI mode=ro; the helper adds query_only. The Batch 3 executor also installs a deny-by-default SQLite authorizer, checks actual table/column identities and functions, caps result rows and size, and installs a monotonic progress-handler deadline. SQLGlot inspects all AST nodes, resolves scopes and validates the rewritten SQL; SQLite compiles both original and rewritten statements before execution. Read-only connection permissions are the primary write guardrail. Prompt instructions and JSON schemas do not confer execution authorization. The local API and UI now use this exact guarded graph; access requires an operator-configured key. No publicly hosted API, UI or Code Coordinate IDE has been deployed.
+The official database is byte-verified and opened using SQLite URI mode=ro; the helper adds query_only. The Batch 3 executor also installs a deny-by-default SQLite authorizer, checks actual table/column identities and functions, caps result rows and size, and installs a monotonic progress-handler deadline. SQLGlot inspects all AST nodes, resolves scopes and validates the rewritten SQL; SQLite compiles both original and rewritten statements before execution. Read-only connection permissions are the primary write guardrail. Prompt instructions and JSON schemas do not confer execution authorization. The local API and UI now use this exact guarded graph; access requires an operator-configured key. No publicly hosted API or Streamlit UI has been deployed. The separately published interim Code Coordinate IDE is a pinned Batch 4 source replay, not a live agent; see [PREVIEW.md](../PREVIEW.md).
+
+### Evaluation and security testing (Batch 5)
+
+Run the offline benchmark and attack log against the verified snapshot:
+
+```sh
+uv run --locked python evaluate_benchmark.py
+uv run --locked python security_eval.py
+uv run --locked python evaluate_baseline.py
+uv run --locked pytest -q
+```
+
+See [evaluation protocol](docs/evaluation.md) for explicit live opt-in, scoring semantics, baseline isolation and evidence. [Results](results.md) distinguishes measured local integration and security evidence from pending live model metrics. The scripted scores use known gold SQL and are not AI accuracy.

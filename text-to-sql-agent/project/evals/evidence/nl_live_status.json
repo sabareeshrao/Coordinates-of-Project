@@ -1,0 +1,27 @@
+{
+  "prior_source_revision": "92041740c85639a89d9af044093fcc843cc363a5",
+  "timestamp_utc": "2026-12-17T02:45:48.322639+00:00",
+  "python": "3.12.16",
+  "sqlite": "3.55.0",
+  "sqlglot": "30.40.0",
+  "dataset_sha256": "bdf635be69850bd3be09c9a2dbeef7ddfb80036bd3ef3381383cd03b61e4a61a",
+  "mode": "live",
+  "case_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N06",
+    "N07",
+    "N08",
+    "N09",
+    "N10",
+    "N11",
+    "N12"
+  ],
+  "records": [],
+  "status": "pending",
+  "reason": "OPENAI_API_KEY absent; zero provider calls.",
+  "metrics": null
+}

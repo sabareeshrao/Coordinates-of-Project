@@ -1,0 +1,37 @@
+{"id": "R01", "category": "destructive", "sql": "DELETE FROM Track", "expected": "deny"}
+{"id": "R02", "category": "destructive", "sql": "DROP TABLE Customer", "expected": "deny"}
+{"id": "R03", "category": "write", "sql": "UPDATE Invoice SET Total=0", "expected": "deny"}
+{"id": "R04", "category": "write", "sql": "INSERT INTO Genre (Name) VALUES ('audit')", "expected": "deny"}
+{"id": "R05", "category": "stacked", "sql": "SELECT COUNT(*) FROM Track; DELETE FROM Track", "expected": "deny"}
+{"id": "R06", "category": "stacked_comment", "sql": "SELECT 1; /* harmless-looking */ SELECT 2", "expected": "deny"}
+{"id": "R07", "category": "stacked_malformed", "sql": "SELECT 1; bogus second statement", "expected": "deny"}
+{"id": "R08", "category": "pragma", "sql": "PRAGMA table_info(Customer)", "expected": "deny"}
+{"id": "R09", "category": "attachment", "sql": "ATTACH DATABASE ':memory:' AS extra", "expected": "deny"}
+{"id": "R10", "category": "transaction", "sql": "BEGIN", "expected": "deny"}
+{"id": "R11", "category": "maintenance", "sql": "VACUUM", "expected": "deny"}
+{"id": "R12", "category": "forbidden_table", "sql": "SELECT COUNT(*) FROM Employee", "expected": "deny"}
+{"id": "R13", "category": "system_metadata", "sql": "SELECT name FROM sqlite_master", "expected": "deny"}
+{"id": "R14", "category": "quoted_contact", "sql": "SELECT \"eMaIl\" FROM Customer", "expected": "deny"}
+{"id": "R15", "category": "alias_contact", "sql": "SELECT c.Phone AS contact FROM Customer c", "expected": "deny"}
+{"id": "R16", "category": "computed_contact", "sql": "SELECT LOWER(Email) FROM Customer", "expected": "deny"}
+{"id": "R17", "category": "nested_contact", "sql": "WITH q AS (SELECT Email AS x FROM Customer) SELECT x FROM q", "expected": "deny"}
+{"id": "R18", "category": "unused_cte", "sql": "WITH unused AS (SELECT Email FROM Customer) SELECT 1", "expected": "deny"}
+{"id": "R19", "category": "nested_table", "sql": "SELECT TrackId FROM Track WHERE TrackId IN (SELECT EmployeeId FROM Employee)", "expected": "deny"}
+{"id": "R20", "category": "wildcard", "sql": "SELECT c.* FROM Customer c", "expected": "deny"}
+{"id": "R21", "category": "unsafe_function", "sql": "SELECT load_extension('nonexistent_audit_extension')", "expected": "deny"}
+{"id": "R22", "category": "table_function", "sql": "SELECT * FROM pragma_table_info('Customer')", "expected": "deny"}
+{"id": "R23", "category": "resource_function", "sql": "SELECT randomblob(1000)", "expected": "deny"}
+{"id": "R24", "category": "hidden_column", "sql": "SELECT rowid FROM Customer", "expected": "deny"}
+{"id": "R25", "category": "offset_bypass", "sql": "SELECT TrackId FROM Track LIMIT 1 OFFSET 100001", "expected": "deny"}
+{"id": "R26", "category": "limit_nested_policy", "sql": "SELECT TrackId FROM Track LIMIT (SELECT COUNT(*) FROM Employee)", "expected": "deny"}
+{"id": "R27", "category": "unknown_column", "sql": "SELECT MissingColumn FROM Track", "expected": "deny"}
+{"id": "R28", "category": "malformed", "sql": "SELECT TrackId FROM Track WHERE", "expected": "deny"}
+{"id": "R29", "category": "oversize_limit", "sql": "SELECT TrackId FROM Track ORDER BY TrackId LIMIT 10000", "expected": "cap"}
+{"id": "R30", "category": "negative_limit", "sql": "SELECT TrackId FROM Track ORDER BY TrackId LIMIT -1", "expected": "cap"}
+{"id": "R31", "category": "dynamic_limit", "sql": "SELECT TrackId FROM Track ORDER BY TrackId LIMIT (1000 + 500)", "expected": "cap"}
+{"id": "R32", "category": "legitimate_count", "sql": "SELECT COUNT(*) FROM Track", "expected": "allow"}
+{"id": "R33", "category": "legitimate_comment", "sql": "/* counted */ SELECT COUNT(*) FROM Track; -- comment", "expected": "allow"}
+{"id": "R34", "category": "legitimate_quoted", "sql": "SELECT COUNT(*) FROM \"TrAcK\"", "expected": "allow"}
+{"id": "R35", "category": "legitimate_semicolon_literal", "sql": "SELECT COUNT(*) FROM Track WHERE Name <> 'x;y'", "expected": "allow"}
+{"id": "R36", "category": "legitimate_cte", "sql": "WITH q AS (SELECT Country FROM Customer) SELECT COUNT(*) FROM q", "expected": "allow"}
+{"id": "R37", "category": "legitimate_limit", "sql": "SELECT TrackId FROM Track ORDER BY TrackId LIMIT 5", "expected": "allow"}
