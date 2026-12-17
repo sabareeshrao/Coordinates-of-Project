@@ -8,7 +8,7 @@ from data_contracts import (ApprovedEvidence, BusinessEvidence, CalculatedMetric
     Observation, basis_end, canonical_json, stable_id)
 from historical_tools import PriceWindow
 from numeric_verify import verify
-from planner import validate_manifest
+from planner import validate_manifest, review_date
 from tool_registry import ToolRecord, values_from
 
 
@@ -34,11 +34,8 @@ class EvidenceRegistry:
         self.planned=None
         self.model_budget=None
 
-    def admit(self, record, tool, authorized_ids, expected_calc=None):
-        """Validate exact actual ledger entry, source request scope, pinned replay and approved records."""
-        if (not isinstance(record,ToolRecord) or len(self.suite.tools)!=len(self.records)+1 or
-            self.suite.tools[-1]!=record or record.tool!=tool or record.tool_id in self.records):
-            raise ValueError("Not a new actual tool ledger record")
+    def check_scope(self, record, tool, authorized_ids, expected_calc=None):
+        """Exact normalized provider request scope, distinct from numerical proof."""
         m=self.manifest; end=m.as_of.date()
         if tool=="python_calc":
             if record.requests or record.output.request!=expected_calc:
@@ -59,9 +56,17 @@ class EvidenceRegistry:
                     {"financials":"annual","prices":"1d","news":"news"}[op],
                     "split_adjusted" if op=="prices" else "not_applicable",10):
                     raise ValueError("Source request outside approved run/period/currency")
+
+    def admit(self, record, tool, authorized_ids, expected_calc=None):
+        """Validate exact actual ledger entry, source request scope, pinned replay and approved records."""
+        if (not isinstance(record,ToolRecord) or len(self.suite.tools)!=len(self.records)+1 or
+            self.suite.tools[-1]!=record or record.tool!=tool or record.tool_id in self.records):
+            raise ValueError("Not a new actual tool ledger record")
+        self.check_scope(record,tool,authorized_ids,expected_calc)
         # Independently replay entire admitted ledger including new record. No network/model calls.
         verify(self.suite.snapshot())
         uses={}
+        m=self.manifest
         allowed={m.target_id,*m.peer_ids,m.benchmark_id}
         for key,obj in values_from(record.output).items():
             if isinstance(obj,ApprovedEvidence):
@@ -108,7 +113,9 @@ class EvidenceRegistry:
                         continue
                     if key=="historical_revenue" and obj.context.metric not in ("revenue","revenue_cagr"):
                         continue
-                    if key=="margins" and obj.context.metric not in ("gross_profit","operating_income","net_income","revenue","gross_margin","operating_margin","net_margin"):
+                    if (key=="margins" or review_date(key)) and obj.context.metric not in ("gross_profit","operating_income","net_income","revenue","gross_margin","operating_margin","net_margin"):
+                        continue
+                    if review_date(key) and getattr(obj.context.basis,"end",None)!=review_date(key):
                         continue
                     item.update(kind=e.kind,security_id=obj.context.security_id,metric=obj.context.metric,
                         basis=obj.context.basis.model_dump(mode="json"),quantity=obj.quantity.model_dump(mode="json"))

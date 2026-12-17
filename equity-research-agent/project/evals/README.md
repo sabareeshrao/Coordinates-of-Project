@@ -44,3 +44,25 @@ No external model calls. Inspect/reverify the recorded typed trace with
 `uv run --locked --offline python tools/agent_probe.py --verify evals/batch7-component-probe.json`.
 The probe is deliberately not a completed adaptive research run or a
 provider/model benchmark.
+
+## Batch 8 — observed graph traces
+
+- `batch8-event-index.json`: readable actual graph lifecycle, model/step/tool
+  attempt inventory, amendment evidence IDs, source/DAG verification counts,
+  coverage and exact hash manifest. Six separate runs.
+- `batch8-graph-{alpha,beta,gamma,fanout,no-progress,cancelled}.json.gz`:
+  compressed canonical typed RunTrace JSON; readable with gzip -dc. Each
+  contains fictional source records and real local fixture gateway and
+  scripted model audit, no restricted provider data. These are actual
+  research graph transitions, NOT the source-code development replay.
+- `batch8-test-summary.json`: full automated suite outcome and per-case
+  results. No real LLM or provider benchmark inferred.
+
+Verify:
+```bash
+uv run --locked --offline python tools/orchestration_events.py evals --check
+uv run --locked --offline python tools/orchestration_probe.py --verify evals/batch8-graph-alpha.json.gz
+```
+Reproduce the three primary and three boundary cases with the commands
+in docs/orchestration.md; use a disposable local directory for fresh
+artifacts. Fresh calls generate new audit IDs/timestamps.

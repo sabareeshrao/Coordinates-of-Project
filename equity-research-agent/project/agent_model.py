@@ -4,6 +4,7 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass
 from time import monotonic
+from threading import Event
 from typing import Literal, Protocol
 
 from langchain_core.messages import HumanMessage, SystemMessage
@@ -29,6 +30,10 @@ class ModelReply:
 
 class ModelUnavailable(Exception):
     """Safe provider failure; never log provider text or credentials."""
+
+
+class ModelRateLimited(ModelUnavailable):
+    """Safe distinct rate-limit outcome; no automatic model retry."""
 
 
 class StructuredModel(Protocol):
@@ -83,25 +88,32 @@ class LangChainStructuredModel:
             usage = TokenUsage.model_validate({k: metadata[k] for k in
                 ("input_tokens", "output_tokens", "total_tokens")}) if metadata else None
             return ModelReply(reply.get("parsed") if not reply.get("parsing_error") else None, usage)
-        except Exception:
+        except Exception as exc:
+            from openai import RateLimitError
+            if isinstance(exc, RateLimitError):
+                raise ModelRateLimited("model rate limited") from None
             raise ModelUnavailable("model unavailable") from None
 
 
 class ModelAttempt(Contract):
     ordinal: int = Field(ge=1)
-    phase: Literal["planner", "executor"]
+    phase: Literal["planner", "executor", "replanner"]
     provider_mode: Literal["scripted", "authorized"]
     model: str = Field(min_length=1, max_length=160)
     context_sha256: Digest
     context_bytes: int = Field(ge=1, le=MAX_CONTEXT_BYTES)
-    status: Literal["accepted", "invalid", "unavailable"]
+    status: Literal["accepted", "invalid", "unavailable", "rate_limit"]
     validation_retry: bool
     usage: TokenUsage | None = None
 
 
 class ModelBudget:
     """Shared accounting for independent components when caller reuses the same budget."""
-    def __init__(self, budget):
+    def __init__(self, budget, *, cancel=None, reported_token_limit=None):
+        if reported_token_limit is not None and (type(reported_token_limit) is not int or reported_token_limit <= 0):
+            raise ValueError("Invalid reported token limit")
+        self.cancel = cancel if cancel is not None else Event()
+        self.reported_token_limit = reported_token_limit
         self.budget = budget
         self.started = monotonic()
         self.attempts: list[ModelAttempt] = []
@@ -110,10 +122,25 @@ class ModelBudget:
     def remaining_seconds(self):
         return max(0.0, self.budget.max_wall_seconds - (monotonic() - self.started))
 
+    @property
+    def token_stop(self):
+        if self.reported_token_limit is None:
+            return False
+        return (any(a.usage is None for a in self.attempts) or
+                sum(a.usage.total_tokens for a in self.attempts if a.usage) >= self.reported_token_limit)
+
+    @property
+    def stop_reason(self):
+        if self.cancel.is_set(): return "cancelled"
+        if self.remaining_seconds <= 0: return "deadline"
+        if self.token_stop: return "reported_token_budget"
+        if len(self.attempts) >= self.budget.max_model_calls: return "model_budget"
+        return None
+
     def ask(self, model, schema, phase, system, payload, validate=lambda p: p):
         """At most initial + two local-validation retries; no retry on provider failure."""
         for retry in range(3):
-            if (len(self.attempts) >= self.budget.max_model_calls or self.remaining_seconds <= 0 or
+            if (self.stop_reason or
                 retry and sum(a.validation_retry for a in self.attempts) >= self.budget.max_validation_retries):
                 break
             body = canonical_json(dict(payload, validation_feedback="invalid prior structured response; use schema" if retry else None))
@@ -131,6 +158,8 @@ class ModelBudget:
                     raise ValueError("Oversized structured reply")
                 value = validate(schema.model_validate_json(serialized))
                 status = "accepted"
+            except ModelRateLimited:
+                status = "rate_limit"
             except ModelUnavailable:
                 status = "unavailable"
             except (ValueError, TypeError, ValidationError):
@@ -140,8 +169,10 @@ class ModelBudget:
             self.attempts.append(ModelAttempt(ordinal=len(self.attempts)+1, phase=phase,
                 provider_mode=model.mode, model=model.name, context_sha256=digest_text(system+"\n"+body),
                 context_bytes=size, status=status, validation_retry=bool(retry), usage=usage))
+            if self.cancel.is_set() or self.remaining_seconds <= 0 or self.token_stop:
+                return None
             if status == "accepted":
                 return value
-            if status == "unavailable":
+            if status in ("unavailable", "rate_limit"):
                 break
         return None

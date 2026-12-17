@@ -330,7 +330,25 @@ class PeerTools(HistoricalTools):
             raise ValueError("Unique issuer identities in the same mode required")
         manifest=load_peer_manifest(self.bundle) if refs[0].mode=="fictional" and self.bundle is not None else None
         selections={(s.target_symbol,s.peer_symbol):s for s in manifest.selections} if manifest else {}
-        records=tuple(normalize_peer(self._financial_result(ref,cancel),ref,self.bundle) for ref in refs)
+        # Stop upstream fetches after a terminal rate/permission failure,
+        # while preserving typed no-fetch cancellation audits for remaining peers.
+        from threading import Event
+        halted=Event()
+        class PeerCancel:
+            def is_set(self): return halted.is_set() or (cancel is not None and cancel.is_set())
+            def wait(self,seconds):
+                from time import monotonic
+                end=monotonic()+seconds
+                while not self.is_set() and monotonic()<end:
+                    halted.wait(min(.025,max(0,end-monotonic())))
+                return self.is_set()
+        records=[]
+        for ref in refs:
+            raw=self._financial_result(ref,PeerCancel())
+            records.append(normalize_peer(raw,ref,self.bundle))
+            if raw.audit.status in ("rate_limit","permission","authentication","live_disabled","quota"):
+                halted.set()
+        records=tuple(records)
         target,*peers=records
         return PeerReport(target=target,peers=tuple(peers),
             comparisons=tuple(compare_peer(target,p,selections.get((target.ticker.symbol,p.ticker.symbol))) for p in peers),

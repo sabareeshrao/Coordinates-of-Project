@@ -1,8 +1,8 @@
 # Plan-and-Execute Equity Research Analyst — Day 07
 
-Project 6 / 20 in Coordinates-of-Project, using the supplied source plan's Day 07 label. Educational, evidence-grounded architecture demonstration — not investment advice. Batches 1–7 establish upstream references, original source integrity, data rights policy, locked environment, typed contracts, fictional benchmark and bounded provider/cache transport, and historical financial/price normalization, peer comparisons and news evidence, and independently checked deterministic calculations with a five-tool provenance ledger. Structured initial planner and bounded step-local executor are implemented and tested independently. **No adaptive full research run yet.**
+Project 6 / 20 in Coordinates-of-Project, using the supplied source plan's Day 07 label. Educational, evidence-grounded architecture demonstration — not investment advice. Batches 1–8 establish upstream references, original source integrity, data rights policy, locked environment, typed contracts, fictional benchmark and bounded provider/cache transport, and historical financial/price normalization, peer comparisons and news evidence, and independently checked deterministic calculations with a five-tool provenance ledger. Structured initial planner and bounded step-local executor are implemented and tested independently. Batch 8 integrates both into a bounded adaptive LangGraph workflow with real fictional-fixture research traces. **No comparator, report renderer or UI yet.**
 
-## Planned runtime architecture (adaptive orchestration not implemented in Batches 1–7)
+## Runtime architecture (research phase implemented; report/UI planned)
 
     Fictional ticker / separately authorized data identity
       -> structured planner -> bounded executor + allowed tools
@@ -13,7 +13,7 @@ Project 6 / 20 in Coordinates-of-Project, using the supplied source plan's Day 0
 
 A separate plain ReAct loop will use the same tool layer, matched evidence, budgets and downstream report contract for comparison. The historical stock-research agent in baseline/ is unchanged and separate from both new architectures. It prompts for a verdict; that behavior is not allowed in the enhanced application.
 
-Read [planning pattern notes](NOTES.md), [verified upstream references](docs/references.md), [data policy](docs/data-policy.md), [environment and dependencies](docs/environment.md), [setup results](results.md) and the [Batch 1](../BATCH-01-HANDOFF.md), [Batch 2](../BATCH-02-HANDOFF.md), [Batch 3](../BATCH-03-HANDOFF.md), [Batch 4](../BATCH-04-HANDOFF.md), [Batch 5](../BATCH-05-HANDOFF.md) [Batch 6](../BATCH-06-HANDOFF.md) and [Batch 7](../BATCH-07-HANDOFF.md) handoffs.
+Read [planning pattern notes](NOTES.md), [verified upstream references](docs/references.md), [data policy](docs/data-policy.md), [environment and dependencies](docs/environment.md), [setup results](results.md) and the [Batch 1](../BATCH-01-HANDOFF.md), [Batch 2](../BATCH-02-HANDOFF.md), [Batch 3](../BATCH-03-HANDOFF.md), [Batch 4](../BATCH-04-HANDOFF.md), [Batch 5](../BATCH-05-HANDOFF.md) [Batch 6](../BATCH-06-HANDOFF.md) [Batch 7](../BATCH-07-HANDOFF.md) and [Batch 8](../BATCH-08-HANDOFF.md) handoffs.
 
 ## Reproducible local setup
 
@@ -34,8 +34,10 @@ Python 3.12, uv. From this directory:
     uv run --locked --offline python tools/numeric_probe.py --verify evals/batch6-numeric-probe.json
     uv run --locked --offline python tools/agent_probe.py --output /tmp/agent-probe.json
     uv run --locked --offline python tools/agent_probe.py --verify evals/batch7-component-probe.json
+    uv run --locked --offline python tools/orchestration_probe.py --output /tmp/research.json.gz --amend --all-periods --invalid-initial --max-model-calls 60
+    uv run --locked --offline python tools/orchestration_events.py evals --check
 
-No key needed. No market, news or model requests. See environment.md for isolated baseline instructions. Batch 1 uses only configuration defaults and local library/import tests; Batch 2 defines strict [data/state contracts](docs/contracts.md) and the [fictional dataset](fixtures/README.md); Batch 3 implements the [provider authorization, transport and cache boundary](docs/provider-boundary.md); Batch 4 adds [historical financial statements and price tools](docs/historical-tools.md); Batch 5 adds [peer comparisons and evidence-grounded news](docs/peer-news-tools.md); Batch 6 completes the [five-tool calculator and immutable numeric provenance DAG](docs/numeric-lineage.md), with independent raw-source checks; Batch 7 implements the [independent structured planner and bounded step executor](docs/planner-executor.md); later batches implement adaptive orchestration, comparator, reports and UI. Do not invoke a nonexistent Streamlit app or claim a Pages deployment.
+No key needed. No market, news or model requests. See environment.md for isolated baseline instructions. Batch 1 uses only configuration defaults and local library/import tests; Batch 2 defines strict [data/state contracts](docs/contracts.md) and the [fictional dataset](fixtures/README.md); Batch 3 implements the [provider authorization, transport and cache boundary](docs/provider-boundary.md); Batch 4 adds [historical financial statements and price tools](docs/historical-tools.md); Batch 5 adds [peer comparisons and evidence-grounded news](docs/peer-news-tools.md); Batch 6 completes the [five-tool calculator and immutable numeric provenance DAG](docs/numeric-lineage.md), with independent raw-source checks; Batch 7 implements the [independent structured planner and bounded step executor](docs/planner-executor.md); Batch 8 implements [adaptive LangGraph research orchestration](docs/orchestration.md); later batches implement the comparator, reports and UI. Do not invoke a nonexistent Streamlit app or claim a Pages deployment.
 
 Default public mode is fictional-only. config/defaults.toml and .env.example record offline/no-live defaults. Batch 3 enforces these defaults before provider/cache access. Live mode requires independently verified terms/rights, explicit local operator flags, and an exact local SourceGrant; no live access has been authorized or tested. Keep local raw data, private results and secrets out of Git. No public hosted financial service, trading, forward estimates, target prices or buy/sell recommendations.
 
@@ -54,6 +56,7 @@ Default public mode is fictional-only. config/defaults.toml and .env.example rec
 - [x] Explicit peer comparison, scoped annual ratios and source-grounded news/qualitative evidence (Batch 5). Live facts remain Pending.
 - [x] Constrained deterministic calculator, typed five-tool ledger and independent numerical/lineage replay (Batch 6).
 - [x] Independent structured planner, step-local bounded ReAct equivalent, evidence registry and scripted component replay (Batch 7).
-- [ ] Adaptive orchestration/comparator, report/UI, evaluation and Code Coordinate IDE (later batches).
+- [x] Adaptive LangGraph research phase, validated replanning, terminal coverage and observed fixture traces (Batch 8).
+- [ ] Plain ReAct comparator, report/UI, evaluation and Code Coordinate IDE (later batches).
 
 No completed-project catalog entry or deployment until verified final release.

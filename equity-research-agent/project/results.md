@@ -268,3 +268,58 @@ Final staged-candidate recheck (same environment): uv lock --check --offline and
   trial needs explicitly authorized fictional input, configured model and
   model API credential. Actual original baseline two-ticker run Pending
   (0/2); no comparative agent quality or report completion asserted.
+
+## Batch 8 — actual adaptive LangGraph research phase (fictional)
+
+The actual compiled StateGraph executed the [typed research
+workflow](docs/orchestration.md), with the previously tested planner,
+executor, four source tools, deterministic calculator and immutable ledger.
+All model responses were scripted; the saved probes used the genuine
+local fixture subprocess gateway and per-run SQLite cache. Zero external
+model, market, or news requests. There is no final report, plain ReAct
+comparison, provider cost/latency benchmark or investment output.
+
+| Actual saved run | Research status | Steps | Logical tools | Scripted model calls | Validation retries | Nodes entered/returned events |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| DEMO-ALPHA, amendment | completed | 12 | 27 | 41 | 1 | 56 |
+| DEMO-BETA | partial | 8 | 15 | 28 | 0 | 40 |
+| DEMO-GAMMA | partial | 8 | 15 | 28 | 0 | 40 |
+| ALPHA fan-out | exhausted (tool cap) | 1 | 6 | 3 | 0 | 10 |
+| ALPHA repeated no-progress | exhausted (validation) | 1 | 1 | 6 | 2 | 12 |
+| ALPHA pre-cancelled | cancelled | 0 | 0 | 0 | 0 | 6 |
+| **Total** | six separate runs | **30** | **64** | **106** | **3** | **164** |
+
+ALPHA changed from eight initial steps to a revised plan with four
+additional dated margin calculations (2021-12-31 through 2024-12-31;
+the original latest-period margins step remains separate). All new
+steps used actual completed historical-revenue prerequisite and exact
+verified source evidence; all 12 steps completed, with all eight
+research sections available. It used an explicitly configured 60-model-call
+limit; not a reset. BETA had seven available sections, no recent
+news; GAMMA had seven available and partial peer valuation. Both are
+partial, not complete, with unmet sections visible. Across the full
+three runs the maximum logical calls in any step was five; adversarial
+fan-out reached, but never exceeded, six. Max executed steps was 12.
+The three boundary runs exercised real graph fail/withheld transitions,
+including two no-progress validation retries after the initial invalid
+replan proposal. All six saved runs recorded 35 fixture transports,
+23 actual fixture fetch attempts and 12 cache hits. These are not
+64 new upstream requests. Actual token usage unavailable in all scripted
+calls, cost not measured. Observed local elapsed ms in the event index are
+fixture-only timings (not comparative or live provider latency).
+
+[Readable event index](evals/batch8-event-index.json) lists exact plan and
+result IDs, chronological nodes, counters, source-verifier results and
+compressed/canonical JSON SHA-256 for every complete typed trace. The six
+GZIP artifacts in evals/ retain exact JSON including the full original
+transport and calculation DAG. Replay checks actual dispatch scope and visible
+operands, numeric/source integrity, step evidence, amendment decisions
+and event/order accounting. Original Batch 2 report-state schema remains
+unchanged; this new research-phase state does not invent a ReportSpec
+or fabricate single-capture provenance for multi-source calls.
+
+Live source/model experiments and unchanged baseline two-ticker trial
+remain Pending: explicit authorization, source rights and retention grants,
+approved model and applicable credentials required. No production or
+financial-effectiveness claim. See [handoff](../BATCH-08-HANDOFF.md)
+for actual test evidence and remaining limitations.

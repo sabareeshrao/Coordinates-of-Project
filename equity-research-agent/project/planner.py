@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from typing import Literal
+from datetime import date
 from pydantic import Field, model_validator
 
 from agent_model import ModelAttempt, ModelBudget
@@ -28,6 +29,32 @@ CROSS = set(REQUIRED_SECTIONS[6:])
 DEPENDENCIES = {"margins": ("historical_revenue",)}
 
 
+def review_date(key):
+    """A distinct past fiscal-period margin investigation; never free-form."""
+    if key.startswith("margin_review_"):
+        try:
+            value = date.fromisoformat(key.removeprefix("margin_review_"))
+            if key == "margin_review_" + value.isoformat():
+                return value
+        except ValueError:
+            pass
+    return None
+
+
+def policy_for(key):
+    if key in POLICY:
+        return POLICY[key]
+    on = review_date(key)
+    if on is None:
+        raise ValueError("Unknown step topic")
+    return ("calculations", ("python_calc",),
+            f"Calculate reported gross, operating and net margins for fiscal period ending {on.isoformat()}.")
+
+
+def dependencies_for(key):
+    return ("historical_revenue",) if review_date(key) else DEPENDENCIES.get(key, ())
+
+
 class StepDraft(Contract):
     key: SectionName
     sections: tuple[SectionName, ...] = Field(min_length=1, max_length=3)
@@ -46,21 +73,24 @@ class PlannedResearch(Contract):
 
     @model_validator(mode="after")
     def coverage(self):
-        if self.plan.revision != 0 or len(self.sections) != len(self.plan.steps):
+        if len(self.sections) != len(self.plan.steps):
             raise ValueError("Initial plan coverage mismatch")
         keys = [s.step_key for s in self.plan.steps]
-        if not PRIMARY <= set(keys) or len(keys) != len(set(keys)):
+        if (self.plan.revision == 0 and not PRIMARY <= set(keys)) or len(keys) != len(set(keys)):
             raise ValueError("Missing or duplicated primary topic")
         flattened = [name for group in self.sections for name in group]
-        if sorted(flattened) != sorted(REQUIRED_SECTIONS):
+        if self.plan.revision == 0 and sorted(flattened) != sorted(REQUIRED_SECTIONS):
             raise ValueError("Exactly eight report sections must be covered once")
         for step, group in zip(self.plan.steps, self.sections, strict=True):
             key = step.step_key
-            if key not in POLICY or not group or key not in group or set(group)-{key}-CROSS:
+            if review_date(key):
+                if self.plan.revision == 0 or group != ("risks_limitations",):
+                    raise ValueError("Historical investigation requires amendment")
+            elif key not in POLICY or not group or key not in group or set(group)-{key}-CROSS:
                 raise ValueError("Unsupported section assignment")
-            output, tools, goal = POLICY[key]
+            output, tools, goal = policy_for(key)
             required = tuple(stable_id("stepresult", self.plan.run_id,
-                stable_id("step", self.plan.run_id, dep)) for dep in DEPENDENCIES.get(key, ()))
+                stable_id("step", self.plan.run_id, dep)) for dep in dependencies_for(key))
             if (step.goal, step.expected_output, step.tool_hints, step.prerequisite_result_ids) != (goal, output, tools, required):
                 raise ValueError("Step policy or prerequisite mismatch")
         return self
