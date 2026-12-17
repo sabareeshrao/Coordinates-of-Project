@@ -218,3 +218,53 @@ Final staged-candidate recheck (same environment): uv lock --check --offline and
   baseline two-ticker execution also Pending (0/2). No cost, token usage,
   provider latency, market return, investment claim or agent-performance
   metric reported. See [numeric policy and run commands](docs/numeric-lineage.md).
+
+## Batch 7 — Independent structured planner and bounded step executor (2026-12-17)
+- **316 passed in 27.08s**, 275 prior + 41 new component cases; zero
+  failures, errors or skips. [Actual test summary](evals/batch7-test-summary.json).
+  Original six source/license blobs, 96-package lock, 31 core schema
+  fingerprints/two module hashes, two regenerated fixture hashes, 20 expected
+  answers, and exact prior Batch 6 ledger replay all verified.
+
+- Initial plan validation uses actual `Plan`, `Step` and `RunManifest`
+  contracts. The scripted three-issuer planning examples produced 6, 7 and
+  8 ordered steps with all eight required report topics; the independent
+  adversarial run used another six-step plan. No report or adaptive run
+  was produced.
+- [Actual component probe](evals/batch7-component-probe.json) executed
+  seven selected steps in four run-local ledgers using the actual fixture
+  process gateway and SQLite cache; **5 completed, 1 partial, 1 failed**.
+  There were 28 proposed actions, 19 admitted tool invocations, nine
+  rejected proposals, ten separate fixture transport invocations/attempts,
+  zero live financial/news requests, and 21 scripted model boundary calls
+  (4 planner + 17 executor). The 385 nodes and 801 relationships are
+  totals of separate independently verified ledger DAGs, not a unified
+  workflow/runtime trace. Exact saved artifact SHA-256:
+  `84a72c86ab92493379a952c34d995aea7dcbad15b8a9eec1a3c894e1ef1253e6`.
+- ALPHA historical revenue, margins, price comparison: 2, 3, 5 actual
+  tool invocations respectively, all completed; verified numeric values
+  are the existing fictional Batch 6 values. BETA news: one tool request,
+  no approved article, failed with visible evidence-unavailable status.
+  GAMMA peer comparison: one tool, partial because of incomparable measures;
+  business metadata: one tool, completed from exact approved source.
+  Separate ALPHA adversarial fan-out: 15 proposals, six admitted, nine
+  rejected (five over cap, unauthorized tool, wrong security, malformed
+  arguments, duplicate); goal completed using actual full-window evidence,
+  terminal reason tool_budget. No rejected call produced an invocation.
+- The [typed model/dispatch policy](docs/planner-executor.md) implements a
+  LangChain structured action-loop equivalent to ReAct, not create_agent
+  or a full LangGraph agent. The pinned installed SDK's structured parser
+  and usage metadata were exercised with local HTTP mock responses only.
+  The probe recorded no real token usage or model/provider latency/cost.
+  Full saved-ledger replay checks admitted evidence, actual step completion,
+  numeric/source identity, request/model attempt inventory and exact tool
+  IDs. It uses the same deterministic goal-completeness policy, independent
+  of model self-report; the Batch 6 numeric method independently recomputes
+  quantities. Tests include rehashed/forged tool IDs, forged completion,
+  prompt-source text omission, oversized fan-out, failed requests, validation
+  exhaustion, unknown inputs/cross-run scope and context trimming.
+- Actual LLM/market/news smoke **Pending**: no explicit authorization or
+  reviewed source/retention grants, active Tavily credentials absent; a model
+  trial needs explicitly authorized fictional input, configured model and
+  model API credential. Actual original baseline two-ticker run Pending
+  (0/2); no comparative agent quality or report completion asserted.

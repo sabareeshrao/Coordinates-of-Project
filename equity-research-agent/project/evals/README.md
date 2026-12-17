@@ -35,3 +35,12 @@ live source. Replay the exact recorded bytes via
 `uv run --locked --offline python tools/numeric_probe.py --verify evals/batch6-numeric-probe.json`.
 New executions have new invocation IDs/timestamps. This is correctness
 evidence, not financial-market, LLM or provider performance.
+
+Batch 7: [actual component probe](batch7-component-probe.json) and
+[full suite evidence](batch7-test-summary.json). The selected independent
+steps and additional adversarial fan-out run use scripted model responses,
+actual fixture tools and separately verified numeric/source ledgers.
+No external model calls. Inspect/reverify the recorded typed trace with
+`uv run --locked --offline python tools/agent_probe.py --verify evals/batch7-component-probe.json`.
+The probe is deliberately not a completed adaptive research run or a
+provider/model benchmark.
