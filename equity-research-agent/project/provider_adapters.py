@@ -12,7 +12,7 @@ from pathlib import Path
 from data_contracts import DataBundle, canonical_json
 from provider_contracts import (
     MAX_ROWS, VENUES, VERSIONS, ProviderFailure, ProviderRequest, RuntimePolicy,
-    SourceGrant, TransportRow, VendorIdentity, make_capture, now_utc, safe_news_url,
+    SourceGrant, TransportRow, VendorIdentity, VendorMarketMetadata, make_capture, now_utc, safe_news_url,
 )
 
 
@@ -268,12 +268,12 @@ class LiveAdapter:
             raise ProviderFailure("unsupported")
         try:
             if request.provider=="yfinance":
-                return self._market(request,policy,timeout,scratch)
+                return self._market(request,policy,grant,timeout,scratch)
             return self._news(request,policy,grant,timeout)
         except Exception as error:
             raise classify_error(error) from None
 
-    def _market(self, request, policy, timeout, scratch):
+    def _market(self, request, policy, grant, timeout, scratch):
         import importlib.metadata
         import pandas as pd
         import yfinance as yf
@@ -282,11 +282,11 @@ class LiveAdapter:
         yf.set_tz_cache_location(str(scratch)) # disposable SDK cookie/timezone storage
         with bounded_sdk_session("yfinance",policy.max_payload_bytes,timeout,policy.max_sdk_requests) as session:
             ticker=yf.Ticker(request.symbol,session=session)
-            # No broad get_info (forward estimates/ratings); only history metadata.
+            # Only an additional source-specific grant may authorize broad get_info.
             if request.operation=="prices":
                 frame=ticker.history(start=request.start.isoformat(),end=(request.end+timedelta(days=1)).isoformat(),
-                    interval=request.cadence,auto_adjust=False,back_adjust=False,repair=False,actions=False,
-                    prepost=False,raise_errors=True,timeout=timeout)
+                    interval=request.cadence,auto_adjust=False,back_adjust=False,repair=False,actions=grant.corporate_actions_permitted,
+                    prepost=False,keepna=True,rounding=False,raise_errors=True,timeout=timeout)
             else:
                 frame=ticker.get_income_stmt(as_dict=False,pretty=False,
                     freq="yearly" if request.cadence=="annual" else "quarterly")
@@ -299,30 +299,73 @@ class LiveAdapter:
                 raise ProviderFailure("malformed")
             if frame.size>MAX_ROWS*12 or frame.memory_usage(index=True,deep=True).sum()>policy.max_payload_bytes:
                 raise ProviderFailure("oversized")
+            zone=metadata.get("exchangeTimezoneName")
+            from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+            if not isinstance(zone,str) or not zone:
+                zone=None
+            if zone:
+                try: ZoneInfo(zone)
+                except (ValueError,ZoneInfoNotFoundError): zone=None
+            instrument=metadata.get("instrumentType")
+            if instrument not in ("EQUITY","INDEX","ETF"):
+                instrument="unknown"
+            meta=dict(instrument_type=instrument,exchange_timezone=zone)
+            if request.operation=="financials":
+                meta["business_status"]="not_authorized"
+                if grant.business_metadata_permitted:
+                    info=ticker.get_info()
+                    if not isinstance(info,dict) or info.get("symbol")!=request.symbol or (
+                        info.get("currency") is not None and info["currency"]!=request.currency):
+                        raise ProviderFailure("identity_mismatch")
+                    # All other info fields, including valuation/forecasts, are discarded.
+                    from typing import get_args
+                    from data_contracts import Currency
+                    hint=info.get("financialCurrency")
+                    if hint in get_args(Currency):
+                        meta["reporting_currency_hint"]=hint
+                    description=info.get("longBusinessSummary")
+                    meta["business_status"]="missing"
+                    if isinstance(description,str) and description.strip():
+                        if len(description)>2000:
+                            meta["business_status"]="oversized"
+                        else:
+                            meta.update(business_status="unverified",business_description=description)
             rows=[]
             if not frame.empty and request.operation=="prices":
-                if len(frame)>MAX_ROWS or "Close" not in frame or not frame.index.is_unique:
+                if len(frame)>MAX_ROWS or "Close" not in frame or not frame.columns.is_unique:
                     raise ProviderFailure("malformed")
-                for idx,value in frame["Close"].items():
-                    day=frame_date(idx)
+                action_fields={"Dividends":"dividend","Stock Splits":"split"} if grant.corporate_actions_permitted else {}
+                meta["action_columns"]=tuple(kind for name,kind in action_fields.items() if name in frame.columns)
+                for idx,values in frame.iterrows():
+                    if zone and getattr(idx,"tz",None) is not None:
+                        day=frame_date(idx.tz_convert(zone))
+                    else:
+                        # Date label only; no timezone invented when absent.
+                        day=frame_date(idx)
+                        if getattr(idx,"tz",None) is None: meta["exchange_timezone"]=None
                     if not request.start<=day<=request.end:
                         raise ProviderFailure("look_ahead")
-                    rows.append(row("price",day,{"Close":decimal_scalar(value)}))
+                    rows.append(row("price",day,{"Close":decimal_scalar(values["Close"])}))
+                    for name,kind in action_fields.items():
+                        if name in values:
+                            amount=decimal_scalar(values[name])
+                            if amount is not None and Decimal(amount)!=0:
+                                rows.append(row("action",day,{"kind":kind,"amount":amount}))
             elif not frame.empty:
                 # Filing dates and actual reporting currency are not supplied by
                 # get_income_stmt. Only bounded vendor rows, unverified vintage.
                 fields=("TotalRevenue","GrossProfit","OperatingIncome","NetIncome","EBITDA")
-                if "TotalRevenue" not in frame.index or not frame.index.is_unique or not frame.columns.is_unique:
+                if not any(k in frame.index for k in fields) or not frame.index.is_unique:
                     raise ProviderFailure("malformed")
-                for idx in frame.columns:
+                for i,idx in enumerate(frame.columns):
                     day=frame_date(idx)
                     if day>request.end:
                         raise ProviderFailure("look_ahead")
                     if day<request.start:
                         continue
-                    rows.append(row("financial",day,{k:decimal_scalar(frame.at[k,idx]) for k in fields if k in frame.index}))
+                    rows.append(row("financial",day,{k:decimal_scalar(frame.iloc[:,i].loc[k]) for k in fields if k in frame.index}))
             return make_capture(request,now_utc(),rows,"unverified" if rows else "no_results",vendor_identity=VendorIdentity(
-                symbol=metadata["symbol"],exchange_code=metadata["exchangeName"],trading_currency=metadata["currency"]))
+                symbol=metadata["symbol"],exchange_code=metadata["exchangeName"],trading_currency=metadata["currency"]),market_metadata=VendorMarketMetadata(**meta))
 
     def _news(self, request, policy, grant, timeout):
         import importlib.metadata

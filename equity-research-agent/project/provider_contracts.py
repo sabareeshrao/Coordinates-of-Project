@@ -197,6 +197,8 @@ class SourceGrant(Contract):
     # Terms are checked outside the program; this is not proof of actual rights.
     fetch_permitted: Literal[True]
     endpoint_scope_permitted: Literal[True] # full bounded SDK endpoint, not just selected output dates
+    business_metadata_permitted: bool = False # additional broad get_info endpoint review
+    corporate_actions_permitted: bool = False # explicit permission for history actions
 
     _utc = field_validator("reviewed_at", "expires_at")(utc)
 
@@ -206,6 +208,10 @@ class SourceGrant(Contract):
             raise ValueError("Invalid authorization window")
         if (self.provider == "tavily") != (self.operation == "news") or (self.operation == "news") != bool(self.news_hosts):
             raise ValueError("News authorization requires exact publisher hosts")
+        if self.business_metadata_permitted and (self.provider!="yfinance" or self.operation!="financials"):
+            raise ValueError("Business metadata grant applies only to yfinance financials")
+        if self.corporate_actions_permitted and (self.provider!="yfinance" or self.operation!="prices"):
+            raise ValueError("Corporate-action grant applies only to yfinance prices")
         if len(set(self.news_hosts)) != len(self.news_hosts):
             raise ValueError("Duplicate publisher host")
         return self
@@ -273,6 +279,30 @@ class VendorIdentity(Contract):
     trading_currency: Currency
 
 
+class VendorMarketMetadata(Contract):
+    """Current vendor metadata, never historical proof of currency, business or vintage."""
+    instrument_type: Literal["EQUITY","INDEX","ETF","unknown"] = "unknown"
+    exchange_timezone: Annotated[str,Field(pattern=r"^[A-Za-z0-9_+/-]{1,64}$")] | None = None
+    reporting_currency_hint: Currency | None = None
+    business_status: Literal["not_requested","not_authorized","missing","oversized","unverified"] = "not_requested"
+    business_description: Annotated[str,Field(min_length=1,max_length=2000)] | None = None
+    action_columns: tuple[Literal["split","dividend"], ...] = ()
+
+    @model_validator(mode="after")
+    def shape(self):
+        if (self.business_status=="unverified")!=(self.business_description is not None):
+            raise ValueError("Business metadata status mismatch")
+        if self.exchange_timezone is not None:
+            from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+            try:
+                ZoneInfo(self.exchange_timezone)
+            except (ValueError,ZoneInfoNotFoundError):
+                raise ValueError("Unknown exchange timezone") from None
+        if len(set(self.action_columns))!=len(self.action_columns):
+            raise ValueError("Duplicate action columns")
+        return self
+
+
 class Capture(Contract):
     """Bounded source projection. No financial interpretation or approved observations."""
     request_hash: Digest
@@ -282,6 +312,7 @@ class Capture(Contract):
     status: Literal["received", "no_results", "unverified"]
     rows: Annotated[tuple[TransportRow, ...], Field(max_length=MAX_ROWS)]
     vendor_identity: VendorIdentity | None = None
+    market_metadata: VendorMarketMetadata | None = None
     original_payload_id: Identity | None = None
     original_content_sha256: Digest | None = None
     capture_id: Identity
@@ -299,9 +330,13 @@ class Capture(Contract):
             raise ValueError("Live response cannot assert fixture lineage")
         if (self.source.provider=="yfinance")!=(self.vendor_identity is not None):
             raise ValueError("Market capture requires exact returned vendor identity")
+        if self.market_metadata is not None and self.source.provider!="yfinance":
+            raise ValueError("Market metadata applies only to vendor market data")
         if self.status == "received" and any(r.available_at is None for r in self.rows):
             raise ValueError("Unknown publication/vintage cannot be received as verified")
         content = self.model_dump(mode="json", exclude={"capture_id"})
+        if self.market_metadata is None:
+            content.pop("market_metadata") # preserve prior fixture capture identity
         require_id(self.capture_id, stable_id("capture", content))
         return self
 
@@ -323,6 +358,12 @@ class Capture(Contract):
             raise ProviderFailure("oversized")
         if request.provider != "fixture" and (grant is None or not grant.matches(request,at)):
             raise ProviderFailure("permission")
+        if self.market_metadata and (self.market_metadata.business_status in ("unverified","missing","oversized") or self.market_metadata.reporting_currency_hint is not None):
+            if request.operation!="financials" or grant is None or not grant.business_metadata_permitted:
+                raise ProviderFailure("permission")
+        if self.market_metadata and self.market_metadata.action_columns and (
+            grant is None or not grant.corporate_actions_permitted or request.operation!="prices"):
+            raise ProviderFailure("permission")
         allowed = {"financials": {"financial","valuation","business"}, "prices":{"price","action"}, "news":{"news"}}[request.operation]
         dates=set()
         for row in self.rows:
@@ -331,14 +372,17 @@ class Capture(Contract):
             if not request.start <= row.observed_on <= request.end or (row.available_at is not None and row.available_at > min(request.as_of,self.retrieved_at)):
                 raise ProviderFailure("look_ahead")
             key=(row.kind,row.observed_on,row.data_json)
-            if key in dates:
-                raise ProviderFailure("malformed")
+            if key in dates and row.kind not in ("financial","price"):
+                raise ProviderFailure("malformed") # historical duplicates handled explicitly by normalizer
             dates.add(key)
             data=parse_canonical_json(row.data_json)
             if request.provider == "fixture":
                 if row.source_pointer is None:
                     raise ProviderFailure("malformed")
             elif row.source_pointer is not None:
+                raise ProviderFailure("malformed")
+            if row.kind=="action" and request.provider=="yfinance" and (
+                self.market_metadata is None or data.get("kind") not in self.market_metadata.action_columns or row.available_at is not None):
                 raise ProviderFailure("malformed")
             if row.kind == "news" and request.provider == "tavily":
                 if set(data) != {"url"} or not safe_news_url(data["url"], grant.news_hosts):
@@ -347,7 +391,7 @@ class Capture(Contract):
                 raise ProviderFailure("malformed")
             if row.kind=="business" and (request.provider!="fixture" or set(data)!={"description"} or not isinstance(data["description"],str) or not data["description"].startswith("Fictional ")):
                 raise ProviderFailure("malformed")
-            if row.kind=="action" and (request.provider!="fixture" or set(data)!={"kind","amount"} or data["kind"] not in ("split","dividend") or not isinstance(data["amount"],str) or not re.fullmatch(r"[0-9]+(?:\.[0-9]+)?",data["amount"])):
+            if row.kind=="action" and (set(data)!={"kind","amount"} or data["kind"] not in ("split","dividend") or not isinstance(data["amount"],str) or not re.fullmatch(r"[0-9]+(?:\.[0-9]+)?",data["amount"])):
                 raise ProviderFailure("malformed")
             if row.kind=="news" and request.provider=="fixture":
                 prefix=f"fixture://v1/{request.symbol}/article-"
@@ -358,7 +402,7 @@ class Capture(Contract):
                     "TotalRevenue","GrossProfit","OperatingIncome","NetIncome","EBITDA"},
                     "price":{"close","adjusted_close","Close","Adj Close"}, "valuation":{"market_cap","enterprise_value"}}[row.kind]
                 if row.kind=="financial":
-                    required={"revenue","gross_profit","operating_income","net_income","ebitda"} if request.provider=="fixture" else {"TotalRevenue"}
+                    required={"revenue","gross_profit","operating_income","net_income","ebitda"} if request.provider=="fixture" else set()
                     permitted=required if request.provider=="fixture" else {"TotalRevenue","GrossProfit","OperatingIncome","NetIncome","EBITDA"}
                 elif row.kind=="price":
                     required={"close" if request.adjustment=="unadjusted" else "adjusted_close"} if request.provider=="fixture" else {"Close"}
@@ -374,7 +418,7 @@ class Capture(Contract):
             raise ProviderFailure("malformed")
 
 
-def make_capture(request, retrieved, rows, status, original=None, vendor_identity=None):
+def make_capture(request, retrieved, rows, status, original=None, vendor_identity=None, market_metadata=None):
     source=request.source()
     fields=dict(request_hash=request.request_hash,provider_version=VERSIONS[request.provider],
         source=source.model_dump(mode="json"),retrieved_at=retrieved.isoformat().replace("+00:00","Z"),
@@ -382,4 +426,6 @@ def make_capture(request, retrieved, rows, status, original=None, vendor_identit
         vendor_identity=vendor_identity.model_dump(mode="json") if vendor_identity else None,
         original_payload_id=original.payload_id if original else None,
         original_content_sha256=original.content_sha256 if original else None)
+    if market_metadata is not None:
+        fields["market_metadata"]=market_metadata.model_dump(mode="json")
     return Capture.model_validate_json(canonical_json(dict(fields,capture_id=stable_id("capture",fields))))

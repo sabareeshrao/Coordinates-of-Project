@@ -12,7 +12,10 @@ from data_contracts import digest_text, stable_id
 
 
 def cache_key(request, grant=None):
-    return stable_id("cache",VERSIONS[request.provider],request.model_dump(mode="json"),grant.fingerprint if grant else None)
+    parts=[VERSIONS[request.provider],request.model_dump(mode="json"),grant.fingerprint if grant else None]
+    if request.provider=="yfinance":
+        parts.append("historical-market-v2") # old captures lack action/metadata projection
+    return stable_id("cache",*parts)
 
 
 def cache_ttl(policy,request,grant,at):

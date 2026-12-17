@@ -89,3 +89,39 @@ Final staged-candidate recheck (same environment): uv lock --check --offline and
 - [Provider boundary](docs/provider-boundary.md) describes supported
   scope, actual deadlines and cache policy, SDK limitations, local authorization
   instructions, source/vintage uncertainty and no silent live-to-fixture fallback.
+
+## Batch 4 — historical statements and price history (2026-12-17)
+
+- **193 tests passed in 10.57s** (171 earlier + 22 historical cases), zero
+  failures/errors/skips. [Actual test summary](evals/batch4-test-summary.json).
+  Six unchanged original files, 96 locked packages, 31 earlier contract
+  fingerprints, two matching fictional fixture generations and 20 independent
+  expected-answer checks verified.
+- [Actual historical-tool smoke](evals/batch4-historical-smoke.json):
+  14 local requests, 12 fixture fetch attempts, 2 cache hits, 0 live attempts,
+  0 SDK HTTP request starts. Cache hits preserve original source retrieval
+  timestamp, capture ID and exact original observation IDs. The fixture
+  replay intentionally includes incomplete/sparse histories.
+- Financial outputs: ALPHA and GAMMA each 5 complete annual statements
+  (25 available observations each); BETA 5 with one missing field
+  (24 available), DELTA 3 (15 available), ECHO 5 (25 available; stale fiscal
+  coverage and non-calendar June fiscal closes). Negative income, genuine
+  zero and missing values remain distinct. No margins or CAGR computed.
+- Price outputs: ALPHA/GAMMA/USINDEX/ECHO/EUINDEX each 5 available exact
+  quotes; DELTA 4 available and 1 missing. All are flagged sparse.
+  Common valid dates ALPHA/USINDEX 5, GAMMA/USINDEX 5, DELTA/USINDEX 4,
+  ECHO/EUINDEX 5. ECHO/USINDEX and unadjusted ALPHA vs adjusted USINDEX
+  incompatible (0 pairs). Exact actions, quote IDs and source pointers
+  retained. "Comparable" means common source dates only, not a dense
+  daily series, total return or a performance claim.
+- [Historical tool contract and field mapping](docs/historical-tools.md)
+  records actual API scope, fixed cutoff, period/quote precision, warnings,
+  local-only vendor candidates and additional default-deny metadata/action
+  permissions. SDK shape tests were controlled fakes, not live SDK requests.
+  Live historical verification **Pending**: explicit live authorization,
+  actual source rights including retention and endpoint scope, and source
+  evidence establishing historical fiscal/filing currency and vintage,
+  corporate actions and price-adjustment provenance are missing.
+  Original trial remains Pending (0/2). No cost, token, actual provider
+  latency, market return, financial forecast, agent quality or investment
+  outcome measured.

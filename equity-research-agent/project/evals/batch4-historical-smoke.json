@@ -1,0 +1,3326 @@
+{
+  "scope": "Actual local fictional historical normalization; not real market data or provider measurements",
+  "as_of": "2026-11-30T23:59:59+00:00",
+  "requests": 14,
+  "fixture_attempts": 12,
+  "cache_hits": 2,
+  "live_attempts": 0,
+  "sdk_requests_started": 0,
+  "financials": [
+    {
+      "symbol": "DEMO-ALPHA",
+      "status": "complete",
+      "currency": "USD",
+      "issues": [],
+      "business": {
+        "business_id": "business_117228f780a10428ef5f9c78b5f505dd8832e773d2862bfff84201444a9f366f",
+        "security_id": "sec_55761d91ef853a7a06274648ce6f982427daab48e46320e90bff6c61d4adae67",
+        "description": "Fictional Alpha operates an imaginary business-to-business software service.",
+        "available_at": "2026-03-01T15:00:00Z",
+        "provenance_id": "prov_1bc7d90e9762801dcb91f7135db48d3df711b153a675b5c2d63fc9b57791dade",
+        "source_pointer": "/business/description"
+      },
+      "statements": [
+        {
+          "period": {
+            "kind": "fiscal",
+            "frequency": "annual",
+            "fiscal_year": 2021,
+            "start": "2021-01-01",
+            "end": "2021-12-31"
+          },
+          "published_at": "2022-03-01T15:00:00+00:00",
+          "fields": [
+            {
+              "metric": "revenue",
+              "status": "available",
+              "quantity": {
+                "amount": "100",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_d3c630fdfc1b6a5853520ca7f7b1a74de3aa896f66cc638d4476b213326092ac",
+              "payload_id": "raw_02d7699fd03dd7d9eeb92fa60945ac54c6f61201d18bd933b98384c856de09a3",
+              "source_pointer": "/periods/0/values/revenue"
+            },
+            {
+              "metric": "gross_profit",
+              "status": "available",
+              "quantity": {
+                "amount": "60",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_70c6842cbec2cdc84241578315755c9d1b614926bba8e66727d484c74dd631b8",
+              "payload_id": "raw_02d7699fd03dd7d9eeb92fa60945ac54c6f61201d18bd933b98384c856de09a3",
+              "source_pointer": "/periods/0/values/gross_profit"
+            },
+            {
+              "metric": "operating_income",
+              "status": "available",
+              "quantity": {
+                "amount": "20",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_32aa7b7e94003001890c1b0f6ec3e548712ca360fd6e3cd5dd512c826ccb59b0",
+              "payload_id": "raw_02d7699fd03dd7d9eeb92fa60945ac54c6f61201d18bd933b98384c856de09a3",
+              "source_pointer": "/periods/0/values/operating_income"
+            },
+            {
+              "metric": "net_income",
+              "status": "available",
+              "quantity": {
+                "amount": "10",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_4007f2601c619611ec11aa8c840ba71918ad91da8a8ee1a3498965d6d5b477a2",
+              "payload_id": "raw_02d7699fd03dd7d9eeb92fa60945ac54c6f61201d18bd933b98384c856de09a3",
+              "source_pointer": "/periods/0/values/net_income"
+            },
+            {
+              "metric": "ebitda",
+              "status": "available",
+              "quantity": {
+                "amount": "25",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_97901aa6cc59e86fa831af87334a012f485035fd792ca54be28e9b6b9daa0ba8",
+              "payload_id": "raw_02d7699fd03dd7d9eeb92fa60945ac54c6f61201d18bd933b98384c856de09a3",
+              "source_pointer": "/periods/0/values/ebitda"
+            }
+          ]
+        },
+        {
+          "period": {
+            "kind": "fiscal",
+            "frequency": "annual",
+            "fiscal_year": 2022,
+            "start": "2022-01-01",
+            "end": "2022-12-31"
+          },
+          "published_at": "2023-03-01T15:00:00+00:00",
+          "fields": [
+            {
+              "metric": "revenue",
+              "status": "available",
+              "quantity": {
+                "amount": "120",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_1c1da48c1e350d2de16b6e871f6eb702c685f4e0bad91ea92cc5895e297b6451",
+              "payload_id": "raw_02d7699fd03dd7d9eeb92fa60945ac54c6f61201d18bd933b98384c856de09a3",
+              "source_pointer": "/periods/1/values/revenue"
+            },
+            {
+              "metric": "gross_profit",
+              "status": "available",
+              "quantity": {
+                "amount": "72",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_f44a8a72fa7e6c8a168decc3693cb47bc07409705c24ccfd77a70c1a500cdc02",
+              "payload_id": "raw_02d7699fd03dd7d9eeb92fa60945ac54c6f61201d18bd933b98384c856de09a3",
+              "source_pointer": "/periods/1/values/gross_profit"
+            },
+            {
+              "metric": "operating_income",
+              "status": "available",
+              "quantity": {
+                "amount": "24",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_cfa5cf71be0bb6df78f9075c7a795c6e851f53dc559b207d2ff19d6cc09f6f4d",
+              "payload_id": "raw_02d7699fd03dd7d9eeb92fa60945ac54c6f61201d18bd933b98384c856de09a3",
+              "source_pointer": "/periods/1/values/operating_income"
+            },
+            {
+              "metric": "net_income",
+              "status": "available",
+              "quantity": {
+                "amount": "12",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_1328b45543c32632ad99b47a581b07cb8b858fe60c9961762c9522c539fcf3de",
+              "payload_id": "raw_02d7699fd03dd7d9eeb92fa60945ac54c6f61201d18bd933b98384c856de09a3",
+              "source_pointer": "/periods/1/values/net_income"
+            },
+            {
+              "metric": "ebitda",
+              "status": "available",
+              "quantity": {
+                "amount": "30",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_08e6cb378e4a76ea5b34e5289209bbd80f84955bbdcf454e03962cefcc96675f",
+              "payload_id": "raw_02d7699fd03dd7d9eeb92fa60945ac54c6f61201d18bd933b98384c856de09a3",
+              "source_pointer": "/periods/1/values/ebitda"
+            }
+          ]
+        },
+        {
+          "period": {
+            "kind": "fiscal",
+            "frequency": "annual",
+            "fiscal_year": 2023,
+            "start": "2023-01-01",
+            "end": "2023-12-31"
+          },
+          "published_at": "2024-02-29T15:00:00+00:00",
+          "fields": [
+            {
+              "metric": "revenue",
+              "status": "available",
+              "quantity": {
+                "amount": "144",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_d782405e0654f1975b698b33ecf87234aa230b25ebec0e2ea5afbd6f2f943c8f",
+              "payload_id": "raw_02d7699fd03dd7d9eeb92fa60945ac54c6f61201d18bd933b98384c856de09a3",
+              "source_pointer": "/periods/2/values/revenue"
+            },
+            {
+              "metric": "gross_profit",
+              "status": "available",
+              "quantity": {
+                "amount": "86.4",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_b3be006d03a235bbde8ad095a68fba0e1a841ba4c85b089ac5684d7f6bb7d49b",
+              "payload_id": "raw_02d7699fd03dd7d9eeb92fa60945ac54c6f61201d18bd933b98384c856de09a3",
+              "source_pointer": "/periods/2/values/gross_profit"
+            },
+            {
+              "metric": "operating_income",
+              "status": "available",
+              "quantity": {
+                "amount": "28.8",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_6f6975ca052099c32c5b474eb1d4b31c09908f5f208d8ef793cea231155e3c0c",
+              "payload_id": "raw_02d7699fd03dd7d9eeb92fa60945ac54c6f61201d18bd933b98384c856de09a3",
+              "source_pointer": "/periods/2/values/operating_income"
+            },
+            {
+              "metric": "net_income",
+              "status": "available",
+              "quantity": {
+                "amount": "14.4",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_873e01c908c96d4d9e58901b87215ea2a4b929abf18e8bca2de20cc94257ef7a",
+              "payload_id": "raw_02d7699fd03dd7d9eeb92fa60945ac54c6f61201d18bd933b98384c856de09a3",
+              "source_pointer": "/periods/2/values/net_income"
+            },
+            {
+              "metric": "ebitda",
+              "status": "available",
+              "quantity": {
+                "amount": "36",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_e748f028a5d41d4ddde62f7dda331315ae438ace055c9d76e4d1ce7dfd3ebfc9",
+              "payload_id": "raw_02d7699fd03dd7d9eeb92fa60945ac54c6f61201d18bd933b98384c856de09a3",
+              "source_pointer": "/periods/2/values/ebitda"
+            }
+          ]
+        },
+        {
+          "period": {
+            "kind": "fiscal",
+            "frequency": "annual",
+            "fiscal_year": 2024,
+            "start": "2024-01-01",
+            "end": "2024-12-31"
+          },
+          "published_at": "2025-03-01T15:00:00+00:00",
+          "fields": [
+            {
+              "metric": "revenue",
+              "status": "available",
+              "quantity": {
+                "amount": "172.8",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_72a70f4eb6e367633cedcc26aa521da77de93874f17f8189858dafa3dfeaab1a",
+              "payload_id": "raw_02d7699fd03dd7d9eeb92fa60945ac54c6f61201d18bd933b98384c856de09a3",
+              "source_pointer": "/periods/3/values/revenue"
+            },
+            {
+              "metric": "gross_profit",
+              "status": "available",
+              "quantity": {
+                "amount": "103.68",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_411203073ca66f742a7df478e1d9fe19b594a0a6fc299dde34725c01daef5328",
+              "payload_id": "raw_02d7699fd03dd7d9eeb92fa60945ac54c6f61201d18bd933b98384c856de09a3",
+              "source_pointer": "/periods/3/values/gross_profit"
+            },
+            {
+              "metric": "operating_income",
+              "status": "available",
+              "quantity": {
+                "amount": "34.56",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_f663237348b8414b69512817f4a9ac00dcad7ae00b281ae3d93089ecacb9645c",
+              "payload_id": "raw_02d7699fd03dd7d9eeb92fa60945ac54c6f61201d18bd933b98384c856de09a3",
+              "source_pointer": "/periods/3/values/operating_income"
+            },
+            {
+              "metric": "net_income",
+              "status": "available",
+              "quantity": {
+                "amount": "17.28",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_73aa1edda233b24b1f1b1abf63c164a14ba5f3b7f2183e6202b43f7b46f186ac",
+              "payload_id": "raw_02d7699fd03dd7d9eeb92fa60945ac54c6f61201d18bd933b98384c856de09a3",
+              "source_pointer": "/periods/3/values/net_income"
+            },
+            {
+              "metric": "ebitda",
+              "status": "available",
+              "quantity": {
+                "amount": "43.2",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_b8d6f96c68ae94cefeef3dbe75fa8abac98216b649444b70319c00ee0cdb1499",
+              "payload_id": "raw_02d7699fd03dd7d9eeb92fa60945ac54c6f61201d18bd933b98384c856de09a3",
+              "source_pointer": "/periods/3/values/ebitda"
+            }
+          ]
+        },
+        {
+          "period": {
+            "kind": "fiscal",
+            "frequency": "annual",
+            "fiscal_year": 2025,
+            "start": "2025-01-01",
+            "end": "2025-12-31"
+          },
+          "published_at": "2026-03-01T15:00:00+00:00",
+          "fields": [
+            {
+              "metric": "revenue",
+              "status": "available",
+              "quantity": {
+                "amount": "207.36",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_09b2d5cbc427357adb083a2acb987bbe96215f9dedb28bb595d73ca5aff89896",
+              "payload_id": "raw_02d7699fd03dd7d9eeb92fa60945ac54c6f61201d18bd933b98384c856de09a3",
+              "source_pointer": "/periods/4/values/revenue"
+            },
+            {
+              "metric": "gross_profit",
+              "status": "available",
+              "quantity": {
+                "amount": "124.416",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_b2442e870b34544e80bb2e595e90da884724ba43f7dce3afdcb90119c0d1f394",
+              "payload_id": "raw_02d7699fd03dd7d9eeb92fa60945ac54c6f61201d18bd933b98384c856de09a3",
+              "source_pointer": "/periods/4/values/gross_profit"
+            },
+            {
+              "metric": "operating_income",
+              "status": "available",
+              "quantity": {
+                "amount": "41.472",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_d6296efc0045df2b0bdc79a1f9a2ef04c15cc9fd09b7518d7c4714f8ebf1280d",
+              "payload_id": "raw_02d7699fd03dd7d9eeb92fa60945ac54c6f61201d18bd933b98384c856de09a3",
+              "source_pointer": "/periods/4/values/operating_income"
+            },
+            {
+              "metric": "net_income",
+              "status": "available",
+              "quantity": {
+                "amount": "20.736",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_fe7bcb10f068eb00aea9818e6a4e5aadc28929dd85377a4a13e41aa027eebec2",
+              "payload_id": "raw_02d7699fd03dd7d9eeb92fa60945ac54c6f61201d18bd933b98384c856de09a3",
+              "source_pointer": "/periods/4/values/net_income"
+            },
+            {
+              "metric": "ebitda",
+              "status": "available",
+              "quantity": {
+                "amount": "51.84",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_ff27a4983f3a39205f597aa3e798aef6ec40973d54e83ecf2a6a6915cc06cb65",
+              "payload_id": "raw_02d7699fd03dd7d9eeb92fa60945ac54c6f61201d18bd933b98384c856de09a3",
+              "source_pointer": "/periods/4/values/ebitda"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "DEMO-GAMMA",
+      "status": "complete",
+      "currency": "USD",
+      "issues": [],
+      "business": {
+        "business_id": "business_c718113dd1baf03483bf242930bece5f6c4bfbf7b7bc4a0375c8bcf6d588e7a3",
+        "security_id": "sec_2fea5b30da620f3614c1c73e9256205f24ffc17f09bfda9139943110e94d6417",
+        "description": "Fictional Gamma operates an imaginary business-to-business software service.",
+        "available_at": "2026-03-01T15:00:00Z",
+        "provenance_id": "prov_5546dec5b172785f4246efce68a35cbbd711f5899ef3ff78d6069c1f2bdab1a5",
+        "source_pointer": "/business/description"
+      },
+      "statements": [
+        {
+          "period": {
+            "kind": "fiscal",
+            "frequency": "annual",
+            "fiscal_year": 2021,
+            "start": "2021-01-01",
+            "end": "2021-12-31"
+          },
+          "published_at": "2022-03-01T15:00:00+00:00",
+          "fields": [
+            {
+              "metric": "revenue",
+              "status": "available",
+              "quantity": {
+                "amount": "120",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_d881ce220d00de40b795aeb78bc89472c14de29b72894afe9c5cc09b181730fd",
+              "payload_id": "raw_9801c33dc28ff30f82d0efc8562017177df936d7286fda3b1d967830a21b09b7",
+              "source_pointer": "/periods/0/values/revenue"
+            },
+            {
+              "metric": "gross_profit",
+              "status": "available",
+              "quantity": {
+                "amount": "72",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_86ace6261378d55fcd2372ce173d2d14b0b5a63a93a05b628d9eff3c0f0e95c8",
+              "payload_id": "raw_9801c33dc28ff30f82d0efc8562017177df936d7286fda3b1d967830a21b09b7",
+              "source_pointer": "/periods/0/values/gross_profit"
+            },
+            {
+              "metric": "operating_income",
+              "status": "available",
+              "quantity": {
+                "amount": "24",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_6438051d4cb6c50a799ec9b8f2c75ba39925c84f9fa7fedb7bd2fe27edd968f0",
+              "payload_id": "raw_9801c33dc28ff30f82d0efc8562017177df936d7286fda3b1d967830a21b09b7",
+              "source_pointer": "/periods/0/values/operating_income"
+            },
+            {
+              "metric": "net_income",
+              "status": "available",
+              "quantity": {
+                "amount": "12",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_e9528118ee1ec60e5abb421a972d464f07cc22936224e5a2c7bc0b9f180f0a1b",
+              "payload_id": "raw_9801c33dc28ff30f82d0efc8562017177df936d7286fda3b1d967830a21b09b7",
+              "source_pointer": "/periods/0/values/net_income"
+            },
+            {
+              "metric": "ebitda",
+              "status": "available",
+              "quantity": {
+                "amount": "30",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_8c8064abd59f0ccd298a93233dabb16e33ffec4da527ce12797e50770cefe38b",
+              "payload_id": "raw_9801c33dc28ff30f82d0efc8562017177df936d7286fda3b1d967830a21b09b7",
+              "source_pointer": "/periods/0/values/ebitda"
+            }
+          ]
+        },
+        {
+          "period": {
+            "kind": "fiscal",
+            "frequency": "annual",
+            "fiscal_year": 2022,
+            "start": "2022-01-01",
+            "end": "2022-12-31"
+          },
+          "published_at": "2023-03-01T15:00:00+00:00",
+          "fields": [
+            {
+              "metric": "revenue",
+              "status": "available",
+              "quantity": {
+                "amount": "110",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_069ee29931b9de0c31f2f0d0c465f16cb110d70ae63482f36686b0e1b644e72d",
+              "payload_id": "raw_9801c33dc28ff30f82d0efc8562017177df936d7286fda3b1d967830a21b09b7",
+              "source_pointer": "/periods/1/values/revenue"
+            },
+            {
+              "metric": "gross_profit",
+              "status": "available",
+              "quantity": {
+                "amount": "66",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_3d4fb36b0f783846beb9e29d2664f52a4044c94bedfa522234b8acab1b48acc0",
+              "payload_id": "raw_9801c33dc28ff30f82d0efc8562017177df936d7286fda3b1d967830a21b09b7",
+              "source_pointer": "/periods/1/values/gross_profit"
+            },
+            {
+              "metric": "operating_income",
+              "status": "available",
+              "quantity": {
+                "amount": "22",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_640e1b3e222b63e41f02dde2c03eb8e9ea3ecdd80c8c33fa162f8111a77f035c",
+              "payload_id": "raw_9801c33dc28ff30f82d0efc8562017177df936d7286fda3b1d967830a21b09b7",
+              "source_pointer": "/periods/1/values/operating_income"
+            },
+            {
+              "metric": "net_income",
+              "status": "available",
+              "quantity": {
+                "amount": "11",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_9814f4b7cad5187f0ee3e89c7b0a78d9278ec1472f20c6dae5779d4f79d73a2e",
+              "payload_id": "raw_9801c33dc28ff30f82d0efc8562017177df936d7286fda3b1d967830a21b09b7",
+              "source_pointer": "/periods/1/values/net_income"
+            },
+            {
+              "metric": "ebitda",
+              "status": "available",
+              "quantity": {
+                "amount": "27.5",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_6920e077851a2d2cddcf44f51108c77c13c02e4f50a88b596b2dc1cb49575010",
+              "payload_id": "raw_9801c33dc28ff30f82d0efc8562017177df936d7286fda3b1d967830a21b09b7",
+              "source_pointer": "/periods/1/values/ebitda"
+            }
+          ]
+        },
+        {
+          "period": {
+            "kind": "fiscal",
+            "frequency": "annual",
+            "fiscal_year": 2023,
+            "start": "2023-01-01",
+            "end": "2023-12-31"
+          },
+          "published_at": "2024-02-29T15:00:00+00:00",
+          "fields": [
+            {
+              "metric": "revenue",
+              "status": "available",
+              "quantity": {
+                "amount": "100",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_cc1f0c49cb5443e7bbcdd800183b2505f8255c44c3a540296b1c1e5d0ff5e8d9",
+              "payload_id": "raw_9801c33dc28ff30f82d0efc8562017177df936d7286fda3b1d967830a21b09b7",
+              "source_pointer": "/periods/2/values/revenue"
+            },
+            {
+              "metric": "gross_profit",
+              "status": "available",
+              "quantity": {
+                "amount": "60",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_d3af3dfbfce101634224fcd9832fe6c9c6ebb75ea9a1d02712b0315e55710237",
+              "payload_id": "raw_9801c33dc28ff30f82d0efc8562017177df936d7286fda3b1d967830a21b09b7",
+              "source_pointer": "/periods/2/values/gross_profit"
+            },
+            {
+              "metric": "operating_income",
+              "status": "available",
+              "quantity": {
+                "amount": "20",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_0df53717e98bc66dbb0e38323dbfd4525f99e54deadcd3552db82c2c7cae750f",
+              "payload_id": "raw_9801c33dc28ff30f82d0efc8562017177df936d7286fda3b1d967830a21b09b7",
+              "source_pointer": "/periods/2/values/operating_income"
+            },
+            {
+              "metric": "net_income",
+              "status": "available",
+              "quantity": {
+                "amount": "10",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_151373254038fcada7559b9002f26c888564667cfc3b0796c3a6ae3aa65908af",
+              "payload_id": "raw_9801c33dc28ff30f82d0efc8562017177df936d7286fda3b1d967830a21b09b7",
+              "source_pointer": "/periods/2/values/net_income"
+            },
+            {
+              "metric": "ebitda",
+              "status": "available",
+              "quantity": {
+                "amount": "25",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_398c485489cd429b6f670ac4acaadf66a39e09c6cb60fc9248b4d2e82472958e",
+              "payload_id": "raw_9801c33dc28ff30f82d0efc8562017177df936d7286fda3b1d967830a21b09b7",
+              "source_pointer": "/periods/2/values/ebitda"
+            }
+          ]
+        },
+        {
+          "period": {
+            "kind": "fiscal",
+            "frequency": "annual",
+            "fiscal_year": 2024,
+            "start": "2024-01-01",
+            "end": "2024-12-31"
+          },
+          "published_at": "2025-03-01T15:00:00+00:00",
+          "fields": [
+            {
+              "metric": "revenue",
+              "status": "available",
+              "quantity": {
+                "amount": "90",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_cf043444bd472810514e2a7765d5d52b625026691c907530bc2d9a88a03056a5",
+              "payload_id": "raw_9801c33dc28ff30f82d0efc8562017177df936d7286fda3b1d967830a21b09b7",
+              "source_pointer": "/periods/3/values/revenue"
+            },
+            {
+              "metric": "gross_profit",
+              "status": "available",
+              "quantity": {
+                "amount": "54",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_2375bdaa16eb72d2997b126cdf7bb19e585c78f46fc8b0b087dd4b7dbd12fa1f",
+              "payload_id": "raw_9801c33dc28ff30f82d0efc8562017177df936d7286fda3b1d967830a21b09b7",
+              "source_pointer": "/periods/3/values/gross_profit"
+            },
+            {
+              "metric": "operating_income",
+              "status": "available",
+              "quantity": {
+                "amount": "18",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_113438e05881eb6c0f6617ff07e5f59adfa8c98de8f3919299a1d9ee4d1ba627",
+              "payload_id": "raw_9801c33dc28ff30f82d0efc8562017177df936d7286fda3b1d967830a21b09b7",
+              "source_pointer": "/periods/3/values/operating_income"
+            },
+            {
+              "metric": "net_income",
+              "status": "available",
+              "quantity": {
+                "amount": "9",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_5913c2afb5123db5e0bd3750819e5b509f9913032292dc47acf39e1cb3350a8c",
+              "payload_id": "raw_9801c33dc28ff30f82d0efc8562017177df936d7286fda3b1d967830a21b09b7",
+              "source_pointer": "/periods/3/values/net_income"
+            },
+            {
+              "metric": "ebitda",
+              "status": "available",
+              "quantity": {
+                "amount": "22.5",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_8e7e3ed4e2ab241b146c772426535142be47dd63aaa8450827de4b399b349183",
+              "payload_id": "raw_9801c33dc28ff30f82d0efc8562017177df936d7286fda3b1d967830a21b09b7",
+              "source_pointer": "/periods/3/values/ebitda"
+            }
+          ]
+        },
+        {
+          "period": {
+            "kind": "fiscal",
+            "frequency": "annual",
+            "fiscal_year": 2025,
+            "start": "2025-01-01",
+            "end": "2025-12-31"
+          },
+          "published_at": "2026-03-01T15:00:00+00:00",
+          "fields": [
+            {
+              "metric": "revenue",
+              "status": "available",
+              "quantity": {
+                "amount": "85",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_8c6f3bbf32767327b009d78ebcb79051b421ea367e8ff6f0e31fae3c7137db53",
+              "payload_id": "raw_9801c33dc28ff30f82d0efc8562017177df936d7286fda3b1d967830a21b09b7",
+              "source_pointer": "/periods/4/values/revenue"
+            },
+            {
+              "metric": "gross_profit",
+              "status": "available",
+              "quantity": {
+                "amount": "51",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_cccd43800aba7d7b64a3ad42e78c97bdb8819d1ecf8cc5c1b0b3fcb3ade48709",
+              "payload_id": "raw_9801c33dc28ff30f82d0efc8562017177df936d7286fda3b1d967830a21b09b7",
+              "source_pointer": "/periods/4/values/gross_profit"
+            },
+            {
+              "metric": "operating_income",
+              "status": "available",
+              "quantity": {
+                "amount": "17",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_848617eb8d60d1a261e54e8a67d65d93dc7c1d7e85a30d80c37ad2cdaa0dab0a",
+              "payload_id": "raw_9801c33dc28ff30f82d0efc8562017177df936d7286fda3b1d967830a21b09b7",
+              "source_pointer": "/periods/4/values/operating_income"
+            },
+            {
+              "metric": "net_income",
+              "status": "available",
+              "quantity": {
+                "amount": "-5",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_ab7873e827f183edf0d0cc16e89383e600e99f0962648d32a8596e816b33dda6",
+              "payload_id": "raw_9801c33dc28ff30f82d0efc8562017177df936d7286fda3b1d967830a21b09b7",
+              "source_pointer": "/periods/4/values/net_income"
+            },
+            {
+              "metric": "ebitda",
+              "status": "available",
+              "quantity": {
+                "amount": "-2",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_1344055cef22dfdbada734f80f6f16bd9820d12e7ecdb00a5a8317b95c17716d",
+              "payload_id": "raw_9801c33dc28ff30f82d0efc8562017177df936d7286fda3b1d967830a21b09b7",
+              "source_pointer": "/periods/4/values/ebitda"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "DEMO-BETA",
+      "status": "partial",
+      "currency": "USD",
+      "issues": [
+        {
+          "code": "missing_financial_field",
+          "on": "2023-12-31"
+        }
+      ],
+      "business": {
+        "business_id": "business_4f9a5f338851df4147e4bac0b32180a6a008eddbc475ade4ddcce5b202f273e9",
+        "security_id": "sec_163941bd00bdbb621f268f84d4c7559c7d535b78d6367e4d11777ac89d7e89a1",
+        "description": "Fictional Beta operates an imaginary business-to-business software service.",
+        "available_at": "2026-03-01T15:00:00Z",
+        "provenance_id": "prov_b6437b63a6acb4e83182bd7a98fd2be065c3a7c5b6e1bc5cde048977b4c38096",
+        "source_pointer": "/business/description"
+      },
+      "statements": [
+        {
+          "period": {
+            "kind": "fiscal",
+            "frequency": "annual",
+            "fiscal_year": 2021,
+            "start": "2021-01-01",
+            "end": "2021-12-31"
+          },
+          "published_at": "2022-03-01T15:00:00+00:00",
+          "fields": [
+            {
+              "metric": "revenue",
+              "status": "available",
+              "quantity": {
+                "amount": "80",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_34092fdb30aed3db7981813ae1034d40c61e44644bdf3708e14afb28e40fd227",
+              "payload_id": "raw_3ce61807070df5897f5e38a4df80c32108bfbfcd355e21baa5f6706210120340",
+              "source_pointer": "/periods/0/values/revenue"
+            },
+            {
+              "metric": "gross_profit",
+              "status": "available",
+              "quantity": {
+                "amount": "48",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_723e98c583a589cc8ff0d8cde6626d2cfd448bc0b33a8d6ded352c162e17f6c1",
+              "payload_id": "raw_3ce61807070df5897f5e38a4df80c32108bfbfcd355e21baa5f6706210120340",
+              "source_pointer": "/periods/0/values/gross_profit"
+            },
+            {
+              "metric": "operating_income",
+              "status": "available",
+              "quantity": {
+                "amount": "16",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_1b18898aa0b41f48a1a367a3f37e0a3642b95cf73add7f024af1dc04236150a3",
+              "payload_id": "raw_3ce61807070df5897f5e38a4df80c32108bfbfcd355e21baa5f6706210120340",
+              "source_pointer": "/periods/0/values/operating_income"
+            },
+            {
+              "metric": "net_income",
+              "status": "available",
+              "quantity": {
+                "amount": "8",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_43641b55fa660eaab6d8e7646ba3debbd1f44733f63a004eb4e58ffa671bf60c",
+              "payload_id": "raw_3ce61807070df5897f5e38a4df80c32108bfbfcd355e21baa5f6706210120340",
+              "source_pointer": "/periods/0/values/net_income"
+            },
+            {
+              "metric": "ebitda",
+              "status": "available",
+              "quantity": {
+                "amount": "20",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_747909743bed65d340fc5d9d600579be8cc766827bf5766bc169c51148ea8fa3",
+              "payload_id": "raw_3ce61807070df5897f5e38a4df80c32108bfbfcd355e21baa5f6706210120340",
+              "source_pointer": "/periods/0/values/ebitda"
+            }
+          ]
+        },
+        {
+          "period": {
+            "kind": "fiscal",
+            "frequency": "annual",
+            "fiscal_year": 2022,
+            "start": "2022-01-01",
+            "end": "2022-12-31"
+          },
+          "published_at": "2023-03-01T15:00:00+00:00",
+          "fields": [
+            {
+              "metric": "revenue",
+              "status": "available",
+              "quantity": {
+                "amount": "95",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_baf2c83d62fc3daf6547792f85e1b8a6f4efccd09bb1c5124ad93eb6ecfaca25",
+              "payload_id": "raw_3ce61807070df5897f5e38a4df80c32108bfbfcd355e21baa5f6706210120340",
+              "source_pointer": "/periods/1/values/revenue"
+            },
+            {
+              "metric": "gross_profit",
+              "status": "available",
+              "quantity": {
+                "amount": "57",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_65ecf9cdfb4204de7560ca34e478fb963ff569bcdf067c92f63bd705435502b1",
+              "payload_id": "raw_3ce61807070df5897f5e38a4df80c32108bfbfcd355e21baa5f6706210120340",
+              "source_pointer": "/periods/1/values/gross_profit"
+            },
+            {
+              "metric": "operating_income",
+              "status": "available",
+              "quantity": {
+                "amount": "19",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_3e66fa3f2dc2584a3bec107d844f26afe7090fd96e69459a591b46483f2f4ff2",
+              "payload_id": "raw_3ce61807070df5897f5e38a4df80c32108bfbfcd355e21baa5f6706210120340",
+              "source_pointer": "/periods/1/values/operating_income"
+            },
+            {
+              "metric": "net_income",
+              "status": "available",
+              "quantity": {
+                "amount": "9.5",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_4ad0829f83e5a97c6866bcb616cd50b5aaa95e6fde8c749291555e5efb340ec4",
+              "payload_id": "raw_3ce61807070df5897f5e38a4df80c32108bfbfcd355e21baa5f6706210120340",
+              "source_pointer": "/periods/1/values/net_income"
+            },
+            {
+              "metric": "ebitda",
+              "status": "available",
+              "quantity": {
+                "amount": "23.75",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_8a268d0353ee53379a4a98ddaa3ce8225e68c98cc719cf654f25a7b5df137a89",
+              "payload_id": "raw_3ce61807070df5897f5e38a4df80c32108bfbfcd355e21baa5f6706210120340",
+              "source_pointer": "/periods/1/values/ebitda"
+            }
+          ]
+        },
+        {
+          "period": {
+            "kind": "fiscal",
+            "frequency": "annual",
+            "fiscal_year": 2023,
+            "start": "2023-01-01",
+            "end": "2023-12-31"
+          },
+          "published_at": "2024-02-29T15:00:00+00:00",
+          "fields": [
+            {
+              "metric": "revenue",
+              "status": "available",
+              "quantity": {
+                "amount": "100",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_fe303802296e0d21cd378314dcbc33833976ea9d711ed86487c7f9036445e5e3",
+              "payload_id": "raw_3ce61807070df5897f5e38a4df80c32108bfbfcd355e21baa5f6706210120340",
+              "source_pointer": "/periods/2/values/revenue"
+            },
+            {
+              "metric": "gross_profit",
+              "status": "available",
+              "quantity": {
+                "amount": "60",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_fda9348df77b51c81e065b2abf84ca60e6a4192b3155212ca57399e1a919521a",
+              "payload_id": "raw_3ce61807070df5897f5e38a4df80c32108bfbfcd355e21baa5f6706210120340",
+              "source_pointer": "/periods/2/values/gross_profit"
+            },
+            {
+              "metric": "operating_income",
+              "status": "available",
+              "quantity": {
+                "amount": "20",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_d61844f9f3ebdf7a10ec6db58b1c6d909fc16f3d1c013dbc9938da178d1f7fc2",
+              "payload_id": "raw_3ce61807070df5897f5e38a4df80c32108bfbfcd355e21baa5f6706210120340",
+              "source_pointer": "/periods/2/values/operating_income"
+            },
+            {
+              "metric": "net_income",
+              "status": "missing",
+              "quantity": null,
+              "observation_id": "obs_73ffbde665896db4be95b674c90b9c5b02072a8834a216dab1bae80756aee330",
+              "payload_id": "raw_3ce61807070df5897f5e38a4df80c32108bfbfcd355e21baa5f6706210120340",
+              "source_pointer": "/periods/2/values/net_income"
+            },
+            {
+              "metric": "ebitda",
+              "status": "available",
+              "quantity": {
+                "amount": "25",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_bb043d0f783fa4b9ac275761eb75586457080e1f9ea5a0c4414740c434dad166",
+              "payload_id": "raw_3ce61807070df5897f5e38a4df80c32108bfbfcd355e21baa5f6706210120340",
+              "source_pointer": "/periods/2/values/ebitda"
+            }
+          ]
+        },
+        {
+          "period": {
+            "kind": "fiscal",
+            "frequency": "annual",
+            "fiscal_year": 2024,
+            "start": "2024-01-01",
+            "end": "2024-12-31"
+          },
+          "published_at": "2025-03-01T15:00:00+00:00",
+          "fields": [
+            {
+              "metric": "revenue",
+              "status": "available",
+              "quantity": {
+                "amount": "105",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_b8c38e5cc2454899f217b8a861160de10cb3883bedced0115d0956ec933361ce",
+              "payload_id": "raw_3ce61807070df5897f5e38a4df80c32108bfbfcd355e21baa5f6706210120340",
+              "source_pointer": "/periods/3/values/revenue"
+            },
+            {
+              "metric": "gross_profit",
+              "status": "available",
+              "quantity": {
+                "amount": "63",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_134fd0609f84d80e384eeee7a504af178a70d8fb2bf0842aea615714fe825a48",
+              "payload_id": "raw_3ce61807070df5897f5e38a4df80c32108bfbfcd355e21baa5f6706210120340",
+              "source_pointer": "/periods/3/values/gross_profit"
+            },
+            {
+              "metric": "operating_income",
+              "status": "available",
+              "quantity": {
+                "amount": "21",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_ee26e34314a9af0b9f0b3c7b8975cd33f3d486de49c84fbcd7ba1f1dedce6165",
+              "payload_id": "raw_3ce61807070df5897f5e38a4df80c32108bfbfcd355e21baa5f6706210120340",
+              "source_pointer": "/periods/3/values/operating_income"
+            },
+            {
+              "metric": "net_income",
+              "status": "available",
+              "quantity": {
+                "amount": "10.5",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_e5b4b755e2c3676ae9a9de412e3fcb81ad06281034ff2c2f109f5ca2b4ba004b",
+              "payload_id": "raw_3ce61807070df5897f5e38a4df80c32108bfbfcd355e21baa5f6706210120340",
+              "source_pointer": "/periods/3/values/net_income"
+            },
+            {
+              "metric": "ebitda",
+              "status": "available",
+              "quantity": {
+                "amount": "26.25",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_a77cecc29fd3e14409bf6353839ca0f3d638f30370194b566e2dacc571a5b259",
+              "payload_id": "raw_3ce61807070df5897f5e38a4df80c32108bfbfcd355e21baa5f6706210120340",
+              "source_pointer": "/periods/3/values/ebitda"
+            }
+          ]
+        },
+        {
+          "period": {
+            "kind": "fiscal",
+            "frequency": "annual",
+            "fiscal_year": 2025,
+            "start": "2025-01-01",
+            "end": "2025-12-31"
+          },
+          "published_at": "2026-03-01T15:00:00+00:00",
+          "fields": [
+            {
+              "metric": "revenue",
+              "status": "available",
+              "quantity": {
+                "amount": "110",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_8c74bdf2abcb9b4c52bb63db6097a00aef52b98bc393aaa08c8a46f08418213b",
+              "payload_id": "raw_3ce61807070df5897f5e38a4df80c32108bfbfcd355e21baa5f6706210120340",
+              "source_pointer": "/periods/4/values/revenue"
+            },
+            {
+              "metric": "gross_profit",
+              "status": "available",
+              "quantity": {
+                "amount": "66",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_6bba4f53ea62f0eff8b8e007d1239d1e6397e13bad128941b4ea7d0a3664e602",
+              "payload_id": "raw_3ce61807070df5897f5e38a4df80c32108bfbfcd355e21baa5f6706210120340",
+              "source_pointer": "/periods/4/values/gross_profit"
+            },
+            {
+              "metric": "operating_income",
+              "status": "available",
+              "quantity": {
+                "amount": "0",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_234a83a5d492350aa025a396759afdce8e1e5df87cfb5ad75f504fa3aa911104",
+              "payload_id": "raw_3ce61807070df5897f5e38a4df80c32108bfbfcd355e21baa5f6706210120340",
+              "source_pointer": "/periods/4/values/operating_income"
+            },
+            {
+              "metric": "net_income",
+              "status": "available",
+              "quantity": {
+                "amount": "11",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_2449314aaf72ee7fa5f521d3e0bcc1e94983303b5c35ae96c4e7c01aca9df7ab",
+              "payload_id": "raw_3ce61807070df5897f5e38a4df80c32108bfbfcd355e21baa5f6706210120340",
+              "source_pointer": "/periods/4/values/net_income"
+            },
+            {
+              "metric": "ebitda",
+              "status": "available",
+              "quantity": {
+                "amount": "27.5",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_7eed980f77909631a0d80e82303c73e69587773978fe4ff430efc0acbf64d820",
+              "payload_id": "raw_3ce61807070df5897f5e38a4df80c32108bfbfcd355e21baa5f6706210120340",
+              "source_pointer": "/periods/4/values/ebitda"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "DEMO-DELTA",
+      "status": "partial",
+      "currency": "USD",
+      "issues": [
+        {
+          "code": "short_annual_history",
+          "on": null
+        }
+      ],
+      "business": {
+        "business_id": "business_9631a0c041073a12e18936d9f40ee6bca220e8fa28ec94fba22814fe7e2507ca",
+        "security_id": "sec_9e5a665682014d21daaa3149d80c8e313b12b43dcf7b1f17525ab31e3fd371c8",
+        "description": "Fictional Delta operates an imaginary business-to-business software service.",
+        "available_at": "2026-03-01T15:00:00Z",
+        "provenance_id": "prov_2589512829497023fb009b50267c824c86cc96dec40d25248770a7418e88bc45",
+        "source_pointer": "/business/description"
+      },
+      "statements": [
+        {
+          "period": {
+            "kind": "fiscal",
+            "frequency": "annual",
+            "fiscal_year": 2023,
+            "start": "2023-01-01",
+            "end": "2023-12-31"
+          },
+          "published_at": "2024-02-29T15:00:00+00:00",
+          "fields": [
+            {
+              "metric": "revenue",
+              "status": "available",
+              "quantity": {
+                "amount": "70",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_6a7ca793b4d66d47e0c15540a91b9c8746d42114cade588a2901a3c336081067",
+              "payload_id": "raw_0eb35e761fa5af27a60714dded48064e7ccb8ef933ba96266144d30db3fe7660",
+              "source_pointer": "/periods/0/values/revenue"
+            },
+            {
+              "metric": "gross_profit",
+              "status": "available",
+              "quantity": {
+                "amount": "42",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_9745dbaf6c53454cc013a032f449fc09346e76c48e2981edd2f8d05f84116785",
+              "payload_id": "raw_0eb35e761fa5af27a60714dded48064e7ccb8ef933ba96266144d30db3fe7660",
+              "source_pointer": "/periods/0/values/gross_profit"
+            },
+            {
+              "metric": "operating_income",
+              "status": "available",
+              "quantity": {
+                "amount": "14",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_ea41e59dbd8078cbeb9d229b21183b34df89d99e6f1b121e37f67aa2c27b883f",
+              "payload_id": "raw_0eb35e761fa5af27a60714dded48064e7ccb8ef933ba96266144d30db3fe7660",
+              "source_pointer": "/periods/0/values/operating_income"
+            },
+            {
+              "metric": "net_income",
+              "status": "available",
+              "quantity": {
+                "amount": "7",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_44e4ab1f7d1386851b87151f3645c117143bdcbe1c46cdab564a6b97284358b3",
+              "payload_id": "raw_0eb35e761fa5af27a60714dded48064e7ccb8ef933ba96266144d30db3fe7660",
+              "source_pointer": "/periods/0/values/net_income"
+            },
+            {
+              "metric": "ebitda",
+              "status": "available",
+              "quantity": {
+                "amount": "17.5",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_341da29a05ca9e583bdcb9c493120bd2411fa338a33374d329631437b4906d26",
+              "payload_id": "raw_0eb35e761fa5af27a60714dded48064e7ccb8ef933ba96266144d30db3fe7660",
+              "source_pointer": "/periods/0/values/ebitda"
+            }
+          ]
+        },
+        {
+          "period": {
+            "kind": "fiscal",
+            "frequency": "annual",
+            "fiscal_year": 2024,
+            "start": "2024-01-01",
+            "end": "2024-12-31"
+          },
+          "published_at": "2025-03-01T15:00:00+00:00",
+          "fields": [
+            {
+              "metric": "revenue",
+              "status": "available",
+              "quantity": {
+                "amount": "75",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_b4406c25e351206a0978d1123f34cd2fad5b5952742a7f66c07502edfa1750e8",
+              "payload_id": "raw_0eb35e761fa5af27a60714dded48064e7ccb8ef933ba96266144d30db3fe7660",
+              "source_pointer": "/periods/1/values/revenue"
+            },
+            {
+              "metric": "gross_profit",
+              "status": "available",
+              "quantity": {
+                "amount": "45",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_14245d24ff67726f62e1051b100bf2b6e808a1046cb7b761bb6a138326631c28",
+              "payload_id": "raw_0eb35e761fa5af27a60714dded48064e7ccb8ef933ba96266144d30db3fe7660",
+              "source_pointer": "/periods/1/values/gross_profit"
+            },
+            {
+              "metric": "operating_income",
+              "status": "available",
+              "quantity": {
+                "amount": "15",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_1e8e892322ebb924e845018d72ec44c1629b1dd4150a4c3229916bfedd1456a3",
+              "payload_id": "raw_0eb35e761fa5af27a60714dded48064e7ccb8ef933ba96266144d30db3fe7660",
+              "source_pointer": "/periods/1/values/operating_income"
+            },
+            {
+              "metric": "net_income",
+              "status": "available",
+              "quantity": {
+                "amount": "7.5",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_50ea4ec48c1f452b5fdcd6f3191fc046640ea3ed24dec9941f66ac9abb928271",
+              "payload_id": "raw_0eb35e761fa5af27a60714dded48064e7ccb8ef933ba96266144d30db3fe7660",
+              "source_pointer": "/periods/1/values/net_income"
+            },
+            {
+              "metric": "ebitda",
+              "status": "available",
+              "quantity": {
+                "amount": "18.75",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_f09b727ab448486d60cf2b99fde9bee5cbf87c8c2308794595884139bf26f41e",
+              "payload_id": "raw_0eb35e761fa5af27a60714dded48064e7ccb8ef933ba96266144d30db3fe7660",
+              "source_pointer": "/periods/1/values/ebitda"
+            }
+          ]
+        },
+        {
+          "period": {
+            "kind": "fiscal",
+            "frequency": "annual",
+            "fiscal_year": 2025,
+            "start": "2025-01-01",
+            "end": "2025-12-31"
+          },
+          "published_at": "2026-03-01T15:00:00+00:00",
+          "fields": [
+            {
+              "metric": "revenue",
+              "status": "available",
+              "quantity": {
+                "amount": "80",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_05ad43b4322a02a7bec43d5a08e1f6a2f0d516360028cf081e00e890eaa62526",
+              "payload_id": "raw_0eb35e761fa5af27a60714dded48064e7ccb8ef933ba96266144d30db3fe7660",
+              "source_pointer": "/periods/2/values/revenue"
+            },
+            {
+              "metric": "gross_profit",
+              "status": "available",
+              "quantity": {
+                "amount": "48",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_58b3b157861c1d0f29b6c8f00044f73761bbc300d5cdca52305a8733ce7ec501",
+              "payload_id": "raw_0eb35e761fa5af27a60714dded48064e7ccb8ef933ba96266144d30db3fe7660",
+              "source_pointer": "/periods/2/values/gross_profit"
+            },
+            {
+              "metric": "operating_income",
+              "status": "available",
+              "quantity": {
+                "amount": "16",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_4d15670f9c76321d2926f169b468b1c0b6a2f8df24e2448e714a9ef0c69b9e17",
+              "payload_id": "raw_0eb35e761fa5af27a60714dded48064e7ccb8ef933ba96266144d30db3fe7660",
+              "source_pointer": "/periods/2/values/operating_income"
+            },
+            {
+              "metric": "net_income",
+              "status": "available",
+              "quantity": {
+                "amount": "8",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_8032b524f10c320b65308d879dac464dc2b718c00959af7f2346bcb83666de52",
+              "payload_id": "raw_0eb35e761fa5af27a60714dded48064e7ccb8ef933ba96266144d30db3fe7660",
+              "source_pointer": "/periods/2/values/net_income"
+            },
+            {
+              "metric": "ebitda",
+              "status": "available",
+              "quantity": {
+                "amount": "20",
+                "unit": "money",
+                "currency": "USD",
+                "scale": "million"
+              },
+              "observation_id": "obs_720cca4024fff46f7994551784f1573f9f59423131e1bcf673acb692e73ba1f4",
+              "payload_id": "raw_0eb35e761fa5af27a60714dded48064e7ccb8ef933ba96266144d30db3fe7660",
+              "source_pointer": "/periods/2/values/ebitda"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "DEMO-ECHO",
+      "status": "partial",
+      "currency": "EUR",
+      "issues": [
+        {
+          "code": "stale_fiscal_coverage",
+          "on": "2025-06-30"
+        }
+      ],
+      "business": {
+        "business_id": "business_267cd7c9baefd07032fd7e3659c06331fa505d662cc941dd4f2970eb087a2461",
+        "security_id": "sec_dc7d90c43cbb4b770ff25917a6457fa33ba89dc5e93dd4e7d0d82675f23a51a9",
+        "description": "Fictional Echo operates an imaginary business-to-business software service.",
+        "available_at": "2025-08-29T15:00:00Z",
+        "provenance_id": "prov_5d20f72a04071b8889f953da4a5f3258d3d24de0b0bfe010f5003d5def54884b",
+        "source_pointer": "/business/description"
+      },
+      "statements": [
+        {
+          "period": {
+            "kind": "fiscal",
+            "frequency": "annual",
+            "fiscal_year": 2021,
+            "start": "2020-07-01",
+            "end": "2021-06-30"
+          },
+          "published_at": "2021-08-29T15:00:00+00:00",
+          "fields": [
+            {
+              "metric": "revenue",
+              "status": "available",
+              "quantity": {
+                "amount": "60",
+                "unit": "money",
+                "currency": "EUR",
+                "scale": "million"
+              },
+              "observation_id": "obs_af840cac7ae91aeddd3abbaf23298ea68882df710cd2d7ad144fbcf92680b80e",
+              "payload_id": "raw_3b0d35e9db1d542919dd06e48e7ecd17898a420adea90e9e7b7c88ffed81ada3",
+              "source_pointer": "/periods/0/values/revenue"
+            },
+            {
+              "metric": "gross_profit",
+              "status": "available",
+              "quantity": {
+                "amount": "36",
+                "unit": "money",
+                "currency": "EUR",
+                "scale": "million"
+              },
+              "observation_id": "obs_6ab5d7a7fe505376ee80ff2128bfb892e77a77e7593cba3b9495d25f8ec780a7",
+              "payload_id": "raw_3b0d35e9db1d542919dd06e48e7ecd17898a420adea90e9e7b7c88ffed81ada3",
+              "source_pointer": "/periods/0/values/gross_profit"
+            },
+            {
+              "metric": "operating_income",
+              "status": "available",
+              "quantity": {
+                "amount": "12",
+                "unit": "money",
+                "currency": "EUR",
+                "scale": "million"
+              },
+              "observation_id": "obs_490654d7e6d028da98afaf54907fd6b958f4c99ebc50e8023d40c8bf77137c8e",
+              "payload_id": "raw_3b0d35e9db1d542919dd06e48e7ecd17898a420adea90e9e7b7c88ffed81ada3",
+              "source_pointer": "/periods/0/values/operating_income"
+            },
+            {
+              "metric": "net_income",
+              "status": "available",
+              "quantity": {
+                "amount": "6",
+                "unit": "money",
+                "currency": "EUR",
+                "scale": "million"
+              },
+              "observation_id": "obs_e4f9d18fed1b3820a53c2e9ed17a29c410227b226c5c58a7cbed289d05728b4a",
+              "payload_id": "raw_3b0d35e9db1d542919dd06e48e7ecd17898a420adea90e9e7b7c88ffed81ada3",
+              "source_pointer": "/periods/0/values/net_income"
+            },
+            {
+              "metric": "ebitda",
+              "status": "available",
+              "quantity": {
+                "amount": "15",
+                "unit": "money",
+                "currency": "EUR",
+                "scale": "million"
+              },
+              "observation_id": "obs_dab802970fea3cf5cd68bdfbbb5f3c8efe1d9c81aade083e404d20fadf0b7351",
+              "payload_id": "raw_3b0d35e9db1d542919dd06e48e7ecd17898a420adea90e9e7b7c88ffed81ada3",
+              "source_pointer": "/periods/0/values/ebitda"
+            }
+          ]
+        },
+        {
+          "period": {
+            "kind": "fiscal",
+            "frequency": "annual",
+            "fiscal_year": 2022,
+            "start": "2021-07-01",
+            "end": "2022-06-30"
+          },
+          "published_at": "2022-08-29T15:00:00+00:00",
+          "fields": [
+            {
+              "metric": "revenue",
+              "status": "available",
+              "quantity": {
+                "amount": "66",
+                "unit": "money",
+                "currency": "EUR",
+                "scale": "million"
+              },
+              "observation_id": "obs_cd6f152c12e212e67c98f1a0bb4ad29d7177dd7f656ec75116c7ede51b7e8ce4",
+              "payload_id": "raw_3b0d35e9db1d542919dd06e48e7ecd17898a420adea90e9e7b7c88ffed81ada3",
+              "source_pointer": "/periods/1/values/revenue"
+            },
+            {
+              "metric": "gross_profit",
+              "status": "available",
+              "quantity": {
+                "amount": "39.6",
+                "unit": "money",
+                "currency": "EUR",
+                "scale": "million"
+              },
+              "observation_id": "obs_28ba5e0f851d799c9056ec78622a9199047517266b977c1930bf91492e512033",
+              "payload_id": "raw_3b0d35e9db1d542919dd06e48e7ecd17898a420adea90e9e7b7c88ffed81ada3",
+              "source_pointer": "/periods/1/values/gross_profit"
+            },
+            {
+              "metric": "operating_income",
+              "status": "available",
+              "quantity": {
+                "amount": "13.2",
+                "unit": "money",
+                "currency": "EUR",
+                "scale": "million"
+              },
+              "observation_id": "obs_2fc7f35c27a5513853fe70b0de1c7ed6333643ec8d3cab19cbfda9522e46b686",
+              "payload_id": "raw_3b0d35e9db1d542919dd06e48e7ecd17898a420adea90e9e7b7c88ffed81ada3",
+              "source_pointer": "/periods/1/values/operating_income"
+            },
+            {
+              "metric": "net_income",
+              "status": "available",
+              "quantity": {
+                "amount": "6.6",
+                "unit": "money",
+                "currency": "EUR",
+                "scale": "million"
+              },
+              "observation_id": "obs_012b58d14e380c3ca5ee4a2fd6a2c63e3b553bf75243d4cf211bd9266485eb59",
+              "payload_id": "raw_3b0d35e9db1d542919dd06e48e7ecd17898a420adea90e9e7b7c88ffed81ada3",
+              "source_pointer": "/periods/1/values/net_income"
+            },
+            {
+              "metric": "ebitda",
+              "status": "available",
+              "quantity": {
+                "amount": "16.5",
+                "unit": "money",
+                "currency": "EUR",
+                "scale": "million"
+              },
+              "observation_id": "obs_65e522510f92d3a791e9bdec26f60e7b411ee9cdff65dcf68ae34ce6a180dc61",
+              "payload_id": "raw_3b0d35e9db1d542919dd06e48e7ecd17898a420adea90e9e7b7c88ffed81ada3",
+              "source_pointer": "/periods/1/values/ebitda"
+            }
+          ]
+        },
+        {
+          "period": {
+            "kind": "fiscal",
+            "frequency": "annual",
+            "fiscal_year": 2023,
+            "start": "2022-07-01",
+            "end": "2023-06-30"
+          },
+          "published_at": "2023-08-29T15:00:00+00:00",
+          "fields": [
+            {
+              "metric": "revenue",
+              "status": "available",
+              "quantity": {
+                "amount": "72",
+                "unit": "money",
+                "currency": "EUR",
+                "scale": "million"
+              },
+              "observation_id": "obs_5a1c943319655acb1adca7cbc0d631db5eab3fb85f88d531b00324508bb4b106",
+              "payload_id": "raw_3b0d35e9db1d542919dd06e48e7ecd17898a420adea90e9e7b7c88ffed81ada3",
+              "source_pointer": "/periods/2/values/revenue"
+            },
+            {
+              "metric": "gross_profit",
+              "status": "available",
+              "quantity": {
+                "amount": "43.2",
+                "unit": "money",
+                "currency": "EUR",
+                "scale": "million"
+              },
+              "observation_id": "obs_6452f931012d7ecf40efe43a64a6be72501e914794e382b6935e085abd205266",
+              "payload_id": "raw_3b0d35e9db1d542919dd06e48e7ecd17898a420adea90e9e7b7c88ffed81ada3",
+              "source_pointer": "/periods/2/values/gross_profit"
+            },
+            {
+              "metric": "operating_income",
+              "status": "available",
+              "quantity": {
+                "amount": "14.4",
+                "unit": "money",
+                "currency": "EUR",
+                "scale": "million"
+              },
+              "observation_id": "obs_553a3b7d1faaa2ce319e4eacd80f563ab2f5b1a8777047052723bb8ec6d40be2",
+              "payload_id": "raw_3b0d35e9db1d542919dd06e48e7ecd17898a420adea90e9e7b7c88ffed81ada3",
+              "source_pointer": "/periods/2/values/operating_income"
+            },
+            {
+              "metric": "net_income",
+              "status": "available",
+              "quantity": {
+                "amount": "7.2",
+                "unit": "money",
+                "currency": "EUR",
+                "scale": "million"
+              },
+              "observation_id": "obs_eddec57f8d2913b44091c463ea8800b8d14235463ae67ae7fe991d066b1cb4b5",
+              "payload_id": "raw_3b0d35e9db1d542919dd06e48e7ecd17898a420adea90e9e7b7c88ffed81ada3",
+              "source_pointer": "/periods/2/values/net_income"
+            },
+            {
+              "metric": "ebitda",
+              "status": "available",
+              "quantity": {
+                "amount": "18",
+                "unit": "money",
+                "currency": "EUR",
+                "scale": "million"
+              },
+              "observation_id": "obs_749d5e5b9effc85b8578813cd44192add3def01418d39196c039f33536b68b0b",
+              "payload_id": "raw_3b0d35e9db1d542919dd06e48e7ecd17898a420adea90e9e7b7c88ffed81ada3",
+              "source_pointer": "/periods/2/values/ebitda"
+            }
+          ]
+        },
+        {
+          "period": {
+            "kind": "fiscal",
+            "frequency": "annual",
+            "fiscal_year": 2024,
+            "start": "2023-07-01",
+            "end": "2024-06-30"
+          },
+          "published_at": "2024-08-29T15:00:00+00:00",
+          "fields": [
+            {
+              "metric": "revenue",
+              "status": "available",
+              "quantity": {
+                "amount": "78",
+                "unit": "money",
+                "currency": "EUR",
+                "scale": "million"
+              },
+              "observation_id": "obs_6f56b2fd09c2af8636aa366be1134d506b65807e2ebd2bc145f3180aaa54e508",
+              "payload_id": "raw_3b0d35e9db1d542919dd06e48e7ecd17898a420adea90e9e7b7c88ffed81ada3",
+              "source_pointer": "/periods/3/values/revenue"
+            },
+            {
+              "metric": "gross_profit",
+              "status": "available",
+              "quantity": {
+                "amount": "46.8",
+                "unit": "money",
+                "currency": "EUR",
+                "scale": "million"
+              },
+              "observation_id": "obs_cf31ca1c1d7e279cccbea57b3f3f0897eb1cd6cd053e79fb1788f3042687bcba",
+              "payload_id": "raw_3b0d35e9db1d542919dd06e48e7ecd17898a420adea90e9e7b7c88ffed81ada3",
+              "source_pointer": "/periods/3/values/gross_profit"
+            },
+            {
+              "metric": "operating_income",
+              "status": "available",
+              "quantity": {
+                "amount": "15.6",
+                "unit": "money",
+                "currency": "EUR",
+                "scale": "million"
+              },
+              "observation_id": "obs_67165a2222be12d018183c501bf7fe8b6c5194ec193602f18809c970bb212015",
+              "payload_id": "raw_3b0d35e9db1d542919dd06e48e7ecd17898a420adea90e9e7b7c88ffed81ada3",
+              "source_pointer": "/periods/3/values/operating_income"
+            },
+            {
+              "metric": "net_income",
+              "status": "available",
+              "quantity": {
+                "amount": "7.8",
+                "unit": "money",
+                "currency": "EUR",
+                "scale": "million"
+              },
+              "observation_id": "obs_62a80da50296c145e60e54a84a5e06f345b6c125dddbdedbf6deb97cbec987b3",
+              "payload_id": "raw_3b0d35e9db1d542919dd06e48e7ecd17898a420adea90e9e7b7c88ffed81ada3",
+              "source_pointer": "/periods/3/values/net_income"
+            },
+            {
+              "metric": "ebitda",
+              "status": "available",
+              "quantity": {
+                "amount": "19.5",
+                "unit": "money",
+                "currency": "EUR",
+                "scale": "million"
+              },
+              "observation_id": "obs_7bd41524e5c4f3e4a9f67bdce90c89be33424ab6b6e04ac2b787a0ec8d61383e",
+              "payload_id": "raw_3b0d35e9db1d542919dd06e48e7ecd17898a420adea90e9e7b7c88ffed81ada3",
+              "source_pointer": "/periods/3/values/ebitda"
+            }
+          ]
+        },
+        {
+          "period": {
+            "kind": "fiscal",
+            "frequency": "annual",
+            "fiscal_year": 2025,
+            "start": "2024-07-01",
+            "end": "2025-06-30"
+          },
+          "published_at": "2025-08-29T15:00:00+00:00",
+          "fields": [
+            {
+              "metric": "revenue",
+              "status": "available",
+              "quantity": {
+                "amount": "84",
+                "unit": "money",
+                "currency": "EUR",
+                "scale": "million"
+              },
+              "observation_id": "obs_ba0e7cb18441b12ef38a5b31e9ffaf28eeb366f2f7c85676ca550a6f69e7f126",
+              "payload_id": "raw_3b0d35e9db1d542919dd06e48e7ecd17898a420adea90e9e7b7c88ffed81ada3",
+              "source_pointer": "/periods/4/values/revenue"
+            },
+            {
+              "metric": "gross_profit",
+              "status": "available",
+              "quantity": {
+                "amount": "50.4",
+                "unit": "money",
+                "currency": "EUR",
+                "scale": "million"
+              },
+              "observation_id": "obs_f2cb49ae154dd2f66323abc8a22509110afaf5b75776060d67c26b09ff8f8a21",
+              "payload_id": "raw_3b0d35e9db1d542919dd06e48e7ecd17898a420adea90e9e7b7c88ffed81ada3",
+              "source_pointer": "/periods/4/values/gross_profit"
+            },
+            {
+              "metric": "operating_income",
+              "status": "available",
+              "quantity": {
+                "amount": "16.8",
+                "unit": "money",
+                "currency": "EUR",
+                "scale": "million"
+              },
+              "observation_id": "obs_6a7f8f735b04df710dc7f95aae70980021db4d1b2a1374e2084a8a365dbd233e",
+              "payload_id": "raw_3b0d35e9db1d542919dd06e48e7ecd17898a420adea90e9e7b7c88ffed81ada3",
+              "source_pointer": "/periods/4/values/operating_income"
+            },
+            {
+              "metric": "net_income",
+              "status": "available",
+              "quantity": {
+                "amount": "8.4",
+                "unit": "money",
+                "currency": "EUR",
+                "scale": "million"
+              },
+              "observation_id": "obs_c8a1cfe6493294e9ab97ef664a2efcf02c88b28c1f7da44b761606d5a19e7bae",
+              "payload_id": "raw_3b0d35e9db1d542919dd06e48e7ecd17898a420adea90e9e7b7c88ffed81ada3",
+              "source_pointer": "/periods/4/values/net_income"
+            },
+            {
+              "metric": "ebitda",
+              "status": "available",
+              "quantity": {
+                "amount": "21",
+                "unit": "money",
+                "currency": "EUR",
+                "scale": "million"
+              },
+              "observation_id": "obs_8df7d6bd4a33c1998bdfe41f4e54a96dac425d0f3e007fb77d02b5745add6136",
+              "payload_id": "raw_3b0d35e9db1d542919dd06e48e7ecd17898a420adea90e9e7b7c88ffed81ada3",
+              "source_pointer": "/periods/4/values/ebitda"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prices": [
+    {
+      "symbol": "DEMO-ALPHA",
+      "status": "partial",
+      "convention": "split_adjusted",
+      "return_basis": "price_only",
+      "issues": [
+        {
+          "code": "sparse_or_gapped_dates",
+          "on": "2026-03-31"
+        },
+        {
+          "code": "sparse_or_gapped_dates",
+          "on": "2026-06-30"
+        },
+        {
+          "code": "sparse_or_gapped_dates",
+          "on": "2026-09-30"
+        },
+        {
+          "code": "sparse_or_gapped_dates",
+          "on": "2026-11-30"
+        }
+      ],
+      "quotes": [
+        {
+          "date": "2025-12-31",
+          "status": "available",
+          "value": {
+            "amount": "50",
+            "unit": "money_per_share",
+            "currency": "USD",
+            "scale": "one"
+          },
+          "observation_id": "obs_3b8bec9854ed273a76900373c859fb197a069776b3e6c2a8e51317a02fe4cf87",
+          "payload_id": "raw_aef10c309482760c4e5e1fd71219401207894df411c304cf84160608c93263bc",
+          "source_pointer": "/prices/0/adjusted_close"
+        },
+        {
+          "date": "2026-03-31",
+          "status": "available",
+          "value": {
+            "amount": "55",
+            "unit": "money_per_share",
+            "currency": "USD",
+            "scale": "one"
+          },
+          "observation_id": "obs_e8ff993ab58112d04f877d8f9083e97dff3c3e99a2cebbc0caaf50e9d017e692",
+          "payload_id": "raw_aef10c309482760c4e5e1fd71219401207894df411c304cf84160608c93263bc",
+          "source_pointer": "/prices/1/adjusted_close"
+        },
+        {
+          "date": "2026-06-30",
+          "status": "available",
+          "value": {
+            "amount": "55",
+            "unit": "money_per_share",
+            "currency": "USD",
+            "scale": "one"
+          },
+          "observation_id": "obs_17e4ad0736cbf1edeea3843f975f2d50a99bf8fdf88ea95307a6890d6a7f1818",
+          "payload_id": "raw_aef10c309482760c4e5e1fd71219401207894df411c304cf84160608c93263bc",
+          "source_pointer": "/prices/2/adjusted_close"
+        },
+        {
+          "date": "2026-09-30",
+          "status": "available",
+          "value": {
+            "amount": "60",
+            "unit": "money_per_share",
+            "currency": "USD",
+            "scale": "one"
+          },
+          "observation_id": "obs_50394a076a031f24c9301ad4686f3d1b2ebac6a8454e58c1f04ba3ec001907a8",
+          "payload_id": "raw_aef10c309482760c4e5e1fd71219401207894df411c304cf84160608c93263bc",
+          "source_pointer": "/prices/3/adjusted_close"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "available",
+          "value": {
+            "amount": "70",
+            "unit": "money_per_share",
+            "currency": "USD",
+            "scale": "one"
+          },
+          "observation_id": "obs_522707e6dc7a4687c9a80d9d6ebbd020277a4cce0a44e4a2b1e928a79e36340e",
+          "payload_id": "raw_aef10c309482760c4e5e1fd71219401207894df411c304cf84160608c93263bc",
+          "source_pointer": "/prices/4/adjusted_close"
+        }
+      ],
+      "actions": [
+        {
+          "action_id": "act_e643c2a9b939721e1417ec73a027cbefc3691bc6c837e783209038ff56bfc62e",
+          "security_id": "sec_55761d91ef853a7a06274648ce6f982427daab48e46320e90bff6c61d4adae67",
+          "kind": "split",
+          "effective_on": "2026-06-15",
+          "announced_at": "2026-06-01T12:00:00Z",
+          "quantity": {
+            "amount": "2",
+            "unit": "ratio",
+            "currency": null,
+            "scale": "one"
+          },
+          "provenance_id": "prov_0b69a4116863707441c09572abca25c356187060f60a5ac4440e3754da207525",
+          "source_pointer": "/actions/0/amount"
+        },
+        {
+          "action_id": "act_3af6d34a6b3a6eb97efd6327a40934346f29dca02768da7c52dfa0e67ac646b5",
+          "security_id": "sec_55761d91ef853a7a06274648ce6f982427daab48e46320e90bff6c61d4adae67",
+          "kind": "dividend",
+          "effective_on": "2026-09-15",
+          "announced_at": "2026-09-01T12:00:00Z",
+          "quantity": {
+            "amount": "0.5",
+            "unit": "money_per_share",
+            "currency": "USD",
+            "scale": "one"
+          },
+          "provenance_id": "prov_0b69a4116863707441c09572abca25c356187060f60a5ac4440e3754da207525",
+          "source_pointer": "/actions/1/amount"
+        }
+      ]
+    },
+    {
+      "symbol": "DEMO-GAMMA",
+      "status": "partial",
+      "convention": "split_adjusted",
+      "return_basis": "price_only",
+      "issues": [
+        {
+          "code": "sparse_or_gapped_dates",
+          "on": "2026-03-31"
+        },
+        {
+          "code": "sparse_or_gapped_dates",
+          "on": "2026-06-30"
+        },
+        {
+          "code": "sparse_or_gapped_dates",
+          "on": "2026-09-30"
+        },
+        {
+          "code": "sparse_or_gapped_dates",
+          "on": "2026-11-30"
+        }
+      ],
+      "quotes": [
+        {
+          "date": "2025-12-31",
+          "status": "available",
+          "value": {
+            "amount": "100",
+            "unit": "money_per_share",
+            "currency": "USD",
+            "scale": "one"
+          },
+          "observation_id": "obs_2180c158d60b72b61d3bc8c49bd9c26c109f463d5d38605db008037b363083f0",
+          "payload_id": "raw_c57e3ab849e3b13021d0af961bbdb1ca71794ab4d3437b3a47ae63bbfb348762",
+          "source_pointer": "/prices/0/adjusted_close"
+        },
+        {
+          "date": "2026-03-31",
+          "status": "available",
+          "value": {
+            "amount": "105",
+            "unit": "money_per_share",
+            "currency": "USD",
+            "scale": "one"
+          },
+          "observation_id": "obs_8d4a46229903075bd6966414b66a5870b6f7bbe49924a34eb5dd74a020945b05",
+          "payload_id": "raw_c57e3ab849e3b13021d0af961bbdb1ca71794ab4d3437b3a47ae63bbfb348762",
+          "source_pointer": "/prices/1/adjusted_close"
+        },
+        {
+          "date": "2026-06-30",
+          "status": "available",
+          "value": {
+            "amount": "110",
+            "unit": "money_per_share",
+            "currency": "USD",
+            "scale": "one"
+          },
+          "observation_id": "obs_089029648fe32967540bc069c5abf5fa9b91d3615d3d75b093eae1343e88607e",
+          "payload_id": "raw_c57e3ab849e3b13021d0af961bbdb1ca71794ab4d3437b3a47ae63bbfb348762",
+          "source_pointer": "/prices/2/adjusted_close"
+        },
+        {
+          "date": "2026-09-30",
+          "status": "available",
+          "value": {
+            "amount": "115",
+            "unit": "money_per_share",
+            "currency": "USD",
+            "scale": "one"
+          },
+          "observation_id": "obs_c34ad248daf75e5d10b57f60bd16f4d52bfe20ddf890383f84a43889c442a4b1",
+          "payload_id": "raw_c57e3ab849e3b13021d0af961bbdb1ca71794ab4d3437b3a47ae63bbfb348762",
+          "source_pointer": "/prices/3/adjusted_close"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "available",
+          "value": {
+            "amount": "120",
+            "unit": "money_per_share",
+            "currency": "USD",
+            "scale": "one"
+          },
+          "observation_id": "obs_bc275166feb7772b3738c7baa03537299271eaf548a4ea608eaf527e223cd1cd",
+          "payload_id": "raw_c57e3ab849e3b13021d0af961bbdb1ca71794ab4d3437b3a47ae63bbfb348762",
+          "source_pointer": "/prices/4/adjusted_close"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "symbol": "DEMO-DELTA",
+      "status": "partial",
+      "convention": "split_adjusted",
+      "return_basis": "price_only",
+      "issues": [
+        {
+          "code": "missing_quote",
+          "on": "2026-06-30"
+        },
+        {
+          "code": "sparse_or_gapped_dates",
+          "on": "2026-03-31"
+        },
+        {
+          "code": "sparse_or_gapped_dates",
+          "on": "2026-09-30"
+        },
+        {
+          "code": "sparse_or_gapped_dates",
+          "on": "2026-11-30"
+        }
+      ],
+      "quotes": [
+        {
+          "date": "2025-12-31",
+          "status": "available",
+          "value": {
+            "amount": "100",
+            "unit": "money_per_share",
+            "currency": "USD",
+            "scale": "one"
+          },
+          "observation_id": "obs_3a9d4de0eb1061b4038f9d098f0ab6c8294f1b3aa5d57e0ccc7bde961f16eec3",
+          "payload_id": "raw_15fd3065c633a6f85c01837897d825d9f55cbb5f4e095d0c45ce4eba7c3912c0",
+          "source_pointer": "/prices/0/adjusted_close"
+        },
+        {
+          "date": "2026-03-31",
+          "status": "available",
+          "value": {
+            "amount": "105",
+            "unit": "money_per_share",
+            "currency": "USD",
+            "scale": "one"
+          },
+          "observation_id": "obs_4b05ee7b4892f93c585ae41574ca5c2c0ff2705cfaf336148125b58531746034",
+          "payload_id": "raw_15fd3065c633a6f85c01837897d825d9f55cbb5f4e095d0c45ce4eba7c3912c0",
+          "source_pointer": "/prices/1/adjusted_close"
+        },
+        {
+          "date": "2026-06-30",
+          "status": "missing",
+          "value": null,
+          "observation_id": "obs_66b7a43990d37b7549de3d4479f8a70950760ab8fccadb3b6cd38cbaf046c4ad",
+          "payload_id": "raw_15fd3065c633a6f85c01837897d825d9f55cbb5f4e095d0c45ce4eba7c3912c0",
+          "source_pointer": "/prices/2/adjusted_close"
+        },
+        {
+          "date": "2026-09-30",
+          "status": "available",
+          "value": {
+            "amount": "115",
+            "unit": "money_per_share",
+            "currency": "USD",
+            "scale": "one"
+          },
+          "observation_id": "obs_c11733db5b1770c892f498e212f9f54dddf701931d3d8a4365d44f4fafc93fa4",
+          "payload_id": "raw_15fd3065c633a6f85c01837897d825d9f55cbb5f4e095d0c45ce4eba7c3912c0",
+          "source_pointer": "/prices/3/adjusted_close"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "available",
+          "value": {
+            "amount": "120",
+            "unit": "money_per_share",
+            "currency": "USD",
+            "scale": "one"
+          },
+          "observation_id": "obs_9b6e3ff0057e20ee8a8c4dc158f4536e713ed960db08094f9bf0723bfb4f899b",
+          "payload_id": "raw_15fd3065c633a6f85c01837897d825d9f55cbb5f4e095d0c45ce4eba7c3912c0",
+          "source_pointer": "/prices/4/adjusted_close"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "symbol": "DEMO-USINDEX",
+      "status": "partial",
+      "convention": "split_adjusted",
+      "return_basis": "price_only",
+      "issues": [
+        {
+          "code": "sparse_or_gapped_dates",
+          "on": "2026-03-31"
+        },
+        {
+          "code": "sparse_or_gapped_dates",
+          "on": "2026-06-30"
+        },
+        {
+          "code": "sparse_or_gapped_dates",
+          "on": "2026-09-30"
+        },
+        {
+          "code": "sparse_or_gapped_dates",
+          "on": "2026-11-30"
+        }
+      ],
+      "quotes": [
+        {
+          "date": "2025-12-31",
+          "status": "available",
+          "value": {
+            "amount": "100",
+            "unit": "money_per_share",
+            "currency": "USD",
+            "scale": "one"
+          },
+          "observation_id": "obs_9d868f2c4982b80c1338cfc802641ba994051583fc294c9fef9c1343eeecf08f",
+          "payload_id": "raw_1a0e66b4a78ffb936ceba7dfbbf47e1769c09fcd5ef15e96c68a97cf26e59a8a",
+          "source_pointer": "/prices/0/adjusted_close"
+        },
+        {
+          "date": "2026-03-31",
+          "status": "available",
+          "value": {
+            "amount": "105",
+            "unit": "money_per_share",
+            "currency": "USD",
+            "scale": "one"
+          },
+          "observation_id": "obs_25d4b3cded9c9d1f54d097ab20a0384f0fa8e26a32a4134bb748a0ded73c88e1",
+          "payload_id": "raw_1a0e66b4a78ffb936ceba7dfbbf47e1769c09fcd5ef15e96c68a97cf26e59a8a",
+          "source_pointer": "/prices/1/adjusted_close"
+        },
+        {
+          "date": "2026-06-30",
+          "status": "available",
+          "value": {
+            "amount": "110",
+            "unit": "money_per_share",
+            "currency": "USD",
+            "scale": "one"
+          },
+          "observation_id": "obs_57996123bd70280a274eb9e83bbe08a71dce332b80b60a999353ca7473838045",
+          "payload_id": "raw_1a0e66b4a78ffb936ceba7dfbbf47e1769c09fcd5ef15e96c68a97cf26e59a8a",
+          "source_pointer": "/prices/2/adjusted_close"
+        },
+        {
+          "date": "2026-09-30",
+          "status": "available",
+          "value": {
+            "amount": "115",
+            "unit": "money_per_share",
+            "currency": "USD",
+            "scale": "one"
+          },
+          "observation_id": "obs_5f89a090410aa49f003ea830647bc6c2ad86e9669a8bff5179f143c760a6b5a9",
+          "payload_id": "raw_1a0e66b4a78ffb936ceba7dfbbf47e1769c09fcd5ef15e96c68a97cf26e59a8a",
+          "source_pointer": "/prices/3/adjusted_close"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "available",
+          "value": {
+            "amount": "120",
+            "unit": "money_per_share",
+            "currency": "USD",
+            "scale": "one"
+          },
+          "observation_id": "obs_b858a65ada2627a547457a390b74578dc89f50262347cd9453cfe1b0b79c4067",
+          "payload_id": "raw_1a0e66b4a78ffb936ceba7dfbbf47e1769c09fcd5ef15e96c68a97cf26e59a8a",
+          "source_pointer": "/prices/4/adjusted_close"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "symbol": "DEMO-ECHO",
+      "status": "partial",
+      "convention": "split_adjusted",
+      "return_basis": "price_only",
+      "issues": [
+        {
+          "code": "sparse_or_gapped_dates",
+          "on": "2026-03-31"
+        },
+        {
+          "code": "sparse_or_gapped_dates",
+          "on": "2026-06-30"
+        },
+        {
+          "code": "sparse_or_gapped_dates",
+          "on": "2026-09-30"
+        },
+        {
+          "code": "sparse_or_gapped_dates",
+          "on": "2026-11-30"
+        }
+      ],
+      "quotes": [
+        {
+          "date": "2025-12-31",
+          "status": "available",
+          "value": {
+            "amount": "100",
+            "unit": "money_per_share",
+            "currency": "EUR",
+            "scale": "one"
+          },
+          "observation_id": "obs_a0e19ad0d3af9421468323a08c07c5f9ccb9d65108ad34ec15eefc492b297001",
+          "payload_id": "raw_095392518a65e9e7a3bd30d97f448a92566654f55f65ceee85bea8982c6587d1",
+          "source_pointer": "/prices/0/adjusted_close"
+        },
+        {
+          "date": "2026-03-31",
+          "status": "available",
+          "value": {
+            "amount": "105",
+            "unit": "money_per_share",
+            "currency": "EUR",
+            "scale": "one"
+          },
+          "observation_id": "obs_04b215d58e838a4662f43450b73121d03454ebdb71c735b028a963b3d06773f8",
+          "payload_id": "raw_095392518a65e9e7a3bd30d97f448a92566654f55f65ceee85bea8982c6587d1",
+          "source_pointer": "/prices/1/adjusted_close"
+        },
+        {
+          "date": "2026-06-30",
+          "status": "available",
+          "value": {
+            "amount": "110",
+            "unit": "money_per_share",
+            "currency": "EUR",
+            "scale": "one"
+          },
+          "observation_id": "obs_815e8b8db0355bd47ec6c677e889918f87123340b44fb5f2428b8e52fe868670",
+          "payload_id": "raw_095392518a65e9e7a3bd30d97f448a92566654f55f65ceee85bea8982c6587d1",
+          "source_pointer": "/prices/2/adjusted_close"
+        },
+        {
+          "date": "2026-09-30",
+          "status": "available",
+          "value": {
+            "amount": "115",
+            "unit": "money_per_share",
+            "currency": "EUR",
+            "scale": "one"
+          },
+          "observation_id": "obs_21bcab6f77c9a02cf6467f76c56ff47bd11240ac6f06d45d33ab40b3c82b71f3",
+          "payload_id": "raw_095392518a65e9e7a3bd30d97f448a92566654f55f65ceee85bea8982c6587d1",
+          "source_pointer": "/prices/3/adjusted_close"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "available",
+          "value": {
+            "amount": "120",
+            "unit": "money_per_share",
+            "currency": "EUR",
+            "scale": "one"
+          },
+          "observation_id": "obs_daffd88a3a8567484123820a7446c93b666a7afece16c6d3b0c339537316fa9b",
+          "payload_id": "raw_095392518a65e9e7a3bd30d97f448a92566654f55f65ceee85bea8982c6587d1",
+          "source_pointer": "/prices/4/adjusted_close"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "symbol": "DEMO-EUINDEX",
+      "status": "partial",
+      "convention": "split_adjusted",
+      "return_basis": "price_only",
+      "issues": [
+        {
+          "code": "sparse_or_gapped_dates",
+          "on": "2026-03-31"
+        },
+        {
+          "code": "sparse_or_gapped_dates",
+          "on": "2026-06-30"
+        },
+        {
+          "code": "sparse_or_gapped_dates",
+          "on": "2026-09-30"
+        },
+        {
+          "code": "sparse_or_gapped_dates",
+          "on": "2026-11-30"
+        }
+      ],
+      "quotes": [
+        {
+          "date": "2025-12-31",
+          "status": "available",
+          "value": {
+            "amount": "100",
+            "unit": "money_per_share",
+            "currency": "EUR",
+            "scale": "one"
+          },
+          "observation_id": "obs_b7dc7111def267b8c0e8ad9e123590135ae5071f2b87b538cde5e8cc0a545280",
+          "payload_id": "raw_4b714d04e42e20c02b3fa75913d84cf594e544155db2feb22af8caaabeaa7c61",
+          "source_pointer": "/prices/0/adjusted_close"
+        },
+        {
+          "date": "2026-03-31",
+          "status": "available",
+          "value": {
+            "amount": "105",
+            "unit": "money_per_share",
+            "currency": "EUR",
+            "scale": "one"
+          },
+          "observation_id": "obs_235305ddff4a1b361c293849c697edc46131e64d4844f920b8b37c3e160f1e94",
+          "payload_id": "raw_4b714d04e42e20c02b3fa75913d84cf594e544155db2feb22af8caaabeaa7c61",
+          "source_pointer": "/prices/1/adjusted_close"
+        },
+        {
+          "date": "2026-06-30",
+          "status": "available",
+          "value": {
+            "amount": "110",
+            "unit": "money_per_share",
+            "currency": "EUR",
+            "scale": "one"
+          },
+          "observation_id": "obs_7734b1550d8d22d639ce21e8ac9484c554e7d3d0c0a7444fd12c56b752bc94f5",
+          "payload_id": "raw_4b714d04e42e20c02b3fa75913d84cf594e544155db2feb22af8caaabeaa7c61",
+          "source_pointer": "/prices/2/adjusted_close"
+        },
+        {
+          "date": "2026-09-30",
+          "status": "available",
+          "value": {
+            "amount": "115",
+            "unit": "money_per_share",
+            "currency": "EUR",
+            "scale": "one"
+          },
+          "observation_id": "obs_0a5ba0d94cd88a330156b7987894adfc25da39f866d156cf377eeb83e610fbc4",
+          "payload_id": "raw_4b714d04e42e20c02b3fa75913d84cf594e544155db2feb22af8caaabeaa7c61",
+          "source_pointer": "/prices/3/adjusted_close"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "available",
+          "value": {
+            "amount": "120",
+            "unit": "money_per_share",
+            "currency": "EUR",
+            "scale": "one"
+          },
+          "observation_id": "obs_94e595ea3764e3f6a9e94ef2af4384c9f4ada883a4c753baf38e030153ee0b3e",
+          "payload_id": "raw_4b714d04e42e20c02b3fa75913d84cf594e544155db2feb22af8caaabeaa7c61",
+          "source_pointer": "/prices/4/adjusted_close"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "symbol": "DEMO-ALPHA",
+      "status": "partial",
+      "convention": "unadjusted",
+      "return_basis": "raw_close_not_split_safe",
+      "issues": [
+        {
+          "code": "sparse_or_gapped_dates",
+          "on": "2026-03-31"
+        },
+        {
+          "code": "sparse_or_gapped_dates",
+          "on": "2026-06-30"
+        },
+        {
+          "code": "sparse_or_gapped_dates",
+          "on": "2026-09-30"
+        },
+        {
+          "code": "sparse_or_gapped_dates",
+          "on": "2026-11-30"
+        },
+        {
+          "code": "raw_close_crosses_split",
+          "on": null
+        }
+      ],
+      "quotes": [
+        {
+          "date": "2025-12-31",
+          "status": "available",
+          "value": {
+            "amount": "100",
+            "unit": "money_per_share",
+            "currency": "USD",
+            "scale": "one"
+          },
+          "observation_id": "obs_9f4a022fa9df934ba25c516c76f348944c89471a9a07e9afade941192b62799c",
+          "payload_id": "raw_aef10c309482760c4e5e1fd71219401207894df411c304cf84160608c93263bc",
+          "source_pointer": "/prices/0/close"
+        },
+        {
+          "date": "2026-03-31",
+          "status": "available",
+          "value": {
+            "amount": "110",
+            "unit": "money_per_share",
+            "currency": "USD",
+            "scale": "one"
+          },
+          "observation_id": "obs_f1d48e2a748eff8b150b3ddf8647e9d1d4112535d474d6c5de0a48402929852a",
+          "payload_id": "raw_aef10c309482760c4e5e1fd71219401207894df411c304cf84160608c93263bc",
+          "source_pointer": "/prices/1/close"
+        },
+        {
+          "date": "2026-06-30",
+          "status": "available",
+          "value": {
+            "amount": "55",
+            "unit": "money_per_share",
+            "currency": "USD",
+            "scale": "one"
+          },
+          "observation_id": "obs_62e13739f47e075cbe4295d2763193b9950bf03ca83f64e8d02c40cf4890ee39",
+          "payload_id": "raw_aef10c309482760c4e5e1fd71219401207894df411c304cf84160608c93263bc",
+          "source_pointer": "/prices/2/close"
+        },
+        {
+          "date": "2026-09-30",
+          "status": "available",
+          "value": {
+            "amount": "60",
+            "unit": "money_per_share",
+            "currency": "USD",
+            "scale": "one"
+          },
+          "observation_id": "obs_125452376f180b63b4232230ef0f47e61729c8c150c2835272205aa00d72a960",
+          "payload_id": "raw_aef10c309482760c4e5e1fd71219401207894df411c304cf84160608c93263bc",
+          "source_pointer": "/prices/3/close"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "available",
+          "value": {
+            "amount": "70",
+            "unit": "money_per_share",
+            "currency": "USD",
+            "scale": "one"
+          },
+          "observation_id": "obs_f644bcc43d2bc4a45f36b684ded3e96cb2dcac89e0173eb8a4cdeb231cfbdcee",
+          "payload_id": "raw_aef10c309482760c4e5e1fd71219401207894df411c304cf84160608c93263bc",
+          "source_pointer": "/prices/4/close"
+        }
+      ],
+      "actions": [
+        {
+          "action_id": "act_e643c2a9b939721e1417ec73a027cbefc3691bc6c837e783209038ff56bfc62e",
+          "security_id": "sec_55761d91ef853a7a06274648ce6f982427daab48e46320e90bff6c61d4adae67",
+          "kind": "split",
+          "effective_on": "2026-06-15",
+          "announced_at": "2026-06-01T12:00:00Z",
+          "quantity": {
+            "amount": "2",
+            "unit": "ratio",
+            "currency": null,
+            "scale": "one"
+          },
+          "provenance_id": "prov_0b69a4116863707441c09572abca25c356187060f60a5ac4440e3754da207525",
+          "source_pointer": "/actions/0/amount"
+        },
+        {
+          "action_id": "act_3af6d34a6b3a6eb97efd6327a40934346f29dca02768da7c52dfa0e67ac646b5",
+          "security_id": "sec_55761d91ef853a7a06274648ce6f982427daab48e46320e90bff6c61d4adae67",
+          "kind": "dividend",
+          "effective_on": "2026-09-15",
+          "announced_at": "2026-09-01T12:00:00Z",
+          "quantity": {
+            "amount": "0.5",
+            "unit": "money_per_share",
+            "currency": "USD",
+            "scale": "one"
+          },
+          "provenance_id": "prov_0b69a4116863707441c09572abca25c356187060f60a5ac4440e3754da207525",
+          "source_pointer": "/actions/1/amount"
+        }
+      ]
+    }
+  ],
+  "alignments": [
+    {
+      "target_id": "sec_55761d91ef853a7a06274648ce6f982427daab48e46320e90bff6c61d4adae67",
+      "benchmark_id": "sec_8605aa359d32135bdb1886e63d0ca8540166ef904d3e3e9b2356ee216055c9db",
+      "status": "comparable",
+      "pairs": [
+        {
+          "on": "2025-12-31",
+          "target_observation_id": "obs_3b8bec9854ed273a76900373c859fb197a069776b3e6c2a8e51317a02fe4cf87",
+          "benchmark_observation_id": "obs_9d868f2c4982b80c1338cfc802641ba994051583fc294c9fef9c1343eeecf08f"
+        },
+        {
+          "on": "2026-03-31",
+          "target_observation_id": "obs_e8ff993ab58112d04f877d8f9083e97dff3c3e99a2cebbc0caaf50e9d017e692",
+          "benchmark_observation_id": "obs_25d4b3cded9c9d1f54d097ab20a0384f0fa8e26a32a4134bb748a0ded73c88e1"
+        },
+        {
+          "on": "2026-06-30",
+          "target_observation_id": "obs_17e4ad0736cbf1edeea3843f975f2d50a99bf8fdf88ea95307a6890d6a7f1818",
+          "benchmark_observation_id": "obs_57996123bd70280a274eb9e83bbe08a71dce332b80b60a999353ca7473838045"
+        },
+        {
+          "on": "2026-09-30",
+          "target_observation_id": "obs_50394a076a031f24c9301ad4686f3d1b2ebac6a8454e58c1f04ba3ec001907a8",
+          "benchmark_observation_id": "obs_5f89a090410aa49f003ea830647bc6c2ad86e9669a8bff5179f143c760a6b5a9"
+        },
+        {
+          "on": "2026-11-30",
+          "target_observation_id": "obs_522707e6dc7a4687c9a80d9d6ebbd020277a4cce0a44e4a2b1e928a79e36340e",
+          "benchmark_observation_id": "obs_b858a65ada2627a547457a390b74578dc89f50262347cd9453cfe1b0b79c4067"
+        }
+      ],
+      "target_only_dates": [],
+      "benchmark_only_dates": [],
+      "issues": []
+    },
+    {
+      "target_id": "sec_2fea5b30da620f3614c1c73e9256205f24ffc17f09bfda9139943110e94d6417",
+      "benchmark_id": "sec_8605aa359d32135bdb1886e63d0ca8540166ef904d3e3e9b2356ee216055c9db",
+      "status": "comparable",
+      "pairs": [
+        {
+          "on": "2025-12-31",
+          "target_observation_id": "obs_2180c158d60b72b61d3bc8c49bd9c26c109f463d5d38605db008037b363083f0",
+          "benchmark_observation_id": "obs_9d868f2c4982b80c1338cfc802641ba994051583fc294c9fef9c1343eeecf08f"
+        },
+        {
+          "on": "2026-03-31",
+          "target_observation_id": "obs_8d4a46229903075bd6966414b66a5870b6f7bbe49924a34eb5dd74a020945b05",
+          "benchmark_observation_id": "obs_25d4b3cded9c9d1f54d097ab20a0384f0fa8e26a32a4134bb748a0ded73c88e1"
+        },
+        {
+          "on": "2026-06-30",
+          "target_observation_id": "obs_089029648fe32967540bc069c5abf5fa9b91d3615d3d75b093eae1343e88607e",
+          "benchmark_observation_id": "obs_57996123bd70280a274eb9e83bbe08a71dce332b80b60a999353ca7473838045"
+        },
+        {
+          "on": "2026-09-30",
+          "target_observation_id": "obs_c34ad248daf75e5d10b57f60bd16f4d52bfe20ddf890383f84a43889c442a4b1",
+          "benchmark_observation_id": "obs_5f89a090410aa49f003ea830647bc6c2ad86e9669a8bff5179f143c760a6b5a9"
+        },
+        {
+          "on": "2026-11-30",
+          "target_observation_id": "obs_bc275166feb7772b3738c7baa03537299271eaf548a4ea608eaf527e223cd1cd",
+          "benchmark_observation_id": "obs_b858a65ada2627a547457a390b74578dc89f50262347cd9453cfe1b0b79c4067"
+        }
+      ],
+      "target_only_dates": [],
+      "benchmark_only_dates": [],
+      "issues": []
+    },
+    {
+      "target_id": "sec_9e5a665682014d21daaa3149d80c8e313b12b43dcf7b1f17525ab31e3fd371c8",
+      "benchmark_id": "sec_8605aa359d32135bdb1886e63d0ca8540166ef904d3e3e9b2356ee216055c9db",
+      "status": "comparable",
+      "pairs": [
+        {
+          "on": "2025-12-31",
+          "target_observation_id": "obs_3a9d4de0eb1061b4038f9d098f0ab6c8294f1b3aa5d57e0ccc7bde961f16eec3",
+          "benchmark_observation_id": "obs_9d868f2c4982b80c1338cfc802641ba994051583fc294c9fef9c1343eeecf08f"
+        },
+        {
+          "on": "2026-03-31",
+          "target_observation_id": "obs_4b05ee7b4892f93c585ae41574ca5c2c0ff2705cfaf336148125b58531746034",
+          "benchmark_observation_id": "obs_25d4b3cded9c9d1f54d097ab20a0384f0fa8e26a32a4134bb748a0ded73c88e1"
+        },
+        {
+          "on": "2026-09-30",
+          "target_observation_id": "obs_c11733db5b1770c892f498e212f9f54dddf701931d3d8a4365d44f4fafc93fa4",
+          "benchmark_observation_id": "obs_5f89a090410aa49f003ea830647bc6c2ad86e9669a8bff5179f143c760a6b5a9"
+        },
+        {
+          "on": "2026-11-30",
+          "target_observation_id": "obs_9b6e3ff0057e20ee8a8c4dc158f4536e713ed960db08094f9bf0723bfb4f899b",
+          "benchmark_observation_id": "obs_b858a65ada2627a547457a390b74578dc89f50262347cd9453cfe1b0b79c4067"
+        }
+      ],
+      "target_only_dates": [],
+      "benchmark_only_dates": [
+        "2026-06-30"
+      ],
+      "issues": []
+    },
+    {
+      "target_id": "sec_dc7d90c43cbb4b770ff25917a6457fa33ba89dc5e93dd4e7d0d82675f23a51a9",
+      "benchmark_id": "sec_8605aa359d32135bdb1886e63d0ca8540166ef904d3e3e9b2356ee216055c9db",
+      "status": "incompatible",
+      "pairs": [],
+      "target_only_dates": [],
+      "benchmark_only_dates": [],
+      "issues": [
+        {
+          "code": "incompatible_series",
+          "on": null
+        }
+      ]
+    },
+    {
+      "target_id": "sec_dc7d90c43cbb4b770ff25917a6457fa33ba89dc5e93dd4e7d0d82675f23a51a9",
+      "benchmark_id": "sec_4d7dc44efd04bf79231912a70e3a7555b186a9d19aca62fb4255ef4bc0824f9a",
+      "status": "comparable",
+      "pairs": [
+        {
+          "on": "2025-12-31",
+          "target_observation_id": "obs_a0e19ad0d3af9421468323a08c07c5f9ccb9d65108ad34ec15eefc492b297001",
+          "benchmark_observation_id": "obs_b7dc7111def267b8c0e8ad9e123590135ae5071f2b87b538cde5e8cc0a545280"
+        },
+        {
+          "on": "2026-03-31",
+          "target_observation_id": "obs_04b215d58e838a4662f43450b73121d03454ebdb71c735b028a963b3d06773f8",
+          "benchmark_observation_id": "obs_235305ddff4a1b361c293849c697edc46131e64d4844f920b8b37c3e160f1e94"
+        },
+        {
+          "on": "2026-06-30",
+          "target_observation_id": "obs_815e8b8db0355bd47ec6c677e889918f87123340b44fb5f2428b8e52fe868670",
+          "benchmark_observation_id": "obs_7734b1550d8d22d639ce21e8ac9484c554e7d3d0c0a7444fd12c56b752bc94f5"
+        },
+        {
+          "on": "2026-09-30",
+          "target_observation_id": "obs_21bcab6f77c9a02cf6467f76c56ff47bd11240ac6f06d45d33ab40b3c82b71f3",
+          "benchmark_observation_id": "obs_0a5ba0d94cd88a330156b7987894adfc25da39f866d156cf377eeb83e610fbc4"
+        },
+        {
+          "on": "2026-11-30",
+          "target_observation_id": "obs_daffd88a3a8567484123820a7446c93b666a7afece16c6d3b0c339537316fa9b",
+          "benchmark_observation_id": "obs_94e595ea3764e3f6a9e94ef2af4384c9f4ada883a4c753baf38e030153ee0b3e"
+        }
+      ],
+      "target_only_dates": [],
+      "benchmark_only_dates": [],
+      "issues": []
+    },
+    {
+      "target_id": "sec_55761d91ef853a7a06274648ce6f982427daab48e46320e90bff6c61d4adae67",
+      "benchmark_id": "sec_8605aa359d32135bdb1886e63d0ca8540166ef904d3e3e9b2356ee216055c9db",
+      "status": "incompatible",
+      "pairs": [],
+      "target_only_dates": [],
+      "benchmark_only_dates": [],
+      "issues": [
+        {
+          "code": "incompatible_series",
+          "on": null
+        }
+      ]
+    }
+  ],
+  "audits": [
+    {
+      "call_id": "call_868cb91b2446175a3459015437a864372335828a9948515fab3216fd3b6800a1",
+      "request": {
+        "provider": "fixture",
+        "operation": "financials",
+        "symbol": "DEMO-ALPHA",
+        "exchange": "DEMO-US",
+        "currency": "USD",
+        "start": "2021-01-01",
+        "end": "2026-11-30",
+        "as_of": "2026-11-30T23:59:59Z",
+        "cadence": "annual",
+        "adjustment": "not_applicable",
+        "max_results": 10
+      },
+      "tool": "get_financials",
+      "provider_version": "fictional-v1",
+      "source_locator": "fixture://v1/DEMO-ALPHA/financials",
+      "source_id": "src_facffcdb4bedc028665a806cbe5a05412a20119e79d8709bf354712f4c78788b",
+      "started_at": "2026-12-17T20:39:49.800665Z",
+      "ended_at": "2026-12-17T20:39:50.064823Z",
+      "status": "received",
+      "kind": "fixture_fetch",
+      "provenance_id": "transportprov_0668a1d92aa38dcbefe8d81456cf56bad9cb0df3e37cc5b06edd1b1da95acb6a",
+      "source_retrieved_at": "2026-12-01T12:00:00Z",
+      "cache_accessed_at": null,
+      "capture_id": "capture_6faed7fa0c332df851d54a3285be481aac936b482680bc12bd6f7efc8db94682",
+      "cache_read": "miss",
+      "cache_write": "stored",
+      "attempts": [
+        {
+          "attempt_id": "attempt_41f9e5a8639216fc6b466b0f6576288fd0cd376b06e98485278cf1607e3b8ec6",
+          "call_id": "call_868cb91b2446175a3459015437a864372335828a9948515fab3216fd3b6800a1",
+          "ordinal": 1,
+          "kind": "fixture_fetch",
+          "started_at": "2026-12-17T20:39:49.801997Z",
+          "ended_at": "2026-12-17T20:39:50.063658Z",
+          "status": "received",
+          "retry_delay_seconds": null,
+          "sdk_requests_started": 0
+        }
+      ]
+    },
+    {
+      "call_id": "call_fdc26afb6b627ea8f48d1d8c710baac25bd94d573e87008d401eb5617c490c1f",
+      "request": {
+        "provider": "fixture",
+        "operation": "financials",
+        "symbol": "DEMO-GAMMA",
+        "exchange": "DEMO-US",
+        "currency": "USD",
+        "start": "2021-01-01",
+        "end": "2026-11-30",
+        "as_of": "2026-11-30T23:59:59Z",
+        "cadence": "annual",
+        "adjustment": "not_applicable",
+        "max_results": 10
+      },
+      "tool": "get_financials",
+      "provider_version": "fictional-v1",
+      "source_locator": "fixture://v1/DEMO-GAMMA/financials",
+      "source_id": "src_0ee5c11481a640be281ed55864a728d6c489f3678cfa853431c6da3b0f3635f9",
+      "started_at": "2026-12-17T20:39:50.071515Z",
+      "ended_at": "2026-12-17T20:39:50.290903Z",
+      "status": "received",
+      "kind": "fixture_fetch",
+      "provenance_id": "transportprov_cdbbae82a04839c76dec5cbb15a816dacf94c89652230608d4fa0d3785c1ca6a",
+      "source_retrieved_at": "2026-12-01T12:00:00Z",
+      "cache_accessed_at": null,
+      "capture_id": "capture_9c37876d411df5184ee902009a284997e8fc537430b9315240816860577bbdd9",
+      "cache_read": "miss",
+      "cache_write": "stored",
+      "attempts": [
+        {
+          "attempt_id": "attempt_bc3c0b0a8c05231b4e0a7ddc6dedc22b4a0862efa4283bf60753724d82099dfd",
+          "call_id": "call_fdc26afb6b627ea8f48d1d8c710baac25bd94d573e87008d401eb5617c490c1f",
+          "ordinal": 1,
+          "kind": "fixture_fetch",
+          "started_at": "2026-12-17T20:39:50.072000Z",
+          "ended_at": "2026-12-17T20:39:50.289283Z",
+          "status": "received",
+          "retry_delay_seconds": null,
+          "sdk_requests_started": 0
+        }
+      ]
+    },
+    {
+      "call_id": "call_3e4a9a2dc43b83a310cecf64ddecdebf9deed97c1eb1cc56695176cf25bd6dbb",
+      "request": {
+        "provider": "fixture",
+        "operation": "financials",
+        "symbol": "DEMO-BETA",
+        "exchange": "DEMO-US",
+        "currency": "USD",
+        "start": "2021-01-01",
+        "end": "2026-11-30",
+        "as_of": "2026-11-30T23:59:59Z",
+        "cadence": "annual",
+        "adjustment": "not_applicable",
+        "max_results": 10
+      },
+      "tool": "get_financials",
+      "provider_version": "fictional-v1",
+      "source_locator": "fixture://v1/DEMO-BETA/financials",
+      "source_id": "src_1d0f7497aa3346bbf313f5886f46c23b228e7c678842ff722babcef40ed0e1da",
+      "started_at": "2026-12-17T20:39:50.295832Z",
+      "ended_at": "2026-12-17T20:39:50.621946Z",
+      "status": "received",
+      "kind": "fixture_fetch",
+      "provenance_id": "transportprov_eef6151a1f6f117642460ee9f54473d0fde31c1909cf8a673fd8355ff8d2746c",
+      "source_retrieved_at": "2026-12-01T12:00:00Z",
+      "cache_accessed_at": null,
+      "capture_id": "capture_9e23bd88dd1b0c88e7343785341908bdd96d4420ba261af18bb425c804ded637",
+      "cache_read": "miss",
+      "cache_write": "stored",
+      "attempts": [
+        {
+          "attempt_id": "attempt_38ea6b32452133958c3e60132376d33c144e74b6699875291dafe3b0c79a3274",
+          "call_id": "call_3e4a9a2dc43b83a310cecf64ddecdebf9deed97c1eb1cc56695176cf25bd6dbb",
+          "ordinal": 1,
+          "kind": "fixture_fetch",
+          "started_at": "2026-12-17T20:39:50.296166Z",
+          "ended_at": "2026-12-17T20:39:50.620479Z",
+          "status": "received",
+          "retry_delay_seconds": null,
+          "sdk_requests_started": 0
+        }
+      ]
+    },
+    {
+      "call_id": "call_b02998e04cee22ac2fc59a258e578d7817d397842186de73b75583f6ab210576",
+      "request": {
+        "provider": "fixture",
+        "operation": "financials",
+        "symbol": "DEMO-DELTA",
+        "exchange": "DEMO-US",
+        "currency": "USD",
+        "start": "2021-01-01",
+        "end": "2026-11-30",
+        "as_of": "2026-11-30T23:59:59Z",
+        "cadence": "annual",
+        "adjustment": "not_applicable",
+        "max_results": 10
+      },
+      "tool": "get_financials",
+      "provider_version": "fictional-v1",
+      "source_locator": "fixture://v1/DEMO-DELTA/financials",
+      "source_id": "src_b4d44355fdac1298077afdcb8e2ff9079b44c8792be2cb67fc83602357b3c17e",
+      "started_at": "2026-12-17T20:39:50.627769Z",
+      "ended_at": "2026-12-17T20:39:50.870256Z",
+      "status": "received",
+      "kind": "fixture_fetch",
+      "provenance_id": "transportprov_0d1d066af6587add06b5f34ae6c30cac887ac53077b96ef1756300bec363e49e",
+      "source_retrieved_at": "2026-12-01T12:00:00Z",
+      "cache_accessed_at": null,
+      "capture_id": "capture_2267366f81452df4fd98fa2b567d427a50341e05dc253bf481fb3f56103ab833",
+      "cache_read": "miss",
+      "cache_write": "stored",
+      "attempts": [
+        {
+          "attempt_id": "attempt_85c1584ccd795aa3736d797d962bd3b06ff712e1b78bd8d174547f18ebe406cf",
+          "call_id": "call_b02998e04cee22ac2fc59a258e578d7817d397842186de73b75583f6ab210576",
+          "ordinal": 1,
+          "kind": "fixture_fetch",
+          "started_at": "2026-12-17T20:39:50.628176Z",
+          "ended_at": "2026-12-17T20:39:50.868388Z",
+          "status": "received",
+          "retry_delay_seconds": null,
+          "sdk_requests_started": 0
+        }
+      ]
+    },
+    {
+      "call_id": "call_ea77c4c952e7c4d9ba5e56ab50a1c9c488862ccc77d5a219f1acf3a955fbf959",
+      "request": {
+        "provider": "fixture",
+        "operation": "financials",
+        "symbol": "DEMO-ECHO",
+        "exchange": "DEMO-EU",
+        "currency": "EUR",
+        "start": "2021-01-01",
+        "end": "2026-11-30",
+        "as_of": "2026-11-30T23:59:59Z",
+        "cadence": "annual",
+        "adjustment": "not_applicable",
+        "max_results": 10
+      },
+      "tool": "get_financials",
+      "provider_version": "fictional-v1",
+      "source_locator": "fixture://v1/DEMO-ECHO/financials",
+      "source_id": "src_799a67650768f4e5f1c2d33a8ae78e8bf26d11b02a7749ce6aa07f9ab2729610",
+      "started_at": "2026-12-17T20:39:50.874199Z",
+      "ended_at": "2026-12-17T20:39:51.112688Z",
+      "status": "received",
+      "kind": "fixture_fetch",
+      "provenance_id": "transportprov_66ad63c5ab67ecf031e28acf31026098b0b2ad42a496c7d256dcc0b82bd3042b",
+      "source_retrieved_at": "2026-12-01T12:00:00Z",
+      "cache_accessed_at": null,
+      "capture_id": "capture_227b40a47b9a8604029e1c4723fd2c5b33bd1954632b5e94967d9fe999487a82",
+      "cache_read": "miss",
+      "cache_write": "stored",
+      "attempts": [
+        {
+          "attempt_id": "attempt_695fec0639dce243500e43d09ea24c2020fa77e1f180bad43dac35ca8f04613f",
+          "call_id": "call_ea77c4c952e7c4d9ba5e56ab50a1c9c488862ccc77d5a219f1acf3a955fbf959",
+          "ordinal": 1,
+          "kind": "fixture_fetch",
+          "started_at": "2026-12-17T20:39:50.874849Z",
+          "ended_at": "2026-12-17T20:39:51.110565Z",
+          "status": "received",
+          "retry_delay_seconds": null,
+          "sdk_requests_started": 0
+        }
+      ]
+    },
+    {
+      "call_id": "call_bfe577ae89776a5182902c78889aa14a0a90b1b9b2830790d652fee49279c164",
+      "request": {
+        "provider": "fixture",
+        "operation": "prices",
+        "symbol": "DEMO-ALPHA",
+        "exchange": "DEMO-US",
+        "currency": "USD",
+        "start": "2025-12-31",
+        "end": "2026-11-30",
+        "as_of": "2026-11-30T23:59:59Z",
+        "cadence": "1d",
+        "adjustment": "split_adjusted",
+        "max_results": 10
+      },
+      "tool": "get_price_history",
+      "provider_version": "fictional-v1",
+      "source_locator": "fixture://v1/DEMO-ALPHA/prices",
+      "source_id": "src_0f868747bea480fced4995cbd299bdb340b1e87c6d33b49718a722ca9912de23",
+      "started_at": "2026-12-17T20:39:51.117609Z",
+      "ended_at": "2026-12-17T20:39:51.325082Z",
+      "status": "received",
+      "kind": "fixture_fetch",
+      "provenance_id": "transportprov_3ba6c43aab631efbe2886391e7ce08ceda83b925f91bd5464ef3d7c8cdc2d9ba",
+      "source_retrieved_at": "2026-12-01T12:00:00Z",
+      "cache_accessed_at": null,
+      "capture_id": "capture_14f293c493cad20e71070f76b2fea37c7f29c0acb5a658d18d2c3093a7e38a12",
+      "cache_read": "miss",
+      "cache_write": "stored",
+      "attempts": [
+        {
+          "attempt_id": "attempt_243aed93e2d655dd00f70b0869748270e32ca6eb3e81563ac0983b0b59d596a0",
+          "call_id": "call_bfe577ae89776a5182902c78889aa14a0a90b1b9b2830790d652fee49279c164",
+          "ordinal": 1,
+          "kind": "fixture_fetch",
+          "started_at": "2026-12-17T20:39:51.118054Z",
+          "ended_at": "2026-12-17T20:39:51.323956Z",
+          "status": "received",
+          "retry_delay_seconds": null,
+          "sdk_requests_started": 0
+        }
+      ]
+    },
+    {
+      "call_id": "call_63caee2f00067a2baa8a23fb9a640f60206b31726e505533130fec566cb6ae5d",
+      "request": {
+        "provider": "fixture",
+        "operation": "prices",
+        "symbol": "DEMO-GAMMA",
+        "exchange": "DEMO-US",
+        "currency": "USD",
+        "start": "2025-12-31",
+        "end": "2026-11-30",
+        "as_of": "2026-11-30T23:59:59Z",
+        "cadence": "1d",
+        "adjustment": "split_adjusted",
+        "max_results": 10
+      },
+      "tool": "get_price_history",
+      "provider_version": "fictional-v1",
+      "source_locator": "fixture://v1/DEMO-GAMMA/prices",
+      "source_id": "src_760d7acb13d86a655abe1ddc95e1b01a0d449c6b5b5f25db98e94e073c405b31",
+      "started_at": "2026-12-17T20:39:51.327703Z",
+      "ended_at": "2026-12-17T20:39:51.550985Z",
+      "status": "received",
+      "kind": "fixture_fetch",
+      "provenance_id": "transportprov_1d34b29f11dc3263ef19f5cf008f2d2cc44cd90adf0d348a13147dc7622579a2",
+      "source_retrieved_at": "2026-12-01T12:00:00Z",
+      "cache_accessed_at": null,
+      "capture_id": "capture_ca37dc23083099e295837fd16b9af5733749c52a07defde304571a954d38e3cc",
+      "cache_read": "miss",
+      "cache_write": "stored",
+      "attempts": [
+        {
+          "attempt_id": "attempt_f48070ae5512086b4a5cbc93462c698bb5e49ef76317ef346bfd678e0a2cb0f3",
+          "call_id": "call_63caee2f00067a2baa8a23fb9a640f60206b31726e505533130fec566cb6ae5d",
+          "ordinal": 1,
+          "kind": "fixture_fetch",
+          "started_at": "2026-12-17T20:39:51.328146Z",
+          "ended_at": "2026-12-17T20:39:51.549667Z",
+          "status": "received",
+          "retry_delay_seconds": null,
+          "sdk_requests_started": 0
+        }
+      ]
+    },
+    {
+      "call_id": "call_4a5c230661107d00b2e8bbdca2bed42f57fa7c6c1b8643083d76e4f03c6deb73",
+      "request": {
+        "provider": "fixture",
+        "operation": "prices",
+        "symbol": "DEMO-DELTA",
+        "exchange": "DEMO-US",
+        "currency": "USD",
+        "start": "2025-12-31",
+        "end": "2026-11-30",
+        "as_of": "2026-11-30T23:59:59Z",
+        "cadence": "1d",
+        "adjustment": "split_adjusted",
+        "max_results": 10
+      },
+      "tool": "get_price_history",
+      "provider_version": "fictional-v1",
+      "source_locator": "fixture://v1/DEMO-DELTA/prices",
+      "source_id": "src_f1e176055e390cbade72c798180c7d2afcc240b47fbae77c4deee9afa8ced9aa",
+      "started_at": "2026-12-17T20:39:51.552984Z",
+      "ended_at": "2026-12-17T20:39:51.780648Z",
+      "status": "received",
+      "kind": "fixture_fetch",
+      "provenance_id": "transportprov_470ddc07e8d1ed909c8484ca757b2390dd1cf041f459e306f2ab4e3a19a29f49",
+      "source_retrieved_at": "2026-12-01T12:00:00Z",
+      "cache_accessed_at": null,
+      "capture_id": "capture_47573c1f509692b39e281f1fe18b4e24db99e101167b3a971ca0203529662683",
+      "cache_read": "miss",
+      "cache_write": "stored",
+      "attempts": [
+        {
+          "attempt_id": "attempt_421a85bb8880284b92775eb94666d54f8cff20777b0c14d41480dda919091740",
+          "call_id": "call_4a5c230661107d00b2e8bbdca2bed42f57fa7c6c1b8643083d76e4f03c6deb73",
+          "ordinal": 1,
+          "kind": "fixture_fetch",
+          "started_at": "2026-12-17T20:39:51.553301Z",
+          "ended_at": "2026-12-17T20:39:51.779095Z",
+          "status": "received",
+          "retry_delay_seconds": null,
+          "sdk_requests_started": 0
+        }
+      ]
+    },
+    {
+      "call_id": "call_a6a2eef74c75041575787950627192221813aa1c20188a73d44b16492ae7427c",
+      "request": {
+        "provider": "fixture",
+        "operation": "prices",
+        "symbol": "DEMO-USINDEX",
+        "exchange": "DEMO-US",
+        "currency": "USD",
+        "start": "2025-12-31",
+        "end": "2026-11-30",
+        "as_of": "2026-11-30T23:59:59Z",
+        "cadence": "1d",
+        "adjustment": "split_adjusted",
+        "max_results": 10
+      },
+      "tool": "get_price_history",
+      "provider_version": "fictional-v1",
+      "source_locator": "fixture://v1/DEMO-USINDEX/prices",
+      "source_id": "src_793d77ab4fd670164edee170a82fc43a44184b50ba3d866c54e5a3bfc41c343e",
+      "started_at": "2026-12-17T20:39:51.782783Z",
+      "ended_at": "2026-12-17T20:39:51.994718Z",
+      "status": "received",
+      "kind": "fixture_fetch",
+      "provenance_id": "transportprov_75192f2acff232d0aa6493d3512a15c2e35d636ead9aa9b549851e2847b9b318",
+      "source_retrieved_at": "2026-12-01T12:00:00Z",
+      "cache_accessed_at": null,
+      "capture_id": "capture_bba1d6f4e040480378fc5a8e8218ee8501284e6f51208266c7d5a0589ec8eae1",
+      "cache_read": "miss",
+      "cache_write": "stored",
+      "attempts": [
+        {
+          "attempt_id": "attempt_10cd62dd40825ecb2eaf4d58e8a89130dcfaa1b4814fb27d5e6ac8492894a547",
+          "call_id": "call_a6a2eef74c75041575787950627192221813aa1c20188a73d44b16492ae7427c",
+          "ordinal": 1,
+          "kind": "fixture_fetch",
+          "started_at": "2026-12-17T20:39:51.783136Z",
+          "ended_at": "2026-12-17T20:39:51.992354Z",
+          "status": "received",
+          "retry_delay_seconds": null,
+          "sdk_requests_started": 0
+        }
+      ]
+    },
+    {
+      "call_id": "call_4e6888fccf34b68bdbe8ee4f9a04deeed1a0f53c06dd56ef8b7cde1230a50ea3",
+      "request": {
+        "provider": "fixture",
+        "operation": "prices",
+        "symbol": "DEMO-ECHO",
+        "exchange": "DEMO-EU",
+        "currency": "EUR",
+        "start": "2025-12-31",
+        "end": "2026-11-30",
+        "as_of": "2026-11-30T23:59:59Z",
+        "cadence": "1d",
+        "adjustment": "split_adjusted",
+        "max_results": 10
+      },
+      "tool": "get_price_history",
+      "provider_version": "fictional-v1",
+      "source_locator": "fixture://v1/DEMO-ECHO/prices",
+      "source_id": "src_d1cc759dc4230f905b1f6fd7290a87ba5b07e1473fa0753fa31e977fcecd3a90",
+      "started_at": "2026-12-17T20:39:51.996909Z",
+      "ended_at": "2026-12-17T20:39:52.220007Z",
+      "status": "received",
+      "kind": "fixture_fetch",
+      "provenance_id": "transportprov_c0619ebe052cfbe2a465f071bbb0a32d8d7867baa597fc1795ddbbdfc604e389",
+      "source_retrieved_at": "2026-12-01T12:00:00Z",
+      "cache_accessed_at": null,
+      "capture_id": "capture_17a33e5fca1fb2f67a3a9dca4fe74c680dcae5cac3682ed27d4157c487567acc",
+      "cache_read": "miss",
+      "cache_write": "stored",
+      "attempts": [
+        {
+          "attempt_id": "attempt_908dc22bea66cdeb5d16611178961c6f5e8b589c90a6d5660589df4c70820ebf",
+          "call_id": "call_4e6888fccf34b68bdbe8ee4f9a04deeed1a0f53c06dd56ef8b7cde1230a50ea3",
+          "ordinal": 1,
+          "kind": "fixture_fetch",
+          "started_at": "2026-12-17T20:39:51.997523Z",
+          "ended_at": "2026-12-17T20:39:52.219084Z",
+          "status": "received",
+          "retry_delay_seconds": null,
+          "sdk_requests_started": 0
+        }
+      ]
+    },
+    {
+      "call_id": "call_0348ce554c39837fc4b6a8eeff2ff2e6a187f84a0d74358d943adcac6f510bd1",
+      "request": {
+        "provider": "fixture",
+        "operation": "prices",
+        "symbol": "DEMO-EUINDEX",
+        "exchange": "DEMO-EU",
+        "currency": "EUR",
+        "start": "2025-12-31",
+        "end": "2026-11-30",
+        "as_of": "2026-11-30T23:59:59Z",
+        "cadence": "1d",
+        "adjustment": "split_adjusted",
+        "max_results": 10
+      },
+      "tool": "get_price_history",
+      "provider_version": "fictional-v1",
+      "source_locator": "fixture://v1/DEMO-EUINDEX/prices",
+      "source_id": "src_3c7e5d397c4b49d22b15b5454cabc9e097345b28ad71f42c60e48a1247de20da",
+      "started_at": "2026-12-17T20:39:52.221844Z",
+      "ended_at": "2026-12-17T20:39:52.486937Z",
+      "status": "received",
+      "kind": "fixture_fetch",
+      "provenance_id": "transportprov_a6f32fe9e8d88cdf07ea4eeb07ab0fa39d6f9b19dbd87eeedfea4c785a19a3b4",
+      "source_retrieved_at": "2026-12-01T12:00:00Z",
+      "cache_accessed_at": null,
+      "capture_id": "capture_edb26c5a659dac99280e4657b248d1b218d871149e8cda24033e0ccd6dd4f060",
+      "cache_read": "miss",
+      "cache_write": "stored",
+      "attempts": [
+        {
+          "attempt_id": "attempt_42032057930c7630434f2383f6d7c8216ce986c44c62e5ab8fd9bc6011eb4831",
+          "call_id": "call_0348ce554c39837fc4b6a8eeff2ff2e6a187f84a0d74358d943adcac6f510bd1",
+          "ordinal": 1,
+          "kind": "fixture_fetch",
+          "started_at": "2026-12-17T20:39:52.222194Z",
+          "ended_at": "2026-12-17T20:39:52.485284Z",
+          "status": "received",
+          "retry_delay_seconds": null,
+          "sdk_requests_started": 0
+        }
+      ]
+    },
+    {
+      "call_id": "call_c703ef16155db6df7f43772150971efa58ef7810e765978170f0ba33a0d4474f",
+      "request": {
+        "provider": "fixture",
+        "operation": "prices",
+        "symbol": "DEMO-ALPHA",
+        "exchange": "DEMO-US",
+        "currency": "USD",
+        "start": "2025-12-31",
+        "end": "2026-11-30",
+        "as_of": "2026-11-30T23:59:59Z",
+        "cadence": "1d",
+        "adjustment": "unadjusted",
+        "max_results": 10
+      },
+      "tool": "get_price_history",
+      "provider_version": "fictional-v1",
+      "source_locator": "fixture://v1/DEMO-ALPHA/prices",
+      "source_id": "src_0f868747bea480fced4995cbd299bdb340b1e87c6d33b49718a722ca9912de23",
+      "started_at": "2026-12-17T20:39:52.490078Z",
+      "ended_at": "2026-12-17T20:39:52.791650Z",
+      "status": "received",
+      "kind": "fixture_fetch",
+      "provenance_id": "transportprov_777805e9b9f69f0d7cf79bf9d56f8f8f7359ae6c26d2d6f74f4eef10a10d1d01",
+      "source_retrieved_at": "2026-12-01T12:00:00Z",
+      "cache_accessed_at": null,
+      "capture_id": "capture_8d85f76ef2886c1c3b8fa5697572e73cd824750457dce11ec2c2dbb69a7fe877",
+      "cache_read": "miss",
+      "cache_write": "stored",
+      "attempts": [
+        {
+          "attempt_id": "attempt_43ec1ca5621ce23fbaeddaeb6f0f5b895c81196ba1d20e846233018d5c75b702",
+          "call_id": "call_c703ef16155db6df7f43772150971efa58ef7810e765978170f0ba33a0d4474f",
+          "ordinal": 1,
+          "kind": "fixture_fetch",
+          "started_at": "2026-12-17T20:39:52.491029Z",
+          "ended_at": "2026-12-17T20:39:52.790020Z",
+          "status": "received",
+          "retry_delay_seconds": null,
+          "sdk_requests_started": 0
+        }
+      ]
+    },
+    {
+      "call_id": "call_01c1a66048f201c2fb6b6208b3f7e4023510bc34ff701639a8a10527fe1ca393",
+      "request": {
+        "provider": "fixture",
+        "operation": "financials",
+        "symbol": "DEMO-ALPHA",
+        "exchange": "DEMO-US",
+        "currency": "USD",
+        "start": "2021-01-01",
+        "end": "2026-11-30",
+        "as_of": "2026-11-30T23:59:59Z",
+        "cadence": "annual",
+        "adjustment": "not_applicable",
+        "max_results": 10
+      },
+      "tool": "get_financials",
+      "provider_version": "fictional-v1",
+      "source_locator": "fixture://v1/DEMO-ALPHA/financials",
+      "source_id": "src_facffcdb4bedc028665a806cbe5a05412a20119e79d8709bf354712f4c78788b",
+      "started_at": "2026-12-17T20:39:52.795451Z",
+      "ended_at": "2026-12-17T20:39:52.796985Z",
+      "status": "received",
+      "kind": "cache_hit",
+      "provenance_id": "transportprov_d901881305ab860585c50a26b1db47983dc57b4dd2cceef8fc301917869aeffc",
+      "source_retrieved_at": "2026-12-01T12:00:00Z",
+      "cache_accessed_at": "2026-12-17T20:39:52.796985Z",
+      "capture_id": "capture_6faed7fa0c332df851d54a3285be481aac936b482680bc12bd6f7efc8db94682",
+      "cache_read": "hit",
+      "cache_write": "not_attempted",
+      "attempts": []
+    },
+    {
+      "call_id": "call_b436bdb4c95e606f96100cbb66f5e9ebf029107fa0801cd7b8419b37cd2be1f6",
+      "request": {
+        "provider": "fixture",
+        "operation": "prices",
+        "symbol": "DEMO-ALPHA",
+        "exchange": "DEMO-US",
+        "currency": "USD",
+        "start": "2025-12-31",
+        "end": "2026-11-30",
+        "as_of": "2026-11-30T23:59:59Z",
+        "cadence": "1d",
+        "adjustment": "split_adjusted",
+        "max_results": 10
+      },
+      "tool": "get_price_history",
+      "provider_version": "fictional-v1",
+      "source_locator": "fixture://v1/DEMO-ALPHA/prices",
+      "source_id": "src_0f868747bea480fced4995cbd299bdb340b1e87c6d33b49718a722ca9912de23",
+      "started_at": "2026-12-17T20:39:52.801644Z",
+      "ended_at": "2026-12-17T20:39:52.802620Z",
+      "status": "received",
+      "kind": "cache_hit",
+      "provenance_id": "transportprov_d2e788c5e26a8847bf55a6e07f1ac517d40522ca590d0698f581874d5715ce11",
+      "source_retrieved_at": "2026-12-01T12:00:00Z",
+      "cache_accessed_at": "2026-12-17T20:39:52.802620Z",
+      "capture_id": "capture_14f293c493cad20e71070f76b2fea37c7f29c0acb5a658d18d2c3093a7e38a12",
+      "cache_read": "hit",
+      "cache_write": "not_attempted",
+      "attempts": []
+    }
+  ]
+}

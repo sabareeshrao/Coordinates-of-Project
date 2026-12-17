@@ -76,8 +76,8 @@ tavily-python **0.8.5**. Verified installed signatures and official references:
 
 | Adapter | Verified API / decision |
 | --- | --- |
-| yfinance history | [PriceHistory.history](https://ranaroussi.github.io/yfinance/reference/yfinance.price_history.html): inclusive start, exclusive end; gateway converts inclusive end to next date. Pass interval, timeout, raise_errors=True, auto_adjust=False, back_adjust=False, repair=False, actions=False, prepost=False. Only vendor Close split-adjusted convention in live mode; do not claim raw exchange close or verified historical vintage. |
-| yfinance statements | [Ticker.get_income_stmt](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_income_stmt.html): yearly/quarterly freq, as_dict=False, pretty=False. [Ticker.get_history_metadata](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_history_metadata.html) checks returned symbol/venue/currency. Broad get_info not invoked (unneeded estimates/ratings). No filed dates, reporting-currency attestation, exact fiscal starts or original revision metadata available from this statement method. |
+| yfinance history | [PriceHistory.history](https://ranaroussi.github.io/yfinance/reference/yfinance.price_history.html): inclusive start, exclusive end; gateway converts inclusive end to next date. Pass interval, timeout, raise_errors=True, auto_adjust=False, back_adjust=False, repair=False, actions=False in Batch 3; Batch 4 requests actions only under its additional explicit corporate-action grant, prepost=False; Batch 4 also explicitly uses keepna=True and rounding=False. Only vendor Close split-adjusted convention in live mode; do not claim raw exchange close or verified historical vintage. |
+| yfinance statements | [Ticker.get_income_stmt](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_income_stmt.html): yearly/quarterly freq, as_dict=False, pretty=False. [Ticker.get_history_metadata](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_history_metadata.html) checks returned symbol/venue/currency. Broad get_info not invoked by Batch 3; Batch 4 permits it only under an additional explicit endpoint grant for business metadata, drops all other fields and never approves the current business/currency hint as historical evidence. No filed dates, reporting-currency attestation, exact fiscal starts or original revision metadata available from this statement method. |
 | Tavily | [Search endpoint](https://docs.tavily.com/documentation/api-reference/endpoint/search), [Python SDK reference](https://docs.tavily.com/sdk/python/reference): search with topic=news, basic depth, inclusive application date bounds (end converted to next date for API before-date semantics), max_results, restrict exact approved domains; include_published_date/filter_by_published_date beta parameters via SDK kwargs. Provider's published date may be an estimated last update, so it is not verified vintage. ISO and RFC 2822 UTC timestamps supported, date-only remains unknown time. No raw article, answer, images, usage or extraction request. Only authorized HTTPS source URL and estimated date survive projection; titles/snippets/other fields discarded. |
 
 No external article URL is fetched. News rejects unknown or unauthorized hosts,
@@ -100,7 +100,7 @@ publication/vintage, actual reporting currency or full adjustment convention.
 A future row or known availability after cutoff is rejected; unsupported or
 malformed response is terminal, and an otherwise well-formed historical response
 with no matching rows is no_results. No available/approved financial facts from
-live transport; later normalization must verify actual facts independently.
+live transport; Batch 4 historical normalization retains live candidates as unverified and binds only the pinned fictional dataset to approved observations. See [historical tools](historical-tools.md).
 No current permission to invoke provider or retain/transmit data. Provider
 query limits and denial cannot be bypassed.
 
@@ -178,7 +178,7 @@ Default TTL: fixture 24h (since cache store; original fictional capture fixed),
 market 1h and news 15min (from original retrieval), shortened to explicit
 grant retention and grant expiry; **no refresh on hit**. Cache keys include
 provider + pinned version, operation, symbol, exchange, currency, interval,
-window, adjustment, cutoff, max results and authorization fingerprint.
+window, adjustment, cutoff, max results and authorization fingerprint. Batch 4 adds a market projection key version (historical-market-v2) and separate default-deny metadata/action grant flags.
 Never use expired data or stale-on-error fallback, including offline mode:
 offline reconstructs only fictional fixtures. Purge expired on operations,
 clear/purge commands fixed to this cache, not arbitrary directories. Eviction

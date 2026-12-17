@@ -1,8 +1,8 @@
 # Plan-and-Execute Equity Research Analyst — Day 07
 
-Project 6 / 20 in Coordinates-of-Project, using the supplied source plan's Day 07 label. Educational, evidence-grounded architecture demonstration — not investment advice. Batches 1–3 establish upstream references, original source integrity, data rights policy, locked environment, typed contracts, fictional benchmark and bounded provider/cache transport. **Not a working research agent yet.**
+Project 6 / 20 in Coordinates-of-Project, using the supplied source plan's Day 07 label. Educational, evidence-grounded architecture demonstration — not investment advice. Batches 1–4 establish upstream references, original source integrity, data rights policy, locked environment, typed contracts, fictional benchmark and bounded provider/cache transport, and historical financial/price normalization. **Not a working research agent yet.**
 
-## Planned runtime architecture (agent not implemented in Batches 1–3)
+## Planned runtime architecture (agent not implemented in Batches 1–4)
 
     Fictional ticker / separately authorized data identity
       -> structured planner -> bounded executor + allowed tools
@@ -13,7 +13,7 @@ Project 6 / 20 in Coordinates-of-Project, using the supplied source plan's Day 0
 
 A separate plain ReAct loop will use the same tool layer, matched evidence, budgets and downstream report contract for comparison. The historical stock-research agent in baseline/ is unchanged and separate from both new architectures. It prompts for a verdict; that behavior is not allowed in the enhanced application.
 
-Read [planning pattern notes](NOTES.md), [verified upstream references](docs/references.md), [data policy](docs/data-policy.md), [environment and dependencies](docs/environment.md), [setup results](results.md) and the [Batch 1](../BATCH-01-HANDOFF.md), [Batch 2](../BATCH-02-HANDOFF.md) and [Batch 3](../BATCH-03-HANDOFF.md) handoffs.
+Read [planning pattern notes](NOTES.md), [verified upstream references](docs/references.md), [data policy](docs/data-policy.md), [environment and dependencies](docs/environment.md), [setup results](results.md) and the [Batch 1](../BATCH-01-HANDOFF.md), [Batch 2](../BATCH-02-HANDOFF.md), [Batch 3](../BATCH-03-HANDOFF.md) and [Batch 4](../BATCH-04-HANDOFF.md) handoffs.
 
 ## Reproducible local setup
 
@@ -27,8 +27,9 @@ Python 3.12, uv. From this directory:
     uv run --locked --offline python fixtures/check_expected.py
     uv run --locked --offline python tools/provider_smoke.py
     uv run --locked --offline python tools/provider_smoke.py --preflight
+    uv run --locked --offline python tools/historical_smoke.py
 
-No key needed. No market, news or model requests. See environment.md for isolated baseline instructions. Batch 1 uses only configuration defaults and local library/import tests; Batch 2 defines strict [data/state contracts](docs/contracts.md) and the [fictional dataset](fixtures/README.md); Batch 3 implements the [provider authorization, transport and cache boundary](docs/provider-boundary.md); later batches implement financial interpretation, graph, reports and UI. Do not invoke a nonexistent Streamlit app or claim a Pages deployment.
+No key needed. No market, news or model requests. See environment.md for isolated baseline instructions. Batch 1 uses only configuration defaults and local library/import tests; Batch 2 defines strict [data/state contracts](docs/contracts.md) and the [fictional dataset](fixtures/README.md); Batch 3 implements the [provider authorization, transport and cache boundary](docs/provider-boundary.md); Batch 4 adds [historical financial statements and price tools](docs/historical-tools.md); later batches implement peers/news, calculations, graph, reports and UI. Do not invoke a nonexistent Streamlit app or claim a Pages deployment.
 
 Default public mode is fictional-only. config/defaults.toml and .env.example record offline/no-live defaults. Batch 3 enforces these defaults before provider/cache access. Live mode requires independently verified terms/rights, explicit local operator flags, and an exact local SourceGrant; no live access has been authorized or tested. Keep local raw data, private results and secrets out of Git. No public hosted financial service, trading, forward estimates, target prices or buy/sell recommendations.
 
@@ -43,6 +44,7 @@ Default public mode is fictional-only. config/defaults.toml and .env.example rec
 - [ ] Actual original two-ticker run (Pending, not authorized; no provider credentials or source rights available).
 - [x] Data/state contracts, versioned fictional fixture generator, schema/dataset manifests, independent expected-answer checks (Batch 2).
 - [x] Bounded fictional/live provider adapters, authorization, cache, retries/cancellation, auditable transport and offline smoke (Batch 3). Live trial Pending.
-- [ ] Finance tools, planning/comparator, report/UI, evaluation and Code Coordinate IDE (later batches).
+- [x] Historical statement/price normalization, source evidence and benchmark date alignment (Batch 4). No provider-vintage or return claims.
+- [ ] Peer/news tools, calculation formulas, planning/comparator, report/UI, evaluation and Code Coordinate IDE (later batches).
 
 No completed-project catalog entry or deployment until verified final release.
