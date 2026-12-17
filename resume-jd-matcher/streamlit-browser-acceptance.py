@@ -43,7 +43,12 @@ def main():
         expect(canvas).to_be_visible()
         canvas.scroll_into_view_if_needed()
         # Third row: 35px header + two preceding rows + half row height.
-        canvas.click(position={"x":17,"y":122})
+        # Glide owns pointer events on its transparent scroller over the
+        # visible canvas. A genuine mouse click at the measured canvas
+        # coordinates reaches that scroller (no forced DOM event).
+        bounds=canvas.bounding_box()
+        assert bounds and bounds["height"]>=145
+        page.mouse.click(bounds["x"]+17,bounds["y"]+122)
         expect(page.get_by_role("heading",name="Evidence review — DOC-003",exact=True)).to_be_visible(timeout=15000)
         # Row selection disables the alternate selector by design.
         expect(box).to_be_disabled()
