@@ -31,9 +31,9 @@ async function ready(url,child){
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:18766');
   await page.getByRole('heading',{name:'Chinook Analytics'}).waitFor({timeout:30000});
-  await page.getByLabel('Analytics API key').fill(key);
+  await page.getByLabel('Analytics API key',{exact:true}).fill(key);
   await page.getByRole('button',{name:'Run query'}).click();
-  await page.getByText(/174\.24/).waitFor({timeout:30000});
+  await page.getByTestId('stText').filter({hasText:/174\.24/}).waitFor({timeout:30000});
   await page.getByRole('heading',{name:'Chart',exact:true}).waitFor({timeout:30000});
   await page.getByText('5 rows returned · Maximum 200 rows').waitFor({timeout:30000});
   // Confirm actual API fixture rows, canonical SQL and chart data independently.
@@ -42,10 +42,10 @@ async function ready(url,child){
   const data=await response.json(),gold=JSON.parse(fs.readFileSync(path.join(project,'evals/gold_results.json'),'utf8')).results.find(r=>r.id==='Q23');
   assert.deepEqual(data.rows,gold.rows);assert.deepEqual(data.columns,gold.columns);assert(data.chart&&data.sql.startsWith('WITH'));
   await page.screenshot({path:path.join(qa,'streamlit-demo.png'),fullPage:true});
-  await page.getByLabel('Analytics question').fill('Who are our best customers?');
+  await page.getByLabel('Analytics question',{exact:true}).fill('Who are our best customers?');
   await page.getByRole('button',{name:'Run query'}).click();
   await page.getByText('Clarification needed',{exact:true}).waitFor({timeout:30000});
-  await page.getByLabel('Analytics API key').fill('invalid-demo-key');
+  await page.getByLabel('Analytics API key',{exact:true}).fill('invalid-demo-key');
   await page.getByRole('button',{name:'Run query'}).click();
   await page.getByText(/Invalid or missing API key/).waitFor({timeout:30000});
   assert.deepEqual(errors,[]);
