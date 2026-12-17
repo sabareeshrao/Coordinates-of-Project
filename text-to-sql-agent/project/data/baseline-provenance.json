@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/ashishpatel26/500-AI-Agents-Projects",
+  "directory": "agents/04-sql-query-agent",
+  "commit": "7de56703e59528ae076a0d2ce73a4beb9d654792",
+  "license": "MIT",
+  "files": {
+    ".env.example": "3cac181dfed1f43a34eb222146d112008d1b6a6e",
+    "README.md": "c8bed930bc4bde56b41f6f3c8bcf287506514c00",
+    "agent.py": "733ec5feb2ec83dfd9dc798c6e0499dc16b097d0",
+    "metadata.yaml": "4c6e1e2c0660522922c1d7cab6cebb038f44abc2",
+    "requirements.txt": "70c75037a718149eeb803a089450e54c6a22f8ee",
+    "LICENSE": "ba0a9475612544a9e47f814358725a54ab355e9f"
+  },
+  "license_source": "LICENSE"
+}

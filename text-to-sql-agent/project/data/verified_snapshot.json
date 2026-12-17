@@ -1,0 +1,418 @@
+{
+  "snapshot": {
+    "sha256": "bdf635be69850bd3be09c9a2dbeef7ddfb80036bd3ef3381383cd03b61e4a61a",
+    "sqlite_version": "3.55.0",
+    "quick_check": "ok",
+    "foreign_key_check": "ok",
+    "invoice_date_min": "2009-01-01 00:00:00",
+    "invoice_date_max": "2013-12-22 00:00:00",
+    "invoice_count": 412,
+    "table_count": 11,
+    "tables": [
+      {
+        "name": "Album",
+        "row_count": 347,
+        "columns": [
+          {
+            "name": "AlbumId",
+            "type": "INTEGER",
+            "primary_key": 1
+          },
+          {
+            "name": "Title",
+            "type": "NVARCHAR(160)",
+            "primary_key": 0
+          },
+          {
+            "name": "ArtistId",
+            "type": "INTEGER",
+            "primary_key": 0
+          }
+        ],
+        "create_sql": "CREATE TABLE [Album]\n(\n    [AlbumId] INTEGER  NOT NULL,\n    [Title] NVARCHAR(160)  NOT NULL,\n    [ArtistId] INTEGER  NOT NULL,\n    CONSTRAINT [PK_Album] PRIMARY KEY  ([AlbumId]),\n    FOREIGN KEY ([ArtistId]) REFERENCES [Artist] ([ArtistId]) \n\t\tON DELETE NO ACTION ON UPDATE NO ACTION\n)"
+      },
+      {
+        "name": "Artist",
+        "row_count": 275,
+        "columns": [
+          {
+            "name": "ArtistId",
+            "type": "INTEGER",
+            "primary_key": 1
+          },
+          {
+            "name": "Name",
+            "type": "NVARCHAR(120)",
+            "primary_key": 0
+          }
+        ],
+        "create_sql": "CREATE TABLE [Artist]\n(\n    [ArtistId] INTEGER  NOT NULL,\n    [Name] NVARCHAR(120),\n    CONSTRAINT [PK_Artist] PRIMARY KEY  ([ArtistId])\n)"
+      },
+      {
+        "name": "Customer",
+        "row_count": 59,
+        "columns": [
+          {
+            "name": "CustomerId",
+            "type": "INTEGER",
+            "primary_key": 1
+          },
+          {
+            "name": "FirstName",
+            "type": "NVARCHAR(40)",
+            "primary_key": 0
+          },
+          {
+            "name": "LastName",
+            "type": "NVARCHAR(20)",
+            "primary_key": 0
+          },
+          {
+            "name": "Company",
+            "type": "NVARCHAR(80)",
+            "primary_key": 0
+          },
+          {
+            "name": "Address",
+            "type": "NVARCHAR(70)",
+            "primary_key": 0
+          },
+          {
+            "name": "City",
+            "type": "NVARCHAR(40)",
+            "primary_key": 0
+          },
+          {
+            "name": "State",
+            "type": "NVARCHAR(40)",
+            "primary_key": 0
+          },
+          {
+            "name": "Country",
+            "type": "NVARCHAR(40)",
+            "primary_key": 0
+          },
+          {
+            "name": "PostalCode",
+            "type": "NVARCHAR(10)",
+            "primary_key": 0
+          },
+          {
+            "name": "Phone",
+            "type": "NVARCHAR(24)",
+            "primary_key": 0
+          },
+          {
+            "name": "Fax",
+            "type": "NVARCHAR(24)",
+            "primary_key": 0
+          },
+          {
+            "name": "Email",
+            "type": "NVARCHAR(60)",
+            "primary_key": 0
+          },
+          {
+            "name": "SupportRepId",
+            "type": "INTEGER",
+            "primary_key": 0
+          }
+        ],
+        "create_sql": "CREATE TABLE [Customer]\n(\n    [CustomerId] INTEGER  NOT NULL,\n    [FirstName] NVARCHAR(40)  NOT NULL,\n    [LastName] NVARCHAR(20)  NOT NULL,\n    [Company] NVARCHAR(80),\n    [Address] NVARCHAR(70),\n    [City] NVARCHAR(40),\n    [State] NVARCHAR(40),\n    [Country] NVARCHAR(40),\n    [PostalCode] NVARCHAR(10),\n    [Phone] NVARCHAR(24),\n    [Fax] NVARCHAR(24),\n    [Email] NVARCHAR(60)  NOT NULL,\n    [SupportRepId] INTEGER,\n    CONSTRAINT [PK_Customer] PRIMARY KEY  ([CustomerId]),\n    FOREIGN KEY ([SupportRepId]) REFERENCES [Employee] ([EmployeeId]) \n\t\tON DELETE NO ACTION ON UPDATE NO ACTION\n)"
+      },
+      {
+        "name": "Employee",
+        "row_count": 8,
+        "columns": [
+          {
+            "name": "EmployeeId",
+            "type": "INTEGER",
+            "primary_key": 1
+          },
+          {
+            "name": "LastName",
+            "type": "NVARCHAR(20)",
+            "primary_key": 0
+          },
+          {
+            "name": "FirstName",
+            "type": "NVARCHAR(20)",
+            "primary_key": 0
+          },
+          {
+            "name": "Title",
+            "type": "NVARCHAR(30)",
+            "primary_key": 0
+          },
+          {
+            "name": "ReportsTo",
+            "type": "INTEGER",
+            "primary_key": 0
+          },
+          {
+            "name": "BirthDate",
+            "type": "DATETIME",
+            "primary_key": 0
+          },
+          {
+            "name": "HireDate",
+            "type": "DATETIME",
+            "primary_key": 0
+          },
+          {
+            "name": "Address",
+            "type": "NVARCHAR(70)",
+            "primary_key": 0
+          },
+          {
+            "name": "City",
+            "type": "NVARCHAR(40)",
+            "primary_key": 0
+          },
+          {
+            "name": "State",
+            "type": "NVARCHAR(40)",
+            "primary_key": 0
+          },
+          {
+            "name": "Country",
+            "type": "NVARCHAR(40)",
+            "primary_key": 0
+          },
+          {
+            "name": "PostalCode",
+            "type": "NVARCHAR(10)",
+            "primary_key": 0
+          },
+          {
+            "name": "Phone",
+            "type": "NVARCHAR(24)",
+            "primary_key": 0
+          },
+          {
+            "name": "Fax",
+            "type": "NVARCHAR(24)",
+            "primary_key": 0
+          },
+          {
+            "name": "Email",
+            "type": "NVARCHAR(60)",
+            "primary_key": 0
+          }
+        ],
+        "create_sql": "CREATE TABLE [Employee]\n(\n    [EmployeeId] INTEGER  NOT NULL,\n    [LastName] NVARCHAR(20)  NOT NULL,\n    [FirstName] NVARCHAR(20)  NOT NULL,\n    [Title] NVARCHAR(30),\n    [ReportsTo] INTEGER,\n    [BirthDate] DATETIME,\n    [HireDate] DATETIME,\n    [Address] NVARCHAR(70),\n    [City] NVARCHAR(40),\n    [State] NVARCHAR(40),\n    [Country] NVARCHAR(40),\n    [PostalCode] NVARCHAR(10),\n    [Phone] NVARCHAR(24),\n    [Fax] NVARCHAR(24),\n    [Email] NVARCHAR(60),\n    CONSTRAINT [PK_Employee] PRIMARY KEY  ([EmployeeId]),\n    FOREIGN KEY ([ReportsTo]) REFERENCES [Employee] ([EmployeeId]) \n\t\tON DELETE NO ACTION ON UPDATE NO ACTION\n)"
+      },
+      {
+        "name": "Genre",
+        "row_count": 25,
+        "columns": [
+          {
+            "name": "GenreId",
+            "type": "INTEGER",
+            "primary_key": 1
+          },
+          {
+            "name": "Name",
+            "type": "NVARCHAR(120)",
+            "primary_key": 0
+          }
+        ],
+        "create_sql": "CREATE TABLE [Genre]\n(\n    [GenreId] INTEGER  NOT NULL,\n    [Name] NVARCHAR(120),\n    CONSTRAINT [PK_Genre] PRIMARY KEY  ([GenreId])\n)"
+      },
+      {
+        "name": "Invoice",
+        "row_count": 412,
+        "columns": [
+          {
+            "name": "InvoiceId",
+            "type": "INTEGER",
+            "primary_key": 1
+          },
+          {
+            "name": "CustomerId",
+            "type": "INTEGER",
+            "primary_key": 0
+          },
+          {
+            "name": "InvoiceDate",
+            "type": "DATETIME",
+            "primary_key": 0
+          },
+          {
+            "name": "BillingAddress",
+            "type": "NVARCHAR(70)",
+            "primary_key": 0
+          },
+          {
+            "name": "BillingCity",
+            "type": "NVARCHAR(40)",
+            "primary_key": 0
+          },
+          {
+            "name": "BillingState",
+            "type": "NVARCHAR(40)",
+            "primary_key": 0
+          },
+          {
+            "name": "BillingCountry",
+            "type": "NVARCHAR(40)",
+            "primary_key": 0
+          },
+          {
+            "name": "BillingPostalCode",
+            "type": "NVARCHAR(10)",
+            "primary_key": 0
+          },
+          {
+            "name": "Total",
+            "type": "NUMERIC(10,2)",
+            "primary_key": 0
+          }
+        ],
+        "create_sql": "CREATE TABLE [Invoice]\n(\n    [InvoiceId] INTEGER  NOT NULL,\n    [CustomerId] INTEGER  NOT NULL,\n    [InvoiceDate] DATETIME  NOT NULL,\n    [BillingAddress] NVARCHAR(70),\n    [BillingCity] NVARCHAR(40),\n    [BillingState] NVARCHAR(40),\n    [BillingCountry] NVARCHAR(40),\n    [BillingPostalCode] NVARCHAR(10),\n    [Total] NUMERIC(10,2)  NOT NULL,\n    CONSTRAINT [PK_Invoice] PRIMARY KEY  ([InvoiceId]),\n    FOREIGN KEY ([CustomerId]) REFERENCES [Customer] ([CustomerId]) \n\t\tON DELETE NO ACTION ON UPDATE NO ACTION\n)"
+      },
+      {
+        "name": "InvoiceLine",
+        "row_count": 2240,
+        "columns": [
+          {
+            "name": "InvoiceLineId",
+            "type": "INTEGER",
+            "primary_key": 1
+          },
+          {
+            "name": "InvoiceId",
+            "type": "INTEGER",
+            "primary_key": 0
+          },
+          {
+            "name": "TrackId",
+            "type": "INTEGER",
+            "primary_key": 0
+          },
+          {
+            "name": "UnitPrice",
+            "type": "NUMERIC(10,2)",
+            "primary_key": 0
+          },
+          {
+            "name": "Quantity",
+            "type": "INTEGER",
+            "primary_key": 0
+          }
+        ],
+        "create_sql": "CREATE TABLE [InvoiceLine]\n(\n    [InvoiceLineId] INTEGER  NOT NULL,\n    [InvoiceId] INTEGER  NOT NULL,\n    [TrackId] INTEGER  NOT NULL,\n    [UnitPrice] NUMERIC(10,2)  NOT NULL,\n    [Quantity] INTEGER  NOT NULL,\n    CONSTRAINT [PK_InvoiceLine] PRIMARY KEY  ([InvoiceLineId]),\n    FOREIGN KEY ([InvoiceId]) REFERENCES [Invoice] ([InvoiceId]) \n\t\tON DELETE NO ACTION ON UPDATE NO ACTION,\n    FOREIGN KEY ([TrackId]) REFERENCES [Track] ([TrackId]) \n\t\tON DELETE NO ACTION ON UPDATE NO ACTION\n)"
+      },
+      {
+        "name": "MediaType",
+        "row_count": 5,
+        "columns": [
+          {
+            "name": "MediaTypeId",
+            "type": "INTEGER",
+            "primary_key": 1
+          },
+          {
+            "name": "Name",
+            "type": "NVARCHAR(120)",
+            "primary_key": 0
+          }
+        ],
+        "create_sql": "CREATE TABLE [MediaType]\n(\n    [MediaTypeId] INTEGER  NOT NULL,\n    [Name] NVARCHAR(120),\n    CONSTRAINT [PK_MediaType] PRIMARY KEY  ([MediaTypeId])\n)"
+      },
+      {
+        "name": "Playlist",
+        "row_count": 18,
+        "columns": [
+          {
+            "name": "PlaylistId",
+            "type": "INTEGER",
+            "primary_key": 1
+          },
+          {
+            "name": "Name",
+            "type": "NVARCHAR(120)",
+            "primary_key": 0
+          }
+        ],
+        "create_sql": "CREATE TABLE [Playlist]\n(\n    [PlaylistId] INTEGER  NOT NULL,\n    [Name] NVARCHAR(120),\n    CONSTRAINT [PK_Playlist] PRIMARY KEY  ([PlaylistId])\n)"
+      },
+      {
+        "name": "PlaylistTrack",
+        "row_count": 8715,
+        "columns": [
+          {
+            "name": "PlaylistId",
+            "type": "INTEGER",
+            "primary_key": 1
+          },
+          {
+            "name": "TrackId",
+            "type": "INTEGER",
+            "primary_key": 2
+          }
+        ],
+        "create_sql": "CREATE TABLE [PlaylistTrack]\n(\n    [PlaylistId] INTEGER  NOT NULL,\n    [TrackId] INTEGER  NOT NULL,\n    CONSTRAINT [PK_PlaylistTrack] PRIMARY KEY  ([PlaylistId], [TrackId]),\n    FOREIGN KEY ([PlaylistId]) REFERENCES [Playlist] ([PlaylistId]) \n\t\tON DELETE NO ACTION ON UPDATE NO ACTION,\n    FOREIGN KEY ([TrackId]) REFERENCES [Track] ([TrackId]) \n\t\tON DELETE NO ACTION ON UPDATE NO ACTION\n)"
+      },
+      {
+        "name": "Track",
+        "row_count": 3503,
+        "columns": [
+          {
+            "name": "TrackId",
+            "type": "INTEGER",
+            "primary_key": 1
+          },
+          {
+            "name": "Name",
+            "type": "NVARCHAR(200)",
+            "primary_key": 0
+          },
+          {
+            "name": "AlbumId",
+            "type": "INTEGER",
+            "primary_key": 0
+          },
+          {
+            "name": "MediaTypeId",
+            "type": "INTEGER",
+            "primary_key": 0
+          },
+          {
+            "name": "GenreId",
+            "type": "INTEGER",
+            "primary_key": 0
+          },
+          {
+            "name": "Composer",
+            "type": "NVARCHAR(220)",
+            "primary_key": 0
+          },
+          {
+            "name": "Milliseconds",
+            "type": "INTEGER",
+            "primary_key": 0
+          },
+          {
+            "name": "Bytes",
+            "type": "INTEGER",
+            "primary_key": 0
+          },
+          {
+            "name": "UnitPrice",
+            "type": "NUMERIC(10,2)",
+            "primary_key": 0
+          }
+        ],
+        "create_sql": "CREATE TABLE [Track]\n(\n    [TrackId] INTEGER  NOT NULL,\n    [Name] NVARCHAR(200)  NOT NULL,\n    [AlbumId] INTEGER,\n    [MediaTypeId] INTEGER  NOT NULL,\n    [GenreId] INTEGER,\n    [Composer] NVARCHAR(220),\n    [Milliseconds] INTEGER  NOT NULL,\n    [Bytes] INTEGER,\n    [UnitPrice] NUMERIC(10,2)  NOT NULL,\n    CONSTRAINT [PK_Track] PRIMARY KEY  ([TrackId]),\n    FOREIGN KEY ([AlbumId]) REFERENCES [Album] ([AlbumId]) \n\t\tON DELETE NO ACTION ON UPDATE NO ACTION,\n    FOREIGN KEY ([GenreId]) REFERENCES [Genre] ([GenreId]) \n\t\tON DELETE NO ACTION ON UPDATE NO ACTION,\n    FOREIGN KEY ([MediaTypeId]) REFERENCES [MediaType] ([MediaTypeId]) \n\t\tON DELETE NO ACTION ON UPDATE NO ACTION\n)"
+      }
+    ]
+  },
+  "read_only": {
+    "invoice_count": 412,
+    "write_blocked": true,
+    "sqlite_error": "SQLITE_READONLY",
+    "message": "attempt to write a readonly database",
+    "sha256_unchanged": true
+  }
+}
