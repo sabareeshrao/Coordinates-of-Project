@@ -1,6 +1,6 @@
 # Day 06 — Self-Critiquing Technical Writer — implementation plan
 
-Status: **Batch 01 started (scope/reference audit only)**. This document is the plan, not evidence of an implemented or released application. The completed-project catalog remains unchanged until acceptance.
+Status: **Batch 01 foundation complete locally** — see [Batch 01 handoff](BATCH-01-HANDOFF.md). Live provider execution remains Pending; later batches are not implemented. This plan is not evidence of a finished or released application. The completed-project catalog remains unchanged until acceptance.
 
 ## Goal and boundaries
 

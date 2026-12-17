@@ -1,0 +1,34 @@
+# Day 06 Batch 01 — Baseline, research and foundation
+
+Local acceptance: **PASS** for all eight foundation tasks (Tasks 01–08), including both locked environment installs and offline preflight. Original baseline full provider-driven notebook execution and actual human scoring remain **Pending** by design, not silently skipped or represented as successes. Batch 02 has not started. No prior project, master specification or catalog data is modified.
+
+## Requirement-by-requirement reconciliation
+
+| Task | Status | Verified deliverable |
+|---|---|---|
+| 01 Audit/pin original notebooks, license, history/dependencies | Pass | Archived pointer update [fbcb8a911b626b4373fd4aff9624124e9532987f](https://github.com/langchain-ai/langgraph/commit/fbcb8a911b626b4373fd4aff9624124e9532987f) refers to pinned [23961cff61a42b52525f3b20b4094d8d2fba1744](https://github.com/langchain-ai/langgraph/tree/23961cff61a42b52525f3b20b4094d8d2fba1744). Reviewed actual two notebooks' code, install cells, original docs dependency declaration, MIT license and archived revision; [provenance](project/baseline/provenance.json). Scope limited to these source and archive links, not exhaustive upstream history. |
+| 02 Preserve bytes and isolated baseline + actual preflight | Pass offline; live Pending | Four exact original Git blobs, independent SHA-256 record, [isolated lock/setup](project/baseline/README.md), actual [preflight](project/results/baseline-preflight.json): valid schemas, 23 compiled Python cells, two pip magic skips, 25 imported API attributes, four actual original pure routing checks with synthetic state. No provider calls. |
+| 03 Current reference research/NOTES.md | Pass | [NOTES.md](project/NOTES.md) distinguishes within-task Reflection, structured search-grounded archived Reflexion and enhanced cross-task lessons; actual source cell mapping, official Graph API, memory, ChatOpenAI and Tavily docs. |
+| 04 Package setup and lock | Pass | [pyproject](project/pyproject.toml), [lock](project/uv.lock), Python 3.12, ignored secrets/runtime and explicit .env.example; 83 enhanced lock package records and 129 historical baseline lock records. Both actual locked installs and offline lock checks passed. |
+| 05 Offline/live scope, permissions, allowed corpus and caps | Pass foundation | [Provider policy](project/docs/provider-policy.md), typed local settings, reviewed task registry and fail-closed preflight. Offline [ready](project/results/offline-preflight.json); unauthorized live [Pending](project/results/live-preflight.json), exit code 2. Future live requests still disallowed, actual per-call adapters/ledger and price enforcement are Batch 02. |
+| 06 20 tasks and matched split | Pass | [JSONL](project/evals/tasks.jsonl), [manifest](project/evals/manifest.json), pinned SHA-256 and per-row fingerprints, 10 acquisition / 10 held-out and 100 coverage requirements across 10 distinct matched families. Tests check IDs, split, duplicates, unknown domains, tampering and unreviewed manifests. |
+| 07 Five-criterion rubric and human protocol | Pass specification | [Rubric](project/rubric.md), 15 anchor descriptions at 3/6/9, equal-weight exact arithmetic, quality threshold, improvement/round/invalid-draft rules and blinded ten-draft human calibration protocol. Actual human labels remain Pending. |
+| 08 Reproducible fixture validation/tests | Pass | [81 pytest tests](project/results/batch01-pytest.xml), [summary](project/results/batch01-summary.json), [independent reconciliation](project/results/foundation-audit.json), and path-limited CI workflow. Test runner denies socket connections; no SDK clients created. Real compiled provider-free LangGraph conditional graph, exact SDK attributes and offline matplotlib PNG smoke. |
+
+## Executed local evidence
+
+- Enhanced `uv lock`, `uv sync --locked`, `uv lock --check --offline`: pass.
+- Baseline historical cutoff lock, `uv sync --locked`, `uv lock --check --offline`: pass. Initial sync rejected a CLI-only cutoff mismatch (lock validation correctly failed); persisted cutoff in baseline pyproject and reran successfully, without replacing the historical resolution.
+- Baseline `uv run --locked python preflight.py`: pass. Reflection 20 cells (12 code, 11 syntax-compiled, one install magic skipped); Reflexion 23 cells (13 code, 12 syntax-compiled, one install magic skipped). Upstream historical outputs retained. Source notebook bytes total 1,102,281.
+- `uv run --locked --no-sync pytest -q --junitxml=results/batch01-pytest.xml`: 81 passed, 0 failures, 0 errors, 0 skipped, terminal elapsed 8.94s.  Targeted actual stack smoke is not a full Actor/Critic/Revisor execution.
+- Offline CLI returns 0, `offline_ready`, zero calls. Live CLI without consent returns 2, Pending, zero calls. Independent stdlib artifact auditor matches four exact blobs, task and manifest hashes, all 20 row hashes, 100 requirements, 10 paired families, 81 tests, baseline and CLI results.
+- GitHub Actions workflow added for independently reproducing these results on push. CI results are separate from the local pass; see repository Actions for the actual status.
+
+## Decision register and limitations
+
+- Chose Python 3.12, version-ranged direct requirements plus actual reproducible lock, and independent historical resolution cutoff for the baseline instead of mutating notebook install cells. The baseline lock is our isolated resolved environment, not the original kernel's exact dependency manifest. Real Fireworks/Anthropic/Tavily model availability and credentials not verified; no live API expenditure authorized. Current archive notebooks preserve outputs including original public rendered examples; narrow key-pattern scan passed, not a full security review.
+- Task IDs T01–T20 are original synthetic prompts, paired by family rather than identical to measure transfer. Held-out is procedural, not a secret dataset. Public search domains are declared, not yet verified retrieved evidence; Batch 02 must validate host and specific GitHub path plus query/evidence content, track cost and prevent unapproved access.
+- Round 0 initial, up to three revisions. Proposed per-task guard defaults (e.g. 700 words, 12 searches, 200-cent ceiling) are planning limits, not measured metrics or permission to spend. A 0.3 gain threshold is deliberate from the brief; with five integer subscores, means move in 0.2 increments.
+- Human calibration protocol ready; no genuine ten scored drafts available. No live baseline/enhanced scores, performance comparison, cost/latency metrics, or claims about learning. No deployed app, no source-coordinate counts. Full writer graph in Batch 03, memory Batch 04, evaluation Batch 06, Streamlit Batch 07, IDE Batch 08, release Batch 09.
+
+**Next: Batch 02 Tasks 09–16** — typed contracts, verified provider adapters, citations/evidence, usage ledger, retries, and offline deterministic fixtures.

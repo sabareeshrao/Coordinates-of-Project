@@ -1,0 +1,52 @@
+name: Day 06 technical writer foundation
+on:
+  push:
+    paths:
+      - 'self-critiquing-writer/**'
+      - '.github/workflows/self-critiquing-writer.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: self-critiquing-writer/project
+    env:
+      OPENAI_API_KEY: ''
+      TAVILY_API_KEY: ''
+      ANTHROPIC_API_KEY: ''
+      FIREWORKS_API_KEY: ''
+      LANGSMITH_TRACING: 'false'
+      LANGCHAIN_TRACING_V2: 'false'
+      LANGCHAIN_TRACING: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install locked independent environments
+        run: |
+          python -m pip install uv==0.13.15
+          uv sync --locked
+          uv lock --check --offline
+          (cd baseline && uv sync --locked && uv lock --check --offline)
+      - name: Run offline regressions and baseline preflight
+        run: |
+          out="${RUNNER_TEMP}/day06-foundation"
+          mkdir -p "$out"
+          uv run --locked pytest -q --junitxml="$out/batch01-pytest.xml"
+          (cd baseline && uv run --locked python preflight.py) > "$out/baseline-preflight.json"
+          PYTHONPATH=src uv run --locked python -m technical_writer.preflight > "$out/offline-preflight.json"
+          rc=0
+          PYTHONPATH=src uv run --locked python -m technical_writer.preflight --mode live > "$out/live-preflight.json" || rc=$?
+          test "$rc" = 2
+          python tools/audit_foundation.py --results-dir "$out" > "$out/foundation-audit.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: day06-foundation-evidence
+          path: ${{ runner.temp }}/day06-foundation/
+          if-no-files-found: warn

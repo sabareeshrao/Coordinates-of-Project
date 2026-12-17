@@ -1,0 +1,9 @@
+{
+  "status": "pass",
+  "source_blobs": 4,
+  "task_rows": 20,
+  "requirements": 100,
+  "paired_families": 10,
+  "pytest_passed": 81,
+  "provider_calls": 0
+}

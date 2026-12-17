@@ -1,0 +1,29 @@
+{
+  "python": "3.12.16",
+  "uv": "0.13.15",
+  "enhanced_lock_package_records": 83,
+  "baseline_lock_package_records": 129,
+  "enhanced_packages": {
+    "langchain": "1.7.0",
+    "langgraph": "1.3.4",
+    "langchain-openai": "1.8.10",
+    "tavily-python": "0.8.5",
+    "pydantic": "2.14.4",
+    "matplotlib": "3.11.2",
+    "python-dotenv": "1.2.4",
+    "streamlit": "1.68.0",
+    "pytest": "9.2.0"
+  },
+  "pytest": {
+    "tests": 81,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit_elapsed_seconds": 8.948
+  },
+  "lock_check": "both uv lock --check --offline passed after locked sync",
+  "provider_calls": 0,
+  "live_execution": "Pending: no provider authorization",
+  "human_calibration": "Pending: no human score labels",
+  "scope": "Local foundation validation, not a benchmark or full writer."
+}

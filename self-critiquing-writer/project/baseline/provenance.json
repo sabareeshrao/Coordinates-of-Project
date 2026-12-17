@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/langchain-ai/langgraph",
+  "source_revision": "23961cff61a42b52525f3b20b4094d8d2fba1744",
+  "source_revision_date_utc": "2026-01-09T19:45:09Z",
+  "archive_notice_revision": "fbcb8a911b626b4373fd4aff9624124e9532987f",
+  "archive_notice_date_utc": "2026-01-26T06:00:16Z",
+  "license": "MIT; retained upstream license and copyright",
+  "retrieval": "Fetched pinned public raw files; Git blob hashes independently matched against GitHub contents metadata. Notebook bytes include archived outputs/metadata; these are upstream, not newly executed.",
+  "files": [
+    {
+      "local_path": "upstream/reflection.ipynb",
+      "upstream_path": "docs/docs/tutorials/reflection/reflection.ipynb",
+      "bytes": 480733,
+      "git_blob_sha": "26d6fe60dd3c1b27d55db292c0abd48b55d19f4b",
+      "sha256": "7b882ee58c3082f01f62bd0e410ca13484168c62ef0c80bed3891f20a96ec082"
+    },
+    {
+      "local_path": "upstream/reflexion.ipynb",
+      "upstream_path": "docs/docs/tutorials/reflexion/reflexion.ipynb",
+      "bytes": 621548,
+      "git_blob_sha": "a9a1ea87d6048fc54ed91bda9330f6658c7c6a2b",
+      "sha256": "b5a5bf7b7e357f2791771ccc0d7e048c887717926854ff89a5363907b2ac3526"
+    },
+    {
+      "local_path": "upstream/LICENSE",
+      "upstream_path": "LICENSE",
+      "bytes": 1072,
+      "git_blob_sha": "fc0602feecdd6748623c852ab534e1ca612673c7",
+      "sha256": "d9bb52f2e3540d60ff50d8f0f5b6ba649b7fd346948c4c3d086c8afb120763c7"
+    },
+    {
+      "local_path": "upstream/docs-pyproject.toml",
+      "upstream_path": "docs/pyproject.toml",
+      "bytes": 3315,
+      "git_blob_sha": "7650912dbe14df4c84516ecc0e19cf90596de094",
+      "sha256": "7348becba711e3b5201bb63d43bc03a10625e95efd2594c39e2c3559c53336b7"
+    }
+  ],
+  "environment": "Separate uv project with historical resolution cutoff at source revision date; selected direct dependencies based on code-cell imports and install magics; not claimed as original runtime environment."
+}
