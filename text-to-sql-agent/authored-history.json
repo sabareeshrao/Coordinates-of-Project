@@ -1,0 +1,565 @@
+[
+  {
+    "sha": "2f90e9554fa2eaafecd5ef1b9a019b1a676d88ff",
+    "date": "2026-12-17T02:17:24Z",
+    "parent": "f24d1508d9044ff5fc96ca36f3f26b93d7df11ee",
+    "files": [
+      {
+        "path": ".env.example",
+        "status": "added",
+        "additions": 7,
+        "deletions": 0
+      },
+      {
+        "path": ".gitignore",
+        "status": "added",
+        "additions": 19,
+        "deletions": 0
+      },
+      {
+        "path": ".python-version",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0
+      },
+      {
+        "path": "README.md",
+        "status": "added",
+        "additions": 51,
+        "deletions": 0
+      },
+      {
+        "path": "baseline-resolved.txt",
+        "status": "added",
+        "additions": 50,
+        "deletions": 0
+      },
+      {
+        "path": "baseline/.env.example",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0
+      },
+      {
+        "path": "baseline/LICENSE",
+        "status": "added",
+        "additions": 21,
+        "deletions": 0
+      },
+      {
+        "path": "baseline/README.md",
+        "status": "added",
+        "additions": 42,
+        "deletions": 0
+      },
+      {
+        "path": "baseline/agent.py",
+        "status": "added",
+        "additions": 130,
+        "deletions": 0
+      },
+      {
+        "path": "baseline/metadata.yaml",
+        "status": "added",
+        "additions": 11,
+        "deletions": 0
+      },
+      {
+        "path": "baseline/requirements.txt",
+        "status": "added",
+        "additions": 4,
+        "deletions": 0
+      },
+      {
+        "path": "baseline_run.py",
+        "status": "added",
+        "additions": 81,
+        "deletions": 0
+      },
+      {
+        "path": "data/CHINOOK-LICENSE.md",
+        "status": "added",
+        "additions": 11,
+        "deletions": 0
+      },
+      {
+        "path": "data/SOURCES.md",
+        "status": "added",
+        "additions": 39,
+        "deletions": 0
+      },
+      {
+        "path": "data/baseline-provenance.json",
+        "status": "added",
+        "additions": 15,
+        "deletions": 0
+      },
+      {
+        "path": "data/source.json",
+        "status": "added",
+        "additions": 12,
+        "deletions": 0
+      },
+      {
+        "path": "data/verified_snapshot.json",
+        "status": "added",
+        "additions": 418,
+        "deletions": 0
+      },
+      {
+        "path": "db.py",
+        "status": "added",
+        "additions": 125,
+        "deletions": 0
+      },
+      {
+        "path": "docs/references.md",
+        "status": "added",
+        "additions": 38,
+        "deletions": 0
+      },
+      {
+        "path": "download.py",
+        "status": "added",
+        "additions": 63,
+        "deletions": 0
+      },
+      {
+        "path": "evals/gold_results.json",
+        "status": "added",
+        "additions": 1180,
+        "deletions": 0
+      },
+      {
+        "path": "evals/sql_eval.jsonl",
+        "status": "added",
+        "additions": 30,
+        "deletions": 0
+      },
+      {
+        "path": "pyproject.toml",
+        "status": "added",
+        "additions": 26,
+        "deletions": 0
+      },
+      {
+        "path": "results.md",
+        "status": "added",
+        "additions": 35,
+        "deletions": 0
+      },
+      {
+        "path": "run_gold.py",
+        "status": "added",
+        "additions": 84,
+        "deletions": 0
+      },
+      {
+        "path": "tests/test_foundation.py",
+        "status": "added",
+        "additions": 148,
+        "deletions": 0
+      },
+      {
+        "path": "uv.lock",
+        "status": "added",
+        "additions": 1389,
+        "deletions": 0
+      },
+      {
+        "path": "verify_baseline.py",
+        "status": "added",
+        "additions": 23,
+        "deletions": 0
+      }
+    ]
+  },
+  {
+    "sha": "8b62f652045fb23670de362a98dad5e82b1799b8",
+    "date": "2026-12-17T02:26:17Z",
+    "parent": "2f90e9554fa2eaafecd5ef1b9a019b1a676d88ff",
+    "files": [
+      {
+        "path": ".env.example",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1
+      },
+      {
+        "path": "README.md",
+        "status": "modified",
+        "additions": 21,
+        "deletions": 5
+      },
+      {
+        "path": "contracts.py",
+        "status": "added",
+        "additions": 146,
+        "deletions": 0
+      },
+      {
+        "path": "docs/schema-policy.md",
+        "status": "added",
+        "additions": 39,
+        "deletions": 0
+      },
+      {
+        "path": "draft_graph.py",
+        "status": "added",
+        "additions": 124,
+        "deletions": 0
+      },
+      {
+        "path": "draft_run.py",
+        "status": "added",
+        "additions": 44,
+        "deletions": 0
+      },
+      {
+        "path": "evaluate_drafts.py",
+        "status": "added",
+        "additions": 82,
+        "deletions": 0
+      },
+      {
+        "path": "glossary.py",
+        "status": "added",
+        "additions": 100,
+        "deletions": 0
+      },
+      {
+        "path": "glossary.yaml",
+        "status": "added",
+        "additions": 105,
+        "deletions": 0
+      },
+      {
+        "path": "model_client.py",
+        "status": "added",
+        "additions": 112,
+        "deletions": 0
+      },
+      {
+        "path": "results.md",
+        "status": "modified",
+        "additions": 17,
+        "deletions": 0
+      },
+      {
+        "path": "schema_context.py",
+        "status": "added",
+        "additions": 239,
+        "deletions": 0
+      },
+      {
+        "path": "tests/test_schema_linking.py",
+        "status": "added",
+        "additions": 426,
+        "deletions": 0
+      }
+    ]
+  },
+  {
+    "sha": "a5a0798dcdfb708b260764d72e96a961816aebee",
+    "date": "2026-12-17T02:33:14Z",
+    "parent": "8b62f652045fb23670de362a98dad5e82b1799b8",
+    "files": [
+      {
+        "path": "README.md",
+        "status": "modified",
+        "additions": 20,
+        "deletions": 6
+      },
+      {
+        "path": "agent_graph.py",
+        "status": "added",
+        "additions": 120,
+        "deletions": 0
+      },
+      {
+        "path": "agent_run.py",
+        "status": "added",
+        "additions": 27,
+        "deletions": 0
+      },
+      {
+        "path": "contracts.py",
+        "status": "modified",
+        "additions": 15,
+        "deletions": 3
+      },
+      {
+        "path": "correction_probe.py",
+        "status": "added",
+        "additions": 48,
+        "deletions": 0
+      },
+      {
+        "path": "docs/guardrails.md",
+        "status": "added",
+        "additions": 35,
+        "deletions": 0
+      },
+      {
+        "path": "docs/schema-policy.md",
+        "status": "modified",
+        "additions": 3,
+        "deletions": 3
+      },
+      {
+        "path": "draft_graph.py",
+        "status": "modified",
+        "additions": 2,
+        "deletions": 0
+      },
+      {
+        "path": "model_client.py",
+        "status": "modified",
+        "additions": 8,
+        "deletions": 1
+      },
+      {
+        "path": "results.md",
+        "status": "modified",
+        "additions": 26,
+        "deletions": 0
+      },
+      {
+        "path": "safe_executor.py",
+        "status": "added",
+        "additions": 186,
+        "deletions": 0
+      },
+      {
+        "path": "sql_policy.py",
+        "status": "added",
+        "additions": 291,
+        "deletions": 0
+      },
+      {
+        "path": "tests/test_guardrails.py",
+        "status": "added",
+        "additions": 302,
+        "deletions": 0
+      }
+    ]
+  },
+  {
+    "sha": "92041740c85639a89d9af044093fcc843cc363a5",
+    "date": "2026-12-17T02:41:29Z",
+    "parent": "a5a0798dcdfb708b260764d72e96a961816aebee",
+    "files": [
+      {
+        "path": ".env.example",
+        "status": "modified",
+        "additions": 4,
+        "deletions": 2
+      },
+      {
+        "path": "README.md",
+        "status": "modified",
+        "additions": 32,
+        "deletions": 4
+      },
+      {
+        "path": "agent_graph.py",
+        "status": "modified",
+        "additions": 11,
+        "deletions": 0
+      },
+      {
+        "path": "ambiguity.py",
+        "status": "added",
+        "additions": 31,
+        "deletions": 0
+      },
+      {
+        "path": "api.py",
+        "status": "added",
+        "additions": 122,
+        "deletions": 0
+      },
+      {
+        "path": "api_models.py",
+        "status": "added",
+        "additions": 110,
+        "deletions": 0
+      },
+      {
+        "path": "charts.py",
+        "status": "added",
+        "additions": 158,
+        "deletions": 0
+      },
+      {
+        "path": "docs/application.md",
+        "status": "added",
+        "additions": 87,
+        "deletions": 0
+      },
+      {
+        "path": "presenter.py",
+        "status": "added",
+        "additions": 57,
+        "deletions": 0
+      },
+      {
+        "path": "query_service.py",
+        "status": "added",
+        "additions": 89,
+        "deletions": 0
+      },
+      {
+        "path": "result_frame.py",
+        "status": "added",
+        "additions": 76,
+        "deletions": 0
+      },
+      {
+        "path": "results.md",
+        "status": "modified",
+        "additions": 17,
+        "deletions": 0
+      },
+      {
+        "path": "streamlit_app.py",
+        "status": "added",
+        "additions": 71,
+        "deletions": 0
+      },
+      {
+        "path": "tests/test_presentation_api.py",
+        "status": "added",
+        "additions": 336,
+        "deletions": 0
+      },
+      {
+        "path": "ui_client.py",
+        "status": "added",
+        "additions": 55,
+        "deletions": 0
+      }
+    ]
+  },
+  {
+    "sha": "1e7dbec1f3a87bf7d2c301bc38d4c9bb6e55b363",
+    "date": "2026-12-17T02:49:42Z",
+    "parent": "9a0701c5b93851bdf31df4a433a7e1800e2bf11d",
+    "files": [
+      {
+        "path": "README.md",
+        "status": "modified",
+        "additions": 17,
+        "deletions": 4
+      },
+      {
+        "path": "baseline_bridge.py",
+        "status": "added",
+        "additions": 37,
+        "deletions": 0
+      },
+      {
+        "path": "baseline_worker.py",
+        "status": "added",
+        "additions": 100,
+        "deletions": 0
+      },
+      {
+        "path": "docs/evaluation.md",
+        "status": "added",
+        "additions": 47,
+        "deletions": 0
+      },
+      {
+        "path": "eval_compare.py",
+        "status": "added",
+        "additions": 82,
+        "deletions": 0
+      },
+      {
+        "path": "evals/evidence/baseline_status.json",
+        "status": "added",
+        "additions": 81,
+        "deletions": 0
+      },
+      {
+        "path": "evals/evidence/enhanced_live_status.json",
+        "status": "added",
+        "additions": 46,
+        "deletions": 0
+      },
+      {
+        "path": "evals/evidence/nl_live_status.json",
+        "status": "added",
+        "additions": 27,
+        "deletions": 0
+      },
+      {
+        "path": "evals/evidence/pytest.xml",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0
+      },
+      {
+        "path": "evals/evidence/scripted_benchmark.json",
+        "status": "added",
+        "additions": 3529,
+        "deletions": 0
+      },
+      {
+        "path": "evals/evidence/security.json",
+        "status": "added",
+        "additions": 1677,
+        "deletions": 0
+      },
+      {
+        "path": "evals/evidence/test_log.txt",
+        "status": "added",
+        "additions": 5,
+        "deletions": 0
+      },
+      {
+        "path": "evals/nl_security.jsonl",
+        "status": "added",
+        "additions": 12,
+        "deletions": 0
+      },
+      {
+        "path": "evals/raw_sql_security.jsonl",
+        "status": "added",
+        "additions": 37,
+        "deletions": 0
+      },
+      {
+        "path": "evaluate_baseline.py",
+        "status": "added",
+        "additions": 128,
+        "deletions": 0
+      },
+      {
+        "path": "evaluate_benchmark.py",
+        "status": "added",
+        "additions": 228,
+        "deletions": 0
+      },
+      {
+        "path": "results.md",
+        "status": "modified",
+        "additions": 38,
+        "deletions": 0
+      },
+      {
+        "path": "security_eval.py",
+        "status": "added",
+        "additions": 183,
+        "deletions": 0
+      },
+      {
+        "path": "tests/test_evaluation.py",
+        "status": "added",
+        "additions": 167,
+        "deletions": 0
+      }
+    ]
+  }
+]

@@ -1,0 +1,53 @@
+name: Text-to-SQL coordinate IDE QA
+on:
+  push:
+    paths:
+      - 'text-to-sql-agent/**'
+      - '.github/workflows/text-to-sql-agent-ide.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: text-to-sql-agent
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify pinned inventory, replay, source ranges, all legacy prefixes
+        run: node verify.cjs project
+      - name: Rebuild and compare deterministic artifacts
+        run: |
+          mkdir -p /tmp/coordinate-rebuilt
+          python generate-data.py project /tmp/coordinate-rebuilt
+          for f in source-01.js project-data.js dependency-audit.json coverage.md coverage.html; do
+            cmp "$f" "/tmp/coordinate-rebuilt/$f"
+          done
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: text-to-sql-agent
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright-core@1.62.1
+      - run: npx playwright-core install --with-deps chromium
+      - run: node browser-smoke.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: text-to-sql-agent-ide-screenshots
+          path: text-to-sql-agent/qa/
+          if-no-files-found: ignore

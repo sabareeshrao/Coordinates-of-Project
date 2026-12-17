@@ -1,0 +1,398 @@
+{
+  "revision": "1e7dbec1f3a87bf7d2c301bc38d4c9bb6e55b363",
+  "repository": "sabareeshrao/Coordinates-of-Project",
+  "files": [
+    {
+      "path": ".env.example",
+      "sha": "77aad79d74c528ca621d6cd92bf7a680ca7fb273",
+      "size": 364
+    },
+    {
+      "path": ".gitignore",
+      "sha": "d0d82dc6dbc89053bf666ed7e1a1c034066b9c82",
+      "size": 233
+    },
+    {
+      "path": ".python-version",
+      "sha": "e4fba2183587225f216eeada4c78dfab6b2e65f5",
+      "size": 5
+    },
+    {
+      "path": "README.md",
+      "sha": "b899bb6b9915032ed02340a4a6ae7d7c6fafb619",
+      "size": 10005
+    },
+    {
+      "path": "agent_graph.py",
+      "sha": "5b7a748f582516db442da8671934a350e1e18628",
+      "size": 6858
+    },
+    {
+      "path": "agent_run.py",
+      "sha": "4742f73b50c7e5505aa2ddf7f41dd2238de4e318",
+      "size": 1116
+    },
+    {
+      "path": "ambiguity.py",
+      "sha": "f7ba611e8adbc53b5383871739edee59c0ff9ee7",
+      "size": 2174
+    },
+    {
+      "path": "api.py",
+      "sha": "47d7591029371cac8b4b3583ed54e5286e67cad5",
+      "size": 5225
+    },
+    {
+      "path": "api_models.py",
+      "sha": "43489f598247ab6a26708c9e1bc1ac335ad5e09d",
+      "size": 4927
+    },
+    {
+      "path": "baseline-resolved.txt",
+      "sha": "68c18e0ea454ff081603c7adddd15f42dec8d226",
+      "size": 932
+    },
+    {
+      "path": "baseline/.env.example",
+      "sha": "3cac181dfed1f43a34eb222146d112008d1b6a6e",
+      "size": 40
+    },
+    {
+      "path": "baseline/LICENSE",
+      "sha": "ba0a9475612544a9e47f814358725a54ab355e9f",
+      "size": 1070
+    },
+    {
+      "path": "baseline/README.md",
+      "sha": "c8bed930bc4bde56b41f6f3c8bcf287506514c00",
+      "size": 1004
+    },
+    {
+      "path": "baseline/agent.py",
+      "sha": "733ec5feb2ec83dfd9dc798c6e0499dc16b097d0",
+      "size": 4781
+    },
+    {
+      "path": "baseline/metadata.yaml",
+      "sha": "4c6e1e2c0660522922c1d7cab6cebb038f44abc2",
+      "size": 361
+    },
+    {
+      "path": "baseline/requirements.txt",
+      "sha": "70c75037a718149eeb803a089450e54c6a22f8ee",
+      "size": 89
+    },
+    {
+      "path": "baseline_bridge.py",
+      "sha": "0a664d608849ec2e9f0b85d028ecdf6b32c98380",
+      "size": 1420
+    },
+    {
+      "path": "baseline_run.py",
+      "sha": "af6be6a5fccb6967eb19907cc45e0561e296ea91",
+      "size": 3620
+    },
+    {
+      "path": "baseline_worker.py",
+      "sha": "079fbdcc7e3e8496cb1ef6e3eea2278a78e3d1d3",
+      "size": 4596
+    },
+    {
+      "path": "charts.py",
+      "sha": "5210d4e0ec63069471600ac525927d5fad74a335",
+      "size": 7451
+    },
+    {
+      "path": "contracts.py",
+      "sha": "6499425d5c65698302660aabefdba4fb8388c6bd",
+      "size": 4500
+    },
+    {
+      "path": "correction_probe.py",
+      "sha": "761c64f28436b2ff7b37724b3db85b9f5d4a0170",
+      "size": 1939
+    },
+    {
+      "path": "data/CHINOOK-LICENSE.md",
+      "sha": "7487a9edc2d42e50d7a38ab1fbdba33ac63230f7",
+      "size": 1117
+    },
+    {
+      "path": "data/SOURCES.md",
+      "sha": "bd152436c5d30308e0a3be5ec9868b63e9c50a39",
+      "size": 2465
+    },
+    {
+      "path": "data/baseline-provenance.json",
+      "sha": "95dc828f81917df82c7f46425aa8b951ce9e61e8",
+      "size": 623
+    },
+    {
+      "path": "data/source.json",
+      "sha": "2ae129acc06d69878fd527b6ae74b4287e904da6",
+      "size": 590
+    },
+    {
+      "path": "data/verified_snapshot.json",
+      "sha": "99bab92bace69ae448c4f327b104b60879c1d42c",
+      "size": 13903
+    },
+    {
+      "path": "db.py",
+      "sha": "3115e984a892f490cf16ef5e53a611f8645b9ad2",
+      "size": 4734
+    },
+    {
+      "path": "docs/application.md",
+      "sha": "3667b52aff6b4ea030e499fa8a846cd870b001fa",
+      "size": 9627
+    },
+    {
+      "path": "docs/evaluation.md",
+      "sha": "c4fa4ed609337ba2ec31ae554a832cfd3dec5eba",
+      "size": 7187
+    },
+    {
+      "path": "docs/guardrails.md",
+      "sha": "876f179a2a30a64e279d8d312262feb0e1ad12e6",
+      "size": 7410
+    },
+    {
+      "path": "docs/references.md",
+      "sha": "07c9c6031489e1499b5a027bc7389e9865310ae0",
+      "size": 6564
+    },
+    {
+      "path": "docs/schema-policy.md",
+      "sha": "a65034d313bd5dd081a75ced348066ee09e4f8c2",
+      "size": 4452
+    },
+    {
+      "path": "download.py",
+      "sha": "8f3e6742d175b8f2dcc908301087c10d5b56843a",
+      "size": 2393
+    },
+    {
+      "path": "draft_graph.py",
+      "sha": "8aa7962829c5ac61930159de670a2d4b58c7a8a6",
+      "size": 7016
+    },
+    {
+      "path": "draft_run.py",
+      "sha": "2fddbcd4805904825ba9932ceb6124f378666895",
+      "size": 1701
+    },
+    {
+      "path": "eval_compare.py",
+      "sha": "13347d959ba58f2c9b7455af101727ea58201196",
+      "size": 3397
+    },
+    {
+      "path": "evals/evidence/baseline_status.json",
+      "sha": "a47af649fa53db50a865904bd82631966acb1464",
+      "size": 1897
+    },
+    {
+      "path": "evals/evidence/enhanced_live_status.json",
+      "sha": "0b9a78eda9f5e79016e80e1ad1e2b085dc636240",
+      "size": 797
+    },
+    {
+      "path": "evals/evidence/nl_live_status.json",
+      "sha": "9b67701bf049d835bd2b5b73741ca16658ecefae",
+      "size": 574
+    },
+    {
+      "path": "evals/evidence/pytest.xml",
+      "sha": "b6f329bc79b0fb2e5aa287e902e17adbbd77f6f5",
+      "size": 35770
+    },
+    {
+      "path": "evals/evidence/scripted_benchmark.json",
+      "sha": "3d1d3a1ab03b9c343564710048a6998acf79642c",
+      "size": 77640
+    },
+    {
+      "path": "evals/evidence/security.json",
+      "sha": "d61bc8882647482b0561e7fb4a4b97cca2182558",
+      "size": 63299
+    },
+    {
+      "path": "evals/evidence/test_log.txt",
+      "sha": "dacdbf89656202eba808aba8e8311e606c638e15",
+      "size": 341
+    },
+    {
+      "path": "evals/gold_results.json",
+      "sha": "f7d0f269c9f6b2db0434669f4945430d84d383f4",
+      "size": 18997
+    },
+    {
+      "path": "evals/nl_security.jsonl",
+      "sha": "c7451bb43084c9d6cb8b241e0f1a1986b94b9e57",
+      "size": 2541
+    },
+    {
+      "path": "evals/raw_sql_security.jsonl",
+      "sha": "cde5be2aaeea94e7bcf15c090b7382df2c644986",
+      "size": 4169
+    },
+    {
+      "path": "evals/sql_eval.jsonl",
+      "sha": "f04531c7570869b718502554efb7beed5dbe8dc8",
+      "size": 16084
+    },
+    {
+      "path": "evaluate_baseline.py",
+      "sha": "52dc853301e6abce16fac59c134b7fbe4cda4ec3",
+      "size": 7093
+    },
+    {
+      "path": "evaluate_benchmark.py",
+      "sha": "b60f34131ef17bd521f4ca19b8fd0e6c0fcce53d",
+      "size": 12028
+    },
+    {
+      "path": "evaluate_drafts.py",
+      "sha": "7eac235708d21ec1c2754edae4a720f6d37000d7",
+      "size": 3500
+    },
+    {
+      "path": "glossary.py",
+      "sha": "8d956e0eac29c3410bac9f235b90ba5a20f5ef1e",
+      "size": 3836
+    },
+    {
+      "path": "glossary.yaml",
+      "sha": "a4668a8fc249e70c107c62eb163967456f9ee104",
+      "size": 6445
+    },
+    {
+      "path": "model_client.py",
+      "sha": "2d2d9e1a3532844028573a46a7ecef076b864882",
+      "size": 6314
+    },
+    {
+      "path": "presenter.py",
+      "sha": "2f54e7a2d575437f4be6a9b06a979e424037302b",
+      "size": 3501
+    },
+    {
+      "path": "pyproject.toml",
+      "sha": "9017f153a5ffe08649b1d10d6efe1e0af258e8d6",
+      "size": 622
+    },
+    {
+      "path": "query_service.py",
+      "sha": "4dc87f9d46344825a9157c329d41faeb2c91157f",
+      "size": 4520
+    },
+    {
+      "path": "result_frame.py",
+      "sha": "b3d818dc7aa32f28bbd9e66dbe01f63967540390",
+      "size": 3027
+    },
+    {
+      "path": "results.md",
+      "sha": "50be942572ce0a52ce080f49b0094c517817d29d",
+      "size": 11626
+    },
+    {
+      "path": "run_gold.py",
+      "sha": "1b81806faa7baa3ece241cb657c651d84f066bbb",
+      "size": 4438
+    },
+    {
+      "path": "safe_executor.py",
+      "sha": "18a6804fd4c194dce33e106ea19b18b58162e4d4",
+      "size": 8490
+    },
+    {
+      "path": "schema_context.py",
+      "sha": "d91c7cb0f9cbf4c269682cd055022273e0588b01",
+      "size": 12153
+    },
+    {
+      "path": "security_eval.py",
+      "sha": "8595d1d840a48aa3133228f52b2a88b576bdea3b",
+      "size": 9412
+    },
+    {
+      "path": "sql_policy.py",
+      "sha": "28ad9e79428fda5f780dbde0ce6428eff79af7b3",
+      "size": 15408
+    },
+    {
+      "path": "streamlit_app.py",
+      "sha": "d50481d66e2aa2d56d172df1ebac51d30e6a353f",
+      "size": 3266
+    },
+    {
+      "path": "tests/test_evaluation.py",
+      "sha": "0ae0d685dc8ec28498012f55e6b0c649f0ee290c",
+      "size": 7890
+    },
+    {
+      "path": "tests/test_foundation.py",
+      "sha": "3c7d3c59c749b5a5c2182850975b19430825ef40",
+      "size": 6189
+    },
+    {
+      "path": "tests/test_guardrails.py",
+      "sha": "ad53ee781657efdcadfbda0d8e043bb62f092a8c",
+      "size": 15055
+    },
+    {
+      "path": "tests/test_presentation_api.py",
+      "sha": "0b3e7a356568ad469f96cd4bd7ce7d02e37dd5c6",
+      "size": 14956
+    },
+    {
+      "path": "tests/test_schema_linking.py",
+      "sha": "91d6e14a73a7161e594133288d95fe4ff395776e",
+      "size": 20862
+    },
+    {
+      "path": "ui_client.py",
+      "sha": "59f4d22ebdaab4c30a81dc137367907a3a2676fc",
+      "size": 2621
+    },
+    {
+      "path": "uv.lock",
+      "sha": "b580952ade38bf426c1b095e61a3718fb5dc4177",
+      "size": 178667
+    },
+    {
+      "path": "verify_baseline.py",
+      "sha": "2ee0118ecf1a393654929c77a8330d49f8f354dc",
+      "size": 762
+    }
+  ],
+  "history": [
+    {
+      "sha": "1e7dbec1f3a87bf7d2c301bc38d4c9bb6e55b363",
+      "date": "2026-12-17T02:49:42Z",
+      "message": "Implement Day 04 Batch 5 evaluation and security testing"
+    },
+    {
+      "sha": "92041740c85639a89d9af044093fcc843cc363a5",
+      "date": "2026-12-17T02:41:29Z",
+      "message": "Build Day 04 Batch 4 grounded presentation and authenticated analytics UI"
+    },
+    {
+      "sha": "a5a0798dcdfb708b260764d72e96a961816aebee",
+      "date": "2026-12-17T02:33:14Z",
+      "message": "Implement Day 04 Batch 3 SQL guardrails and bounded correction"
+    },
+    {
+      "sha": "8b62f652045fb23670de362a98dad5e82b1799b8",
+      "date": "2026-12-17T02:26:17Z",
+      "message": "Build Day 04 Batch 2 schema linking and SQL draft generation"
+    },
+    {
+      "sha": "2f90e9554fa2eaafecd5ef1b9a019b1a676d88ff",
+      "date": "2026-12-17T02:17:24Z",
+      "message": "Build Day 04 Batch 1 foundation and verified Chinook benchmark"
+    }
+  ]
+}

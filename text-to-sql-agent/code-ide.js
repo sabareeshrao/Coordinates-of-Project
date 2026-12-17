@@ -2,7 +2,7 @@
 const data=window.TEXTTOSQL_DATA, sources=Object.fromEntries(Object.entries(window.TEXTTOSQL_SOURCE_PARTS||{}).map(([p,v])=>[p,v.text])),ref=data.revision,manifest=data.manifest;
 const palette=data.palette,groupNames=Object.keys(palette);
 // Stable internal domain IDs are retained for replay, palette and saved history.
-const domainTitles={};
+const domainTitles=data.domainTitles||{};
 const domainTitle=id=>domainTitles[id]||id;
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const base=p=>p.split('/').pop(),paths=Object.keys(manifest);
@@ -34,7 +34,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!legendPanel.hidden
 
 const blocks=[],byPath=new Map(),replay=[],firstFileStep=new Map(),oldReplayEvents=[];
 for(const path of paths){
- const bs=manifest[path].blocks.map(raw=>({...raw,path,id:path+'#L'+raw.start+'-L'+raw.end,number:0,commentOrigin:'Code-derived explanation'}));
+ const bs=manifest[path].blocks.map(raw=>({...raw,path,id:path+'#L'+raw.start+'-L'+raw.end,number:0,commentOrigin:raw.commentOrigin||'Code-derived explanation'}));
  blocks.push(...bs);byPath.set(path,bs);oldReplayEvents.push('file:'+path,...bs.map(b=>b.id))
 }
 const blockLookup=new Map(blocks.map(b=>[b.id,b])),replayPhases=data.phases,plannedIds=replayPhases.flatMap(p=>p.ids),eventNumbers=new Map();
@@ -105,7 +105,8 @@ function highlight(s,path=''){
 let connectionEnabled=false,connectionOrigin=null,connectionReturn=null;let trace=null,step=0,inspecting=false,selected=null,activePath=null,tabs=[],scope=null,yaw=0,pitch=0,zoom=1,panX=0,panY=0,drag=null,hits=[],dirty=true,explorerOpen=true;const cv=$('map'),ctx=cv.getContext('2d');
 const fileList=$('fileList'),editor=$('editor'),tabbar=$('tabs'),mapPane=$('mapPane');const expandedFolders=new Set();let editorLines=[],lastRendered=null;const lastBlockByFile=new Map();
 
-const historyTag='text-to-sql-agent-code-ide-batch4-preview1',resumeKey='text-to-sql-agent.code-ide.resume.batch4-preview1';let historyReady=false,restoringHistory=false,historyTimer=null,historyKey=null;
+const historyTag='text-to-sql-agent-code-ide-batch6-'+ref.slice(0,12),resumeKey='text-to-sql-agent.code-ide.resume.batch6.'+ref.slice(0,12);
+const legacyKeys=['text-to-sql-agent.code-ide.resume.batch4-preview1','text-to-sql-agent.code-ide.resume.batch3-preview1'];let historyReady=false,restoringHistory=false,historyTimer=null,historyKey=null;
 function navKey(){return JSON.stringify([step,selected?.id||null,activePath,scope,inspecting,connectionEnabled,connectionOrigin?.id||null])}
 function viewSnapshot(){return {tag:historyTag,replayVersion,step,inspecting,selected:selected?.id||null,activePath,tabs:[...tabs],scope,trace:trace?.id||null,connectionEnabled,connectionOrigin:connectionOrigin?.id||null,connectionReturn:null,connectionOverlay:connectionEnabled,camera:{yaw,pitch,zoom,panX,panY},editorTop:editor.scrollTop||0,editorLeft:editor.scrollLeft||0,filesTop:fileList.scrollTop||0,filesLeft:fileList.scrollLeft||0,explorerOpen,folders:[...expandedFolders],key:navKey()}}
 function remember(s){try{localStorage.setItem(resumeKey,JSON.stringify(s))}catch{}}
@@ -114,15 +115,30 @@ function saveCurrentView(){if(!historyReady||restoringHistory||historyKey!==navK
 function scheduleViewSave(){if(!historyReady||restoringHistory)return;clearTimeout(historyTimer);historyTimer=setTimeout(()=>{historyTimer=null;saveCurrentView()},200)}
 function navigateHistory(){if(!historyReady||restoringHistory)return;clearTimeout(historyTimer);historyTimer=null;writeHistory(historyKey!==navKey())}
 
+function acceptedHistoryTag(tag){return tag===historyTag||Object.hasOwn(data.legacyTags||{},tag)}
 function migrateReplaySnapshot(s){
- if(!s||s.replayVersion===replayVersion)return s;
- const map=legacyReplayMaps[s.replayVersion]||(s.replayVersion===1?v4ReplayMap:oldReplayMap);
- const oldStep=Math.max(0,Math.min(map.length-1,Math.trunc(Number(s.step)||0)));
- const mapped=map[oldStep];
- const ids=data.legacyIdMap?.[s.replayVersion]||{};const translate=id=>{const v=ids[id]||id;return byId.has(v)?v:null};
- return {...s,replayVersion,step:mapped,selected:translate(s.selected),trace:translate(s.trace),connectionOrigin:translate(s.connectionOrigin),connectionReturn:s.connectionReturn?migrateReplaySnapshot(s.connectionReturn):null};
+ if(!s||typeof s!=='object')return null;
+ if(s.tag===historyTag&&s.replayVersion===replayVersion)return s;
+ // Both preview releases originally called themselves version 1; use the
+ // persisted tag to disambiguate. Numeric versions also support verifier probes.
+ const version=data.legacyTags?.[s.tag]??(!s.tag?s.replayVersion:null);
+ if(version==null||!Object.hasOwn(legacyReplayMaps,version))return null;
+ const map=legacyReplayMaps[version],oldStep=Math.max(0,Math.min(map.length-1,Math.trunc(Number(s.step)||0)));
+ const mapped=map[oldStep],ids=data.legacyIdMap?.[version]||{},translate=id=>{const v=ids[id]||id;return byId.has(v)?v:null};
+ // Preserve overview and connection origin scope. Only reclassify a scope
+ // when the former scope belonged to the selected/origin block or active file.
+ let newScope=s.scope;
+ if(newScope){
+  const oldId=s.connectionEnabled&&s.connectionOrigin?s.connectionOrigin:s.selected,newId=translate(oldId);
+  if(newId&&data.legacyDomains?.[version]?.[oldId]===newScope)newScope=byId.get(newId).domain;
+  else if(!oldId&&s.activePath&&data.legacyPrimary?.[version]?.[s.activePath]===newScope)newScope=domain(s.activePath);
+  if(!groupNames.includes(newScope))newScope=null;
+ }
+ const result={...s,tag:historyTag,replayVersion,step:mapped,scope:newScope,selected:translate(s.selected),trace:translate(s.trace),connectionOrigin:translate(s.connectionOrigin)};
+ if(s.connectionReturn)result.connectionReturn=migrateReplaySnapshot({...s.connectionReturn,tag:s.connectionReturn.tag||s.tag,replayVersion:s.connectionReturn.replayVersion??s.replayVersion});
+ return result;
 }
-function restoreView(s){if(!s||s.tag!==historyTag)return false;s=migrateReplaySnapshot(s);clearTimeout(historyTimer);historyTimer=null;restoringHistory=true;try{
+function restoreView(s){if(!s||!acceptedHistoryTag(s.tag))return false;s=migrateReplaySnapshot(s);if(!s)return false;clearTimeout(historyTimer);historyTimer=null;restoringHistory=true;try{
  step=Math.max(0,Math.min(replay.length,Math.trunc(Number(s.step)||0)));selected=byId.get(s.selected)||null;activePath=paths.includes(s.activePath)?s.activePath:selected?.path||null;tabs=Array.isArray(s.tabs)?[...new Set(s.tabs.filter(p=>paths.includes(p)&&(firstFileStep.get(p)<=step||p===selected?.path)))]:[];if(activePath&&firstFileStep.get(activePath)>step&&selected?.path!==activePath)activePath=null;if(activePath&&!tabs.includes(activePath))tabs.push(activePath);if(selected&&selected.path!==activePath)selected=null;
  scope=groupNames.includes(s.scope)?s.scope:null;if(activePath&&!selected&&!isEmptyIntroducedFile(activePath))selected=preferredBlock(activePath);
  const legacyReturn=s.connectionReturn?.tag===historyTag&&s.connectionReturn.step===step?s.connectionReturn:null;
@@ -138,8 +154,8 @@ function restoreView(s){if(!s||s.tag!==historyTag)return false;s=migrateReplaySn
  explorerOpen=s.explorerOpen!==false;$('explorer').hidden=!explorerOpen;$('explorerSplitter').hidden=!explorerOpen;$('toggleFiles').setAttribute('aria-pressed',String(explorerOpen));expandedFolders.clear();if(Array.isArray(s.folders))for(const f of s.folders)if(typeof f==='string')expandedFolders.add(f);
  renderTabs();renderEditor();renderConnections();renderFiles(true,true);if(s.selected===selected?.id)editor.scrollTop=finite(s.editorTop,0);editor.scrollLeft=finite(s.editorLeft,0);fileList.scrollTop=finite(s.filesTop,0);fileList.scrollLeft=finite(s.filesLeft,0);refresh(false);invalidate();draw();revealSelectedNode();historyKey=navKey();remember(viewSnapshot());return true
  }finally{restoringHistory=false}}
-function initializeHistory(){let saved=null;try{if(window.history.state?.tag===historyTag)saved=window.history.state;else{const raw=localStorage.getItem(resumeKey);if(raw)saved=JSON.parse(raw)}}catch{}if(!restoreView(saved))setStep(0);historyReady=true;historyKey=navKey();try{window.history.scrollRestoration='manual'}catch{}writeHistory(false);
- window.addEventListener('popstate',e=>{if(e.state?.tag===historyTag)restoreView(e.state)});
+function initializeHistory(){let saved=null;try{if(acceptedHistoryTag(window.history.state?.tag))saved=window.history.state;else{for(const key of [resumeKey,...legacyKeys]){try{const raw=localStorage.getItem(key),candidate=raw?JSON.parse(raw):null;if(candidate&&acceptedHistoryTag(candidate.tag)){saved=candidate;break}}catch{}}}}catch{}if(!restoreView(saved))setStep(0);historyReady=true;historyKey=navKey();try{window.history.scrollRestoration='manual'}catch{}writeHistory(false);
+ window.addEventListener('popstate',e=>{if(acceptedHistoryTag(e.state?.tag))restoreView(e.state)});
  window.addEventListener('pagehide',saveCurrentView);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveCurrentView()});
  editor.addEventListener('scroll',scheduleViewSave,{passive:true});fileList.addEventListener('scroll',scheduleViewSave,{passive:true})}
 
@@ -163,6 +179,7 @@ function syncSelection(b,path,options={}){
  const reading=!!options.inspect&&!options.replay&&!options.rebase;
  inspecting=reading;
  selected=b||null;activePath=path||null;
+ if(reading&&options.followScope&&!connectionEnabled&&!trace&&scope&&b&&b.number<=step&&scope!==b.domain){scope=b.domain;resetCamera()}
  if(!reading){
   connectionOrigin=connectionEnabled?replay[step-1]?.block||null:null;
   if(trace&&trace.id!==selected?.id)trace=null;
@@ -211,12 +228,12 @@ function revealSelectedNode(){
 }
 
 // Read-only inspection never changes replay, even for legacy callers passing advance=true.
-function choose(b){if(!b)return;saveCurrentView();syncSelection(b,b.path,{inspect:true})}
+function choose(b,options={}){if(!b)return;saveCurrentView();syncSelection(b,b.path,{inspect:true,followScope:!!options?.followScope})}
 function setStep(n){
  saveCurrentView();trace=null;step=Math.max(0,Math.min(replay.length,Math.trunc(Number(n)||0)));tabs=tabs.filter(p=>firstFileStep.get(p)<=step);
  if(step){const event=replay[step-1];syncSelection(event.block||null,event.path,{replay:true})}else{tabs=[];scope=null;syncSelection(null,null,{replay:true})}
 }
-function openFile(path,b=null){if(!Object.hasOwn(sources,path)||(!b&&firstFileStep.get(path)>step&&selected?.path!==path&&!connectionSequence().some(x=>x.path===path)))return;saveCurrentView();const target=b||((selected?.path===path)?selected:(connectionOrigin?connectionSequence().find(x=>x.path===path):null)||preferredBlock(path));syncSelection(target,path,{inspect:true})}
+function openFile(path,b=null){if(!Object.hasOwn(sources,path)||(!b&&firstFileStep.get(path)>step&&selected?.path!==path&&!connectionSequence().some(x=>x.path===path)))return;saveCurrentView();const target=b||((selected?.path===path)?selected:(connectionOrigin?connectionSequence().find(x=>x.path===path):null)||preferredBlock(path));syncSelection(target,path,{inspect:true,followScope:true})}
 function closeAllTabs(){if(!tabs.length)return;saveCurrentView();tabs=[];syncSelection(null,null,{reveal:false})}
 $('closeAllTabs').onclick=closeAllTabs;
 function renderTabs(){$('closeAllTabs').disabled=tabs.length===0;tabbar.replaceChildren();let activeTab=null;for(const p of tabs){const tab=document.createElement('div');tab.className='tab'+(p===activePath?' active':'');if(p===activePath)activeTab=tab;const button=document.createElement('button');button.textContent=base(p);button.title=p;button.onclick=()=>openFile(p);const close=document.createElement('button');close.className='tabClose';close.textContent='×';close.setAttribute('aria-label','Close '+base(p));close.onclick=()=>{saveCurrentView();tabs=tabs.filter(x=>x!==p);if(activePath===p){const next=tabs.at(-1)||null;syncSelection(next?preferredBlock(next):null,next)}else{renderTabs();refresh();invalidate()}};tab.append(button,close);tabbar.append(tab)}if(activeTab){const reveal=()=>{if(!activeTab.isConnected)return;const a=activeTab.getBoundingClientRect(),v=tabbar.getBoundingClientRect();if(a.left<v.left)tabbar.scrollLeft+=a.left-v.left;else if(a.right>v.right)tabbar.scrollLeft+=a.right-v.right};reveal();requestAnimationFrame(reveal)}}
@@ -262,7 +279,7 @@ function renderEditor(){
  $('editorPath').title=activePath+(buildStepwise?' — Only introduced blocks in original source order; line numbers are original. Future previews are not built.':' — Full original source');
  if(!selected&&isEmptyIntroducedFile(activePath)){if(lastRendered!==null||!editor.querySelector('.fileCreatedEmpty')){editor.innerHTML='<div class="empty fileCreatedEmpty"><strong>New file created</strong><span class="newFileName">'+esc(base(activePath))+'</span><span>0 code blocks — press Next to add the first block.</span></div>';editorLines=[];lastRendered=null;editor.scrollTop=0;editor.scrollLeft=0}$('copyFile').disabled=true;$('copyBlock').disabled=true;positionInlineCopy();return}
  $('copyFile').disabled=buildStepwise&&!mask.includes(1);$('copyBlock').disabled=!selected||selected.path!==activePath;
- if(lastRendered!==activePath){const lines=highlight(sources[activePath],activePath);editor.innerHTML=lines.map((line,i)=>'<div class="line" data-line="'+(i+1)+'"><span class="gutter">'+(i+1)+'</span><span class="source">'+(line||' ')+'</span></div>').join('');editorLines=[...editor.querySelectorAll('.line')];lastRendered=activePath;editor.scrollTop=0;for(const line of editorLines)line.addEventListener('click',()=>{if(line.hidden)return;const n=Number(line.dataset.line),b=(byPath.get(activePath)||[]).find(x=>x.start<=n&&x.end>=n);if(b)choose(b,false)})}
+ if(lastRendered!==activePath){const lines=highlight(sources[activePath],activePath);editor.innerHTML=lines.map((line,i)=>'<div class="line" data-line="'+(i+1)+'"><span class="gutter">'+(i+1)+'</span><span class="source">'+(line||' ')+'</span></div>').join('');editorLines=[...editor.querySelectorAll('.line')];lastRendered=activePath;editor.scrollTop=0;for(const line of editorLines)line.addEventListener('click',()=>{if(line.hidden)return;const n=Number(line.dataset.line),b=(byPath.get(activePath)||[]).find(x=>x.start<=n&&x.end>=n);if(b)choose(b,{followScope:true})})}
  for(const line of editorLines){const n=Number(line.dataset.line),hide=buildStepwise&&!mask[n-1],isSelected=!!selected&&selected.path===activePath&&n>=selected.start&&n<=selected.end;if(line.hidden!==hide)line.hidden=hide;line.classList.toggle('selected',isSelected);line.classList.toggle('futureLine',isSelected&&selected.number>step)}
  if(selected&&selected.path===activePath){const line=editorLines[selected.start-1];if(line&&!line.hidden)editor.scrollTop=Math.max(0,line.offsetTop-editor.clientHeight*.22)}
  positionInlineCopy();requestAnimationFrame(positionInlineCopy);
@@ -474,12 +491,13 @@ let autoExpandDomain=true;try{autoExpandDomain=localStorage.getItem(overviewExpa
 function updateOverviewToggle(){const btn=$('autoExpandDomainToggle');btn.hidden=!!scope;btn.disabled=false;btn.setAttribute('aria-pressed',String(autoExpandDomain));btn.title=autoExpandDomain?'On: expand only the domain being built; minimize it on leaving or completion.':'Off: keep domains compact; still show the new-file marker.'}
 function setAutoExpandDomain(value){autoExpandDomain=!!value;try{localStorage.setItem(overviewExpandKey,autoExpandDomain?'1':'0')}catch{}updateOverviewToggle();invalidate();draw();revealSelectedNode();scheduleViewSave()}
 $('autoExpandDomainToggle').onclick=()=>setAutoExpandDomain(!autoExpandDomain);
-function overviewFileLayout(path,items,empty){
+function overviewFileLayout(path,items,empty,allItems=items){
  ctx.font='11px system-ui';
  const lines=wrapMapLabel(base(path),144);
- const n=items.length,cols=Math.max(1,Math.ceil(Math.sqrt(n))),rows=Math.max(1,Math.ceil(n/cols));
- const points=items.map((b,i)=>{const row=Math.floor(i/cols),rowCount=Math.min(cols,n-row*cols);return {b,x:(i%cols-(rowCount-1)/2)*23,y:(row-(rows-1)/2)*23}});
- const r=Math.max(27,...points.map(p=>Math.hypot(p.x,p.y)+14));
+ const n=allItems.length,cols=Math.max(1,Math.ceil(Math.sqrt(n))),rows=Math.max(1,Math.ceil(n/cols));
+ const slots=allItems.map((b,i)=>{const row=Math.floor(i/cols),rowCount=Math.min(cols,n-row*cols);return {b,x:(i%cols-(rowCount-1)/2)*23,y:(row-(rows-1)/2)*23}});
+ const points=slots.filter(p=>items.includes(p.b));
+ const r=Math.max(27,...slots.map(p=>Math.hypot(p.x,p.y)+14));
  const titleHeight=lines.length*13+9;
  const halfW=Math.max(r+9,...lines.map(t=>ctx.measureText(t).width/2+8),48);
  return {path,items,empty,points,r,lines,titleHeight,halfW,top:r+titleHeight,bottom:r+23};
@@ -505,12 +523,12 @@ function overviewLayout(w,h,visible,at,creation,expand=autoExpandDomain){
   const all=blocks.filter(b=>b.domain===name),items=all.filter(b=>visibleIds.has(b.id));
   const built=all.filter(b=>b.number<=at).length,complete=all.length>0&&built===all.length;
   const creating=creation===name&&event?.kind==='file'?event.path:null;
-  if(!items.length&&!creating)continue;
+  const visibleGroup=!!items.length||!!creating;
   const first=Math.min(...all.map(b=>b.number),...paths.filter(p=>domain(p)===name).map(p=>firstFileStep.get(p)||Infinity));
   const filesByPath=new Map();
-  for(const b of items){if(!filesByPath.has(b.path))filesByPath.set(b.path,[]);filesByPath.get(b.path).push(b)}
+  for(const b of all){if(!filesByPath.has(b.path))filesByPath.set(b.path,[]);filesByPath.get(b.path).push(b)}
   if(creating&&!filesByPath.has(creating))filesByPath.set(creating,[]);
-  const files=[...filesByPath].sort((a,b)=>(firstFileStep.get(a[0])||0)-(firstFileStep.get(b[0])||0)).map(([p,bs])=>overviewFileLayout(p,bs,p===creating&&!bs.length));
+  const files=[...filesByPath].sort((a,b)=>(firstFileStep.get(a[0])||0)-(firstFileStep.get(b[0])||0)).map(([p,allBs])=>{const shown=allBs.filter(b=>visibleIds.has(b.id));return overviewFileLayout(p,shown,p===creating&&!shown.length,allBs)});
   // Completion is based on the last actual block in this domain, not a phase boundary.
   // A dedicated file-creation step must still expose its empty file ring.
   const expanded=!!expand&&name===activeDomain&&(!complete||!!creating);
@@ -524,7 +542,7 @@ function overviewLayout(w,h,visible,at,creation,expand=autoExpandDomain){
   const labelHalf=Math.max(...title.map(t=>ctx.measureText(t).width/2+6),65);
   const markerEnvelope=creationMarker?Math.hypot(creationMarker.halfW,creationMarker.y+creationMarker.bottom+8):0;
   const envelope=Math.max(Math.hypot(labelHalf,nested.r+labelTop),Math.hypot(78,nested.r+26),nested.r+8,markerEnvelope);
-  groups.push({name,first,items,built,total:all.length,complete,creating,expanded,...nested,title,envelope,creationMarker});
+  groups.push({name,first,items,all,visible:visibleGroup,built,total:all.length,complete,creating,expanded,...nested,title,envelope,creationMarker});
  }
  // Keep domain membership and ordering fixed by architectural section, not replay order.
  const byName=new Map(groups.map(g=>[g.name,g]));
@@ -535,7 +553,7 @@ function overviewLayout(w,h,visible,at,creation,expand=autoExpandDomain){
   const rows=[];let row=[],used=0;
   for(const g of items){const size=g.envelope*2;if(row.length&&(row.length>=5||used+gap+size>width)){rows.push(row);row=[];used=0}used+=(row.length?gap:0)+size;row.push(g)}
   if(row.length)rows.push(row);
-  const section={title,x:12,y:top+14,width,rows:[]};sections.push(section);
+  const section={title,x:12,y:top+14,width,visible:items.some(g=>g.visible),rows:[]};sections.push(section);
   top+=44;
   for(const row of rows){const rh=2*Math.max(...row.map(g=>g.envelope));let left=12;for(const g of row){g.x=left+g.envelope;g.y=top+rh/2;g.section=title;left+=g.envelope*2+gap}section.rows.push(row.map(g=>g.name));top+=rh+gap}
   top+=14;
@@ -565,11 +583,11 @@ function drawOverview(w,h,bs,traced,creation){
  const project=(x,y)=>{let dx=x-w/2,dy=y-h/2;return {x:w/2+panX+(dx*c-dy*sn)*zoom,y:h/2+panY+(dx*sn+dy*c)*zoom}};
  // Measure the projected architectural left edge, including rotated domain rings.
  // This is presentation-only and does not constrain pointer-driven camera movement.
- overviewLeftEdge=Math.min(...layout.sections.map(section=>project(section.x,section.y).x),...layout.groups.map(g=>project(g.x,g.y).x-g.r*zoom));
+ overviewLeftEdge=Math.min(...layout.sections.filter(section=>section.visible).map(section=>project(section.x,section.y).x),...layout.groups.filter(g=>g.visible).map(g=>project(g.x,g.y).x-g.r*zoom));
  if(!Number.isFinite(overviewLeftEdge))overviewLeftEdge=null;
  const labelNodes=[];
  for(const section of layout.sections){
-  if(zoom<.38)continue;
+  if(!section.visible||zoom<.38)continue;
   const p=project(section.x,section.y);
   ctx.save();ctx.translate(p.x,p.y);ctx.rotate(angle);
   ctx.font='600 '+Math.max(5,Math.min(19,14*zoom))+'px system-ui';
@@ -577,6 +595,7 @@ function drawOverview(w,h,bs,traced,creation){
   ctx.strokeStyle='#41444a';ctx.lineWidth=1;ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(0,8*zoom);ctx.lineTo(section.width*zoom,8*zoom);ctx.stroke();ctx.restore()
  }
  for(const g of layout.groups){
+  if(!g.visible)continue;
   const center=project(g.x,g.y),x=center.x,y=center.y,r=g.r*zoom,ink=palette[g.name];
   drawOverviewRing(x,y,r,ink,true);
   hits.push({x,y,r,group:g.name,focusTop:y-r-(g.title.length*15+10)*zoom,focusBottom:y+r+24*zoom});
@@ -586,6 +605,7 @@ function drawOverview(w,h,bs,traced,creation){
   }
   if(g.expanded){
    for(const f of g.files){
+    if(!f.items.length&&!f.empty)continue;
     // File rings remain upright; camera rotation moves domain centers and rotates nodes inside rings.
     if(f.empty){drawNewFileMarker(f,x,y,g.name);continue}
     const fx=x+f.x*zoom,fy=y+f.y*zoom,fr=f.r*zoom,layer=fileLayers.get(f.path),fileInk=layerPalette[layer]||layerPalette.Other||ink;
@@ -599,8 +619,8 @@ function drawOverview(w,h,bs,traced,creation){
   }else{
    if(g.creationMarker)drawNewFileMarker(g.creationMarker,x,y,g.name);
    // Compact rings preserve clickable individual coordinates and the final-step label.
-   const count=g.items.length;
-   for(let i=0;i<count;i++){const a=i*2.3999632+angle,rad=count===1?0:g.r*.78*Math.sqrt((i+.5)/count);labelNodes.push({x:x+Math.cos(a)*rad*zoom,y:y+Math.sin(a)*rad*zoom,r:Math.max(2,Math.min(7,zoom*Math.min(7,g.r/Math.sqrt(Math.max(1,count))*.62))),b:g.items[i]})}
+   const count=g.all.length;
+   for(const b of g.items){const slot=g.all.indexOf(b),a=slot*2.3999632+angle,rad=count===1?0:g.r*.78*Math.sqrt((slot+.5)/count);labelNodes.push({x:x+Math.cos(a)*rad*zoom,y:y+Math.sin(a)*rad*zoom,r:Math.max(2,Math.min(7,zoom*Math.min(7,g.r/Math.sqrt(Math.max(1,count))*.62))),b})}
   }
  }
  if(trace&&!connectionOrigin){const origin=labelNodes.find(p=>p.b.id===trace.id);if(origin){for(const p of labelNodes)if(p!==origin&&traced.has(p.b.id))drawConnectionEdge(origin,p)}}
@@ -644,5 +664,5 @@ window.addEventListener('keydown',e=>{if(e.defaultPrevented||e.ctrlKey||e.metaKe
 const expSplit=$('explorerSplitter');let expDrag=null;expSplit.onpointerdown=e=>{expDrag={x:e.clientX,w:$('explorer').getBoundingClientRect().width};expSplit.setPointerCapture(e.pointerId);e.preventDefault()};expSplit.onpointermove=e=>{if(!expDrag)return;const max=Math.max(100,$('ideMain').clientWidth-150),size=Math.max(100,Math.min(max,expDrag.w+e.clientX-expDrag.x));document.documentElement.style.setProperty('--explorer-width',size+'px')};expSplit.onpointerup=expSplit.onpointercancel=()=>{expDrag=null;try{localStorage.setItem('text-to-sql-agent.code-ide.explorer-width',document.documentElement.style.getPropertyValue('--explorer-width'))}catch{}};expSplit.ondblclick=()=>{document.documentElement.style.setProperty('--explorer-width','33.3333333333%');try{localStorage.setItem('text-to-sql-agent.code-ide.explorer-width','33.3333333333%')}catch{}};const splitter=$('splitter');let dragging=false;splitter.onpointerdown=e=>{dragging=true;splitter.setPointerCapture(e.pointerId);e.preventDefault()};splitter.onpointermove=e=>{if(!dragging)return;const p=Math.max(15,Math.min(82,100*e.clientX/innerWidth));document.documentElement.style.setProperty('--map-width',p+'%')};splitter.onpointerup=splitter.onpointercancel=()=>{dragging=false;try{localStorage.setItem('text-to-sql-agent.code-ide.map-width',document.documentElement.style.getPropertyValue('--map-width'))}catch{}};
 try{for(const k of ['explorer-width','map-width']){const v=localStorage.getItem('text-to-sql-agent.code-ide.'+k);if(v&&/^\d+(?:\.\d+)?(?:px|%)$/.test(v))document.documentElement.style.setProperty('--'+k,v)}}catch{}
 new ResizeObserver(resize).observe(mapPane);resize();initializeHistory();requestAnimationFrame(tick);
-window.CODE_IDE={focusVerticalBounds,autoFocusDelta,overviewLayout,setAutoExpandDomain,get autoExpandDomain(){return autoExpandDomain},creationGroupAt,wrapMapLabel,mapLabelLayout,blocks,replay,replayPhases,oldReplayMap,v4ReplayMap,migrateReplaySnapshot,firstFileStep,editorLineMask,builtFileText,setBuildStepwise,get buildStepwise(){return buildStepwise},paths,byPath,fileLayers,technicalLayer,directionBetween,connectionSequence,enterConnectionMode,exitConnectionMode,connectionBadgeLayout,evidencedConnections,fileDomains,related,setStep,choose,openFile,closeAllTabs,highlight,excerpt,draw,get camera(){return {panX,panY,zoom,yaw,pitch}},get hits(){return hits},get state(){return {step,inspecting,selected,activePath,tabs:[...tabs],scope,trace:trace?.id||null,connectionEnabled,connectionOrigin:connectionOrigin?.id||null}}};
+window.CODE_IDE={focusVerticalBounds,autoFocusDelta,overviewLayout,overviewFileLayout,historyTag,resumeKey,setAutoExpandDomain,get autoExpandDomain(){return autoExpandDomain},creationGroupAt,wrapMapLabel,mapLabelLayout,blocks,replay,replayPhases,oldReplayMap,v4ReplayMap,migrateReplaySnapshot,firstFileStep,editorLineMask,builtFileText,setBuildStepwise,get buildStepwise(){return buildStepwise},paths,byPath,fileLayers,technicalLayer,directionBetween,connectionSequence,enterConnectionMode,exitConnectionMode,connectionBadgeLayout,evidencedConnections,fileDomains,related,setStep,choose,openFile,closeAllTabs,highlight,excerpt,draw,get camera(){return {panX,panY,zoom,yaw,pitch}},get hits(){return hits},get state(){return {step,inspecting,selected,activePath,tabs:[...tabs],scope,trace:trace?.id||null,connectionEnabled,connectionOrigin:connectionOrigin?.id||null}}};
 })();

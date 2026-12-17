@@ -1,11 +1,27 @@
-# Day 04 interim Code Coordinate IDE — Batch 4
+# Day 04 — Code Coordinate IDE, Batch 6
 
-This is an explicitly provisional source replay of the enhanced application through Batch 4 at commit `92041740c85639a89d9af044093fcc843cc363a5`, published at the user's request before the final audit. It reuses the existing Day 03 coordinate-map interface; all project data are generated from the pinned Day 04 application, not copied from Day 03. It does not execute a live SQL agent.
+The two interim previews have been superseded by the Batch 6 dependency-informed learning replay. The enhanced application is pinned at `1e7dbec1f3a87bf7d2c301bc38d4c9bb6e55b363`. This IDE is a static, exact-source learning simulation, **not** a working live SQL agent and not the real authoring chronology. Run the local FastAPI/Streamlit application separately using [project/README.md](project/README.md).
 
-- 38 indexed files, 469 coordinates, 507 file/block replay steps, and 22 preliminary functional domains.
-- 864 conservative AST-derived static references, 448 explicit structural/data prerequisites, zero mapped ordering violations. These are not a runtime call graph. Full semantic review, coverage expansion and missed references remain Batch 6 tasks.
-- Excludes unchanged upstream baseline, generated dependency lock and evaluation outputs, license and descriptive documentation. See coverage.html for the exact inventory.
-- Snapshot byte hashes were checked against repository tree blob IDs; `node verify-preview.cjs project` passed range, byte, dependency and forward/reverse replay checks. The local Chromium wrapper could not launch because its executable was absent; final browser and release acceptance are pending. `browser-smoke-preview.cjs` is supplied for a usable Chromium/Playwright installation.
-- Regenerate from the pinned project directory using `python3 generate-preview.py project 92041740c85639a89d9af044093fcc843cc363a5 .` (run on that revision, not on a changing main source checkout). Verify generated data with the same pinned project bytes.
-- Preview localStorage keys are isolated from other projects and the short-lived Batch 3 preview; the Batch 4 preview starts fresh. Final Batch 6 must review classifications, source descriptions, relationship resolution and saved progress migration. Batch 7 must independently verify final deployment. No modifications to API/UI, evaluation implementation, application source, other projects or completed-project catalog changed here.
+- [Open IDE](index.html) · [Coverage](coverage.html) · [Detailed source and dependency audit](coverage.md) · [History audit](history-audit.md).
+- 73 verified tracked application blobs; 48 indexed files, 25 justified exclusions, zero unreadable. 606 coordinates, 48 file creation events, 654 total events, 24 educational domains, 19 mixed-responsibility files.
+- 4353/4353 nonblank source lines and all 5149 physical lines covered for included files; 1259 evidence-backed directed pairs, 1365 separate prerequisites, no mapped ordering violations. Actual application tests: 270 passed.
+- All 883 prefixes from the real Batch 3/4 previews migrated; maximum additional revealed events 301. The old files are recoverable in their pinned commits; current reproducible scripts replace the provisional generator and verifier.
 
+## Reproduce
+
+From text-to-sql-agent/ with the pinned application directory available:
+
+```sh
+python3 generate-data.py project /tmp/coordinate-rebuilt
+for f in source-01.js project-data.js dependency-audit.json coverage.md coverage.html; do
+  cmp "$f" "/tmp/coordinate-rebuilt/$f"
+done
+node verify.cjs project
+npm install --no-save --no-package-lock playwright-core@1.62.1
+npx playwright-core install chromium
+node browser-smoke.cjs
+```
+
+The generator uses only Python stdlib and checks all pinned tracked blobs. Never pass a changing application checkout without updating the verified pin. `pinned-inventory.json` and `legacy-preview-index.json` contain exact pinned source and historical replay inventory; no provider keys or database binary. Local browser launch was blocked by a missing Chromium binary; real browser assertions and screenshots have not yet been verified at commit time. Dedicated coordinate-QA CI runs only verification and browser smoke, not publishing or provider calls. See [verification.log](verification.log). Batch 7 must independently verify CI/browser and Pages deployment; completed-project catalog is unchanged.
+
+To reproduce the legacy index from a full clone rather than relying on the compact checked-in inventory, run `python3 build-legacy-index.py ../ /tmp/legacy-preview-index.json` from text-to-sql-agent/ and compare with `cmp legacy-preview-index.json /tmp/legacy-preview-index.json`. The script verifies both original Git blob identities and extracts the actual preview events/ranges. Both prior downloaded blobs were independently checked and the regenerated legacy index matched.
