@@ -1,7 +1,7 @@
 """Independent release browser acceptance of the immutable enhanced application pin.
 
 Uses visible Streamlit controls; run with Playwright and a loopback server.
-The pinned historical smoke helper predates the locked Streamlit select widget.
+The pinned historical smoke helper predates the locked Streamlit select widget. The application supports selectable comparison-table rows; test that real click.
 """
 import argparse
 import csv
@@ -36,12 +36,17 @@ def main():
         selector=page.get_by_test_id("stSelectbox")
         box=selector.get_by_role("combobox")
         expect(box).to_be_enabled(timeout=15000)
-        # Locked Streamlit 1.68 ships React Aria, not BaseWeb. The actual
-        # Selectbox frontend exposes Open and the virtual dropdown test ID.
-        selector.get_by_role("button",name="Open",exact=True).click()
-        dropdown=page.get_by_test_id("stSelectboxVirtualDropdown")
-        expect(dropdown).to_be_visible(timeout=10000)
-        dropdown.get_by_text("DOC-003",exact=True).click(timeout=10000)
+        # Use the actual visible table row checkbox at 1440 px (canvas
+        # draws 35 px header/rows). The hidden ARIA mirror isn't clickable.
+        grid=page.get_by_test_id("stDataFrame")
+        canvas=grid.locator("canvas").first
+        expect(canvas).to_be_visible()
+        canvas.scroll_into_view_if_needed()
+        # Third row: 35px header + two preceding rows + half row height.
+        canvas.click(position={"x":17,"y":122})
+        expect(page.get_by_role("heading",name="Evidence review — DOC-003",exact=True)).to_be_visible(timeout=15000)
+        # Row selection disables the alternate selector by design.
+        expect(box).to_be_disabled()
         expect(page.get_by_text("Combined score withheld",exact=False)).to_be_visible(timeout=15000)
         print("Selected DOC-003: rendered failure card.",flush=True)
         expect(page.get_by_text("type_mismatch",exact=True)).to_be_visible()
@@ -84,7 +89,7 @@ def main():
         page.get_by_text("Single-candidate self-assessment",exact=True).click()
         expect(page.get_by_text("Completed evidence reviews",exact=True)).to_have_count(0)
         assert not errors,errors
-        print("Chromium: demo, document selection, CSV/ZIP downloads, clear, actual JD/multiple PDF-DOCX uploads, malformed file, score consistency, changed-setup invalidation, 1440px/390px screenshots; no page errors; 0 live calls.")
+        print("Chromium: demo, actual table-row selection, CSV/ZIP downloads, clear, actual JD/multiple PDF-DOCX uploads, malformed file, score consistency, changed-setup invalidation, 1440px/390px screenshots; no page errors; 0 live calls.")
         browser.close()
 
 if __name__=="__main__": main()
