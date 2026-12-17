@@ -1,6 +1,6 @@
 # Day 06 — Self-Critiquing Technical Writer — implementation plan
 
-Status: **Batches 01–04 foundation, provider contracts, actual offline LangGraph writer and durable lesson memory complete** — see [Batch 01 handoff](BATCH-01-HANDOFF.md), [Batch 02 handoff](BATCH-02-HANDOFF.md), [Batch 03 handoff](BATCH-03-HANDOFF.md) and [Batch 04 handoff](BATCH-04-HANDOFF.md). Live provider execution remains Pending; Batches 05–09 are not implemented. This plan is not evidence of a finished or released application. The completed-project catalog remains unchanged until acceptance.
+Status: **Batches 01–05 foundation, provider contracts, actual offline LangGraph writer, durable lesson memory and independent judge/calibration pipeline complete offline** — see [Batch 01 handoff](BATCH-01-HANDOFF.md), [Batch 02 handoff](BATCH-02-HANDOFF.md), [Batch 03 handoff](BATCH-03-HANDOFF.md), [Batch 04 handoff](BATCH-04-HANDOFF.md) and [Batch 05 handoff](BATCH-05-HANDOFF.md). Genuine human calibration and live provider execution remain Pending; Batches 06–09 are not implemented. This plan is not evidence of a finished or released application. The completed-project catalog remains unchanged until acceptance.
 
 ## Goal and boundaries
 

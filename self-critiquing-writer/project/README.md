@@ -1,6 +1,6 @@
 # Self-Critiquing Technical Writer — Day 06
 
-**Batches 01–04 foundation, provider contracts, actual offline writer graph and durable lesson memory complete. Independent evaluation, live benchmarks, Streamlit UI and Code Coordinate IDE are not yet released.**
+**Batches 01–05 foundation, provider contracts, actual offline writer graph, durable lesson memory and independent judge/calibration pipeline complete offline. Genuine human calibration, live benchmarks, Streamlit UI and Code Coordinate IDE remain Pending/later batches.**
 
 A LangGraph technical writer that drafts with evidence, receives rubric-based critique, searches to fix problems, revises, and retains deduplicated generalizable lessons across independent tasks. Evaluation uses a separate judge and held-out memory experiment. See [the nine-batch plan](../BATCH-PLAN.md).
 
@@ -91,3 +91,26 @@ These are scripted learning-path results, not measured improvements, semantic mo
 quality, or human labels. Real extracted content stays pending operator review; real
 provider usage remains unauthorized. Memory runtime paths are ignored in Git; only
 explicit public synthetic evidence is committed.
+
+
+## Batch 05 — independent judge and human calibration
+
+The independent judge runs only after the writer has finalized. It sees a
+canonical blinded task, audience, requirements, draft and its cited evidence,
+never the critic scores, original round, selected status, lessons, or labels.
+Each evaluation has its own gateway, ledger, role contract and configurable model.
+See [judge architecture](docs/batch05-judge.md) and the [task-by-task handoff](../BATCH-05-HANDOFF.md).
+
+```bash
+uv run --locked pytest -q tests/test_batch05_judge.py
+uv run --locked python tools/probe_batch05.py --results-dir /tmp/day06-batch05
+python tools/audit_batch05.py
+uv run --locked python tools/calibrate_batch05.py
+```
+
+The observed offline run includes ten held-out writer tasks and twenty actual
+drafts with independent scripted ratings; ten fixed cases have repeated and
+reverse-schedule evaluations. The worksheet and blank label template are separate
+from ratings and the operator-only source mapping. No human ratings have been
+submitted and no real API call has been made. Calibration returns Pending and
+null metrics rather than passing off scripted scores as human agreement.

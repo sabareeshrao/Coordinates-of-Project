@@ -1,4 +1,4 @@
-name: Day 06 technical writer foundation, writer graph and lesson memory
+name: Day 06 technical writer foundation, writer graph, lesson memory and independent judge
 on:
   push:
     paths:
@@ -38,9 +38,10 @@ jobs:
           out="${RUNNER_TEMP}/day06-foundation"
           mkdir -p "$out"
           uv run --locked pytest -q tests/test_registry.py tests/test_settings.py tests/test_rubric.py tests/test_stack.py --junitxml="$out/batch01-pytest.xml"
-          uv run --locked pytest -q --ignore=tests/test_batch03_graph.py --ignore=tests/test_batch04_memory.py --junitxml="$out/batch02-pytest.xml"
-          uv run --locked pytest -q --ignore=tests/test_batch04_memory.py --junitxml="$out/batch03-pytest.xml"
-          uv run --locked pytest -q --junitxml="$out/batch04-pytest.xml"
+          uv run --locked pytest -q --ignore=tests/test_batch03_graph.py --ignore=tests/test_batch04_memory.py --ignore=tests/test_batch05_judge.py --junitxml="$out/batch02-pytest.xml"
+          uv run --locked pytest -q --ignore=tests/test_batch04_memory.py --ignore=tests/test_batch05_judge.py --junitxml="$out/batch03-pytest.xml"
+          uv run --locked pytest -q --ignore=tests/test_batch05_judge.py --junitxml="$out/batch04-pytest.xml"
+          uv run --locked pytest -q --junitxml="$out/batch05-pytest.xml"
           uv run --locked python tools/probe_batch02.py > "$out/batch02-probe.json"
           cmp "$out/batch02-probe.json" results/batch02-probe.json
           python tools/audit_batch02.py --results-dir "$out" > "$out/batch02-audit.json"
@@ -54,6 +55,12 @@ jobs:
             cmp "$out/$name" "results/$name"
           done
           python tools/audit_batch04.py --results-dir "$out" > "$out/batch04-audit.json"
+          uv run --locked python tools/probe_batch05.py --results-dir "$out"
+          for name in batch05-probe.json batch05-calibration.json batch05-cases.jsonl batch05-blind-mapping.jsonl batch05-writer-runs.jsonl batch05-worksheet.json batch05-human-worksheet.md batch05-human-labels-template.json batch05-human-label-schema.json batch05-judge-primary.jsonl batch05-judge-repeat.jsonl batch05-judge-reverse.jsonl; do
+            cmp "$out/$name" "results/$name"
+          done
+          python tools/audit_batch05.py --results-dir "$out" > "$out/batch05-audit.json"
+          uv run --locked python tools/calibrate_batch05.py --worksheet "$out/batch05-worksheet.json" --labels "$out/batch05-human-labels-template.json" --ratings "$out/batch05-judge-primary.jsonl" > "$out/batch05-calibration-cli.json"
           (cd baseline && uv run --locked python preflight.py) > "$out/baseline-preflight.json"
           PYTHONPATH=src uv run --locked python -m technical_writer.preflight > "$out/offline-preflight.json"
           rc=0

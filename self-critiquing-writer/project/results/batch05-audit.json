@@ -1,0 +1,16 @@
+{
+  "status": "pass",
+  "writer_tasks": 10,
+  "independently_judged_drafts": 20,
+  "worksheet_drafts": 10,
+  "judge_attempts": 40,
+  "repeat_pairs": 10,
+  "reverse_order_pairs": 10,
+  "actual_human_labels": 0,
+  "calibration_status": "Pending",
+  "live_provider_attempts": 0,
+  "pytest_passed": 414,
+  "new_batch05_tests": 78,
+  "scripted_critic_accepted": 3,
+  "scripted_judge_accepted": 0
+}

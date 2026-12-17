@@ -1,0 +1,196 @@
+{
+  "$defs": {
+    "CriterionNote": {
+      "additionalProperties": false,
+      "properties": {
+        "criterion": {
+          "enum": [
+            "correctness",
+            "completeness",
+            "clarity",
+            "evidence",
+            "concision"
+          ],
+          "title": "Criterion",
+          "type": "string"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        },
+        "quote": {
+          "title": "Quote",
+          "type": "string"
+        },
+        "missing_requirement": {
+          "title": "Missing Requirement",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "pattern": "^E-[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "evidence_status": {
+          "enum": [
+            "candidate_support",
+            "insufficient",
+            "unassessable"
+          ],
+          "title": "Evidence Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "criterion",
+        "rationale",
+        "quote",
+        "missing_requirement",
+        "evidence_ids",
+        "evidence_status"
+      ],
+      "title": "CriterionNote",
+      "type": "object"
+    },
+    "HumanLabel": {
+      "additionalProperties": false,
+      "properties": {
+        "case_id": {
+          "pattern": "^B-[a-f0-9]{64}$",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "draft_fingerprint": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Draft Fingerprint",
+          "type": "string"
+        },
+        "rubric_version": {
+          "const": "day06-rubric-v1",
+          "default": "day06-rubric-v1",
+          "title": "Rubric Version",
+          "type": "string"
+        },
+        "rubric_sha256": {
+          "default": "0a214e0bf7977f53f256027ac7c6417a213f206e270780ccecf84d7ba1f47056",
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Rubric Sha256",
+          "type": "string"
+        },
+        "provenance": {
+          "const": "human_attested",
+          "title": "Provenance",
+          "type": "string"
+        },
+        "reviewer_id": {
+          "pattern": "^R-[A-Z0-9]{6,16}$",
+          "title": "Reviewer Id",
+          "type": "string"
+        },
+        "timestamp": {
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "independent_review": {
+          "const": true,
+          "title": "Independent Review",
+          "type": "boolean"
+        },
+        "scores": {
+          "$ref": "#/$defs/RubricScores"
+        },
+        "notes": {
+          "items": {
+            "$ref": "#/$defs/CriterionNote"
+          },
+          "maxItems": 5,
+          "minItems": 5,
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "case_id",
+        "draft_fingerprint",
+        "provenance",
+        "reviewer_id",
+        "timestamp",
+        "independent_review",
+        "scores",
+        "notes"
+      ],
+      "title": "HumanLabel",
+      "type": "object"
+    },
+    "RubricScores": {
+      "additionalProperties": false,
+      "properties": {
+        "correctness": {
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Correctness",
+          "type": "integer"
+        },
+        "completeness": {
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Completeness",
+          "type": "integer"
+        },
+        "clarity": {
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Clarity",
+          "type": "integer"
+        },
+        "evidence": {
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Evidence",
+          "type": "integer"
+        },
+        "concision": {
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Concision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "correctness",
+        "completeness",
+        "clarity",
+        "evidence",
+        "concision"
+      ],
+      "title": "RubricScores",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "labels": {
+      "items": {
+        "$ref": "#/$defs/HumanLabel"
+      },
+      "maxItems": 10,
+      "title": "Labels",
+      "type": "array"
+    }
+  },
+  "required": [
+    "labels"
+  ],
+  "title": "HumanLabelSet",
+  "type": "object"
+}

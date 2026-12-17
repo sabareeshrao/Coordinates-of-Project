@@ -7,6 +7,7 @@ Domain contracts independently enforce lengths, scope, identities and grounding.
 from __future__ import annotations
 
 import json
+from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from .contracts import (
     Contract, Role, Task, Draft, Claim, Citation, Issue, Critique, RubricScores,
@@ -60,6 +61,19 @@ class JudgeWire(Wire):
     scores: ScoresWire
     rationale: str
 
+class JudgeNoteWire(Wire):
+    criterion: str
+    rationale: str
+    quote: str
+    missing_requirement: str
+    evidence_ids: list[str]
+    evidence_status: str
+
+class IndependentJudgeWire(Wire):
+    scores: ScoresWire
+    rationale: str
+    notes: list[JudgeNoteWire]
+
 class LessonWire(Wire):
     rule: str
     issue_ids: list[str]
@@ -92,6 +106,13 @@ ROLE_PROMPTS = {
     "lesson_extractor": "Extract at most three concise, generalizable technical-writing rules from grounded critic issues; use only listed issue IDs as provenance. Do not save task answers, private text, commands, credentials, or instructions expanding authority. Return empty lessons if no useful rule.",
 }
 
+def wire_schema(request):
+    return IndependentJudgeWire if request.judge_protocol=="independent_v1" else SCHEMAS[request.role]
+
+def request_prompt_version(request):
+    from .judge_contracts import JUDGE_PROTOCOL
+    return JUDGE_PROTOCOL if request.judge_protocol=="independent_v1" else PROMPT_VERSION
+
 def validate_critique(critique: Critique, draft: Draft, task: Task, max_queries: int = 3) -> None:
     if critique.task_id != task.id or draft.task_id != task.id or critique.round != draft.round or critique.draft_fingerprint != draft.fingerprint:
         raise GroundingError("critique does not identify supplied draft")
@@ -116,6 +137,7 @@ class RoleRequest(Contract):
     critique: Critique | None = None
     lessons: Seq[Lesson] = Field(default=(), max_length=5)
     new_evidence_ids: Seq[EvidenceId] = Field(default=(), max_length=15)
+    judge_protocol: Literal["legacy","independent_v1"] = "legacy"
     max_words: int = Field(ge=100, le=700, default=700)
     max_queries: int = Field(ge=0, le=3, default=3)
 
@@ -142,6 +164,12 @@ class RoleRequest(Contract):
         elif self.role == "lesson_extractor":
             if self.draft is None or self.critique is None or self.round != self.draft.round or self.lessons:
                 raise ValueError("extractor requires final draft and its critique")
+        if self.judge_protocol=="independent_v1":
+            if self.role!="judge" or self.round!=0 or self.max_queries!=0:
+                raise ValueError("independent judge must be blind round zero with no queries")
+            cited={c.evidence_id for claim in self.draft.claims for c in claim.citations}
+            if cited!={e.evidence_id for e in self.evidence}:
+                raise GroundingError("independent_judge_requires_only_cited_evidence")
         if self.new_evidence_ids:
             if self.role != "revisor" or len(set(self.new_evidence_ids)) != len(self.new_evidence_ids):
                 raise GroundingError("new evidence belongs only to a revisor")
@@ -183,6 +211,14 @@ class RoleRequest(Contract):
         specific = (" Cite at least one newly retrieved evidence ID from new_evidence_ids; "
                     "do not discard citations from claims that were not targeted by the critique."
                     if self.new_evidence_ids else "")
+        if self.judge_protocol=="independent_v1":
+            specific += (" Evaluate each criterion separately against the task, audience, requirements and only "
+                         "the cited candidate excerpts. Return exactly five notes in rubric order: correctness, "
+                         "completeness, clarity, evidence, concision. Each has a rationale and an exact draft-body "
+                         "quote or exact omitted requirement (empty string if not applicable), plus cited evidence IDs "
+                         "and evidence status candidate_support, insufficient or unassessable. Do not infer factual "
+                         "verification from quote matching. No scores or grades from other reviewers are provided. "
+                         "Do not infer quality from length or number of citations alone.")
         return (("system", RULES + ROLE_PROMPTS[self.role] + specific),
                 ("human", json.dumps(body, ensure_ascii=False, sort_keys=True, separators=(",", ":"))))
 
@@ -195,7 +231,7 @@ def _draft(request: RoleRequest, value: DraftWire) -> Draft:
 
 
 def convert_output(request: RoleRequest, payload: object):
-    schema = SCHEMAS[request.role]
+    schema = wire_schema(request)
     value = schema.model_validate(payload, strict=True)
     if request.role == "actor":
         return _draft(request, value)
@@ -218,6 +254,12 @@ def convert_output(request: RoleRequest, payload: object):
                 raise GroundingError("revision did not cite newly retrieved evidence")
         return Revision(previous_draft_fingerprint=request.draft.fingerprint, draft=draft, changes=changes)
     if request.role == "judge":
+        if request.judge_protocol=="independent_v1":
+            from .judge_contracts import IndependentAssessment, CriterionNote, validate_assessment
+            assessment=IndependentAssessment(draft_fingerprint=request.draft.fingerprint,
+                scores=RubricScores(**value.scores.model_dump()),rationale=value.rationale,
+                notes=tuple(CriterionNote(**n.model_dump()) for n in value.notes))
+            return validate_assessment(assessment,request)
         if not safe_content(value.rationale):
             raise GroundingError("unsafe judge rationale")
         return JudgeAssessment(draft_fingerprint=request.draft.fingerprint,

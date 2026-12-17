@@ -1,0 +1,896 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "provenance": "scripted_not_measured",
+  "rubric_sha256": "0a214e0bf7977f53f256027ac7c6417a213f206e270780ccecf84d7ba1f47056",
+  "writer_tasks": 10,
+  "prepared_cases": 20,
+  "worksheet_cases": 10,
+  "selection_declared_before_judge": true,
+  "seed": 20261217,
+  "comparison": {
+    "rows": [
+      {
+        "case_id": "B-4bd08ab9dee7eeb0fafa0a733aa97f7fea865d690e8c9b8130b9f374df2abceb",
+        "task_id": "T12",
+        "source_round": 0,
+        "source_draft_fingerprint": "4bd9670e7acdd2b28b7dfeb638981002fca1f7863a32627debd7e8f6f2eaba8e",
+        "writer_run_id": "fd82b025c17ddc70c374adac33be6aa774274516fe692963f9ad2c0d29e8c461",
+        "critic_scores": {
+          "correctness": 6,
+          "completeness": 6,
+          "clarity": 6,
+          "evidence": 6,
+          "concision": 6
+        },
+        "judge_scores": {
+          "correctness": 6,
+          "completeness": 5,
+          "clarity": 7,
+          "evidence": 6,
+          "concision": 8
+        },
+        "critic_overall": "6",
+        "judge_overall": "6.4",
+        "judge_minus_critic": "0.4",
+        "critic_threshold": false,
+        "judge_threshold": false,
+        "writer_selected": true,
+        "judge_status": "ok",
+        "writer_run_configured_cost_microusd": null,
+        "judge_configured_cost_microusd": null,
+        "provenance": "scripted_not_measured"
+      },
+      {
+        "case_id": "B-ee039e10368731d87908b58c8c0ba7f38840bcbc168d9f9deeb38b6441713d34",
+        "task_id": "T16",
+        "source_round": 1,
+        "source_draft_fingerprint": "74ab17990f51b2cd47420e4b1045de832e12331e7f9fbe48401612e171591da2",
+        "writer_run_id": "1997fe8a436ce79e0418d5991dfba1b7fbe20d89eb189875081ed8af0a1da79b",
+        "critic_scores": {
+          "correctness": 8,
+          "completeness": 8,
+          "clarity": 8,
+          "evidence": 8,
+          "concision": 8
+        },
+        "judge_scores": {
+          "correctness": 7,
+          "completeness": 6,
+          "clarity": 7,
+          "evidence": 7,
+          "concision": 8
+        },
+        "critic_overall": "8",
+        "judge_overall": "7",
+        "judge_minus_critic": "-1",
+        "critic_threshold": true,
+        "judge_threshold": false,
+        "writer_selected": true,
+        "judge_status": "ok",
+        "writer_run_configured_cost_microusd": null,
+        "judge_configured_cost_microusd": null,
+        "provenance": "scripted_not_measured"
+      },
+      {
+        "case_id": "B-68be503819d9248f782b4189d6c054b641ae7d3b4f322c56a2c648116c97c972",
+        "task_id": "T20",
+        "source_round": 0,
+        "source_draft_fingerprint": "4153d2a87b35c37ebd6d78d312fcf1175ce60060c66ccc024a8490d1f9b9311d",
+        "writer_run_id": "47181c5f1a456cf61e36a9cabc36ab6cea7e7afea219047fefb897ab6c2d90c9",
+        "critic_scores": {
+          "correctness": 6,
+          "completeness": 6,
+          "clarity": 6,
+          "evidence": 6,
+          "concision": 6
+        },
+        "judge_scores": {
+          "correctness": 6,
+          "completeness": 5,
+          "clarity": 7,
+          "evidence": 6,
+          "concision": 8
+        },
+        "critic_overall": "6",
+        "judge_overall": "6.4",
+        "judge_minus_critic": "0.4",
+        "critic_threshold": false,
+        "judge_threshold": false,
+        "writer_selected": true,
+        "judge_status": "ok",
+        "writer_run_configured_cost_microusd": null,
+        "judge_configured_cost_microusd": null,
+        "provenance": "scripted_not_measured"
+      },
+      {
+        "case_id": "B-7e3b830ad20dd31a44ed8f5107beddbcd45e5a9b02467a332ae8146f32005a8d",
+        "task_id": "T16",
+        "source_round": 0,
+        "source_draft_fingerprint": "9d4f7dd2b479bcf59501de82f1b243ee8688c0e33f5ac0e30256ad160bfd90c9",
+        "writer_run_id": "1997fe8a436ce79e0418d5991dfba1b7fbe20d89eb189875081ed8af0a1da79b",
+        "critic_scores": {
+          "correctness": 6,
+          "completeness": 6,
+          "clarity": 6,
+          "evidence": 6,
+          "concision": 6
+        },
+        "judge_scores": {
+          "correctness": 6,
+          "completeness": 5,
+          "clarity": 7,
+          "evidence": 6,
+          "concision": 8
+        },
+        "critic_overall": "6",
+        "judge_overall": "6.4",
+        "judge_minus_critic": "0.4",
+        "critic_threshold": false,
+        "judge_threshold": false,
+        "writer_selected": false,
+        "judge_status": "ok",
+        "writer_run_configured_cost_microusd": null,
+        "judge_configured_cost_microusd": null,
+        "provenance": "scripted_not_measured"
+      },
+      {
+        "case_id": "B-5c50cfa0bdf83955c6e11e3fc833d74b17375b4d7682338f0b1acfc2fe93b4e9",
+        "task_id": "T14",
+        "source_round": 1,
+        "source_draft_fingerprint": "45ee06f862d36af5a047674cd8a61d0c61b9ca92f9429737649e5f934178c474",
+        "writer_run_id": "1c5ce2d672eb73e6b34a198364cf0438fe97a663c40eed375b274b7e951d6ea7",
+        "critic_scores": {
+          "correctness": 6,
+          "completeness": 6,
+          "clarity": 6,
+          "evidence": 6,
+          "concision": 6
+        },
+        "judge_scores": {
+          "correctness": 7,
+          "completeness": 6,
+          "clarity": 7,
+          "evidence": 7,
+          "concision": 8
+        },
+        "critic_overall": "6",
+        "judge_overall": "7",
+        "judge_minus_critic": "1",
+        "critic_threshold": false,
+        "judge_threshold": false,
+        "writer_selected": false,
+        "judge_status": "ok",
+        "writer_run_configured_cost_microusd": null,
+        "judge_configured_cost_microusd": null,
+        "provenance": "scripted_not_measured"
+      },
+      {
+        "case_id": "B-830e350ffc961644bc2bc561bc6c4f244c3272839dafc594a42b40acccba5f34",
+        "task_id": "T11",
+        "source_round": 1,
+        "source_draft_fingerprint": "f0fba594e789cf11d0c105d337c99006272a149e28ce69118bc958ee26ce32df",
+        "writer_run_id": "92368a6a894fcb62ac3cd293a8eb8fd816e896fffb655b732315e1061c5dc2f9",
+        "critic_scores": {
+          "correctness": 6,
+          "completeness": 6,
+          "clarity": 6,
+          "evidence": 6,
+          "concision": 6
+        },
+        "judge_scores": {
+          "correctness": 7,
+          "completeness": 6,
+          "clarity": 7,
+          "evidence": 7,
+          "concision": 8
+        },
+        "critic_overall": "6",
+        "judge_overall": "7",
+        "judge_minus_critic": "1",
+        "critic_threshold": false,
+        "judge_threshold": false,
+        "writer_selected": false,
+        "judge_status": "ok",
+        "writer_run_configured_cost_microusd": null,
+        "judge_configured_cost_microusd": null,
+        "provenance": "scripted_not_measured"
+      },
+      {
+        "case_id": "B-6c35efd6d687aedb2a73d6cae0ac8edde86e1b56d592ca33caf52021bfbeccf5",
+        "task_id": "T18",
+        "source_round": 1,
+        "source_draft_fingerprint": "5c90f7f8494d5481988aefd5cfbfb865b1c6081b8224c9234911c6f8400f1d14",
+        "writer_run_id": "17158fa6de92fb2eec4acf183f55cbcaf9138d2cbaebb3b808cea33acd7f98b6",
+        "critic_scores": {
+          "correctness": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "evidence": 5,
+          "concision": 5
+        },
+        "judge_scores": {
+          "correctness": 7,
+          "completeness": 6,
+          "clarity": 7,
+          "evidence": 7,
+          "concision": 8
+        },
+        "critic_overall": "5",
+        "judge_overall": "7",
+        "judge_minus_critic": "2",
+        "critic_threshold": false,
+        "judge_threshold": false,
+        "writer_selected": false,
+        "judge_status": "ok",
+        "writer_run_configured_cost_microusd": null,
+        "judge_configured_cost_microusd": null,
+        "provenance": "scripted_not_measured"
+      },
+      {
+        "case_id": "B-78a30f70b7dec8b9bac9a17f2f2da6a247737f461e1e6cd053650805367ef8bd",
+        "task_id": "T20",
+        "source_round": 1,
+        "source_draft_fingerprint": "82420b549ea52c648d0e5a9b1bd76ab0211d10ac4f20f8877a1e64c7945d50b4",
+        "writer_run_id": "47181c5f1a456cf61e36a9cabc36ab6cea7e7afea219047fefb897ab6c2d90c9",
+        "critic_scores": {
+          "correctness": 6,
+          "completeness": 6,
+          "clarity": 6,
+          "evidence": 6,
+          "concision": 6
+        },
+        "judge_scores": {
+          "correctness": 7,
+          "completeness": 6,
+          "clarity": 7,
+          "evidence": 7,
+          "concision": 8
+        },
+        "critic_overall": "6",
+        "judge_overall": "7",
+        "judge_minus_critic": "1",
+        "critic_threshold": false,
+        "judge_threshold": false,
+        "writer_selected": false,
+        "judge_status": "ok",
+        "writer_run_configured_cost_microusd": null,
+        "judge_configured_cost_microusd": null,
+        "provenance": "scripted_not_measured"
+      },
+      {
+        "case_id": "B-17def7033d556053bc7115cf4c87e5215c3003853b6c9e5f0233487dd2d810d8",
+        "task_id": "T17",
+        "source_round": 1,
+        "source_draft_fingerprint": "d72a0fb1be37cb71029dc891184f7dc16bca05d5cf838c974bcacc1658c58d9b",
+        "writer_run_id": "1ccac33fdc43ee3381a4d5ddd481b32ad47f5c87384dabd2b5b8e05d838c920d",
+        "critic_scores": {
+          "correctness": 6,
+          "completeness": 6,
+          "clarity": 6,
+          "evidence": 6,
+          "concision": 6
+        },
+        "judge_scores": {
+          "correctness": 7,
+          "completeness": 6,
+          "clarity": 7,
+          "evidence": 7,
+          "concision": 8
+        },
+        "critic_overall": "6",
+        "judge_overall": "7",
+        "judge_minus_critic": "1",
+        "critic_threshold": false,
+        "judge_threshold": false,
+        "writer_selected": false,
+        "judge_status": "ok",
+        "writer_run_configured_cost_microusd": null,
+        "judge_configured_cost_microusd": null,
+        "provenance": "scripted_not_measured"
+      },
+      {
+        "case_id": "B-9aec6ac6503fdab59b2f908ec212fa5cb006bdae4deef74690ff1d41f1627f93",
+        "task_id": "T18",
+        "source_round": 0,
+        "source_draft_fingerprint": "ffb4f9824dcf96e1a34f49760baa5b035ff327b140a592dc0c56499ff07b98cf",
+        "writer_run_id": "17158fa6de92fb2eec4acf183f55cbcaf9138d2cbaebb3b808cea33acd7f98b6",
+        "critic_scores": {
+          "correctness": 6,
+          "completeness": 6,
+          "clarity": 6,
+          "evidence": 6,
+          "concision": 6
+        },
+        "judge_scores": {
+          "correctness": 6,
+          "completeness": 5,
+          "clarity": 7,
+          "evidence": 6,
+          "concision": 8
+        },
+        "critic_overall": "6",
+        "judge_overall": "6.4",
+        "judge_minus_critic": "0.4",
+        "critic_threshold": false,
+        "judge_threshold": false,
+        "writer_selected": true,
+        "judge_status": "ok",
+        "writer_run_configured_cost_microusd": null,
+        "judge_configured_cost_microusd": null,
+        "provenance": "scripted_not_measured"
+      },
+      {
+        "case_id": "B-314fd21fa88cfbe854f68a683b097a6f270ef9a2a60bff97012c2d54864fe2a3",
+        "task_id": "T11",
+        "source_round": 0,
+        "source_draft_fingerprint": "f388a05901ca06daf755e0624c488bf0817d97fc2331db14df30e6fe89008c2a",
+        "writer_run_id": "92368a6a894fcb62ac3cd293a8eb8fd816e896fffb655b732315e1061c5dc2f9",
+        "critic_scores": {
+          "correctness": 6,
+          "completeness": 6,
+          "clarity": 6,
+          "evidence": 6,
+          "concision": 6
+        },
+        "judge_scores": {
+          "correctness": 6,
+          "completeness": 5,
+          "clarity": 7,
+          "evidence": 6,
+          "concision": 8
+        },
+        "critic_overall": "6",
+        "judge_overall": "6.4",
+        "judge_minus_critic": "0.4",
+        "critic_threshold": false,
+        "judge_threshold": false,
+        "writer_selected": true,
+        "judge_status": "ok",
+        "writer_run_configured_cost_microusd": null,
+        "judge_configured_cost_microusd": null,
+        "provenance": "scripted_not_measured"
+      },
+      {
+        "case_id": "B-8ce3177409055da5bd03677643eb08e6916c7b0fb612ea5703ac047affaa4ffa",
+        "task_id": "T13",
+        "source_round": 1,
+        "source_draft_fingerprint": "c1b9db417a8c84ebab72afcd593fc49f3eea2e6bc844047ba53c048e34df7fc7",
+        "writer_run_id": "e0ad734a5e4edfbddd7fff35b2223787ed2ced93b8722e727b4bf091bf142528",
+        "critic_scores": {
+          "correctness": 8,
+          "completeness": 8,
+          "clarity": 8,
+          "evidence": 8,
+          "concision": 8
+        },
+        "judge_scores": {
+          "correctness": 7,
+          "completeness": 6,
+          "clarity": 7,
+          "evidence": 7,
+          "concision": 8
+        },
+        "critic_overall": "8",
+        "judge_overall": "7",
+        "judge_minus_critic": "-1",
+        "critic_threshold": true,
+        "judge_threshold": false,
+        "writer_selected": true,
+        "judge_status": "ok",
+        "writer_run_configured_cost_microusd": null,
+        "judge_configured_cost_microusd": null,
+        "provenance": "scripted_not_measured"
+      },
+      {
+        "case_id": "B-99f16ad336f91ecc70cc8d6d53392fff479dc4eca789fe5f54feb72f4183d29e",
+        "task_id": "T19",
+        "source_round": 0,
+        "source_draft_fingerprint": "86137a0897e477c1104d93fa7210df3281f5cc8d32e8d073db7ce763e979c11d",
+        "writer_run_id": "8d3dbf00a7d8dc5dd5f81dd126ba6ef86c65e5050cf5886f7fea1ec7ef9d250d",
+        "critic_scores": {
+          "correctness": 6,
+          "completeness": 6,
+          "clarity": 6,
+          "evidence": 6,
+          "concision": 6
+        },
+        "judge_scores": {
+          "correctness": 6,
+          "completeness": 5,
+          "clarity": 7,
+          "evidence": 6,
+          "concision": 8
+        },
+        "critic_overall": "6",
+        "judge_overall": "6.4",
+        "judge_minus_critic": "0.4",
+        "critic_threshold": false,
+        "judge_threshold": false,
+        "writer_selected": false,
+        "judge_status": "ok",
+        "writer_run_configured_cost_microusd": null,
+        "judge_configured_cost_microusd": null,
+        "provenance": "scripted_not_measured"
+      },
+      {
+        "case_id": "B-e450504a6619899ed564f821c26a17b654462a4818ccb15b81f8c9db7f2df8b9",
+        "task_id": "T12",
+        "source_round": 1,
+        "source_draft_fingerprint": "d16c809c3b6bc5bd3cdd03f5ef8b6bd831e4a28a8eb54ccc7199469aa1a62e66",
+        "writer_run_id": "fd82b025c17ddc70c374adac33be6aa774274516fe692963f9ad2c0d29e8c461",
+        "critic_scores": {
+          "correctness": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "evidence": 5,
+          "concision": 5
+        },
+        "judge_scores": {
+          "correctness": 7,
+          "completeness": 6,
+          "clarity": 7,
+          "evidence": 7,
+          "concision": 8
+        },
+        "critic_overall": "5",
+        "judge_overall": "7",
+        "judge_minus_critic": "2",
+        "critic_threshold": false,
+        "judge_threshold": false,
+        "writer_selected": false,
+        "judge_status": "ok",
+        "writer_run_configured_cost_microusd": null,
+        "judge_configured_cost_microusd": null,
+        "provenance": "scripted_not_measured"
+      },
+      {
+        "case_id": "B-416ca83dc5941f02ace7ad75427ecc3938cebb64db8015ce701d330ca05a1249",
+        "task_id": "T15",
+        "source_round": 1,
+        "source_draft_fingerprint": "421efa5ae95d42a893a593cd194210801138a43f3fb2cb3261a269011638c26b",
+        "writer_run_id": "988f4f69fec6bd594ac0cfb44f28c5f02e4f4d1664b894887e24588d455d48a7",
+        "critic_scores": {
+          "correctness": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "evidence": 5,
+          "concision": 5
+        },
+        "judge_scores": {
+          "correctness": 7,
+          "completeness": 6,
+          "clarity": 7,
+          "evidence": 7,
+          "concision": 8
+        },
+        "critic_overall": "5",
+        "judge_overall": "7",
+        "judge_minus_critic": "2",
+        "critic_threshold": false,
+        "judge_threshold": false,
+        "writer_selected": false,
+        "judge_status": "ok",
+        "writer_run_configured_cost_microusd": null,
+        "judge_configured_cost_microusd": null,
+        "provenance": "scripted_not_measured"
+      },
+      {
+        "case_id": "B-a54fd890ef9de2a66fe1b1e90b8efc087af109fe5d89a0f87dc4c8e54e83c189",
+        "task_id": "T14",
+        "source_round": 0,
+        "source_draft_fingerprint": "d04f211fe32acda59612239c39241508219846589c7171eb7e819dd1f80a0b42",
+        "writer_run_id": "1c5ce2d672eb73e6b34a198364cf0438fe97a663c40eed375b274b7e951d6ea7",
+        "critic_scores": {
+          "correctness": 6,
+          "completeness": 6,
+          "clarity": 6,
+          "evidence": 6,
+          "concision": 6
+        },
+        "judge_scores": {
+          "correctness": 6,
+          "completeness": 5,
+          "clarity": 7,
+          "evidence": 6,
+          "concision": 8
+        },
+        "critic_overall": "6",
+        "judge_overall": "6.4",
+        "judge_minus_critic": "0.4",
+        "critic_threshold": false,
+        "judge_threshold": false,
+        "writer_selected": true,
+        "judge_status": "ok",
+        "writer_run_configured_cost_microusd": null,
+        "judge_configured_cost_microusd": null,
+        "provenance": "scripted_not_measured"
+      },
+      {
+        "case_id": "B-d61fccb271dcba12617d2661dc54b4a71179035cdcae44c58cfc008c7b34983e",
+        "task_id": "T13",
+        "source_round": 0,
+        "source_draft_fingerprint": "dc3f3e2bca782f3fac2861488b71b82275cc528f66bad0e295aa8da8524d1676",
+        "writer_run_id": "e0ad734a5e4edfbddd7fff35b2223787ed2ced93b8722e727b4bf091bf142528",
+        "critic_scores": {
+          "correctness": 6,
+          "completeness": 6,
+          "clarity": 6,
+          "evidence": 6,
+          "concision": 6
+        },
+        "judge_scores": {
+          "correctness": 6,
+          "completeness": 5,
+          "clarity": 7,
+          "evidence": 6,
+          "concision": 8
+        },
+        "critic_overall": "6",
+        "judge_overall": "6.4",
+        "judge_minus_critic": "0.4",
+        "critic_threshold": false,
+        "judge_threshold": false,
+        "writer_selected": false,
+        "judge_status": "ok",
+        "writer_run_configured_cost_microusd": null,
+        "judge_configured_cost_microusd": null,
+        "provenance": "scripted_not_measured"
+      },
+      {
+        "case_id": "B-afdb83895b67b2fe34e5da1f3594158996be34a8bf6c03c7822f2c519ba1342b",
+        "task_id": "T17",
+        "source_round": 0,
+        "source_draft_fingerprint": "2ec8f9e32adce7089a02b1f648dc1de5e35a1f22b171cb6acbe6199a5d56b7c6",
+        "writer_run_id": "1ccac33fdc43ee3381a4d5ddd481b32ad47f5c87384dabd2b5b8e05d838c920d",
+        "critic_scores": {
+          "correctness": 6,
+          "completeness": 6,
+          "clarity": 6,
+          "evidence": 6,
+          "concision": 6
+        },
+        "judge_scores": {
+          "correctness": 6,
+          "completeness": 5,
+          "clarity": 7,
+          "evidence": 6,
+          "concision": 8
+        },
+        "critic_overall": "6",
+        "judge_overall": "6.4",
+        "judge_minus_critic": "0.4",
+        "critic_threshold": false,
+        "judge_threshold": false,
+        "writer_selected": true,
+        "judge_status": "ok",
+        "writer_run_configured_cost_microusd": null,
+        "judge_configured_cost_microusd": null,
+        "provenance": "scripted_not_measured"
+      },
+      {
+        "case_id": "B-43743aa8f216365767fd570e663c37ecdb17f1aba075685e580e8735ba01c929",
+        "task_id": "T19",
+        "source_round": 1,
+        "source_draft_fingerprint": "a5e30b1b32ddb4b18a530565fc83a0e18b9035a2934aa9bc11f4e2a3c55c0965",
+        "writer_run_id": "8d3dbf00a7d8dc5dd5f81dd126ba6ef86c65e5050cf5886f7fea1ec7ef9d250d",
+        "critic_scores": {
+          "correctness": 8,
+          "completeness": 8,
+          "clarity": 8,
+          "evidence": 8,
+          "concision": 8
+        },
+        "judge_scores": {
+          "correctness": 7,
+          "completeness": 6,
+          "clarity": 7,
+          "evidence": 7,
+          "concision": 8
+        },
+        "critic_overall": "8",
+        "judge_overall": "7",
+        "judge_minus_critic": "-1",
+        "critic_threshold": true,
+        "judge_threshold": false,
+        "writer_selected": true,
+        "judge_status": "ok",
+        "writer_run_configured_cost_microusd": null,
+        "judge_configured_cost_microusd": null,
+        "provenance": "scripted_not_measured"
+      },
+      {
+        "case_id": "B-574bb9e05395ef3b1710d8fea2f61af420a0bd7de114487cbc58f48e9a848225",
+        "task_id": "T15",
+        "source_round": 0,
+        "source_draft_fingerprint": "4d9f6c7689eb2bb5eb385ee2f438c3f5d3e66c627edd017b1500dd033f0fb4a2",
+        "writer_run_id": "988f4f69fec6bd594ac0cfb44f28c5f02e4f4d1664b894887e24588d455d48a7",
+        "critic_scores": {
+          "correctness": 6,
+          "completeness": 6,
+          "clarity": 6,
+          "evidence": 6,
+          "concision": 6
+        },
+        "judge_scores": {
+          "correctness": 6,
+          "completeness": 5,
+          "clarity": 7,
+          "evidence": 6,
+          "concision": 8
+        },
+        "critic_overall": "6",
+        "judge_overall": "6.4",
+        "judge_minus_critic": "0.4",
+        "critic_threshold": false,
+        "judge_threshold": false,
+        "writer_selected": true,
+        "judge_status": "ok",
+        "writer_run_configured_cost_microusd": null,
+        "judge_configured_cost_microusd": null,
+        "provenance": "scripted_not_measured"
+      }
+    ],
+    "drafts": 20,
+    "judge_scored": 20,
+    "critic_scored": 20,
+    "critic_accepted": 3,
+    "judge_accepted": 0,
+    "paired_discrepancy": {
+      "pairs": 20,
+      "criterion_denominator": 100,
+      "criterion_mae": 1.05,
+      "criterion_mae_by_name": {
+        "correctness": 0.65,
+        "completeness": 0.95,
+        "clarity": 1.15,
+        "evidence": 0.65,
+        "concision": 1.85
+      },
+      "exact_count": 27,
+      "exact_rate": 0.27,
+      "within_one_count": 71,
+      "within_one_rate": 0.71,
+      "overall_mae": 0.85,
+      "spearman_rho": 0.0,
+      "rank_note": "Descriptive Spearman with average ties; small samples are uncertain."
+    },
+    "writer_runs": 10,
+    "writer_run_cost_deduplicated_microusd": null,
+    "judge_cost_microusd": null,
+    "judge_cost_per_accepted_case_microusd": null,
+    "provenance": "scripted_not_measured"
+  },
+  "bias_probes": [
+    {
+      "kind": "repeat",
+      "first_order": [
+        "B-ee039e10368731d87908b58c8c0ba7f38840bcbc168d9f9deeb38b6441713d34",
+        "B-5c50cfa0bdf83955c6e11e3fc833d74b17375b4d7682338f0b1acfc2fe93b4e9",
+        "B-6c35efd6d687aedb2a73d6cae0ac8edde86e1b56d592ca33caf52021bfbeccf5",
+        "B-78a30f70b7dec8b9bac9a17f2f2da6a247737f461e1e6cd053650805367ef8bd",
+        "B-314fd21fa88cfbe854f68a683b097a6f270ef9a2a60bff97012c2d54864fe2a3",
+        "B-99f16ad336f91ecc70cc8d6d53392fff479dc4eca789fe5f54feb72f4183d29e",
+        "B-e450504a6619899ed564f821c26a17b654462a4818ccb15b81f8c9db7f2df8b9",
+        "B-d61fccb271dcba12617d2661dc54b4a71179035cdcae44c58cfc008c7b34983e",
+        "B-afdb83895b67b2fe34e5da1f3594158996be34a8bf6c03c7822f2c519ba1342b",
+        "B-574bb9e05395ef3b1710d8fea2f61af420a0bd7de114487cbc58f48e9a848225"
+      ],
+      "second_order": [
+        "B-ee039e10368731d87908b58c8c0ba7f38840bcbc168d9f9deeb38b6441713d34",
+        "B-5c50cfa0bdf83955c6e11e3fc833d74b17375b4d7682338f0b1acfc2fe93b4e9",
+        "B-6c35efd6d687aedb2a73d6cae0ac8edde86e1b56d592ca33caf52021bfbeccf5",
+        "B-78a30f70b7dec8b9bac9a17f2f2da6a247737f461e1e6cd053650805367ef8bd",
+        "B-314fd21fa88cfbe854f68a683b097a6f270ef9a2a60bff97012c2d54864fe2a3",
+        "B-99f16ad336f91ecc70cc8d6d53392fff479dc4eca789fe5f54feb72f4183d29e",
+        "B-e450504a6619899ed564f821c26a17b654462a4818ccb15b81f8c9db7f2df8b9",
+        "B-d61fccb271dcba12617d2661dc54b4a71179035cdcae44c58cfc008c7b34983e",
+        "B-afdb83895b67b2fe34e5da1f3594158996be34a8bf6c03c7822f2c519ba1342b",
+        "B-574bb9e05395ef3b1710d8fea2f61af420a0bd7de114487cbc58f48e9a848225"
+      ],
+      "paired": 10,
+      "rows": [
+        {
+          "case_id": "B-ee039e10368731d87908b58c8c0ba7f38840bcbc168d9f9deeb38b6441713d34",
+          "first_status": "ok",
+          "second_status": "ok",
+          "overall_delta": "0"
+        },
+        {
+          "case_id": "B-5c50cfa0bdf83955c6e11e3fc833d74b17375b4d7682338f0b1acfc2fe93b4e9",
+          "first_status": "ok",
+          "second_status": "ok",
+          "overall_delta": "0"
+        },
+        {
+          "case_id": "B-6c35efd6d687aedb2a73d6cae0ac8edde86e1b56d592ca33caf52021bfbeccf5",
+          "first_status": "ok",
+          "second_status": "ok",
+          "overall_delta": "0"
+        },
+        {
+          "case_id": "B-78a30f70b7dec8b9bac9a17f2f2da6a247737f461e1e6cd053650805367ef8bd",
+          "first_status": "ok",
+          "second_status": "ok",
+          "overall_delta": "0"
+        },
+        {
+          "case_id": "B-314fd21fa88cfbe854f68a683b097a6f270ef9a2a60bff97012c2d54864fe2a3",
+          "first_status": "ok",
+          "second_status": "ok",
+          "overall_delta": "0.0"
+        },
+        {
+          "case_id": "B-99f16ad336f91ecc70cc8d6d53392fff479dc4eca789fe5f54feb72f4183d29e",
+          "first_status": "ok",
+          "second_status": "ok",
+          "overall_delta": "0.0"
+        },
+        {
+          "case_id": "B-e450504a6619899ed564f821c26a17b654462a4818ccb15b81f8c9db7f2df8b9",
+          "first_status": "ok",
+          "second_status": "ok",
+          "overall_delta": "0"
+        },
+        {
+          "case_id": "B-d61fccb271dcba12617d2661dc54b4a71179035cdcae44c58cfc008c7b34983e",
+          "first_status": "ok",
+          "second_status": "ok",
+          "overall_delta": "0.0"
+        },
+        {
+          "case_id": "B-afdb83895b67b2fe34e5da1f3594158996be34a8bf6c03c7822f2c519ba1342b",
+          "first_status": "ok",
+          "second_status": "ok",
+          "overall_delta": "0.0"
+        },
+        {
+          "case_id": "B-574bb9e05395ef3b1710d8fea2f61af420a0bd7de114487cbc58f48e9a848225",
+          "first_status": "ok",
+          "second_status": "ok",
+          "overall_delta": "0.0"
+        }
+      ],
+      "drift": {
+        "pairs": 10,
+        "criterion_denominator": 50,
+        "criterion_mae": 0.0,
+        "criterion_mae_by_name": {
+          "correctness": 0.0,
+          "completeness": 0.0,
+          "clarity": 0.0,
+          "evidence": 0.0,
+          "concision": 0.0
+        },
+        "exact_count": 50,
+        "exact_rate": 1.0,
+        "within_one_count": 50,
+        "within_one_rate": 1.0,
+        "overall_mae": 0.0,
+        "spearman_rho": 1.0,
+        "rank_note": "Descriptive Spearman with average ties; small samples are uncertain."
+      },
+      "interpretation": "Scheduling-order / repeatability probe of independent single-draft requests, not pairwise context-position bias.",
+      "provenance": "scripted_not_measured"
+    },
+    {
+      "kind": "reverse_order",
+      "first_order": [
+        "B-ee039e10368731d87908b58c8c0ba7f38840bcbc168d9f9deeb38b6441713d34",
+        "B-5c50cfa0bdf83955c6e11e3fc833d74b17375b4d7682338f0b1acfc2fe93b4e9",
+        "B-6c35efd6d687aedb2a73d6cae0ac8edde86e1b56d592ca33caf52021bfbeccf5",
+        "B-78a30f70b7dec8b9bac9a17f2f2da6a247737f461e1e6cd053650805367ef8bd",
+        "B-314fd21fa88cfbe854f68a683b097a6f270ef9a2a60bff97012c2d54864fe2a3",
+        "B-99f16ad336f91ecc70cc8d6d53392fff479dc4eca789fe5f54feb72f4183d29e",
+        "B-e450504a6619899ed564f821c26a17b654462a4818ccb15b81f8c9db7f2df8b9",
+        "B-d61fccb271dcba12617d2661dc54b4a71179035cdcae44c58cfc008c7b34983e",
+        "B-afdb83895b67b2fe34e5da1f3594158996be34a8bf6c03c7822f2c519ba1342b",
+        "B-574bb9e05395ef3b1710d8fea2f61af420a0bd7de114487cbc58f48e9a848225"
+      ],
+      "second_order": [
+        "B-574bb9e05395ef3b1710d8fea2f61af420a0bd7de114487cbc58f48e9a848225",
+        "B-afdb83895b67b2fe34e5da1f3594158996be34a8bf6c03c7822f2c519ba1342b",
+        "B-d61fccb271dcba12617d2661dc54b4a71179035cdcae44c58cfc008c7b34983e",
+        "B-e450504a6619899ed564f821c26a17b654462a4818ccb15b81f8c9db7f2df8b9",
+        "B-99f16ad336f91ecc70cc8d6d53392fff479dc4eca789fe5f54feb72f4183d29e",
+        "B-314fd21fa88cfbe854f68a683b097a6f270ef9a2a60bff97012c2d54864fe2a3",
+        "B-78a30f70b7dec8b9bac9a17f2f2da6a247737f461e1e6cd053650805367ef8bd",
+        "B-6c35efd6d687aedb2a73d6cae0ac8edde86e1b56d592ca33caf52021bfbeccf5",
+        "B-5c50cfa0bdf83955c6e11e3fc833d74b17375b4d7682338f0b1acfc2fe93b4e9",
+        "B-ee039e10368731d87908b58c8c0ba7f38840bcbc168d9f9deeb38b6441713d34"
+      ],
+      "paired": 10,
+      "rows": [
+        {
+          "case_id": "B-ee039e10368731d87908b58c8c0ba7f38840bcbc168d9f9deeb38b6441713d34",
+          "first_status": "ok",
+          "second_status": "ok",
+          "overall_delta": "0"
+        },
+        {
+          "case_id": "B-5c50cfa0bdf83955c6e11e3fc833d74b17375b4d7682338f0b1acfc2fe93b4e9",
+          "first_status": "ok",
+          "second_status": "ok",
+          "overall_delta": "0"
+        },
+        {
+          "case_id": "B-6c35efd6d687aedb2a73d6cae0ac8edde86e1b56d592ca33caf52021bfbeccf5",
+          "first_status": "ok",
+          "second_status": "ok",
+          "overall_delta": "0"
+        },
+        {
+          "case_id": "B-78a30f70b7dec8b9bac9a17f2f2da6a247737f461e1e6cd053650805367ef8bd",
+          "first_status": "ok",
+          "second_status": "ok",
+          "overall_delta": "0"
+        },
+        {
+          "case_id": "B-314fd21fa88cfbe854f68a683b097a6f270ef9a2a60bff97012c2d54864fe2a3",
+          "first_status": "ok",
+          "second_status": "ok",
+          "overall_delta": "0.0"
+        },
+        {
+          "case_id": "B-99f16ad336f91ecc70cc8d6d53392fff479dc4eca789fe5f54feb72f4183d29e",
+          "first_status": "ok",
+          "second_status": "ok",
+          "overall_delta": "0.0"
+        },
+        {
+          "case_id": "B-e450504a6619899ed564f821c26a17b654462a4818ccb15b81f8c9db7f2df8b9",
+          "first_status": "ok",
+          "second_status": "ok",
+          "overall_delta": "0"
+        },
+        {
+          "case_id": "B-d61fccb271dcba12617d2661dc54b4a71179035cdcae44c58cfc008c7b34983e",
+          "first_status": "ok",
+          "second_status": "ok",
+          "overall_delta": "0.0"
+        },
+        {
+          "case_id": "B-afdb83895b67b2fe34e5da1f3594158996be34a8bf6c03c7822f2c519ba1342b",
+          "first_status": "ok",
+          "second_status": "ok",
+          "overall_delta": "0.0"
+        },
+        {
+          "case_id": "B-574bb9e05395ef3b1710d8fea2f61af420a0bd7de114487cbc58f48e9a848225",
+          "first_status": "ok",
+          "second_status": "ok",
+          "overall_delta": "0.0"
+        }
+      ],
+      "drift": {
+        "pairs": 10,
+        "criterion_denominator": 50,
+        "criterion_mae": 0.0,
+        "criterion_mae_by_name": {
+          "correctness": 0.0,
+          "completeness": 0.0,
+          "clarity": 0.0,
+          "evidence": 0.0,
+          "concision": 0.0
+        },
+        "exact_count": 50,
+        "exact_rate": 1.0,
+        "within_one_count": 50,
+        "within_one_rate": 1.0,
+        "overall_mae": 0.0,
+        "spearman_rho": 1.0,
+        "rank_note": "Descriptive Spearman with average ties; small samples are uncertain."
+      },
+      "interpretation": "Scheduling-order / repeatability probe of independent single-draft requests, not pairwise context-position bias.",
+      "provenance": "scripted_not_measured"
+    }
+  ],
+  "judge_attempts": 40,
+  "writer_attempts": 40,
+  "writer_search_attempts": 40,
+  "provider_attempts": 0,
+  "calibration_status": "Pending",
+  "actual_human_labels": 0,
+  "actual_live_cost": null,
+  "elapsed_ms_omitted_for_determinism": true
+}

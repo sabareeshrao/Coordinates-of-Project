@@ -1,0 +1,9 @@
+{
+  "status": "Pending",
+  "human_labels": 0,
+  "available_judge_scores": 10,
+  "paired_available": 0,
+  "genuine_live_pairs": 0,
+  "reason": "Pending: ten independently attested human labels and a single live judge configuration are required; scripted scores are not human calibration.",
+  "metrics": null
+}

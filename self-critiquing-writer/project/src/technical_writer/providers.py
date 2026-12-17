@@ -15,7 +15,7 @@ from .contracts import Contract, Task, Mode, Round, Digest, Seq, Units, digest
 from .budget import BudgetError, ProviderFailure, ModelSpec, RolePlan, PriceBook, UsageLedger
 from .evidence import EvidenceRegistry, GroundingError, make_evidence, validate_query
 from .fixtures import search_fixture, model_fixture
-from .prompts import RoleRequest, SCHEMAS, PROMPT_VERSION, convert_output
+from .prompts import RoleRequest, SCHEMAS, PROMPT_VERSION, convert_output, wire_schema, request_prompt_version
 from .registry import load_pinned_registry
 from .settings import RunSettings, preflight
 
@@ -50,8 +50,8 @@ class LiveApproval(Contract):
         return any(x.kind == kind and x.request_digest == fingerprint for x in self.operations)
 
 def model_fingerprint(request: RoleRequest, spec: ModelSpec):
-    return digest({"task":request.task.fingerprint(),"role":request.role,"prompt_version":PROMPT_VERSION,
-                   "messages":request.messages(),"schema":SCHEMAS[request.role].model_json_schema(),
+    return digest({"task":request.task.fingerprint(),"role":request.role,"prompt_version":request_prompt_version(request),
+                   "messages":request.messages(),"schema":wire_schema(request).model_json_schema(),
                    "spec":spec.model_dump(mode="json"),"provider":"openai-chat-completions","temperature":0,
                    "method":"function_calling","strict":True,"service_tier":"default","store":False})
 
@@ -125,7 +125,7 @@ class _OpenAIModels:
         import httpx
         from langchain_openai import ChatOpenAI
         from langsmith import tracing_context
-        schema=SCHEMAS[request.role]
+        schema=wire_schema(request)
         try:
             with httpx.Client(transport=self._transport,trust_env=False,follow_redirects=False,timeout=timeout) as client:
                 model=ChatOpenAI(model=spec.model,api_key=self._key,base_url="https://api.openai.com/v1",
@@ -254,6 +254,7 @@ class ProviderGateway:
         self._search=search_transport
         self._embeddings=embedding_transport
         self.approval=approval
+        self._judge_only_digest=None
         self._evidence_registry=EvidenceRegistry(task,"scripted_fixture" if settings.mode=="offline" else "tavily_retrieval")
 
     @classmethod
@@ -361,9 +362,13 @@ class ProviderGateway:
             raise AdmissionError("held_out_lesson_extraction_not_allowed")
         spec=self.roles.for_role(request.role)
         fingerprint=model_fingerprint(request,spec)
+        if self._judge_only_digest is not None and (request.role!="judge" or fingerprint!=self._judge_only_digest):
+            raise AdmissionError("judge_gateway_exact_blind_case_only")
+        if request.judge_protocol=="independent_v1" and self._judge_only_digest is None:
+            raise AdmissionError("independent_judge_requires_isolated_gateway")
         self._admit("model",fingerprint,request.task)
         # Conservative input reservation from UTF-8 byte bound plus schema and protocol margin.
-        size=sum(len(t.encode("utf-8")) for pair in request.messages() for t in pair)+len(json.dumps(SCHEMAS[request.role].model_json_schema(),ensure_ascii=False).encode("utf-8"))+1024
+        size=sum(len(t.encode("utf-8")) for pair in request.messages() for t in pair)+len(json.dumps(wire_schema(request).model_json_schema(),ensure_ascii=False).encode("utf-8"))+1024
         if size>spec.max_input_tokens:
             raise BudgetError("role_input_reservation_limit")
         units=Units(input_tokens=size,output_tokens=spec.max_output_tokens)
@@ -371,6 +376,8 @@ class ProviderGateway:
             lambda timeout:self._models.complete(request,spec,timeout),lambda payload:convert_output(request,payload))
 
     def embed(self, request):
+        if self._judge_only_digest is not None:
+            raise AdmissionError("judge_gateway_cannot_embed")
         from .embeddings import EmbeddingRequest, embedding_fingerprint, validate_batch
         request = EmbeddingRequest.model_validate(request)
         if request.spec.mode != self.settings.mode or self._embeddings is None:
@@ -385,6 +392,8 @@ class ProviderGateway:
             lambda timeout: self._embeddings.embed(request, timeout), lambda raw: validate_batch(raw, request))
 
     def search(self,request:SearchRequest):
+        if self._judge_only_digest is not None:
+            raise AdmissionError("judge_gateway_cannot_search")
         validate_query(request.query)
         if request.round>self.settings.budget.max_revisions or request.max_results>self.settings.budget.max_results_per_search:
             raise AdmissionError("search_request_limits_exceeded")
