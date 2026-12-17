@@ -1,0 +1,27 @@
+{
+  "scope": "Actual local pytest run, no provider efficacy claims; aggregate only.",
+  "command": "uv run --locked pytest -q --junitxml=results/batch5-pytest.xml",
+  "total": 241,
+  "passed": 241,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "junit_elapsed_seconds": 21.887,
+  "modules": {
+    "test_batch2": {
+      "passed": 57
+    },
+    "test_batch3": {
+      "passed": 108
+    },
+    "test_batch4": {
+      "passed": 26
+    },
+    "test_batch5": {
+      "passed": 27
+    },
+    "test_foundation": {
+      "passed": 23
+    }
+  }
+}

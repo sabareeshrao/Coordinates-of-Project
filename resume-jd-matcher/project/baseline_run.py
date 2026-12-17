@@ -8,6 +8,9 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
+
+from batch_pipeline import read_local
 
 from verify_baseline import verify
 
@@ -38,6 +41,8 @@ def main() -> int:
         print("Baseline Pending: isolated baseline Python is not installed.")
         return 2
     env = dict(os.environ, LANGSMITH_TRACING="false", LANGCHAIN_TRACING_V2="false",
+               LANGCHAIN_TRACING="false", LANGSMITH_TRACING_V2="false",
+               OPENAI_BASE_URL="https://api.openai.com/v1", OPENAI_API_BASE="https://api.openai.com/v1",
                PYTHON_DOTENV_DISABLED="1")
     results = []
     manifest = json.loads((ROOT / "evals/fixture_manifest.json").read_text())
@@ -49,12 +54,18 @@ def main() -> int:
         # Check exact generated hash, so a private file cannot silently replace a fixture.
         import hashlib
         item = next(i for i in manifest["files"] if i["id"] == case)
-        if hashlib.sha256(path.read_bytes()).hexdigest() != item["sha256"]:
+        document = read_local(path)
+        if document.input_flag or hashlib.sha256(document.data).hexdigest() != item["sha256"]:
             print("Baseline Pending: synthetic fixture integrity mismatch.")
             return 2
         try:
-            p = subprocess.run([str(python), "-c", WORKER, str(path)], cwd=ROOT / "baseline", env=env,
-                               capture_output=True, text=True, timeout=120, check=False)
+            # The original parser opens an isolated copy of the exact verified bytes.
+            # Never re-open a mutable fixture path after checking its digest.
+            with TemporaryDirectory() as folder:
+                verified_path = Path(folder) / "synthetic.pdf"
+                verified_path.write_bytes(document.data)
+                p = subprocess.run([str(python), "-c", WORKER, str(verified_path)], cwd=ROOT / "baseline", env=env,
+                                   capture_output=True, text=True, timeout=120, check=False)
             if p.returncode:
                 results.append({"id":case,"status":"provider_or_parser_failure"})
             else:

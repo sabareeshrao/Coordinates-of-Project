@@ -1,0 +1,1127 @@
+{
+  "scope": "Actual saved scripted outputs from real local readers and deterministic synthetic service; regression diagnostics only, NOT live model accuracy.",
+  "gold_version": "day05-gold-v1",
+  "method": "scripted_offline",
+  "live_provider_calls": 0,
+  "enhanced_regression": {
+    "documents": 15,
+    "statuses": {
+      "validated": 12,
+      "flagged": 3
+    },
+    "fields": {
+      "title": {
+        "tp": 14,
+        "fp": 0,
+        "fn": 1,
+        "predicted": 14,
+        "gold": 15,
+        "precision": 1.0,
+        "recall": 0.9333333333333333,
+        "f1": 0.9655172413793104,
+        "invalid_predictions": 0
+      },
+      "company": {
+        "tp": 14,
+        "fp": 0,
+        "fn": 1,
+        "predicted": 14,
+        "gold": 15,
+        "precision": 1.0,
+        "recall": 0.9333333333333333,
+        "f1": 0.9655172413793104,
+        "invalid_predictions": 0
+      },
+      "start": {
+        "tp": 14,
+        "fp": 0,
+        "fn": 1,
+        "predicted": 14,
+        "gold": 15,
+        "precision": 1.0,
+        "recall": 0.9333333333333333,
+        "f1": 0.9655172413793104,
+        "invalid_predictions": 0
+      },
+      "end": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 1,
+        "predicted": 10,
+        "gold": 11,
+        "precision": 1.0,
+        "recall": 0.9090909090909091,
+        "f1": 0.9523809523809523,
+        "invalid_predictions": 0
+      },
+      "skills": {
+        "tp": 48,
+        "fp": 0,
+        "fn": 4,
+        "predicted": 48,
+        "gold": 52,
+        "precision": 1.0,
+        "recall": 0.9230769230769231,
+        "f1": 0.96,
+        "invalid_predictions": 0
+      }
+    },
+    "micro": {
+      "tp": 100,
+      "fp": 0,
+      "fn": 8,
+      "predicted": 100,
+      "gold": 108,
+      "precision": 1.0,
+      "recall": 0.9259259259259259,
+      "f1": 0.9615384615384616
+    },
+    "dates": {
+      "known_calendar_slots": 23,
+      "known_claimed": 22,
+      "exact_calendar": 22,
+      "incorrect_calendar": 0,
+      "unobserved_calendar": 1,
+      "ongoing_slots": 3,
+      "ongoing_exact": 2,
+      "unknown_slots": 4,
+      "unknown_preserved": 4,
+      "unknown_guessed": 0,
+      "unknown_unobserved": 0,
+      "exact_calendar_accuracy": 0.9565217391304348,
+      "exact_given_claimed": 1.0
+    },
+    "unknown_inventory": {
+      "skills": {
+        "unobserved": 2
+      },
+      "roles": {
+        "unobserved": 2
+      }
+    },
+    "per_document": [
+      {
+        "id": "R001",
+        "status": "validated",
+        "fields": {
+          "title": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "company": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "start": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "end": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "skills": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 4,
+            "gold": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          }
+        },
+        "dates": {
+          "known_calendar_slots": 2,
+          "known_claimed": 2,
+          "exact_calendar": 2
+        },
+        "unknown_inventory": {}
+      },
+      {
+        "id": "R002",
+        "status": "validated",
+        "fields": {
+          "title": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "company": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "start": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "end": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "skills": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 4,
+            "gold": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          }
+        },
+        "dates": {
+          "known_calendar_slots": 2,
+          "known_claimed": 2,
+          "exact_calendar": 2
+        },
+        "unknown_inventory": {}
+      },
+      {
+        "id": "R003",
+        "status": "validated",
+        "fields": {
+          "title": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "company": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "start": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "end": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "skills": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 4,
+            "gold": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          }
+        },
+        "dates": {
+          "known_calendar_slots": 2,
+          "known_claimed": 2,
+          "exact_calendar": 2
+        },
+        "unknown_inventory": {}
+      },
+      {
+        "id": "R004",
+        "status": "validated",
+        "fields": {
+          "title": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "company": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "start": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "end": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "skills": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 4,
+            "gold": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          }
+        },
+        "dates": {
+          "known_calendar_slots": 1,
+          "known_claimed": 1,
+          "exact_calendar": 1,
+          "ongoing_slots": 1,
+          "ongoing_exact": 1
+        },
+        "unknown_inventory": {}
+      },
+      {
+        "id": "R005",
+        "status": "validated",
+        "fields": {
+          "title": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "company": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "start": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "end": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 0,
+            "gold": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "invalid_predictions": 0
+          },
+          "skills": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 4,
+            "gold": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          }
+        },
+        "dates": {
+          "known_calendar_slots": 1,
+          "known_claimed": 1,
+          "exact_calendar": 1,
+          "unknown_slots": 1,
+          "unknown_preserved": 1
+        },
+        "unknown_inventory": {}
+      },
+      {
+        "id": "R007",
+        "status": "validated",
+        "fields": {
+          "title": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "company": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "start": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "end": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "skills": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 4,
+            "gold": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          }
+        },
+        "dates": {
+          "known_calendar_slots": 2,
+          "known_claimed": 2,
+          "exact_calendar": 2
+        },
+        "unknown_inventory": {}
+      },
+      {
+        "id": "R008",
+        "status": "validated",
+        "fields": {
+          "title": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 2,
+            "gold": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "company": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 2,
+            "gold": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "start": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 2,
+            "gold": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "end": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 2,
+            "gold": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "skills": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 4,
+            "gold": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          }
+        },
+        "dates": {
+          "known_calendar_slots": 4,
+          "known_claimed": 4,
+          "exact_calendar": 4
+        },
+        "unknown_inventory": {}
+      },
+      {
+        "id": "R009",
+        "status": "flagged",
+        "fields": {
+          "title": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "predicted": 0,
+            "gold": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "invalid_predictions": 0
+          },
+          "company": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "predicted": 0,
+            "gold": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "invalid_predictions": 0
+          },
+          "start": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "predicted": 0,
+            "gold": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "invalid_predictions": 0
+          },
+          "end": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "predicted": 0,
+            "gold": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "invalid_predictions": 0
+          },
+          "skills": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "predicted": 0,
+            "gold": 4,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "invalid_predictions": 0
+          }
+        },
+        "dates": {
+          "known_calendar_slots": 1,
+          "unobserved_calendar": 1,
+          "ongoing_slots": 1
+        },
+        "unknown_inventory": {}
+      },
+      {
+        "id": "R010",
+        "status": "validated",
+        "fields": {
+          "title": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "company": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "start": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "end": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 0,
+            "gold": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "invalid_predictions": 0
+          },
+          "skills": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 4,
+            "gold": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          }
+        },
+        "dates": {
+          "known_calendar_slots": 1,
+          "known_claimed": 1,
+          "exact_calendar": 1,
+          "unknown_slots": 1,
+          "unknown_preserved": 1
+        },
+        "unknown_inventory": {}
+      },
+      {
+        "id": "R013",
+        "status": "validated",
+        "fields": {
+          "title": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "company": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "start": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "end": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "skills": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 4,
+            "gold": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          }
+        },
+        "dates": {
+          "known_calendar_slots": 2,
+          "known_claimed": 2,
+          "exact_calendar": 2
+        },
+        "unknown_inventory": {}
+      },
+      {
+        "id": "R019",
+        "status": "validated",
+        "fields": {
+          "title": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "company": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "start": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "end": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "skills": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 4,
+            "gold": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          }
+        },
+        "dates": {
+          "known_calendar_slots": 1,
+          "known_claimed": 1,
+          "exact_calendar": 1,
+          "ongoing_slots": 1,
+          "ongoing_exact": 1
+        },
+        "unknown_inventory": {}
+      },
+      {
+        "id": "R020",
+        "status": "validated",
+        "fields": {
+          "title": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 2,
+            "gold": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "company": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 2,
+            "gold": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "start": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 2,
+            "gold": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "end": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "skills": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 4,
+            "gold": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          }
+        },
+        "dates": {
+          "known_calendar_slots": 3,
+          "known_claimed": 3,
+          "exact_calendar": 3,
+          "unknown_slots": 1,
+          "unknown_preserved": 1
+        },
+        "unknown_inventory": {}
+      },
+      {
+        "id": "R025",
+        "status": "validated",
+        "fields": {
+          "title": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "company": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "start": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          },
+          "end": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 0,
+            "gold": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "invalid_predictions": 0
+          },
+          "skills": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 4,
+            "gold": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "invalid_predictions": 0
+          }
+        },
+        "dates": {
+          "known_calendar_slots": 1,
+          "known_claimed": 1,
+          "exact_calendar": 1,
+          "unknown_slots": 1,
+          "unknown_preserved": 1
+        },
+        "unknown_inventory": {}
+      },
+      {
+        "id": "R027",
+        "status": "flagged",
+        "fields": {
+          "title": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 0,
+            "gold": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "invalid_predictions": 0
+          },
+          "company": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 0,
+            "gold": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "invalid_predictions": 0
+          },
+          "start": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 0,
+            "gold": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "invalid_predictions": 0
+          },
+          "end": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 0,
+            "gold": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "invalid_predictions": 0
+          },
+          "skills": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 0,
+            "gold": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "invalid_predictions": 0
+          }
+        },
+        "dates": {},
+        "unknown_inventory": {
+          "skills": "unobserved",
+          "roles": "unobserved"
+        }
+      },
+      {
+        "id": "R030",
+        "status": "flagged",
+        "fields": {
+          "title": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 0,
+            "gold": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "invalid_predictions": 0
+          },
+          "company": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 0,
+            "gold": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "invalid_predictions": 0
+          },
+          "start": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 0,
+            "gold": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "invalid_predictions": 0
+          },
+          "end": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 0,
+            "gold": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "invalid_predictions": 0
+          },
+          "skills": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "predicted": 0,
+            "gold": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "invalid_predictions": 0
+          }
+        },
+        "dates": {},
+        "unknown_inventory": {
+          "skills": "unobserved",
+          "roles": "unobserved"
+        }
+      }
+    ],
+    "failure_examples": [
+      "R009",
+      "R027",
+      "R030"
+    ]
+  },
+  "baseline_model_metrics": null,
+  "live_enhanced_model_metrics": null
+}

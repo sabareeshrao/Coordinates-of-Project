@@ -1,6 +1,6 @@
 # Resume ↔ Job Description Matcher — Project 5 / 20
 
-**Batches 1–4 — foundations, extraction, evidence-based scoring and local application.** The original upstream resume-parser is preserved unchanged. Bounded local document extraction, anonymized synthetic provider views, typed Candidate/JobSpec extraction and validation-driven re-asking are implemented. Deterministic skill matches, interval bounds, verified rubric and explainable scorecards are now available for approved synthetic fixtures. The local multi-document Streamlit interface and privacy-safe exports are available. Benchmark evaluation and Code Coordinate IDE remain later batches.
+**Batches 1–5 — foundations, extraction, evidence-based scoring, local application and reproducible evaluation.** The original upstream resume-parser is preserved unchanged. Bounded local document extraction, anonymized synthetic provider views, typed Candidate/JobSpec extraction and validation-driven re-asking are implemented. Deterministic skill matches, interval bounds, verified rubric and explainable scorecards are now available for approved synthetic fixtures. The local multi-document Streamlit interface and privacy-safe exports are available. Versioned synthetic gold and deterministic evaluation are implemented; actual live-provider metrics remain Pending. Code Coordinate IDE and final audit/deployment remain later batches.
 
 ## Reproduce the foundation
 
@@ -46,6 +46,19 @@ Open the printed localhost URL and choose the built-in offline synthetic demo or
 
 See [local application and safe use](docs/application.md), [sample demo report](evals/batch4_demo_report.json), [sample CSV](evals/batch4_demo_comparison.csv) and [Batch 4 handoff](../BATCH-04-HANDOFF.md). Live provider and visual browser verification remain Pending; Streamlit application tests and HTTP startup were exercised. No public Python deployment.
 
+## Batch 5 evaluation and robustness
+
+    uv run --locked python gold_build.py --check
+    uv run --locked python benchmark_run.py --check
+    uv run --locked python reference_eval.py --check
+    uv run --locked python identity_eval.py --check
+    uv run --locked python adversarial_eval.py --check
+    uv run --locked python workload_eval.py --check
+    uv run --locked pytest -q --junitxml=results/batch5-pytest.xml
+    uv run --locked python test_summary.py results/batch5-pytest.xml
+
+See [evaluation protocol](docs/evaluation.md), [versioned gold](evals/gold_v1.json), [actual results](results.md) and [Batch 5 handoff](../BATCH-05-HANDOFF.md). Scripted results are *not* live-model metrics or evidence of hiring validity. Authorized synthetic-only live comparison and agreement commands are in the protocol; without credentials they stay Pending.
+
 ## Original baseline (only on authorized synthetic fixtures)
 
     uv venv --python 3.12 baseline/.venv
@@ -71,4 +84,4 @@ Do not commit keys or results. The probe checks generated fixture identity; it r
 - identity_probe.py, batch4_probe.py: synthetic invariance and reproducible demo evidence.
 - tests/test_foundation.py: offline schema, dependency, artifact/known-text and baseline integrity verification.
 
-No autonomous hiring decisions, no private resume uploads to providers, no production API or hosted Python runtime. Only approved synthetic artifacts are eligible for this batch's provider adapter. Read [Batch 1 handoff](../BATCH-01-HANDOFF.md) and [Batch 2 handoff](../BATCH-02-HANDOFF.md) and [Batch 3 handoff](../BATCH-03-HANDOFF.md) and [Batch 4 handoff](../BATCH-04-HANDOFF.md) before proceeding with Batch 5.
+No autonomous hiring decisions, no private resume uploads to providers, no production API or hosted Python runtime. Only approved synthetic artifacts are eligible for the provider adapter. Read [Batch 1 handoff](../BATCH-01-HANDOFF.md) and [Batch 2 handoff](../BATCH-02-HANDOFF.md) and [Batch 3 handoff](../BATCH-03-HANDOFF.md) and [Batch 4 handoff](../BATCH-04-HANDOFF.md) and [Batch 5 handoff](../BATCH-05-HANDOFF.md) before proceeding with Batch 6.

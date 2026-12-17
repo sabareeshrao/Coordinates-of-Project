@@ -1,0 +1,2188 @@
+{
+  "scope": "50 local synthetic input documents, real parsers and scripted service with fixed simulated delay; NOT real-provider throughput or benchmark accuracy.",
+  "fixture_plan": "30 original shipped resumes once, 18 explicit repeat instances, 2 intentionally malformed synthetic inputs; one shared JD; R005 forced validation exhaustion; R001 first-response retry on both instances.",
+  "service": "scripted_offline",
+  "simulated_delay_seconds_per_admitted_call": 0.015,
+  "documents": 50,
+  "extraction_status_counts": {
+    "validated": 41,
+    "failed": 3,
+    "flagged": 6
+  },
+  "scorecard_status_counts": {
+    "completed": 9,
+    "flagged": 38,
+    "failed": 3
+  },
+  "validation_retry_histogram": {
+    "1": 2,
+    "0": 47,
+    "3": 1
+  },
+  "total_document_extraction_attempts": 47,
+  "total_document_retries": 5,
+  "total_document_service_calls": 88,
+  "peak_document_workers": 5,
+  "peak_simulated_service_calls": 5,
+  "wall_seconds": 1.9487227630002053,
+  "throughput_documents_per_second": 25.657831349504658,
+  "validated_documents_per_second": 21.039421706593817,
+  "worker_latency_seconds": {
+    "denominator": 50,
+    "mean": 0.18410538319996703,
+    "p50": 0.18356114799985335,
+    "p95": 0.2634389526000404,
+    "policy": "worker elapsed including parse/extraction/rubric, excludes queue wait; all 50 including failed/flagged; linear interpolation on sorted (n−1)p"
+  },
+  "provider_token_usage": null,
+  "provider_cost_usd": null,
+  "live_provider_calls": 0,
+  "job_metrics": {
+    "provider": "scripted_offline",
+    "model": "synthetic-grammar-v1",
+    "elapsed_seconds": 0.017579505999947287,
+    "extraction_attempts": 1,
+    "validation_retries": 0,
+    "attempt_outcomes": [
+      "validated"
+    ],
+    "calls": [
+      {
+        "phase": "extraction",
+        "status": "response",
+        "seconds": 0.015452319999894826,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    ],
+    "blocked": [],
+    "status": "validated",
+    "input_tokens": null,
+    "output_tokens": null,
+    "estimated_usd": null,
+    "pricing_as_of": null,
+    "pricing_source": null
+  },
+  "rows": [
+    {
+      "review_id": "DOC-001",
+      "input_fixture_id": "R001",
+      "input_sha256": "cf1b8a3950a621a76a27554748d391331c08ff144372d6a77175fe0ea9e63f85",
+      "extraction_status": "validated",
+      "scorecard_status": "completed",
+      "warnings": [
+        "partial_date_precision"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.28962633899982393,
+        "extraction_attempts": 2,
+        "validation_retries": 1,
+        "attempt_outcomes": [
+          "validation_failed",
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.016222904000187555,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.015617815000041446,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.018042825000065932,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "completed",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-002",
+      "input_fixture_id": "R002",
+      "input_sha256": "4efa1fef594f7dd0cc7447205bb85af0c32d98aca386a5bf24cd743ac09c095a",
+      "extraction_status": "validated",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "partial_date_precision",
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.2502133379998668,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.01829968500032919,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.018293220000032306,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-003",
+      "input_fixture_id": "R003",
+      "input_sha256": "f87f33d35e7e88eefec647c7fa497b1923767827af7cad82d213bf3b2e2487a1",
+      "extraction_status": "validated",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.24071512099999381,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.016442350000033912,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.01609044399992854,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-004",
+      "input_fixture_id": "R004",
+      "input_sha256": "a20aa9dd966bdfe1e54f1834b9416f453c76bce73e4fca2816405938d4ebec00",
+      "extraction_status": "validated",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "partial_date_precision",
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.2346959970000171,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.015363784999863128,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.015509014000144816,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-005",
+      "input_fixture_id": "R005",
+      "input_sha256": "8d82dcb873cec22dc5546afc2b09d8ed90708f828466f674e33a2c89f631f229",
+      "extraction_status": "failed",
+      "scorecard_status": "failed",
+      "warnings": [
+        "validation_exhausted",
+        "unverified_or_incompatible_extraction"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.28109697899981256,
+        "extraction_attempts": 4,
+        "validation_retries": 3,
+        "attempt_outcomes": [
+          "validation_failed",
+          "validation_failed",
+          "validation_failed",
+          "validation_failed"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.01793228199994701,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.016518868000275688,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.015105242000117869,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.015138396000111243,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "failed",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-006",
+      "input_fixture_id": "R006",
+      "input_sha256": "405df922bb762eb6762a248123e0758bcf4e054b0364256ebf5486a8c183fc07",
+      "extraction_status": "validated",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "partial_date_precision",
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.19013881699993362,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.016854768000030163,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.015570329000183847,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-007",
+      "input_fixture_id": "R007",
+      "input_sha256": "e145abedec313e1f1281e33df324838e0e6c1fd49da30c9e51c85fb766a08e3f",
+      "extraction_status": "validated",
+      "scorecard_status": "completed",
+      "warnings": [
+        "partial_date_precision"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.17211681000026147,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.01536074900013773,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.015486120999867126,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "completed",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-008",
+      "input_fixture_id": "R008",
+      "input_sha256": "3a5818860eced2dfc47890a140be0bc3e48977069d606023854e34775128e1d1",
+      "extraction_status": "validated",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "partial_date_precision",
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.18077050300007613,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.022393462999843905,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.02099660700014283,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-009",
+      "input_fixture_id": "R009",
+      "input_sha256": "e13496ba4fff2a0d477371e485d328d47b6ced2736de26834733dd29a8072d54",
+      "extraction_status": "flagged",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "possible_multi_column",
+        "unverified_or_incompatible_extraction"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.18751177299964183,
+        "extraction_attempts": 0,
+        "validation_retries": 0,
+        "attempt_outcomes": [],
+        "calls": [],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-010",
+      "input_fixture_id": "R010",
+      "input_sha256": "dcbad7b83d7b6c6cf89a2bf30a8f7699e4a2a45e252b714d0c39a37ac4afcc48",
+      "extraction_status": "validated",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "unknown_role_end",
+        "partial_date_precision",
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.19267482800023572,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.015459104999990814,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.01558817499972065,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-011",
+      "input_fixture_id": "R011",
+      "input_sha256": "d6e2f70e3957109d6dca5e7584dc80908836e8628445c44d1935b4666fa83d64",
+      "extraction_status": "validated",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "partial_date_precision",
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.19077627400019992,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.015369653000107064,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.015420729000197753,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-012",
+      "input_fixture_id": "R012",
+      "input_sha256": "33eba98dc0273eea9c12490c0a6624b3ef7d26ea709d4e3fac5a3141018d47ad",
+      "extraction_status": "validated",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "partial_date_precision",
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.17759531799993056,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.0220495190001202,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.015572802999940905,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-013",
+      "input_fixture_id": "R013",
+      "input_sha256": "a5b625591a857301d9eddc32471b9bf27f42920b8aba54701a47e241a55c10c9",
+      "extraction_status": "validated",
+      "scorecard_status": "completed",
+      "warnings": [],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.1894286629999442,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.01888048399996478,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.020372308999867528,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "completed",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-014",
+      "input_fixture_id": "R014",
+      "input_sha256": "33763132ed4e9e0412c71e04f10d8794d3dafbbcbe918f277857ea240be91ce6",
+      "extraction_status": "validated",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "partial_date_precision",
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.1696545680001691,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.01898660100005145,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.015924903999803064,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-015",
+      "input_fixture_id": "R015",
+      "input_sha256": "54175dc11547d069df41320e761011033f11d12c5d00994d44322b676b0f83bf",
+      "extraction_status": "flagged",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "possible_multi_column",
+        "unverified_or_incompatible_extraction"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.2005061149998255,
+        "extraction_attempts": 0,
+        "validation_retries": 0,
+        "attempt_outcomes": [],
+        "calls": [],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-016",
+      "input_fixture_id": "R016",
+      "input_sha256": "171acb43504e56e3ba5a484be7e86aa566ccc78f0cc65048d0b6ea53b18e7463",
+      "extraction_status": "validated",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "partial_date_precision",
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.15878081199980443,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.015397718999793142,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.016697611999916262,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-017",
+      "input_fixture_id": "R017",
+      "input_sha256": "f8705d1c258cb46fbffd8dd3d3b40a453baaeb713d7a389c3111f6c2ba149f78",
+      "extraction_status": "validated",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "partial_date_precision",
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.27425991000018257,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.016206620000048133,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.015374760999748105,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-018",
+      "input_fixture_id": "R018",
+      "input_sha256": "3a75a4f45c21fa2975e12562440c9a6dd91f1f0a6d3c3642dc1b7a50b83a10c8",
+      "extraction_status": "validated",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "partial_date_precision",
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.22743999499971324,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.0203199620000305,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.015624233999915305,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-019",
+      "input_fixture_id": "R019",
+      "input_sha256": "fcf7b5c58a8bd5c8062d6713510b5713d10749a85b24e5b339a27a342bf0f8b5",
+      "extraction_status": "validated",
+      "scorecard_status": "completed",
+      "warnings": [
+        "partial_date_precision"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.1752919179998571,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.01662232499984384,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.01553548799984128,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "completed",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-020",
+      "input_fixture_id": "R020",
+      "input_sha256": "623e8f4f3d4d0c726821e02ec248e31c99aaaa8893d3fd1fb2f157fc08229685",
+      "extraction_status": "validated",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "unknown_role_end",
+        "partial_date_precision",
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.1891344079999726,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.02104396699996869,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.01569262599969079,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-021",
+      "input_fixture_id": "R021",
+      "input_sha256": "9470e1c83579b0df54ff1f928aa72ba65b448b23b4f4d918e9c6a9501afebc8d",
+      "extraction_status": "flagged",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "possible_multi_column",
+        "unverified_or_incompatible_extraction"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.18629066399989824,
+        "extraction_attempts": 0,
+        "validation_retries": 0,
+        "attempt_outcomes": [],
+        "calls": [],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-022",
+      "input_fixture_id": "R022",
+      "input_sha256": "cfa475ecc1383f235be749d328421626debaff6ffd5be0271de9b5d67eb13033",
+      "extraction_status": "validated",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "partial_date_precision",
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.1849440030000551,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.01807484300024953,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.01571060700007365,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-023",
+      "input_fixture_id": "R023",
+      "input_sha256": "a0a9fcebcf1352f65c3c12fe801f69f42f01045b71d79aeef1677280c3513670",
+      "extraction_status": "validated",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "partial_date_precision",
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.19754239699977916,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.017878953000035835,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.015568747000088479,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-024",
+      "input_fixture_id": "R024",
+      "input_sha256": "b78eb958dff24470d0c97a8cac9983cfda48f36a44932bdd4ae7afaa4bd25239",
+      "extraction_status": "validated",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.17659997200007638,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.017257744999824354,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.015536764999978914,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-025",
+      "input_fixture_id": "R025",
+      "input_sha256": "085210d082e46171f89be9254a87a6d3d7eee7c8d6dd3024d056016223e17dac",
+      "extraction_status": "validated",
+      "scorecard_status": "completed",
+      "warnings": [
+        "unknown_role_end",
+        "partial_date_precision"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.20530253100014306,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.019555912000214448,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.0155089989998487,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "completed",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-026",
+      "input_fixture_id": "R026",
+      "input_sha256": "e65bb7cf75317e04af7bfdc2626fb650b2ecb6ef4991cf3d50efd0023ce4a51a",
+      "extraction_status": "validated",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "partial_date_precision",
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.1645711169999231,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.01740326900016953,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.015810308999789413,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-027",
+      "input_fixture_id": "R027",
+      "input_sha256": "3f2de8c597522bf8f4d76937e954dd6fed976582ed49322f61452a5c4f449c45",
+      "extraction_status": "flagged",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "page_without_text",
+        "images_ignored",
+        "image_only_or_empty_text",
+        "unverified_or_incompatible_extraction"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.15519320200019138,
+        "extraction_attempts": 0,
+        "validation_retries": 0,
+        "attempt_outcomes": [],
+        "calls": [],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-028",
+      "input_fixture_id": "R028",
+      "input_sha256": "39baf0303615ef4c0fb759c059f7ed58215be2656992daf66257087b7c903697",
+      "extraction_status": "validated",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "partial_date_precision",
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.174421872000039,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.015364929999577726,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.024648301000070205,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-029",
+      "input_fixture_id": "R029",
+      "input_sha256": "03707a86f86cc34162ebe3f76058e744e51bbc7786f9963975539faf3f6fcd80",
+      "extraction_status": "flagged",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "sparse_text",
+        "unverified_or_incompatible_extraction"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.15996344999985013,
+        "extraction_attempts": 0,
+        "validation_retries": 0,
+        "attempt_outcomes": [],
+        "calls": [],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-030",
+      "input_fixture_id": "R030",
+      "input_sha256": "e61a406d74dd750e9a58e266a0a6ddd5ccc06737d8cef531628eddf307cf0064",
+      "extraction_status": "flagged",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "sparse_text",
+        "unverified_or_incompatible_extraction"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.13387046400021063,
+        "extraction_attempts": 0,
+        "validation_retries": 0,
+        "attempt_outcomes": [],
+        "calls": [],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-031",
+      "input_fixture_id": "R001",
+      "input_sha256": "cf1b8a3950a621a76a27554748d391331c08ff144372d6a77175fe0ea9e63f85",
+      "extraction_status": "validated",
+      "scorecard_status": "completed",
+      "warnings": [
+        "partial_date_precision"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.21786633100009567,
+        "extraction_attempts": 2,
+        "validation_retries": 1,
+        "attempt_outcomes": [
+          "validation_failed",
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.015277307000360452,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.019292508000035014,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.015439711999988504,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "completed",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-032",
+      "input_fixture_id": "R002",
+      "input_sha256": "4efa1fef594f7dd0cc7447205bb85af0c32d98aca386a5bf24cd743ac09c095a",
+      "extraction_status": "validated",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "partial_date_precision",
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.15996465799980797,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.015369421999821498,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.01542219099974318,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-033",
+      "input_fixture_id": "R003",
+      "input_sha256": "f87f33d35e7e88eefec647c7fa497b1923767827af7cad82d213bf3b2e2487a1",
+      "extraction_status": "validated",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.19910233999962657,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.015371846000107325,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.015368475999821385,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-034",
+      "input_fixture_id": "R004",
+      "input_sha256": "a20aa9dd966bdfe1e54f1834b9416f453c76bce73e4fca2816405938d4ebec00",
+      "extraction_status": "validated",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "partial_date_precision",
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.17712221400006456,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.015565853000225616,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.015330845000335103,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-035",
+      "input_fixture_id": "R006",
+      "input_sha256": "405df922bb762eb6762a248123e0758bcf4e054b0364256ebf5486a8c183fc07",
+      "extraction_status": "validated",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "partial_date_precision",
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.17769351800006916,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.015490492000026279,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.015921639000225696,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-036",
+      "input_fixture_id": "R007",
+      "input_sha256": "e145abedec313e1f1281e33df324838e0e6c1fd49da30c9e51c85fb766a08e3f",
+      "extraction_status": "validated",
+      "scorecard_status": "completed",
+      "warnings": [
+        "partial_date_precision"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.17783676099998047,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.017013007999594265,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.01567716299996391,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "completed",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-037",
+      "input_fixture_id": "R008",
+      "input_sha256": "3a5818860eced2dfc47890a140be0bc3e48977069d606023854e34775128e1d1",
+      "extraction_status": "validated",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "partial_date_precision",
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.1602176110000073,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.01570826799979841,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.015646381999886216,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-038",
+      "input_fixture_id": "R010",
+      "input_sha256": "dcbad7b83d7b6c6cf89a2bf30a8f7699e4a2a45e252b714d0c39a37ac4afcc48",
+      "extraction_status": "validated",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "unknown_role_end",
+        "partial_date_precision",
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.1740056970002115,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.015769748999900912,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.019363873999736825,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-039",
+      "input_fixture_id": "R011",
+      "input_sha256": "d6e2f70e3957109d6dca5e7584dc80908836e8628445c44d1935b4666fa83d64",
+      "extraction_status": "validated",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "partial_date_precision",
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.17347606399971482,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.015310765999856812,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.0154405879998194,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-040",
+      "input_fixture_id": "R012",
+      "input_sha256": "33eba98dc0273eea9c12490c0a6624b3ef7d26ea709d4e3fac5a3141018d47ad",
+      "extraction_status": "validated",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "partial_date_precision",
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.17206701999975849,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.015309333999994124,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.015497551999942516,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-041",
+      "input_fixture_id": "R013",
+      "input_sha256": "a5b625591a857301d9eddc32471b9bf27f42920b8aba54701a47e241a55c10c9",
+      "extraction_status": "validated",
+      "scorecard_status": "completed",
+      "warnings": [],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.1950375299998086,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.015585787999953027,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.015718149000349513,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "completed",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-042",
+      "input_fixture_id": "R014",
+      "input_sha256": "33763132ed4e9e0412c71e04f10d8794d3dafbbcbe918f277857ea240be91ce6",
+      "extraction_status": "validated",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "partial_date_precision",
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.17061508799997682,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.01583397500007777,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.017637952000313817,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-043",
+      "input_fixture_id": "R016",
+      "input_sha256": "171acb43504e56e3ba5a484be7e86aa566ccc78f0cc65048d0b6ea53b18e7463",
+      "extraction_status": "validated",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "partial_date_precision",
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.19323242600012236,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.015430031000050803,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.015408544999900187,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-044",
+      "input_fixture_id": "R017",
+      "input_sha256": "f8705d1c258cb46fbffd8dd3d3b40a453baaeb713d7a389c3111f6c2ba149f78",
+      "extraction_status": "validated",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "partial_date_precision",
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.20664964199977476,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.017793036000057327,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.01983472400024766,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-045",
+      "input_fixture_id": "R018",
+      "input_sha256": "3a75a4f45c21fa2975e12562440c9a6dd91f1f0a6d3c3642dc1b7a50b83a10c8",
+      "extraction_status": "validated",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "partial_date_precision",
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.1897090070001468,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.016204943000047933,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.015415095000207657,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-046",
+      "input_fixture_id": "R019",
+      "input_sha256": "fcf7b5c58a8bd5c8062d6713510b5713d10749a85b24e5b339a27a342bf0f8b5",
+      "extraction_status": "validated",
+      "scorecard_status": "completed",
+      "warnings": [
+        "partial_date_precision"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.1915352169999096,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.0154137580002498,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.01534670000000915,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "completed",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-047",
+      "input_fixture_id": "R020",
+      "input_sha256": "623e8f4f3d4d0c726821e02ec248e31c99aaaa8893d3fd1fb2f157fc08229685",
+      "extraction_status": "validated",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "unknown_role_end",
+        "partial_date_precision",
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.1821782929996516,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.019132576000174595,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.015473100999770395,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-048",
+      "input_fixture_id": "R022",
+      "input_sha256": "cfa475ecc1383f235be749d328421626debaff6ffd5be0271de9b5d67eb13033",
+      "extraction_status": "validated",
+      "scorecard_status": "flagged",
+      "warnings": [
+        "partial_date_precision",
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.14670364099993094,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.015415860999837605,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.015488579000248137,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-049",
+      "input_fixture_id": "MALFORMED-PDF",
+      "input_sha256": "828b572873951f98afbe4a3bae7a3bd241ccc9eb486f259095b9e6abcecc0be3",
+      "extraction_status": "failed",
+      "scorecard_status": "failed",
+      "warnings": [
+        "type_mismatch",
+        "unverified_or_incompatible_extraction"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.021997832000124617,
+        "extraction_attempts": 0,
+        "validation_retries": 0,
+        "attempt_outcomes": [],
+        "calls": [],
+        "blocked": [],
+        "status": "failed",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-050",
+      "input_fixture_id": "MALFORMED-DOCX",
+      "input_sha256": "a10afd7365d4ddaf4316a1861b088bcf25ee36bb32a16732f63fa1642f0fa3cb",
+      "extraction_status": "failed",
+      "scorecard_status": "failed",
+      "warnings": [
+        "type_mismatch",
+        "unverified_or_incompatible_extraction"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.007130112000140798,
+        "extraction_attempts": 0,
+        "validation_retries": 0,
+        "attempt_outcomes": [],
+        "calls": [],
+        "blocked": [],
+        "status": "failed",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    }
+  ]
+}

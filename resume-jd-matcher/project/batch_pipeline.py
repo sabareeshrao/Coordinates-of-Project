@@ -43,6 +43,7 @@ class Batch:
     elapsed_seconds: float
     rate_limit_observed: bool
     cancelled: bool
+    peak_document_workers: int=0
 
 def check_batch(job,docs):
     if not 1<=len(docs)<=MAX_DOCUMENTS:
@@ -136,6 +137,20 @@ def item_phase(index,doc,job_result,job_view,job,extractor,rubric,gate,registry,
         guidance=gap_guidance(card,job)
     return Item(review_id,card,meter.finish(result,card.processing.status),guidance,result.status)
 
+async def drain_on_cancel(future,gate):
+    """A repeated cancel request must not release the caller before admitted work drains."""
+    gate.cancel.set()
+    while not future.done():
+        try:
+            await asyncio.shield(future)
+        except asyncio.CancelledError:
+            continue
+        except Exception:
+            break
+    # Retrieve exceptions, if any, without exposing raw exceptions in cancellation.
+    if future.done() and not future.cancelled():
+        future.exception()
+
 async def process_batch(job_doc,documents,extractor,rubric,*,registry=None,price=None,cancel_event=None,concurrency=MAX_CONCURRENCY):
     """One JD, stable input-order results; cap active document workers at five.
 
@@ -152,23 +167,28 @@ async def process_batch(job_doc,documents,extractor,rubric,*,registry=None,price
     try:
         job_result,job_view,job,job_metrics=await asyncio.shield(job_task)
     except asyncio.CancelledError:
-        gate.cancel.set()
-        await asyncio.shield(job_task)
+        await drain_on_cancel(job_task,gate)
         raise
     sem=asyncio.Semaphore(concurrency)
+    active=peak=0
     async def run(index,doc):
+        nonlocal active,peak
         async with sem:
-            return await asyncio.to_thread(item_phase,index,doc,job_result,job_view,job,extractor,rubric,gate,registry,price)
+            active+=1
+            peak=max(peak,active)
+            try:
+                return await asyncio.to_thread(item_phase,index,doc,job_result,job_view,job,extractor,rubric,gate,registry,price)
+            finally:
+                active-=1
     group=asyncio.gather(*(run(i,doc) for i,doc in enumerate(docs)))
     try:
         items=await asyncio.shield(group)
     except asyncio.CancelledError:
-        gate.cancel.set()
-        await asyncio.shield(group)
+        await drain_on_cancel(group,gate)
         raise
     return Batch(job_view.document_id if job_view and registry.verify(job_view) else "LOCAL-REJECTED",
                  job_result.status,tuple(safe_flags(job_result)+[f for f in job_result.flags if f in {"cancelled","incomplete_job_requirements","document_kind_mismatch"}]),
-                 job_metrics,tuple(items),time.perf_counter()-start,gate.limit.is_set(),gate.cancel.is_set())
+                 job_metrics,tuple(items),time.perf_counter()-start,gate.limit.is_set(),gate.cancel.is_set(),peak)
 
 def run_batch(*args,**kwargs):
     return asyncio.run(process_batch(*args,**kwargs))

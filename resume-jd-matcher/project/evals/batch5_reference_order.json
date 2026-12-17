@@ -1,0 +1,275 @@
+{
+  "scope": "Ten fictional resume/JD source-evidence examples; transparent assistant-authored reference rule, not human judgments, hiring order, or merit.",
+  "jd": "JD001",
+  "required": [
+    "Python",
+    "SQL",
+    "FastAPI"
+  ],
+  "optional": [
+    "Docker",
+    "Git"
+  ],
+  "rule": "Group by count of explicit required source skills; tie equal counts; optional indicators informational, unknown inventory unranked. No inferred experience/proficiency or identity.",
+  "rows": [
+    {
+      "id": "R001",
+      "jd": "JD001",
+      "reference_count": 3,
+      "required_evidence": [
+        {
+          "skill": "Python",
+          "quote": "Python",
+          "start": 63,
+          "end": 69
+        },
+        {
+          "skill": "SQL",
+          "quote": "SQL",
+          "start": 80,
+          "end": 83
+        },
+        {
+          "skill": "FastAPI",
+          "quote": "FastAPI",
+          "start": 71,
+          "end": 78
+        }
+      ],
+      "optional_observed": [
+        "Git"
+      ],
+      "uncertain_reason": null
+    },
+    {
+      "id": "R007",
+      "jd": "JD001",
+      "reference_count": 3,
+      "required_evidence": [
+        {
+          "skill": "Python",
+          "quote": "Python",
+          "start": 61,
+          "end": 67
+        },
+        {
+          "skill": "SQL",
+          "quote": "SQL",
+          "start": 78,
+          "end": 81
+        },
+        {
+          "skill": "FastAPI",
+          "quote": "FastAPI",
+          "start": 69,
+          "end": 76
+        }
+      ],
+      "optional_observed": [
+        "Git"
+      ],
+      "uncertain_reason": null
+    },
+    {
+      "id": "R013",
+      "jd": "JD001",
+      "reference_count": 3,
+      "required_evidence": [
+        {
+          "skill": "Python",
+          "quote": "Python",
+          "start": 61,
+          "end": 67
+        },
+        {
+          "skill": "SQL",
+          "quote": "SQL",
+          "start": 78,
+          "end": 81
+        },
+        {
+          "skill": "FastAPI",
+          "quote": "FastAPI",
+          "start": 69,
+          "end": 76
+        }
+      ],
+      "optional_observed": [
+        "Git"
+      ],
+      "uncertain_reason": null
+    },
+    {
+      "id": "R019",
+      "jd": "JD001",
+      "reference_count": 3,
+      "required_evidence": [
+        {
+          "skill": "Python",
+          "quote": "Python",
+          "start": 64,
+          "end": 70
+        },
+        {
+          "skill": "SQL",
+          "quote": "SQL",
+          "start": 81,
+          "end": 84
+        },
+        {
+          "skill": "FastAPI",
+          "quote": "FastAPI",
+          "start": 72,
+          "end": 79
+        }
+      ],
+      "optional_observed": [
+        "Git"
+      ],
+      "uncertain_reason": null
+    },
+    {
+      "id": "R025",
+      "jd": "JD001",
+      "reference_count": 3,
+      "required_evidence": [
+        {
+          "skill": "Python",
+          "quote": "Python",
+          "start": 64,
+          "end": 70
+        },
+        {
+          "skill": "SQL",
+          "quote": "SQL",
+          "start": 81,
+          "end": 84
+        },
+        {
+          "skill": "FastAPI",
+          "quote": "FastAPI",
+          "start": 72,
+          "end": 79
+        }
+      ],
+      "optional_observed": [
+        "Git"
+      ],
+      "uncertain_reason": null
+    },
+    {
+      "id": "R005",
+      "jd": "JD001",
+      "reference_count": 2,
+      "required_evidence": [
+        {
+          "skill": "Python",
+          "quote": "Python",
+          "start": 57,
+          "end": 63
+        },
+        {
+          "skill": "SQL",
+          "quote": "SQL",
+          "start": 78,
+          "end": 81
+        }
+      ],
+      "optional_observed": [
+        "Git"
+      ],
+      "uncertain_reason": null
+    },
+    {
+      "id": "R002",
+      "jd": "JD001",
+      "reference_count": 1,
+      "required_evidence": [
+        {
+          "skill": "SQL",
+          "quote": "SQL",
+          "start": 58,
+          "end": 61
+        }
+      ],
+      "optional_observed": [],
+      "uncertain_reason": null
+    },
+    {
+      "id": "R004",
+      "jd": "JD001",
+      "reference_count": 1,
+      "required_evidence": [
+        {
+          "skill": "Python",
+          "quote": "Python",
+          "start": 83,
+          "end": 89
+        }
+      ],
+      "optional_observed": [
+        "Docker"
+      ],
+      "uncertain_reason": null
+    },
+    {
+      "id": "R003",
+      "jd": "JD001",
+      "reference_count": 0,
+      "required_evidence": [],
+      "optional_observed": [
+        "Git"
+      ],
+      "uncertain_reason": null
+    },
+    {
+      "id": "R027",
+      "jd": "JD001",
+      "reference_count": null,
+      "required_evidence": [],
+      "optional_observed": [],
+      "uncertain_reason": "skills not stated / image-only source"
+    }
+  ],
+  "reference_groups": [
+    {
+      "observed_must_have_count": 3,
+      "tied_ids": [
+        "R001",
+        "R007",
+        "R013",
+        "R019",
+        "R025"
+      ]
+    },
+    {
+      "observed_must_have_count": 2,
+      "tied_ids": [
+        "R005"
+      ]
+    },
+    {
+      "observed_must_have_count": 1,
+      "tied_ids": [
+        "R002",
+        "R004"
+      ]
+    },
+    {
+      "observed_must_have_count": 0,
+      "tied_ids": [
+        "R003"
+      ]
+    }
+  ],
+  "unranked": [
+    "R027"
+  ],
+  "live_agreement": {
+    "status": "Pending",
+    "comparable_pairs": 0,
+    "spearman": null,
+    "top_three_overlap": null,
+    "reason": "No authorized live model scorecards; scripted demo scores are not agreement measurements."
+  }
+}

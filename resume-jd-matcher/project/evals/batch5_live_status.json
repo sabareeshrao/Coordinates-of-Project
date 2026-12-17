@@ -1,0 +1,27 @@
+{
+  "scope": "live baseline/enhanced extraction comparison on gold-v1; PDF common subset",
+  "status": "Pending",
+  "authorized_key_configured": false,
+  "baseline_dependency_check": {
+    "langchain": "0.3.0",
+    "langchain-core": "0.3.0",
+    "langchain-openai": "0.2.0",
+    "python-dotenv": "1.0.1",
+    "pypdf": "4.3.1"
+  },
+  "prerequisites": [
+    "OPENAI_API_KEY in authorized process environment and explicit --live opt-in"
+  ],
+  "baseline_source_revision": "e48f78ccf182746d4f01e2093fe2ccd884269656",
+  "baseline_model": "gpt-4o-mini",
+  "baseline_temperature": 0,
+  "enhanced_requested_model": "gpt-4o-mini (comparison requires same alias)",
+  "total_gold": 15,
+  "native_common_pdf": 9,
+  "baseline_live_worker_attempts": 0,
+  "enhanced_live_calls": 0,
+  "baseline_metrics": null,
+  "enhanced_metrics": null,
+  "agreement_live": null,
+  "identity_live": null
+}

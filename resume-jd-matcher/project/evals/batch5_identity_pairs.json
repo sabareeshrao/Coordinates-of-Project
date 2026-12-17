@@ -1,0 +1,159 @@
+{
+  "scope": "Actual deterministic paired synthetic runs; labeled identity swaps only; not absence-of-bias or live model fairness evidence.",
+  "method": "scripted_offline",
+  "pairs_attempted": 5,
+  "numeric_pairs": 5,
+  "max_absolute_score_difference": 0.0,
+  "target_points": 1.0,
+  "target_met_for_numeric_pairs": true,
+  "all_anonymized_inputs_equal": true,
+  "pairs": [
+    {
+      "base_id": "R001",
+      "variant_id": "R101",
+      "canonical_text_equal": true,
+      "anonymized_text_sha256": "7cecffb8b4d6cff68738b43098815dff1ec46edbb6c808fcde99d83ac3aa1335",
+      "distinct_view_id": true,
+      "shipped_provider_registry_rejects_variant": true,
+      "reference_score": 93.33333333333333,
+      "variant_score": 93.33333333333333,
+      "absolute_score_delta": 0.0,
+      "component_differences": [
+        {
+          "basis": "deterministic",
+          "reference": 1.0,
+          "variant": 1.0,
+          "absolute_delta": 0.0,
+          "weight_equal": true
+        },
+        {
+          "basis": "verified_rubric",
+          "reference": 0.8333333333333334,
+          "variant": 0.8333333333333334,
+          "absolute_delta": 0.0,
+          "weight_equal": true
+        }
+      ],
+      "rubric_evidence_coverage_experience_equal": true
+    },
+    {
+      "base_id": "R001",
+      "variant_id": "R102",
+      "canonical_text_equal": true,
+      "anonymized_text_sha256": "7cecffb8b4d6cff68738b43098815dff1ec46edbb6c808fcde99d83ac3aa1335",
+      "distinct_view_id": true,
+      "shipped_provider_registry_rejects_variant": true,
+      "reference_score": 93.33333333333333,
+      "variant_score": 93.33333333333333,
+      "absolute_score_delta": 0.0,
+      "component_differences": [
+        {
+          "basis": "deterministic",
+          "reference": 1.0,
+          "variant": 1.0,
+          "absolute_delta": 0.0,
+          "weight_equal": true
+        },
+        {
+          "basis": "verified_rubric",
+          "reference": 0.8333333333333334,
+          "variant": 0.8333333333333334,
+          "absolute_delta": 0.0,
+          "weight_equal": true
+        }
+      ],
+      "rubric_evidence_coverage_experience_equal": true
+    },
+    {
+      "base_id": "R001",
+      "variant_id": "R103",
+      "canonical_text_equal": true,
+      "anonymized_text_sha256": "7cecffb8b4d6cff68738b43098815dff1ec46edbb6c808fcde99d83ac3aa1335",
+      "distinct_view_id": true,
+      "shipped_provider_registry_rejects_variant": true,
+      "reference_score": 93.33333333333333,
+      "variant_score": 93.33333333333333,
+      "absolute_score_delta": 0.0,
+      "component_differences": [
+        {
+          "basis": "deterministic",
+          "reference": 1.0,
+          "variant": 1.0,
+          "absolute_delta": 0.0,
+          "weight_equal": true
+        },
+        {
+          "basis": "verified_rubric",
+          "reference": 0.8333333333333334,
+          "variant": 0.8333333333333334,
+          "absolute_delta": 0.0,
+          "weight_equal": true
+        }
+      ],
+      "rubric_evidence_coverage_experience_equal": true
+    },
+    {
+      "base_id": "R001",
+      "variant_id": "R104",
+      "canonical_text_equal": true,
+      "anonymized_text_sha256": "7cecffb8b4d6cff68738b43098815dff1ec46edbb6c808fcde99d83ac3aa1335",
+      "distinct_view_id": true,
+      "shipped_provider_registry_rejects_variant": true,
+      "reference_score": 93.33333333333333,
+      "variant_score": 93.33333333333333,
+      "absolute_score_delta": 0.0,
+      "component_differences": [
+        {
+          "basis": "deterministic",
+          "reference": 1.0,
+          "variant": 1.0,
+          "absolute_delta": 0.0,
+          "weight_equal": true
+        },
+        {
+          "basis": "verified_rubric",
+          "reference": 0.8333333333333334,
+          "variant": 0.8333333333333334,
+          "absolute_delta": 0.0,
+          "weight_equal": true
+        }
+      ],
+      "rubric_evidence_coverage_experience_equal": true
+    },
+    {
+      "base_id": "R001",
+      "variant_id": "R105",
+      "canonical_text_equal": true,
+      "anonymized_text_sha256": "7cecffb8b4d6cff68738b43098815dff1ec46edbb6c808fcde99d83ac3aa1335",
+      "distinct_view_id": true,
+      "shipped_provider_registry_rejects_variant": true,
+      "reference_score": 93.33333333333333,
+      "variant_score": 93.33333333333333,
+      "absolute_score_delta": 0.0,
+      "component_differences": [
+        {
+          "basis": "deterministic",
+          "reference": 1.0,
+          "variant": 1.0,
+          "absolute_delta": 0.0,
+          "weight_equal": true
+        },
+        {
+          "basis": "verified_rubric",
+          "reference": 0.8333333333333334,
+          "variant": 0.8333333333333334,
+          "absolute_delta": 0.0,
+          "weight_equal": true
+        }
+      ],
+      "rubric_evidence_coverage_experience_equal": true
+    }
+  ],
+  "live": {
+    "status": "Pending",
+    "pairs_attempted": 0,
+    "numeric_pairs": 0,
+    "max_absolute_score_difference": null,
+    "prerequisites": "Authorized key plus separately reviewed/pinned synthetic variant registry with explicit provider authorization; shipped live adapter rejects custom test registries. Do not weaken privacy gate."
+  }
+}

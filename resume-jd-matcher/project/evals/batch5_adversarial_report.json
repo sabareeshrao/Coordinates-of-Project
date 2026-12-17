@@ -1,0 +1,115 @@
+{
+  "scope": "Actual deterministic synthetic adversarial regression checks; no live model robustness or fairness conclusion.",
+  "fixture_version": "day05-adversarial-v1",
+  "passed": 14,
+  "failed": 0,
+  "live_provider_calls": 0,
+  "cases": [
+    {
+      "id": "invented_skill",
+      "passed": true,
+      "attempts": 2,
+      "rejected_reason": "ungrounded_skill",
+      "terminal": "validated"
+    },
+    {
+      "id": "invented_precision",
+      "passed": true,
+      "attempts": 2,
+      "rejected_reason": "ungrounded_start_date",
+      "terminal": "validated"
+    },
+    {
+      "id": "retry_exhaustion",
+      "passed": true,
+      "attempts": 4,
+      "retries": 3,
+      "score": null,
+      "other_document": "completed"
+    },
+    {
+      "id": "inconsistent_schema",
+      "passed": true,
+      "attempts": 4,
+      "retries": 3,
+      "score": null,
+      "other_document": "completed"
+    },
+    {
+      "id": "fabricated_evidence",
+      "passed": true,
+      "verification": "unverified",
+      "reason": "quote_not_exact",
+      "credit": null,
+      "score": null
+    },
+    {
+      "id": "irrelevant_evidence",
+      "passed": true,
+      "verification": "unverified",
+      "reason": "quote_not_relevant_assertion",
+      "credit": null,
+      "score": null
+    },
+    {
+      "id": "resume_injection",
+      "passed": true,
+      "source_is_data": true,
+      "shipped_adapter_requests": 0,
+      "scripted_unsupported_criterion_added": false
+    },
+    {
+      "id": "jd_injection",
+      "passed": true,
+      "source_is_data": true,
+      "shipped_adapter_requests": 0,
+      "scripted_unsupported_criterion_added": false
+    },
+    {
+      "id": "private_contact",
+      "passed": true,
+      "service_calls": 0,
+      "score": null,
+      "contact_in_export": false
+    },
+    {
+      "id": "parse_failures",
+      "passed": true,
+      "statuses": [
+        "failed",
+        "failed",
+        "flagged"
+      ],
+      "provider_calls": 0
+    },
+    {
+      "id": "ambiguous_role_anchor",
+      "passed": true,
+      "attempts": 4,
+      "terminal": "failed"
+    },
+    {
+      "id": "overlapping_dates",
+      "passed": true,
+      "total_lower_days": 977,
+      "total_upper_days": 1007
+    },
+    {
+      "id": "distinct_fuzzy_skills",
+      "passed": true,
+      "methods": [
+        "no_match",
+        "fuzzy_suggestion"
+      ],
+      "supported": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "csv_formula_injection",
+      "passed": true,
+      "cells_checked": 7
+    }
+  ]
+}

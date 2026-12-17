@@ -1,0 +1,1096 @@
+[
+  {
+    "id": "R001",
+    "status": "validated",
+    "flags": [
+      "partial_date_precision"
+    ],
+    "view_id": "VIEW-01A24930BE1CF58A044B56EAC6CB89E428E4AD38723871003B1287136B95FDFC",
+    "data": {
+      "document_id": "R001",
+      "summary": "Entry Backend Developer",
+      "skills": [
+        "Python",
+        "FastAPI",
+        "SQL",
+        "Git"
+      ],
+      "experience": [
+        {
+          "title": "Backend Developer",
+          "company": "Fictional Studio 01",
+          "start": {
+            "year": 2021,
+            "month": 3,
+            "day": null,
+            "precision": "month"
+          },
+          "end": {
+            "year": 2025,
+            "month": 11,
+            "day": null,
+            "precision": "month"
+          },
+          "end_status": "ended",
+          "bullets": [
+            "Built a synthetic task API and wrote unit tests.",
+            "Used Python in a fictional training project."
+          ]
+        }
+      ],
+      "education": null,
+      "certifications": null
+    },
+    "attempts": [
+      {
+        "number": 1,
+        "status": "validation_failed",
+        "errors": [
+          "summary:missing",
+          "skills:missing",
+          "experience:missing",
+          "education:missing",
+          "certifications:missing"
+        ],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "provider": "scripted_offline"
+      },
+      {
+        "number": 2,
+        "status": "validated",
+        "errors": [],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "provider": "scripted_offline"
+      }
+    ],
+    "metrics": {
+      "provider": "scripted_offline",
+      "model": "synthetic-grammar-v1",
+      "elapsed_seconds": 0.20139573999995264,
+      "extraction_attempts": 2,
+      "validation_retries": 1,
+      "attempt_outcomes": [
+        "validation_failed",
+        "validated"
+      ],
+      "calls": [
+        {
+          "phase": "extraction",
+          "status": "response",
+          "seconds": 0.00012692800009972416,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "phase": "extraction",
+          "status": "response",
+          "seconds": 0.00029296399998202105,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "blocked": [],
+      "status": "validated",
+      "input_tokens": null,
+      "output_tokens": null,
+      "estimated_usd": null,
+      "pricing_as_of": null,
+      "pricing_source": null
+    }
+  },
+  {
+    "id": "R002",
+    "status": "validated",
+    "flags": [
+      "partial_date_precision"
+    ],
+    "view_id": "VIEW-A75BFEC8B16313B7D4FC32CC1F20B1D5BAA0E97660141900235B087C5CC48368",
+    "data": {
+      "document_id": "R002",
+      "summary": "Entry Data Analyst",
+      "skills": [
+        "SQL",
+        "pandas",
+        "Excel",
+        "Tableau"
+      ],
+      "experience": [
+        {
+          "title": "Data Analyst",
+          "company": "Fictional Studio 02",
+          "start": {
+            "year": 2020,
+            "month": null,
+            "day": null,
+            "precision": "year"
+          },
+          "end": {
+            "year": 2022,
+            "month": null,
+            "day": null,
+            "precision": "year"
+          },
+          "end_status": "ended",
+          "bullets": [
+            "Created synthetic sales summaries from generated rows.",
+            "Used SQL in a fictional training project."
+          ]
+        }
+      ],
+      "education": null,
+      "certifications": null
+    },
+    "attempts": [
+      {
+        "number": 1,
+        "status": "validated",
+        "errors": [],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "provider": "scripted_offline"
+      }
+    ],
+    "metrics": {
+      "provider": "scripted_offline",
+      "model": "synthetic-grammar-v1",
+      "elapsed_seconds": 0.19632351999962339,
+      "extraction_attempts": 1,
+      "validation_retries": 0,
+      "attempt_outcomes": [
+        "validated"
+      ],
+      "calls": [
+        {
+          "phase": "extraction",
+          "status": "response",
+          "seconds": 0.00023015100032353075,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "blocked": [],
+      "status": "validated",
+      "input_tokens": null,
+      "output_tokens": null,
+      "estimated_usd": null,
+      "pricing_as_of": null,
+      "pricing_source": null
+    }
+  },
+  {
+    "id": "R003",
+    "status": "validated",
+    "flags": [],
+    "view_id": "VIEW-BE76888C50C1C752816AF263563E67F964B14E60A5C17422B21A48102CCA856B",
+    "data": {
+      "document_id": "R003",
+      "summary": "Entry Frontend Engineer",
+      "skills": [
+        "JavaScript",
+        "React",
+        "CSS",
+        "Git"
+      ],
+      "experience": [
+        {
+          "title": "Frontend Engineer",
+          "company": "Fictional Studio 03",
+          "start": {
+            "year": 2022,
+            "month": 4,
+            "day": 15,
+            "precision": "day"
+          },
+          "end": {
+            "year": 2024,
+            "month": 10,
+            "day": 3,
+            "precision": "day"
+          },
+          "end_status": "ended",
+          "bullets": [
+            "Implemented a fictional accessible dashboard.",
+            "Used JavaScript in a fictional training project."
+          ]
+        }
+      ],
+      "education": null,
+      "certifications": null
+    },
+    "attempts": [
+      {
+        "number": 1,
+        "status": "validated",
+        "errors": [],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "provider": "scripted_offline"
+      }
+    ],
+    "metrics": {
+      "provider": "scripted_offline",
+      "model": "synthetic-grammar-v1",
+      "elapsed_seconds": 0.16244182599984924,
+      "extraction_attempts": 1,
+      "validation_retries": 0,
+      "attempt_outcomes": [
+        "validated"
+      ],
+      "calls": [
+        {
+          "phase": "extraction",
+          "status": "response",
+          "seconds": 0.0003707780001604988,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "blocked": [],
+      "status": "validated",
+      "input_tokens": null,
+      "output_tokens": null,
+      "estimated_usd": null,
+      "pricing_as_of": null,
+      "pricing_source": null
+    }
+  },
+  {
+    "id": "R004",
+    "status": "validated",
+    "flags": [
+      "partial_date_precision"
+    ],
+    "view_id": "VIEW-0AE57758FEEA532113B5999F8F73395B033DD0B07ED9075424ECAD16F69BE7AC",
+    "data": {
+      "document_id": "R004",
+      "summary": "Entry Platform Engineer",
+      "skills": [
+        "Docker",
+        "Kubernetes",
+        "Python",
+        "Linux"
+      ],
+      "experience": [
+        {
+          "title": "Platform Engineer",
+          "company": "Fictional Studio 04",
+          "start": {
+            "year": 2019,
+            "month": 9,
+            "day": null,
+            "precision": "month"
+          },
+          "end": null,
+          "end_status": "ongoing",
+          "bullets": [
+            "Configured a local container demonstration.",
+            "Used Docker in a fictional training project."
+          ]
+        }
+      ],
+      "education": null,
+      "certifications": null
+    },
+    "attempts": [
+      {
+        "number": 1,
+        "status": "validated",
+        "errors": [],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "provider": "scripted_offline"
+      }
+    ],
+    "metrics": {
+      "provider": "scripted_offline",
+      "model": "synthetic-grammar-v1",
+      "elapsed_seconds": 0.12277644000005239,
+      "extraction_attempts": 1,
+      "validation_retries": 0,
+      "attempt_outcomes": [
+        "validated"
+      ],
+      "calls": [
+        {
+          "phase": "extraction",
+          "status": "response",
+          "seconds": 0.0001338279998890357,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "blocked": [],
+      "status": "validated",
+      "input_tokens": null,
+      "output_tokens": null,
+      "estimated_usd": null,
+      "pricing_as_of": null,
+      "pricing_source": null
+    }
+  },
+  {
+    "id": "R005",
+    "status": "validated",
+    "flags": [
+      "unknown_role_end",
+      "partial_date_precision"
+    ],
+    "view_id": "VIEW-332F85185EFC48ACC55663BD733EE8C02AAED9B7A59B559C6E8AEEDBB3C7B76F",
+    "data": {
+      "document_id": "R005",
+      "summary": "Entry QA Engineer",
+      "skills": [
+        "Python",
+        "pytest",
+        "Git",
+        "SQL"
+      ],
+      "experience": [
+        {
+          "title": "QA Engineer",
+          "company": "Fictional Studio 05",
+          "start": {
+            "year": 2023,
+            "month": null,
+            "day": null,
+            "precision": "year"
+          },
+          "end": null,
+          "end_status": "unknown",
+          "bullets": [
+            "Tested a fictional inventory service.",
+            "Used Python in a fictional training project."
+          ]
+        }
+      ],
+      "education": null,
+      "certifications": [
+        "Synthetic Training Completion"
+      ]
+    },
+    "attempts": [
+      {
+        "number": 1,
+        "status": "validated",
+        "errors": [],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "provider": "scripted_offline"
+      }
+    ],
+    "metrics": {
+      "provider": "scripted_offline",
+      "model": "synthetic-grammar-v1",
+      "elapsed_seconds": 0.14720144400007484,
+      "extraction_attempts": 1,
+      "validation_retries": 0,
+      "attempt_outcomes": [
+        "validated"
+      ],
+      "calls": [
+        {
+          "phase": "extraction",
+          "status": "response",
+          "seconds": 0.0004152139999860083,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "blocked": [],
+      "status": "validated",
+      "input_tokens": null,
+      "output_tokens": null,
+      "estimated_usd": null,
+      "pricing_as_of": null,
+      "pricing_source": null
+    }
+  },
+  {
+    "id": "R007",
+    "status": "validated",
+    "flags": [
+      "partial_date_precision"
+    ],
+    "view_id": "VIEW-F3696351133A11E3664CB7300D5EC564289D77F85DE545E2181ADF2E9BE81829",
+    "data": {
+      "document_id": "R007",
+      "summary": "Mid Backend Developer",
+      "skills": [
+        "Python",
+        "FastAPI",
+        "SQL",
+        "Git"
+      ],
+      "experience": [
+        {
+          "title": "Backend Developer",
+          "company": "Fictional Studio 07",
+          "start": {
+            "year": 2020,
+            "month": null,
+            "day": null,
+            "precision": "year"
+          },
+          "end": {
+            "year": 2022,
+            "month": null,
+            "day": null,
+            "precision": "year"
+          },
+          "end_status": "ended",
+          "bullets": [
+            "Built a synthetic task API and wrote unit tests.",
+            "Used Python in a fictional training project."
+          ]
+        }
+      ],
+      "education": null,
+      "certifications": null
+    },
+    "attempts": [
+      {
+        "number": 1,
+        "status": "validated",
+        "errors": [],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "provider": "scripted_offline"
+      }
+    ],
+    "metrics": {
+      "provider": "scripted_offline",
+      "model": "synthetic-grammar-v1",
+      "elapsed_seconds": 0.12710935799987055,
+      "extraction_attempts": 1,
+      "validation_retries": 0,
+      "attempt_outcomes": [
+        "validated"
+      ],
+      "calls": [
+        {
+          "phase": "extraction",
+          "status": "response",
+          "seconds": 0.00046362600005522836,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "blocked": [],
+      "status": "validated",
+      "input_tokens": null,
+      "output_tokens": null,
+      "estimated_usd": null,
+      "pricing_as_of": null,
+      "pricing_source": null
+    }
+  },
+  {
+    "id": "R008",
+    "status": "validated",
+    "flags": [
+      "partial_date_precision"
+    ],
+    "view_id": "VIEW-C29A0129537430EBC720057CD34CC6F28866E33504F89237CB891085605F6A4E",
+    "data": {
+      "document_id": "R008",
+      "summary": "Mid Data Analyst",
+      "skills": [
+        "SQL",
+        "pandas",
+        "Excel",
+        "Tableau"
+      ],
+      "experience": [
+        {
+          "title": "Data Analyst",
+          "company": "Fictional Studio 08",
+          "start": {
+            "year": 2022,
+            "month": 4,
+            "day": 15,
+            "precision": "day"
+          },
+          "end": {
+            "year": 2024,
+            "month": 10,
+            "day": 3,
+            "precision": "day"
+          },
+          "end_status": "ended",
+          "bullets": [
+            "Created synthetic sales summaries from generated rows.",
+            "Used SQL in a fictional training project."
+          ]
+        },
+        {
+          "title": "Training Project Contributor",
+          "company": "Fictional Lab",
+          "start": {
+            "year": 2022,
+            "month": 1,
+            "day": null,
+            "precision": "month"
+          },
+          "end": {
+            "year": 2023,
+            "month": 12,
+            "day": null,
+            "precision": "month"
+          },
+          "end_status": "ended",
+          "bullets": [
+            "Built a synthetic prototype."
+          ]
+        }
+      ],
+      "education": null,
+      "certifications": null
+    },
+    "attempts": [
+      {
+        "number": 1,
+        "status": "validated",
+        "errors": [],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "provider": "scripted_offline"
+      }
+    ],
+    "metrics": {
+      "provider": "scripted_offline",
+      "model": "synthetic-grammar-v1",
+      "elapsed_seconds": 0.1133999040002891,
+      "extraction_attempts": 1,
+      "validation_retries": 0,
+      "attempt_outcomes": [
+        "validated"
+      ],
+      "calls": [
+        {
+          "phase": "extraction",
+          "status": "response",
+          "seconds": 0.0005272200000945304,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "blocked": [],
+      "status": "validated",
+      "input_tokens": null,
+      "output_tokens": null,
+      "estimated_usd": null,
+      "pricing_as_of": null,
+      "pricing_source": null
+    }
+  },
+  {
+    "id": "R009",
+    "status": "flagged",
+    "flags": [
+      "possible_multi_column"
+    ],
+    "view_id": null,
+    "data": null,
+    "attempts": [],
+    "metrics": {
+      "provider": "scripted_offline",
+      "model": "synthetic-grammar-v1",
+      "elapsed_seconds": 0.14570696300006603,
+      "extraction_attempts": 0,
+      "validation_retries": 0,
+      "attempt_outcomes": [],
+      "calls": [],
+      "blocked": [],
+      "status": "flagged",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_usd": null,
+      "pricing_as_of": null,
+      "pricing_source": null
+    }
+  },
+  {
+    "id": "R010",
+    "status": "validated",
+    "flags": [
+      "unknown_role_end",
+      "partial_date_precision"
+    ],
+    "view_id": "VIEW-5D1597738F078E7DCBC40AD50A46E50988AA2B5F762F4F434E05BBC9995D733D",
+    "data": {
+      "document_id": "R010",
+      "summary": "Mid Platform Engineer",
+      "skills": [
+        "Docker",
+        "Kubernetes",
+        "Python",
+        "Linux"
+      ],
+      "experience": [
+        {
+          "title": "Platform Engineer",
+          "company": "Fictional Studio 10",
+          "start": {
+            "year": 2023,
+            "month": null,
+            "day": null,
+            "precision": "year"
+          },
+          "end": null,
+          "end_status": "unknown",
+          "bullets": [
+            "Configured a local container demonstration.",
+            "Used Docker in a fictional training project."
+          ]
+        }
+      ],
+      "education": null,
+      "certifications": [
+        "Synthetic Training Completion"
+      ]
+    },
+    "attempts": [
+      {
+        "number": 1,
+        "status": "validated",
+        "errors": [],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "provider": "scripted_offline"
+      }
+    ],
+    "metrics": {
+      "provider": "scripted_offline",
+      "model": "synthetic-grammar-v1",
+      "elapsed_seconds": 0.11982420399999683,
+      "extraction_attempts": 1,
+      "validation_retries": 0,
+      "attempt_outcomes": [
+        "validated"
+      ],
+      "calls": [
+        {
+          "phase": "extraction",
+          "status": "response",
+          "seconds": 0.0002450120000503375,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "blocked": [],
+      "status": "validated",
+      "input_tokens": null,
+      "output_tokens": null,
+      "estimated_usd": null,
+      "pricing_as_of": null,
+      "pricing_source": null
+    }
+  },
+  {
+    "id": "R013",
+    "status": "validated",
+    "flags": [],
+    "view_id": "VIEW-B5FA31D8924D58B576FF8D7236FEF092D33DCD79337F6A770E1E449FF8DD5C52",
+    "data": {
+      "document_id": "R013",
+      "summary": "Mid Backend Developer",
+      "skills": [
+        "Python",
+        "FastAPI",
+        "SQL",
+        "Git"
+      ],
+      "experience": [
+        {
+          "title": "Backend Developer",
+          "company": "Fictional Studio 13",
+          "start": {
+            "year": 2022,
+            "month": 4,
+            "day": 15,
+            "precision": "day"
+          },
+          "end": {
+            "year": 2024,
+            "month": 10,
+            "day": 3,
+            "precision": "day"
+          },
+          "end_status": "ended",
+          "bullets": [
+            "Built a synthetic task API and wrote unit tests.",
+            "Used Python in a fictional training project."
+          ]
+        }
+      ],
+      "education": null,
+      "certifications": null
+    },
+    "attempts": [
+      {
+        "number": 1,
+        "status": "validated",
+        "errors": [],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "provider": "scripted_offline"
+      }
+    ],
+    "metrics": {
+      "provider": "scripted_offline",
+      "model": "synthetic-grammar-v1",
+      "elapsed_seconds": 0.18743866000022535,
+      "extraction_attempts": 1,
+      "validation_retries": 0,
+      "attempt_outcomes": [
+        "validated"
+      ],
+      "calls": [
+        {
+          "phase": "extraction",
+          "status": "response",
+          "seconds": 0.0001482689999647846,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "blocked": [],
+      "status": "validated",
+      "input_tokens": null,
+      "output_tokens": null,
+      "estimated_usd": null,
+      "pricing_as_of": null,
+      "pricing_source": null
+    }
+  },
+  {
+    "id": "R019",
+    "status": "validated",
+    "flags": [
+      "partial_date_precision"
+    ],
+    "view_id": "VIEW-07D18586FCB4D60E2161F0937E56D7651ABF007067405C059C845BF50DFC2DD7",
+    "data": {
+      "document_id": "R019",
+      "summary": "Senior Backend Developer",
+      "skills": [
+        "Python",
+        "FastAPI",
+        "SQL",
+        "Git"
+      ],
+      "experience": [
+        {
+          "title": "Backend Developer",
+          "company": "Fictional Studio 19",
+          "start": {
+            "year": 2019,
+            "month": 9,
+            "day": null,
+            "precision": "month"
+          },
+          "end": null,
+          "end_status": "ongoing",
+          "bullets": [
+            "Built a synthetic task API and wrote unit tests.",
+            "Used Python in a fictional training project."
+          ]
+        }
+      ],
+      "education": null,
+      "certifications": null
+    },
+    "attempts": [
+      {
+        "number": 1,
+        "status": "validated",
+        "errors": [],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "provider": "scripted_offline"
+      }
+    ],
+    "metrics": {
+      "provider": "scripted_offline",
+      "model": "synthetic-grammar-v1",
+      "elapsed_seconds": 0.13464541299981647,
+      "extraction_attempts": 1,
+      "validation_retries": 0,
+      "attempt_outcomes": [
+        "validated"
+      ],
+      "calls": [
+        {
+          "phase": "extraction",
+          "status": "response",
+          "seconds": 0.00013604100013253628,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "blocked": [],
+      "status": "validated",
+      "input_tokens": null,
+      "output_tokens": null,
+      "estimated_usd": null,
+      "pricing_as_of": null,
+      "pricing_source": null
+    }
+  },
+  {
+    "id": "R020",
+    "status": "validated",
+    "flags": [
+      "unknown_role_end",
+      "partial_date_precision"
+    ],
+    "view_id": "VIEW-1B9F034D193BEEA2B9804FF9202F073830A3A610E25DE58CBBC83BA533D53A17",
+    "data": {
+      "document_id": "R020",
+      "summary": "Senior Data Analyst",
+      "skills": [
+        "SQL",
+        "pandas",
+        "Excel",
+        "Tableau"
+      ],
+      "experience": [
+        {
+          "title": "Data Analyst",
+          "company": "Fictional Studio 20",
+          "start": {
+            "year": 2023,
+            "month": null,
+            "day": null,
+            "precision": "year"
+          },
+          "end": null,
+          "end_status": "unknown",
+          "bullets": [
+            "Created synthetic sales summaries from generated rows.",
+            "Used SQL in a fictional training project."
+          ]
+        },
+        {
+          "title": "Training Project Contributor",
+          "company": "Fictional Lab",
+          "start": {
+            "year": 2022,
+            "month": 1,
+            "day": null,
+            "precision": "month"
+          },
+          "end": {
+            "year": 2023,
+            "month": 12,
+            "day": null,
+            "precision": "month"
+          },
+          "end_status": "ended",
+          "bullets": [
+            "Built a synthetic prototype."
+          ]
+        }
+      ],
+      "education": null,
+      "certifications": [
+        "Synthetic Training Completion"
+      ]
+    },
+    "attempts": [
+      {
+        "number": 1,
+        "status": "validated",
+        "errors": [],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "provider": "scripted_offline"
+      }
+    ],
+    "metrics": {
+      "provider": "scripted_offline",
+      "model": "synthetic-grammar-v1",
+      "elapsed_seconds": 0.13904172200000176,
+      "extraction_attempts": 1,
+      "validation_retries": 0,
+      "attempt_outcomes": [
+        "validated"
+      ],
+      "calls": [
+        {
+          "phase": "extraction",
+          "status": "response",
+          "seconds": 0.0002088390001517837,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "blocked": [],
+      "status": "validated",
+      "input_tokens": null,
+      "output_tokens": null,
+      "estimated_usd": null,
+      "pricing_as_of": null,
+      "pricing_source": null
+    }
+  },
+  {
+    "id": "R025",
+    "status": "validated",
+    "flags": [
+      "unknown_role_end",
+      "partial_date_precision"
+    ],
+    "view_id": "VIEW-DF8BAFD3B8BEBFA9BDDE7944381CDAE0A7FD84C8D96E461B17761B50673ABBF6",
+    "data": {
+      "document_id": "R025",
+      "summary": "Senior Backend Developer",
+      "skills": [
+        "Python",
+        "FastAPI",
+        "SQL",
+        "Git"
+      ],
+      "experience": [
+        {
+          "title": "Backend Developer",
+          "company": "Fictional Studio 25",
+          "start": {
+            "year": 2023,
+            "month": null,
+            "day": null,
+            "precision": "year"
+          },
+          "end": null,
+          "end_status": "unknown",
+          "bullets": [
+            "Built a synthetic task API and wrote unit tests.",
+            "Used Python in a fictional training project."
+          ]
+        }
+      ],
+      "education": null,
+      "certifications": [
+        "Synthetic Training Completion"
+      ]
+    },
+    "attempts": [
+      {
+        "number": 1,
+        "status": "validated",
+        "errors": [],
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "provider": "scripted_offline"
+      }
+    ],
+    "metrics": {
+      "provider": "scripted_offline",
+      "model": "synthetic-grammar-v1",
+      "elapsed_seconds": 0.1848309550000522,
+      "extraction_attempts": 1,
+      "validation_retries": 0,
+      "attempt_outcomes": [
+        "validated"
+      ],
+      "calls": [
+        {
+          "phase": "extraction",
+          "status": "response",
+          "seconds": 0.00020545400002447423,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "blocked": [],
+      "status": "validated",
+      "input_tokens": null,
+      "output_tokens": null,
+      "estimated_usd": null,
+      "pricing_as_of": null,
+      "pricing_source": null
+    }
+  },
+  {
+    "id": "R027",
+    "status": "flagged",
+    "flags": [
+      "page_without_text",
+      "images_ignored",
+      "image_only_or_empty_text"
+    ],
+    "view_id": null,
+    "data": null,
+    "attempts": [],
+    "metrics": {
+      "provider": "scripted_offline",
+      "model": "synthetic-grammar-v1",
+      "elapsed_seconds": 0.1634308300003795,
+      "extraction_attempts": 0,
+      "validation_retries": 0,
+      "attempt_outcomes": [],
+      "calls": [],
+      "blocked": [],
+      "status": "flagged",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_usd": null,
+      "pricing_as_of": null,
+      "pricing_source": null
+    }
+  },
+  {
+    "id": "R030",
+    "status": "flagged",
+    "flags": [
+      "sparse_text"
+    ],
+    "view_id": null,
+    "data": null,
+    "attempts": [],
+    "metrics": {
+      "provider": "scripted_offline",
+      "model": "synthetic-grammar-v1",
+      "elapsed_seconds": 0.11668377899968618,
+      "extraction_attempts": 0,
+      "validation_retries": 0,
+      "attempt_outcomes": [],
+      "calls": [],
+      "blocked": [],
+      "status": "flagged",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_usd": null,
+      "pricing_as_of": null,
+      "pricing_source": null
+    }
+  }
+]

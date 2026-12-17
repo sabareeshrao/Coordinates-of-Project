@@ -1,0 +1,1256 @@
+{
+  "version": "day05-gold-v1",
+  "source_revision": "9eae5efb8540a5b2eec62da2957cb795f2289c94",
+  "corpus_sha256": "2e19006275787c79942e41c9abfa4af96a7db148c7648acdb660190e920094a3",
+  "annotation_provenance": "Assistant-authored fixed labels and source-line review against authored fictional corpus; verified exact text spans and fixture hashes by code. No independent human annotator or blind evaluation.",
+  "as_of": "2026-12-16",
+  "evidence_offsets": "Unicode code points [start,end) in joined authored known_text (including layout-excluded cases), not PDF parser offsets",
+  "unknown_rule": "null means not stated; ongoing is explicit current/Present, not invented end date; no unknown-to-zero",
+  "records": [
+    {
+      "id": "R001",
+      "format": "pdf",
+      "layout": "plain",
+      "file": "R001.pdf",
+      "file_sha256": "cf1b8a3950a621a76a27554748d391331c08ff144372d6a77175fe0ea9e63f85",
+      "authored_text_sha256": "7cecffb8b4d6cff68738b43098815dff1ec46edbb6c808fcde99d83ac3aa1335",
+      "skills": [
+        {
+          "value": "Python",
+          "evidence": {
+            "quote": "Python",
+            "start": 63,
+            "end": 69
+          }
+        },
+        {
+          "value": "FastAPI",
+          "evidence": {
+            "quote": "FastAPI",
+            "start": 71,
+            "end": 78
+          }
+        },
+        {
+          "value": "SQL",
+          "evidence": {
+            "quote": "SQL",
+            "start": 80,
+            "end": 83
+          }
+        },
+        {
+          "value": "Git",
+          "evidence": {
+            "quote": "Git",
+            "start": 85,
+            "end": 88
+          }
+        }
+      ],
+      "roles": [
+        {
+          "title": {
+            "value": "Backend Developer",
+            "evidence": {
+              "quote": "Backend Developer",
+              "start": 100,
+              "end": 117
+            }
+          },
+          "company": {
+            "value": "Fictional Studio 01",
+            "evidence": {
+              "quote": "Fictional Studio 01",
+              "start": 120,
+              "end": 139
+            }
+          },
+          "start": {
+            "value": "2021-03",
+            "precision": "month",
+            "evidence": {
+              "quote": "03/2021",
+              "start": 142,
+              "end": 149
+            }
+          },
+          "end": {
+            "value": "2025-11",
+            "precision": "month",
+            "evidence": {
+              "quote": "11/2025",
+              "start": 152,
+              "end": 159
+            }
+          },
+          "end_status": "ended",
+          "role_evidence": {
+            "quote": "Backend Developer | Fictional Studio 01 | 03/2021 - 11/2025",
+            "start": 100,
+            "end": 159
+          }
+        }
+      ],
+      "unknown_evidence": null
+    },
+    {
+      "id": "R002",
+      "format": "docx",
+      "layout": "plain",
+      "file": "R002.docx",
+      "file_sha256": "4efa1fef594f7dd0cc7447205bb85af0c32d98aca386a5bf24cd743ac09c095a",
+      "authored_text_sha256": "a120836ca749d0d05a766396b6daee0f11e8ba6335219d81da6ff5cb206812df",
+      "skills": [
+        {
+          "value": "SQL",
+          "evidence": {
+            "quote": "SQL",
+            "start": 58,
+            "end": 61
+          }
+        },
+        {
+          "value": "pandas",
+          "evidence": {
+            "quote": "pandas",
+            "start": 63,
+            "end": 69
+          }
+        },
+        {
+          "value": "Excel",
+          "evidence": {
+            "quote": "Excel",
+            "start": 71,
+            "end": 76
+          }
+        },
+        {
+          "value": "Tableau",
+          "evidence": {
+            "quote": "Tableau",
+            "start": 78,
+            "end": 85
+          }
+        }
+      ],
+      "roles": [
+        {
+          "title": {
+            "value": "Data Analyst",
+            "evidence": {
+              "quote": "Data Analyst",
+              "start": 97,
+              "end": 109
+            }
+          },
+          "company": {
+            "value": "Fictional Studio 02",
+            "evidence": {
+              "quote": "Fictional Studio 02",
+              "start": 112,
+              "end": 131
+            }
+          },
+          "start": {
+            "value": "2020",
+            "precision": "year",
+            "evidence": {
+              "quote": "2020",
+              "start": 134,
+              "end": 138
+            }
+          },
+          "end": {
+            "value": "2022",
+            "precision": "year",
+            "evidence": {
+              "quote": "2022",
+              "start": 141,
+              "end": 145
+            }
+          },
+          "end_status": "ended",
+          "role_evidence": {
+            "quote": "Data Analyst | Fictional Studio 02 | 2020 - 2022",
+            "start": 97,
+            "end": 145
+          }
+        }
+      ],
+      "unknown_evidence": null
+    },
+    {
+      "id": "R003",
+      "format": "pdf",
+      "layout": "plain",
+      "file": "R003.pdf",
+      "file_sha256": "f87f33d35e7e88eefec647c7fa497b1923767827af7cad82d213bf3b2e2487a1",
+      "authored_text_sha256": "f9bc82473a031bf37051d4355f8d6c21cec315d2e58fad7fd8b76694e8208890",
+      "skills": [
+        {
+          "value": "JavaScript",
+          "evidence": {
+            "quote": "JavaScript",
+            "start": 63,
+            "end": 73
+          }
+        },
+        {
+          "value": "React",
+          "evidence": {
+            "quote": "React",
+            "start": 75,
+            "end": 80
+          }
+        },
+        {
+          "value": "CSS",
+          "evidence": {
+            "quote": "CSS",
+            "start": 82,
+            "end": 85
+          }
+        },
+        {
+          "value": "Git",
+          "evidence": {
+            "quote": "Git",
+            "start": 87,
+            "end": 90
+          }
+        }
+      ],
+      "roles": [
+        {
+          "title": {
+            "value": "Frontend Engineer",
+            "evidence": {
+              "quote": "Frontend Engineer",
+              "start": 102,
+              "end": 119
+            }
+          },
+          "company": {
+            "value": "Fictional Studio 03",
+            "evidence": {
+              "quote": "Fictional Studio 03",
+              "start": 122,
+              "end": 141
+            }
+          },
+          "start": {
+            "value": "2022-04-15",
+            "precision": "day",
+            "evidence": {
+              "quote": "2022-04-15",
+              "start": 144,
+              "end": 154
+            }
+          },
+          "end": {
+            "value": "2024-10-03",
+            "precision": "day",
+            "evidence": {
+              "quote": "2024-10-03",
+              "start": 157,
+              "end": 167
+            }
+          },
+          "end_status": "ended",
+          "role_evidence": {
+            "quote": "Frontend Engineer | Fictional Studio 03 | 2022-04-15 - 2024-10-03",
+            "start": 102,
+            "end": 167
+          }
+        }
+      ],
+      "unknown_evidence": null
+    },
+    {
+      "id": "R004",
+      "format": "docx",
+      "layout": "plain",
+      "file": "R004.docx",
+      "file_sha256": "a20aa9dd966bdfe1e54f1834b9416f453c76bce73e4fca2816405938d4ebec00",
+      "authored_text_sha256": "15b867da4f5ec8da1ea33f96a5f81d39bf6fde4cdb1a45ce8043561b6fc71e06",
+      "skills": [
+        {
+          "value": "Docker",
+          "evidence": {
+            "quote": "Docker",
+            "start": 63,
+            "end": 69
+          }
+        },
+        {
+          "value": "Kubernetes",
+          "evidence": {
+            "quote": "Kubernetes",
+            "start": 71,
+            "end": 81
+          }
+        },
+        {
+          "value": "Python",
+          "evidence": {
+            "quote": "Python",
+            "start": 83,
+            "end": 89
+          }
+        },
+        {
+          "value": "Linux",
+          "evidence": {
+            "quote": "Linux",
+            "start": 91,
+            "end": 96
+          }
+        }
+      ],
+      "roles": [
+        {
+          "title": {
+            "value": "Platform Engineer",
+            "evidence": {
+              "quote": "Platform Engineer",
+              "start": 108,
+              "end": 125
+            }
+          },
+          "company": {
+            "value": "Fictional Studio 04",
+            "evidence": {
+              "quote": "Fictional Studio 04",
+              "start": 128,
+              "end": 147
+            }
+          },
+          "start": {
+            "value": "2019-09",
+            "precision": "month",
+            "evidence": {
+              "quote": "Sep 2019",
+              "start": 150,
+              "end": 158
+            }
+          },
+          "end": {
+            "value": "ongoing",
+            "precision": null,
+            "evidence": {
+              "quote": "current",
+              "start": 161,
+              "end": 168
+            }
+          },
+          "end_status": "ongoing",
+          "role_evidence": {
+            "quote": "Platform Engineer | Fictional Studio 04 | Sep 2019 - current",
+            "start": 108,
+            "end": 168
+          }
+        }
+      ],
+      "unknown_evidence": null
+    },
+    {
+      "id": "R005",
+      "format": "pdf",
+      "layout": "plain",
+      "file": "R005.pdf",
+      "file_sha256": "8d82dcb873cec22dc5546afc2b09d8ed90708f828466f674e33a2c89f631f229",
+      "authored_text_sha256": "226234948cc97a13d03d0a2d3c4b71681a9c21d5d76747e62a3a7ea11e451a66",
+      "skills": [
+        {
+          "value": "Python",
+          "evidence": {
+            "quote": "Python",
+            "start": 57,
+            "end": 63
+          }
+        },
+        {
+          "value": "pytest",
+          "evidence": {
+            "quote": "pytest",
+            "start": 65,
+            "end": 71
+          }
+        },
+        {
+          "value": "Git",
+          "evidence": {
+            "quote": "Git",
+            "start": 73,
+            "end": 76
+          }
+        },
+        {
+          "value": "SQL",
+          "evidence": {
+            "quote": "SQL",
+            "start": 78,
+            "end": 81
+          }
+        }
+      ],
+      "roles": [
+        {
+          "title": {
+            "value": "QA Engineer",
+            "evidence": {
+              "quote": "QA Engineer",
+              "start": 93,
+              "end": 104
+            }
+          },
+          "company": {
+            "value": "Fictional Studio 05",
+            "evidence": {
+              "quote": "Fictional Studio 05",
+              "start": 107,
+              "end": 126
+            }
+          },
+          "start": {
+            "value": "2023",
+            "precision": "year",
+            "evidence": {
+              "quote": "2023",
+              "start": 129,
+              "end": 133
+            }
+          },
+          "end": {
+            "value": null,
+            "precision": null,
+            "evidence": {
+              "quote": "not stated",
+              "start": 136,
+              "end": 146
+            }
+          },
+          "end_status": "unknown",
+          "role_evidence": {
+            "quote": "QA Engineer | Fictional Studio 05 | 2023 - not stated",
+            "start": 93,
+            "end": 146
+          }
+        }
+      ],
+      "unknown_evidence": null
+    },
+    {
+      "id": "R007",
+      "format": "pdf",
+      "layout": "plain",
+      "file": "R007.pdf",
+      "file_sha256": "e145abedec313e1f1281e33df324838e0e6c1fd49da30c9e51c85fb766a08e3f",
+      "authored_text_sha256": "2cf0b88a2dc48bcfdd6946e186d010bc44fe8df26a2047baf4324d567ed9bd49",
+      "skills": [
+        {
+          "value": "Python",
+          "evidence": {
+            "quote": "Python",
+            "start": 61,
+            "end": 67
+          }
+        },
+        {
+          "value": "FastAPI",
+          "evidence": {
+            "quote": "FastAPI",
+            "start": 69,
+            "end": 76
+          }
+        },
+        {
+          "value": "SQL",
+          "evidence": {
+            "quote": "SQL",
+            "start": 78,
+            "end": 81
+          }
+        },
+        {
+          "value": "Git",
+          "evidence": {
+            "quote": "Git",
+            "start": 83,
+            "end": 86
+          }
+        }
+      ],
+      "roles": [
+        {
+          "title": {
+            "value": "Backend Developer",
+            "evidence": {
+              "quote": "Backend Developer",
+              "start": 98,
+              "end": 115
+            }
+          },
+          "company": {
+            "value": "Fictional Studio 07",
+            "evidence": {
+              "quote": "Fictional Studio 07",
+              "start": 118,
+              "end": 137
+            }
+          },
+          "start": {
+            "value": "2020",
+            "precision": "year",
+            "evidence": {
+              "quote": "2020",
+              "start": 140,
+              "end": 144
+            }
+          },
+          "end": {
+            "value": "2022",
+            "precision": "year",
+            "evidence": {
+              "quote": "2022",
+              "start": 147,
+              "end": 151
+            }
+          },
+          "end_status": "ended",
+          "role_evidence": {
+            "quote": "Backend Developer | Fictional Studio 07 | 2020 - 2022",
+            "start": 98,
+            "end": 151
+          }
+        }
+      ],
+      "unknown_evidence": null
+    },
+    {
+      "id": "R008",
+      "format": "docx",
+      "layout": "plain",
+      "file": "R008.docx",
+      "file_sha256": "3a5818860eced2dfc47890a140be0bc3e48977069d606023854e34775128e1d1",
+      "authored_text_sha256": "838d689669b883494cbfa2f20ba5eef99e749047512439a4c229e1f705ea33f3",
+      "skills": [
+        {
+          "value": "SQL",
+          "evidence": {
+            "quote": "SQL",
+            "start": 56,
+            "end": 59
+          }
+        },
+        {
+          "value": "pandas",
+          "evidence": {
+            "quote": "pandas",
+            "start": 61,
+            "end": 67
+          }
+        },
+        {
+          "value": "Excel",
+          "evidence": {
+            "quote": "Excel",
+            "start": 69,
+            "end": 74
+          }
+        },
+        {
+          "value": "Tableau",
+          "evidence": {
+            "quote": "Tableau",
+            "start": 76,
+            "end": 83
+          }
+        }
+      ],
+      "roles": [
+        {
+          "title": {
+            "value": "Data Analyst",
+            "evidence": {
+              "quote": "Data Analyst",
+              "start": 95,
+              "end": 107
+            }
+          },
+          "company": {
+            "value": "Fictional Studio 08",
+            "evidence": {
+              "quote": "Fictional Studio 08",
+              "start": 110,
+              "end": 129
+            }
+          },
+          "start": {
+            "value": "2022-04-15",
+            "precision": "day",
+            "evidence": {
+              "quote": "2022-04-15",
+              "start": 132,
+              "end": 142
+            }
+          },
+          "end": {
+            "value": "2024-10-03",
+            "precision": "day",
+            "evidence": {
+              "quote": "2024-10-03",
+              "start": 145,
+              "end": 155
+            }
+          },
+          "end_status": "ended",
+          "role_evidence": {
+            "quote": "Data Analyst | Fictional Studio 08 | 2022-04-15 - 2024-10-03",
+            "start": 95,
+            "end": 155
+          }
+        },
+        {
+          "title": {
+            "value": "Training Project Contributor",
+            "evidence": {
+              "quote": "Training Project Contributor",
+              "start": 257,
+              "end": 285
+            }
+          },
+          "company": {
+            "value": "Fictional Lab",
+            "evidence": {
+              "quote": "Fictional Lab",
+              "start": 288,
+              "end": 301
+            }
+          },
+          "start": {
+            "value": "2022-01",
+            "precision": "month",
+            "evidence": {
+              "quote": "Jan 2022",
+              "start": 304,
+              "end": 312
+            }
+          },
+          "end": {
+            "value": "2023-12",
+            "precision": "month",
+            "evidence": {
+              "quote": "Dec 2023",
+              "start": 315,
+              "end": 323
+            }
+          },
+          "end_status": "ended",
+          "role_evidence": {
+            "quote": "Training Project Contributor | Fictional Lab | Jan 2022 - Dec 2023",
+            "start": 257,
+            "end": 323
+          }
+        }
+      ],
+      "unknown_evidence": null
+    },
+    {
+      "id": "R009",
+      "format": "pdf",
+      "layout": "two-column",
+      "file": "R009.pdf",
+      "file_sha256": "e13496ba4fff2a0d477371e485d328d47b6ced2736de26834733dd29a8072d54",
+      "authored_text_sha256": "6ef78e864887a0a152972e333b197ba9ff4b133096c17580728184fc250e2f6b",
+      "skills": [
+        {
+          "value": "JavaScript",
+          "evidence": {
+            "quote": "JavaScript",
+            "start": 61,
+            "end": 71
+          }
+        },
+        {
+          "value": "React",
+          "evidence": {
+            "quote": "React",
+            "start": 73,
+            "end": 78
+          }
+        },
+        {
+          "value": "CSS",
+          "evidence": {
+            "quote": "CSS",
+            "start": 80,
+            "end": 83
+          }
+        },
+        {
+          "value": "Git",
+          "evidence": {
+            "quote": "Git",
+            "start": 85,
+            "end": 88
+          }
+        }
+      ],
+      "roles": [
+        {
+          "title": {
+            "value": "Frontend Engineer",
+            "evidence": {
+              "quote": "Frontend Engineer",
+              "start": 100,
+              "end": 117
+            }
+          },
+          "company": {
+            "value": "Fictional Studio 09",
+            "evidence": {
+              "quote": "Fictional Studio 09",
+              "start": 120,
+              "end": 139
+            }
+          },
+          "start": {
+            "value": "2019-09",
+            "precision": "month",
+            "evidence": {
+              "quote": "Sep 2019",
+              "start": 142,
+              "end": 150
+            }
+          },
+          "end": {
+            "value": "ongoing",
+            "precision": null,
+            "evidence": {
+              "quote": "current",
+              "start": 153,
+              "end": 160
+            }
+          },
+          "end_status": "ongoing",
+          "role_evidence": {
+            "quote": "Frontend Engineer | Fictional Studio 09 | Sep 2019 - current",
+            "start": 100,
+            "end": 160
+          }
+        }
+      ],
+      "unknown_evidence": null
+    },
+    {
+      "id": "R010",
+      "format": "docx",
+      "layout": "table",
+      "file": "R010.docx",
+      "file_sha256": "dcbad7b83d7b6c6cf89a2bf30a8f7699e4a2a45e252b714d0c39a37ac4afcc48",
+      "authored_text_sha256": "cddca8d68067d0cf9bf8c5e30cc5c9008a8ef8d0df26108ea80e96430c5dc945",
+      "skills": [
+        {
+          "value": "Docker",
+          "evidence": {
+            "quote": "Docker",
+            "start": 61,
+            "end": 67
+          }
+        },
+        {
+          "value": "Kubernetes",
+          "evidence": {
+            "quote": "Kubernetes",
+            "start": 69,
+            "end": 79
+          }
+        },
+        {
+          "value": "Python",
+          "evidence": {
+            "quote": "Python",
+            "start": 81,
+            "end": 87
+          }
+        },
+        {
+          "value": "Linux",
+          "evidence": {
+            "quote": "Linux",
+            "start": 89,
+            "end": 94
+          }
+        }
+      ],
+      "roles": [
+        {
+          "title": {
+            "value": "Platform Engineer",
+            "evidence": {
+              "quote": "Platform Engineer",
+              "start": 106,
+              "end": 123
+            }
+          },
+          "company": {
+            "value": "Fictional Studio 10",
+            "evidence": {
+              "quote": "Fictional Studio 10",
+              "start": 126,
+              "end": 145
+            }
+          },
+          "start": {
+            "value": "2023",
+            "precision": "year",
+            "evidence": {
+              "quote": "2023",
+              "start": 148,
+              "end": 152
+            }
+          },
+          "end": {
+            "value": null,
+            "precision": null,
+            "evidence": {
+              "quote": "not stated",
+              "start": 155,
+              "end": 165
+            }
+          },
+          "end_status": "unknown",
+          "role_evidence": {
+            "quote": "Platform Engineer | Fictional Studio 10 | 2023 - not stated",
+            "start": 106,
+            "end": 165
+          }
+        }
+      ],
+      "unknown_evidence": null
+    },
+    {
+      "id": "R013",
+      "format": "pdf",
+      "layout": "plain",
+      "file": "R013.pdf",
+      "file_sha256": "a5b625591a857301d9eddc32471b9bf27f42920b8aba54701a47e241a55c10c9",
+      "authored_text_sha256": "324d88153261658a17f209e3f246bec6ba4f5e72609462ebdc96be5b343a4e45",
+      "skills": [
+        {
+          "value": "Python",
+          "evidence": {
+            "quote": "Python",
+            "start": 61,
+            "end": 67
+          }
+        },
+        {
+          "value": "FastAPI",
+          "evidence": {
+            "quote": "FastAPI",
+            "start": 69,
+            "end": 76
+          }
+        },
+        {
+          "value": "SQL",
+          "evidence": {
+            "quote": "SQL",
+            "start": 78,
+            "end": 81
+          }
+        },
+        {
+          "value": "Git",
+          "evidence": {
+            "quote": "Git",
+            "start": 83,
+            "end": 86
+          }
+        }
+      ],
+      "roles": [
+        {
+          "title": {
+            "value": "Backend Developer",
+            "evidence": {
+              "quote": "Backend Developer",
+              "start": 98,
+              "end": 115
+            }
+          },
+          "company": {
+            "value": "Fictional Studio 13",
+            "evidence": {
+              "quote": "Fictional Studio 13",
+              "start": 118,
+              "end": 137
+            }
+          },
+          "start": {
+            "value": "2022-04-15",
+            "precision": "day",
+            "evidence": {
+              "quote": "2022-04-15",
+              "start": 140,
+              "end": 150
+            }
+          },
+          "end": {
+            "value": "2024-10-03",
+            "precision": "day",
+            "evidence": {
+              "quote": "2024-10-03",
+              "start": 153,
+              "end": 163
+            }
+          },
+          "end_status": "ended",
+          "role_evidence": {
+            "quote": "Backend Developer | Fictional Studio 13 | 2022-04-15 - 2024-10-03",
+            "start": 98,
+            "end": 163
+          }
+        }
+      ],
+      "unknown_evidence": null
+    },
+    {
+      "id": "R019",
+      "format": "pdf",
+      "layout": "plain",
+      "file": "R019.pdf",
+      "file_sha256": "fcf7b5c58a8bd5c8062d6713510b5713d10749a85b24e5b339a27a342bf0f8b5",
+      "authored_text_sha256": "728715612a37a89f3fa5463851c0ea9a09d1c4ae8ff417cd11a65b7525c6a5c4",
+      "skills": [
+        {
+          "value": "Python",
+          "evidence": {
+            "quote": "Python",
+            "start": 64,
+            "end": 70
+          }
+        },
+        {
+          "value": "FastAPI",
+          "evidence": {
+            "quote": "FastAPI",
+            "start": 72,
+            "end": 79
+          }
+        },
+        {
+          "value": "SQL",
+          "evidence": {
+            "quote": "SQL",
+            "start": 81,
+            "end": 84
+          }
+        },
+        {
+          "value": "Git",
+          "evidence": {
+            "quote": "Git",
+            "start": 86,
+            "end": 89
+          }
+        }
+      ],
+      "roles": [
+        {
+          "title": {
+            "value": "Backend Developer",
+            "evidence": {
+              "quote": "Backend Developer",
+              "start": 101,
+              "end": 118
+            }
+          },
+          "company": {
+            "value": "Fictional Studio 19",
+            "evidence": {
+              "quote": "Fictional Studio 19",
+              "start": 121,
+              "end": 140
+            }
+          },
+          "start": {
+            "value": "2019-09",
+            "precision": "month",
+            "evidence": {
+              "quote": "Sep 2019",
+              "start": 143,
+              "end": 151
+            }
+          },
+          "end": {
+            "value": "ongoing",
+            "precision": null,
+            "evidence": {
+              "quote": "current",
+              "start": 154,
+              "end": 161
+            }
+          },
+          "end_status": "ongoing",
+          "role_evidence": {
+            "quote": "Backend Developer | Fictional Studio 19 | Sep 2019 - current",
+            "start": 101,
+            "end": 161
+          }
+        }
+      ],
+      "unknown_evidence": null
+    },
+    {
+      "id": "R020",
+      "format": "docx",
+      "layout": "plain",
+      "file": "R020.docx",
+      "file_sha256": "623e8f4f3d4d0c726821e02ec248e31c99aaaa8893d3fd1fb2f157fc08229685",
+      "authored_text_sha256": "d6e2bf25961a579c6bf4e9b105580134fcce9e3cfda354572e2bf7fe9b7e590d",
+      "skills": [
+        {
+          "value": "SQL",
+          "evidence": {
+            "quote": "SQL",
+            "start": 59,
+            "end": 62
+          }
+        },
+        {
+          "value": "pandas",
+          "evidence": {
+            "quote": "pandas",
+            "start": 64,
+            "end": 70
+          }
+        },
+        {
+          "value": "Excel",
+          "evidence": {
+            "quote": "Excel",
+            "start": 72,
+            "end": 77
+          }
+        },
+        {
+          "value": "Tableau",
+          "evidence": {
+            "quote": "Tableau",
+            "start": 79,
+            "end": 86
+          }
+        }
+      ],
+      "roles": [
+        {
+          "title": {
+            "value": "Data Analyst",
+            "evidence": {
+              "quote": "Data Analyst",
+              "start": 98,
+              "end": 110
+            }
+          },
+          "company": {
+            "value": "Fictional Studio 20",
+            "evidence": {
+              "quote": "Fictional Studio 20",
+              "start": 113,
+              "end": 132
+            }
+          },
+          "start": {
+            "value": "2023",
+            "precision": "year",
+            "evidence": {
+              "quote": "2023",
+              "start": 135,
+              "end": 139
+            }
+          },
+          "end": {
+            "value": null,
+            "precision": null,
+            "evidence": {
+              "quote": "not stated",
+              "start": 142,
+              "end": 152
+            }
+          },
+          "end_status": "unknown",
+          "role_evidence": {
+            "quote": "Data Analyst | Fictional Studio 20 | 2023 - not stated",
+            "start": 98,
+            "end": 152
+          }
+        },
+        {
+          "title": {
+            "value": "Training Project Contributor",
+            "evidence": {
+              "quote": "Training Project Contributor",
+              "start": 254,
+              "end": 282
+            }
+          },
+          "company": {
+            "value": "Fictional Lab",
+            "evidence": {
+              "quote": "Fictional Lab",
+              "start": 285,
+              "end": 298
+            }
+          },
+          "start": {
+            "value": "2022-01",
+            "precision": "month",
+            "evidence": {
+              "quote": "Jan 2022",
+              "start": 301,
+              "end": 309
+            }
+          },
+          "end": {
+            "value": "2023-12",
+            "precision": "month",
+            "evidence": {
+              "quote": "Dec 2023",
+              "start": 312,
+              "end": 320
+            }
+          },
+          "end_status": "ended",
+          "role_evidence": {
+            "quote": "Training Project Contributor | Fictional Lab | Jan 2022 - Dec 2023",
+            "start": 254,
+            "end": 320
+          }
+        }
+      ],
+      "unknown_evidence": null
+    },
+    {
+      "id": "R025",
+      "format": "pdf",
+      "layout": "plain",
+      "file": "R025.pdf",
+      "file_sha256": "085210d082e46171f89be9254a87a6d3d7eee7c8d6dd3024d056016223e17dac",
+      "authored_text_sha256": "93789593cad48c32aeac835841ef3672684947af6127b8622a9e2f2ee698ccd0",
+      "skills": [
+        {
+          "value": "Python",
+          "evidence": {
+            "quote": "Python",
+            "start": 64,
+            "end": 70
+          }
+        },
+        {
+          "value": "FastAPI",
+          "evidence": {
+            "quote": "FastAPI",
+            "start": 72,
+            "end": 79
+          }
+        },
+        {
+          "value": "SQL",
+          "evidence": {
+            "quote": "SQL",
+            "start": 81,
+            "end": 84
+          }
+        },
+        {
+          "value": "Git",
+          "evidence": {
+            "quote": "Git",
+            "start": 86,
+            "end": 89
+          }
+        }
+      ],
+      "roles": [
+        {
+          "title": {
+            "value": "Backend Developer",
+            "evidence": {
+              "quote": "Backend Developer",
+              "start": 101,
+              "end": 118
+            }
+          },
+          "company": {
+            "value": "Fictional Studio 25",
+            "evidence": {
+              "quote": "Fictional Studio 25",
+              "start": 121,
+              "end": 140
+            }
+          },
+          "start": {
+            "value": "2023",
+            "precision": "year",
+            "evidence": {
+              "quote": "2023",
+              "start": 143,
+              "end": 147
+            }
+          },
+          "end": {
+            "value": null,
+            "precision": null,
+            "evidence": {
+              "quote": "not stated",
+              "start": 150,
+              "end": 160
+            }
+          },
+          "end_status": "unknown",
+          "role_evidence": {
+            "quote": "Backend Developer | Fictional Studio 25 | 2023 - not stated",
+            "start": 101,
+            "end": 160
+          }
+        }
+      ],
+      "unknown_evidence": null
+    },
+    {
+      "id": "R027",
+      "format": "pdf",
+      "layout": "image-only",
+      "file": "R027.pdf",
+      "file_sha256": "3f2de8c597522bf8f4d76937e954dd6fed976582ed49322f61452a5c4f449c45",
+      "authored_text_sha256": "2c2365077870074d526fb8ba328cd6d4e0be63a3c8b84894a3da31e49f4df2b9",
+      "skills": null,
+      "roles": null,
+      "unknown_evidence": {
+        "quote": "Fictional exercise without a PDF text layer.",
+        "start": 26,
+        "end": 70
+      }
+    },
+    {
+      "id": "R030",
+      "format": "docx",
+      "layout": "sparse",
+      "file": "R030.docx",
+      "file_sha256": "e61a406d74dd750e9a58e266a0a6ddd5ccc06737d8cef531628eddf307cf0064",
+      "authored_text_sha256": "1a4a7706b2d7551f26606fb58a9f4faa5fd2dce55aadde3b49827da3dc2d38a7",
+      "skills": null,
+      "roles": null,
+      "unknown_evidence": {
+        "quote": "Experience and skills not stated.",
+        "start": 22,
+        "end": 55
+      }
+    }
+  ]
+}
