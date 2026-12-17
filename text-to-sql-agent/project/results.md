@@ -50,3 +50,29 @@ No LLM calls were made. No benchmark improvements, attack pass rates or public a
 | SQL security/accuracy evaluation | Not run; Batch 2 generates unvalidated drafts, never executes model SQL |
 
 The deterministic tests cover selected-table normalization, required joins, privacy projection, real metadata and sample reads, date semantics, glossary overlap/synonyms, strict output handling, safe failures and absence of any model SQL execution path. No provider quality or execution-accuracy claim is supported by these tests. Batch 1 results above remain historical.
+
+# Batch 3 — Guardrails and self-correction
+
+| Check | Actual result |
+|---|---|
+| Previous committed source | All 41 prior project-subtree Git blobs matched local bytes before changes |
+| Test suite | 199 passed (73 prior + 126 new) |
+| Authored executable reference cases via guarded executor | 27/27 pass, with exact saved column names and ordered/unordered rows |
+| Three ambiguous reference cases | Retained; prior fake clarification contracts and new terminal clarification tested, no real model evaluation |
+| Policy regression tests | Write/administrative SQL, stacked statements, prohibited fields/tables, nested/unused CTEs, hidden row identifiers, unsafe functions and wildcards denied |
+| Execution protections | Read-only write rejection without authorizer; direct authorization denial; 200-row cap; result byte bound; real cross-join interrupted with shortened and default five-second deadlines |
+| Correction | Scripted typo → successful second attempt, 3503 tracks; actual SQLite compiler error → successful correction; injected execution failure → successful correction; three-attempt exhaustion; policy/timeout/clarification terminal |
+| Real provider correction probe | Blocked: OPENAI_API_KEY absent; 0 provider correction attempts |
+| Accuracy, security/false-block rates, latency/cost benchmarks | Not measured; comprehensive evaluation belongs to a later batch |
+
+Observed deterministic end-to-end trace, from a scripted model and actual SQLite service:
+
+| Attempt | Stage | Outcome |
+|---:|---|---|
+| 1 | generate | draft_unvalidated |
+| 1 | validate | retry (unknown_column) |
+| 2 | generate | draft_unvalidated |
+| 2 | validate | approved |
+| 2 | execute | completed |
+
+Returned actual count: 3503; one row; sql_validated true. The first SQL was deliberately misspelled by the fake, not produced by a real model. The regression suite and gold query compatibility checks are not AI execution accuracy or a red-team pass rate.

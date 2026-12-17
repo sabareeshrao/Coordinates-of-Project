@@ -1,4 +1,4 @@
-# Batch 2 — Schema and prompt policy
+# Schema and prompt policy (introduced in Batch 2)
 
 The database identity is the pinned Chinook v1.4.5 described in [SOURCES.md](../data/SOURCES.md). Database access is read-only. The static analytics policy is declared in `schema_context.ANALYTICS_COLUMNS`, reconciled with SQLite metadata at discovery and context construction.
 
@@ -26,9 +26,9 @@ Employee, SQLite system tables, customer names, email, phone numbers, company an
 
 Glossary retrieval uses case-folded word phrases, longest overlap first, deduplication and stable order. This is lexical matching, not semantic retrieval; unmatched paraphrases and ambiguous wording may need clarification. The timestamp is 2013-12-22 00:00:00, latest calendar year 2013 and prior calendar year 2012. The default active-customer window is after 2012-12-22 through 2013-12-22 inclusive by date; observed year totals are not extrapolated.
 
-## Boundary for Batch 3
+## Boundary enforced in Batch 3
 
-Prompt restrictions and strict JSON are not SQL security validation. Even a malicious SQL string can be returned as a **draft_unvalidated** candidate; it cannot reach SQLite via the graph. Only fixed, internally constructed metadata and sample reads reach SQLite. `sql_validated` is always false, `result` is null, and no execution or correction nodes exist. The input schema accepts only the question, not caller-supplied validation flags. Batch 3 must independently enforce table/column/operation scope against the SQL AST and implement bounded read-only execution and correction. The standalone preserved baseline remains separate.
+Prompt restrictions and strict JSON are not SQL security validation. A malicious string may be returned as a **draft_unvalidated** candidate. The preserved Batch 2 draft-only graph still stops there. The Batch 3 guarded graph independently validates the entire SQL AST against actual approved physical schema and the selected scope, compiles under a deny-by-default SQLite authorizer and revalidates at execution. The input schema only accepts the question; no caller-injected validation flags are trusted. See [guardrails.md](guardrails.md). The standalone preserved baseline remains separate.
 
 ## API references checked in Batch 2
 

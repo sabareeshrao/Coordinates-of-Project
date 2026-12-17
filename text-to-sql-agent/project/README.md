@@ -1,6 +1,6 @@
 # Text-to-SQL Analytics Agent with Guardrails — Project 4 / 20
 
-**Batch 2 of 7 (schema linking and SQL drafting).** The foundation and draft graph are implemented; SQL validation, execution, correction, live scoring, API, UI and Code Coordinate IDE are not built yet.
+**Batch 3 of 7 (guardrails and self-correction).** The foundation, draft-only graph and guarded execution/correction graph are implemented. Live scoring, API, UI and Code Coordinate IDE remain pending.
 
 This project will answer music-store analytics questions using the official Chinook SQLite database, an explicit semantic layer, deterministic validation, read-only execution, bounded correction and grounded results. The original LangChain SQL agent is preserved in baseline/ for a separate comparative benchmark.
 
@@ -16,14 +16,14 @@ uv run --locked python run_gold.py --check
 uv run --locked pytest -q
 ```
 
-Copy .env.example to .env only when configuring the live draft probe; keep real credentials private. No external credentials are needed for setup or offline tests. API-related configuration is reserved for later batches.
+Copy .env.example to .env only when configuring live provider calls; keep real credentials private. No external credentials are needed for setup or offline tests. API-related configuration is reserved for later batches.
 
 - [Data provenance and setup](data/SOURCES.md) and [verified schema snapshot](data/verified_snapshot.json).
 - [30-case benchmark](evals/sql_eval.jsonl) and [executed gold rows](evals/gold_results.json).
 - [References and upstream history](docs/references.md).
 - [Measured foundation results and pending live evaluations](results.md).
-- [Batch 1 handoff](../BATCH-01-HANDOFF.md) and [Batch 2 handoff](../BATCH-02-HANDOFF.md).
-- [Schema and privacy policy](docs/schema-policy.md) and [business glossary](glossary.yaml).
+- [Batch 1 handoff](../BATCH-01-HANDOFF.md) and [Batch 2 handoff](../BATCH-02-HANDOFF.md), and [Batch 3 handoff](../BATCH-03-HANDOFF.md).
+- [Schema and privacy policy](docs/schema-policy.md), [SQL execution policy](docs/guardrails.md) and [business glossary](glossary.yaml).
 
 ### Benchmark semantics
 
@@ -33,7 +33,7 @@ Revenue means SUM(InvoiceLine.UnitPrice × InvoiceLine.Quantity). Customer count
 
 ### Structured SQL drafting (Batch 2)
 
-The LangGraph path is prepare → select → context → generate → END. It validates table selections against the approved catalog, connects missing join tables with actual foreign keys, and retrieves only matched glossary definitions. The SQL output is a **draft**, not validated SQL. A clarification has no SQL. No generated candidate is executed in this batch.
+The LangGraph path is prepare → select → context → generate → END. It validates table selections against the approved catalog, connects missing join tables with actual foreign keys, and retrieves only matched glossary definitions. The SQL output is a **draft**, not validated SQL. A clarification has no SQL. This historical draft-only diagnostic still never executes a generated candidate. Use the separate guarded graph below to execute validated SQL.
 
 ```sh
 uv run --locked pytest -q
@@ -45,6 +45,20 @@ uv run --locked python evaluate_drafts.py --run
 ```
 
 The last two commands transmit the question and approved synthetic Chinook context to OpenAI; use only this public sample. Tracing is disabled. The probe stores a local ignored report with draft/clarification/error counts and a parse-only diagnostic, not execution accuracy. No credential was available in this environment, so the live probe remains unrun.
+
+### Guarded SQL agent (Batch 3)
+
+The new workflow is prepare → select → context → generate → validate → execute, with conditional clarification, policy block, bounded correction, failure and completion routes. Only validated SQL may execute; the execution boundary independently checks the exact query again. The maximum is three total generation attempts, 200 returned rows and approximately five seconds of SQLite execution per attempt. This is not a general-purpose SQL sandbox; see the supported grammar and limitations in [guardrails.md](docs/guardrails.md).
+
+```sh
+uv run --locked pytest -q
+# With credentials privately configured, explicitly opt in:
+uv run --locked python agent_run.py "How many tracks are in the catalog?" --run
+# Real-provider correction of a deliberately seeded misspelled column:
+uv run --locked python correction_probe.py --run
+```
+
+The guarded CLI returns structured status, a redacted diagnostic SQL attempt, safe trace codes and bounded results; it does not expose rejected SQL, samples or raw model reasoning. Internally the completed state contains the validated SQL. A redacted diagnostic is not an executable query. The correction probe is currently blocked by absent credentials. Deterministic regression tests use fakes for generation and the real verified database for execution.
 
 ### Original baseline (opt-in, isolated from LangChain v1)
 
@@ -64,4 +78,4 @@ The original CLI prints an answer, not the actual executed SQL/result sets. A se
 
 ### Security boundary in this batch
 
-The official database is byte-verified and opened using SQLite URI mode=ro; the helper adds query_only. A DDL write probe fails with SQLITE_READONLY and leaves the source digest unchanged. These are foundational read-only checks, not complete SQL or data-access guardrails. The prompt-level table/column allowlist is implemented in Batch 2, but security enforcement of generated SQL (AST validator, execution policy, timeout and correction) belongs to Batch 3. Only fixed metadata/sample queries and authored gold SQL reach the database in the enhanced application so far. No public service or arbitrary model-generated SQL execution path has been added.
+The official database is byte-verified and opened using SQLite URI mode=ro; the helper adds query_only. The Batch 3 executor also installs a deny-by-default SQLite authorizer, checks actual table/column identities and functions, caps result rows and size, and installs a monotonic progress-handler deadline. SQLGlot inspects all AST nodes, resolves scopes and validates the rewritten SQL; SQLite compiles both original and rewritten statements before execution. Read-only connection permissions are the primary write guardrail. Prompt instructions and JSON schemas do not confer execution authorization. No public API or UI is implemented yet.

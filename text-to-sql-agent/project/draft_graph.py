@@ -25,6 +25,8 @@ def initial_state(question: str) -> AgentState:
         "schema_context": [], "sql": None, "reasoning": None, "needs_clarification": False,
         "clarifying_question": None, "error": None, "validation_error": None,
         "database_error": None, "attempts": 0, "sql_validated": False, "result": None,
+        "validated_sql": None, "retry_pending": False, "error_code": None,
+        "final_attempt": None, "attempt_trace": [],
     }
 
 

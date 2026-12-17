@@ -8,7 +8,7 @@ Scalar = str | int | float | None
 Status = Literal[
     "in_progress", "context_error", "selection_error", "generation_error",
     "clarification_required", "draft_unvalidated",
-    # Reserved for later implementation; Batch 2 cannot emit these.
+    # Guarded graph terminal statuses.
     "policy_blocked", "validation_failed", "execution_failed", "completed",
 ]
 
@@ -109,7 +109,7 @@ class SchemaContext(TypedDict):
 
 
 class QueryResult(TypedDict):
-    """Reserved for validated execution in a later batch."""
+    """Bounded, validated execution result."""
 
     columns: list[str]
     rows: list[list[Scalar]]
@@ -120,8 +120,15 @@ class DraftRequest(TypedDict):
     question: str
 
 
+class AttemptEvent(TypedDict):
+    attempt: int
+    stage: str
+    outcome: str
+    code: str | None
+
+
 class AgentState(TypedDict, total=False):
-    """LangGraph channels; future execution fields stay unset or empty here."""
+    """LangGraph channels; only DraftRequest is accepted as external input."""
 
     question: str
     status: Status
@@ -144,3 +151,8 @@ class AgentState(TypedDict, total=False):
     attempts: int
     sql_validated: bool
     result: QueryResult | None
+    validated_sql: str | None
+    retry_pending: bool
+    error_code: str | None
+    final_attempt: str | None
+    attempt_trace: list[AttemptEvent]
