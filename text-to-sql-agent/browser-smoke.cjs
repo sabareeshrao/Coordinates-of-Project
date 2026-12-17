@@ -136,9 +136,10 @@ const server=http.createServer((req,res)=>{
       const oldStep=40,oid=old.events.slice(0,oldStep).filter(e=>!e.startsWith('file:')).at(-1),p=oid.split('#L')[0];
       const b=old.blocks[p].find(b=>p+'#L'+b.start+'-L'+b.end===oid);
       const c=await browser.newContext({viewport:{width:1100,height:800}});const q=await c.newPage();q.on('pageerror',e=>errors.push(e.message));
-      await q.addInitScript(({tag,oid,p,b,oldStep})=>{
-        localStorage.setItem('text-to-sql-agent.code-ide.resume.'+tag,JSON.stringify({tag:'text-to-sql-agent-code-ide-'+tag,replayVersion:1,step:oldStep,selected:oid,activePath:p,tabs:[p],scope:b.domain,connectionEnabled:false,camera:{yaw:0,pitch:0,zoom:1,panX:0,panY:0}}));
-      },{tag:old.tag,oid,p,b,oldStep});
+      await q.addInitScript(({tag,oid,p,b,oldStep,originalReplayVersion})=>{
+        const legacyKey=tag.startsWith('batch6-')?'text-to-sql-agent.code-ide.resume.batch6.'+tag.slice(7):'text-to-sql-agent.code-ide.resume.'+tag;
+        localStorage.setItem(legacyKey,JSON.stringify({tag:'text-to-sql-agent-code-ide-'+tag,replayVersion:originalReplayVersion,step:oldStep,selected:oid,activePath:p,tabs:[p],scope:b.domain,connectionEnabled:false,camera:{yaw:0,pitch:0,zoom:1,panX:0,panY:0}}));
+      },{tag:old.tag,oid,p,b,oldStep,originalReplayVersion:old.originalReplayVersion});
       await q.goto('http://127.0.0.1:'+server.address().port+'/');await q.waitForFunction(()=>Boolean(window.CODE_IDE));
       const outcome=await q.evaluate(({version,oldStep,oid})=>{
         const d=window.TEXTTOSQL_DATA,ide=window.CODE_IDE,pos=new Map(d.events.map((e,i)=>[e,i+1]));

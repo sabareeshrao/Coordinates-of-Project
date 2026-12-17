@@ -1,0 +1,12 @@
+PASS pinned tracked blobs: 73 embedded files: 48 exclusions: 25 ranges: 543 nonblank lines: 4353 domains: 24 mixed files: 19
+PASS 79 JSONL records retained in 16 purpose-based coordinates (63 fewer steps)
+PASS directed pairs: 1235 static violations: 0 hard constraints: 1300 hard violations: 0
+PASS 591 forward and 591 reverse transitions; file creations: 48
+PASS actual UI line masks and exact excerpt helper for 543 blocks; full source and empty creation for 48 files
+PASS prior release batch3-preview1 prefixes 375 selected IDs 346 maximum additionally revealed events 301
+PASS prior release batch4-preview1 prefixes 508 selected IDs 469 maximum additionally revealed events 301
+PASS prior release batch6-1e7dbec1f3a8 prefixes 655 selected IDs 606 maximum additionally revealed events 0
+PASS pure geometry with deterministic text measurement: 1356 stable adjacent layouts, 96 compact creation checks, 591 narrow layout events
+PASS syntax lexer text preservation for all indexed files and Python multiline string ending
+PASS offline verification: 543 coordinates; 591 events; 24 domains; 1538 legacy prefixes. Real browser QA is separate.
+PASS deterministic rebuild (5 generated files)

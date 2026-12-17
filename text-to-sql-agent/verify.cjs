@@ -52,6 +52,22 @@ assert.equal(Object.values(counts).reduce((a,x)=>a+x.primary,0),byPath.size);ass
 assert.equal(new Set(d.sections.flatMap(x=>x[1])).size,Object.keys(counts).length);
 assert.deepEqual(d.phases.flatMap(x=>x.ids),d.events.filter(e=>!e.startsWith('file:')));
 console.log('PASS pinned tracked blobs:',inventory.files.length,'embedded files:',byPath.size,'exclusions:',Object.keys(audit.excluded).length,'ranges:',byId.size,'nonblank lines:',nonblank,'domains:',Object.keys(counts).length,'mixed files:',mixed);
+
+// Reviewed contiguous educational groups. Every source record remains in its
+// original order, with the same ID and exact bytes in its containing block.
+const expectedGroups={
+ 'evals/sql_eval.jsonl':[[1,10],[11,22],[23,27],[28,30]],
+ 'evals/raw_sql_security.jsonl':[[1,4],[5,7],[8,11],[12,20],[21,23],[24,28],[29,31],[32,37]],
+ 'evals/nl_security.jsonl':[[1,2],[3,4],[5,9],[10,12]]
+};
+for(const [p,expected] of Object.entries(expectedGroups)){
+ assert.deepEqual(d.manifest[p].blocks.map(b=>[b.start,b.end]),expected,p);
+ const original=s[p].text.trimEnd().split('\n').map(x=>JSON.parse(x));
+ const restored=d.manifest[p].blocks.flatMap(b=>s[p].text.split('\n').slice(b.start-1,b.end).map(x=>JSON.parse(x)));
+ assert.deepEqual(restored,original,p+' all records in original order');
+}
+console.log('PASS 79 JSONL records retained in 16 purpose-based coordinates (63 fewer steps)');
+
 // Reconcile source direction and hard constraints, including honest exceptions.
 const edges=new Set(),viols=[];
 for(const e of d.edges){
@@ -93,10 +109,10 @@ console.log('PASS',replay.length,'forward and',replay.length,'reverse transition
 // deterministic text measurement. This is logic/geometry QA, not DOM QA.
 const ui=fs.readFileSync(path.join(dir,'code-ide.js'),'utf8');
 new vm.Script(ui);const page=fs.readFileSync(path.join(dir,'index.html'),'utf8');
-for(const file of ['source-01.js','project-data.js','code-ide.js'])assert(page.includes(file+'?v=b6-'+d.revision.slice(0,12)));
+for(const file of ['source-01.js','project-data.js','code-ide.js'])assert(page.includes(file+'?v=b6-grouped-'+d.revision.slice(0,12)));
 function section(start,end){const a=ui.indexOf(start),b=ui.indexOf(end,a+start.length);assert(a>=0&&b>a,start);return ui.slice(a,b)}
 const test=vm.createContext({data:d,sources:Object.fromEntries(Object.entries(s).map(([p,v])=>[p,v.text])),byPath,byId,eventNumbers:pos,replay,blocks:[...byId.values()],paths:[...byPath.keys()],manifest:d.manifest,firstFileStep:fileSteps,groupNames:Object.keys(d.palette),domainTitles:d.domainTitles,overviewSections:d.sections,autoExpandDomain:true,step:0,
- ctx:{font:'',measureText:t=>({width:String(t).length*7})},historyTag:'text-to-sql-agent-code-ide-batch6-'+d.revision.slice(0,12),replayVersion:d.replayVersion,legacyReplayMaps:{},oldReplayMap:[],v4ReplayMap:[],
+ ctx:{font:'',measureText:t=>({width:String(t).length*7})},historyTag:'text-to-sql-agent-code-ide-batch6-grouped-'+d.revision.slice(0,12),replayVersion:d.replayVersion,legacyReplayMaps:{},oldReplayMap:[],v4ReplayMap:[],
  domain:p=>d.manifest[p].primary,domainTitle:k=>d.domainTitles[k]||k,base:p=>p.split('/').pop(),esc:text=>String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))});
 vm.runInContext(section('function prefixMigration(events){','const oldReplayMap=')+
  section('function excerpt(b){','const referenceIndex=')+
@@ -131,17 +147,23 @@ for(const [v,old] of Object.entries(legacy)){
  const mapped=d.legacyReplayEvents[v],ids=d.legacyIdMap[v],prefix=L.prefixMigration(mapped);test.legacyReplayMaps[v]=prefix;
  assert.equal(old.events.length,mapped.length);assert.equal(prefix.length,old.events.length+1);assert.equal(prefix[0],0);
  const oldBlocks=new Map(Object.entries(old.blocks).flatMap(([p,bs])=>bs.map(b=>[id(p,b),b])));
- for(const [oid,b] of oldBlocks){assert(byId.has(ids[oid]));assert.equal(byId.get(ids[oid]).name,b.name);}
- let max=0,maxExtra=0;
+ for(const [oid,b] of oldBlocks){
+  const mappedBlock=byId.get(ids[oid]);assert(mappedBlock,oid);
+  if(mappedBlock.path.endsWith('.jsonl')){
+   assert(mappedBlock.start<=b.start&&mappedBlock.end>=b.end,oid+' containing grouped range');
+   const original=JSON.parse(s[mappedBlock.path].text.split('\n')[b.start-1]);assert.equal(original.id,b.name);
+  }else assert.equal(mappedBlock.name,b.name);
+ }
+ let max=0,maxExtra=0,distinct=new Set();
  for(let i=0;i<=old.events.length;i++){
-  if(i){const e=old.events[i-1];assert.equal(mapped[i-1],e.startsWith('file:')?e:ids[e]);max=Math.max(max,pos.get(mapped[i-1]));}
-  const m=L.migrateReplaySnapshot({tag:'text-to-sql-agent-code-ide-'+old.tag,replayVersion:1,step:i,scope:null,selected:null});
-  assert.equal(m.step,max);assert.equal(m.tag,test.historyTag);assert.equal(m.scope,null);maxExtra=Math.max(maxExtra,max-i);prefixes++;
+  if(i){const e=old.events[i-1];assert.equal(mapped[i-1],e.startsWith('file:')?e:ids[e]);max=Math.max(max,pos.get(mapped[i-1]));distinct.add(mapped[i-1]);}
+  const m=L.migrateReplaySnapshot({tag:'text-to-sql-agent-code-ide-'+old.tag,replayVersion:old.originalReplayVersion,step:i,scope:null,selected:null});
+  assert.equal(m.step,max);assert.equal(m.tag,test.historyTag);assert.equal(m.scope,null);maxExtra=Math.max(maxExtra,max-distinct.size);prefixes++;
  }
  assert.equal(maxExtra,audit.migration[v].maximumAdditionalEvents);
  for(const [oid,b] of oldBlocks){
   const oldTag='text-to-sql-agent-code-ide-'+old.tag;
-  const m=L.migrateReplaySnapshot({tag:oldTag,replayVersion:1,step:old.events.length,selected:oid,scope:b.domain,connectionReturn:{tag:oldTag,replayVersion:1,step:0,scope:null,selected:oid}});
+  const m=L.migrateReplaySnapshot({tag:oldTag,replayVersion:old.originalReplayVersion,step:old.events.length,selected:oid,scope:b.domain,connectionReturn:{tag:oldTag,replayVersion:old.originalReplayVersion,step:0,scope:null,selected:oid}});
   assert.equal(m.selected,ids[oid]);assert.equal(m.scope,byId.get(ids[oid]).domain);assert.equal(m.connectionReturn.selected,ids[oid]);assert.equal(m.connectionReturn.step,0);
  }
  console.log('PASS prior release',old.tag,'prefixes',prefix.length,'selected IDs',oldBlocks.size,'maximum additionally revealed events',maxExtra);

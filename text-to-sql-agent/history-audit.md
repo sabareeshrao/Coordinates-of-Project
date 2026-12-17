@@ -24,3 +24,7 @@ Both used their own local session namespace and original replayVersion 1. The fi
 Expanded mapped audit: previous Batch 3 42 static and one prerequisite violation over 767/737 comparable pairs; previous Batch 4 42 static and one prerequisite violation over 1029/1051 comparable pairs. New replay has zero mapped static and hard order violations for 1259/1365 pairs, zero combined SCCs. See [dependency-audit.json](dependency-audit.json) for exact evidence and prior exceptions. Phase-first candidate yielded 71 file switches; selected locality-first 64, lower bound 47, no optimum claim. All counts depend on the pinned source, not intended task count.
 
 No claim of specific within-commit authoring order, runtime trace or live model evaluation. Batch 7 remains the production release and independent deployment acceptance.
+
+## Grouped data replay revision
+
+The ungrouped Batch 6 map was captured from commit `161426dfaa1aaa03d227c8c7c7d041c332361ca2` (project-data.js blob `c7fca7957fd54de2d4aa304fffe8f34f1bf42d57`). Grouping changes only the educational replay, not the pinned application. All 655 prior Batch 6 prefixes and all older preview prefixes are mapped to the smallest new prefix containing distinct mapped events. Prior per-record selections map to the entire containing range. See [grouping verification](grouping-verification.log).

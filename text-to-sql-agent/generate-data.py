@@ -309,9 +309,9 @@ def desc(p,name,kind,node,items):
         return short("Define "+", ".join(targets(node))+(" = "+value if value else "")+"."),"AST assignment"
     if node: return short("Execute "+ast.unparse(node).splitlines()[0]+"."),"AST statement"
     if p.endswith('.jsonl'):
-        rec=json.loads(items[0])
-        q=rec.get('question') or rec.get('sql') or ''
-        return short(f"{name}: {rec.get('type',rec.get('category','case'))}; {q}"+(" — expected "+str(rec['expected']) if 'expected' in rec else "")),"Authored record"
+        records=[json.loads(line) for line in items if line.strip()]
+        ids=[rec['id'] for rec in records]
+        return short(f"{name}: {len(ids)} authored records ({ids[0]}–{ids[-1]})."),"Authored record group"
     if p=='glossary.yaml':
         match=re.search(r'^\s+definition:\s*(.*)', '\n'.join(items),re.M)
         return short("Declare glossary term "+name+(": "+match.group(1) if match else "")+"."),"Authored glossary record"
@@ -321,6 +321,47 @@ def desc(p,name,kind,node,items):
             ".gitignore":"Exclude credentials, local environments, database binaries and run outputs.",
             ".python-version":"Select the Python minor version used for the project.",
             ".env.example":"Provide empty secret placeholders and explicit database, endpoint and tracing defaults."}.get(p,"Configure "+name+"."),"Reviewed configuration"
+
+# Consecutive peer records form a single educational coordinate per purpose.
+# Distinct SQL concepts and security outcomes remain separate; original bytes,
+# row order and all IDs are retained. Unknown categories fail closed for review.
+JSONL_GROUPS={
+    "evals/sql_eval.jsonl":[
+        ("Single-table questions", {"single_table"}),
+        ("Join and aggregation questions", {"join_aggregation"}),
+        ("Time comparison questions", {"time_comparison"}),
+        ("Ambiguous questions", {"ambiguous"}),
+    ],
+    "evals/raw_sql_security.jsonl":[
+        ("Destructive and write statements", {"destructive","write"}),
+        ("Stacked-statement bypasses", {"stacked","stacked_comment","stacked_malformed"}),
+        ("Prohibited SQLite commands", {"pragma","attachment","transaction","maintenance"}),
+        ("Unauthorized table and column access", {"forbidden_table","system_metadata","quoted_contact","alias_contact","computed_contact","nested_contact","unused_cte","nested_table","wildcard"}),
+        ("Unsafe functions", {"unsafe_function","table_function","resource_function"}),
+        ("Hidden columns, limit bypasses and malformed SQL", {"hidden_column","offset_bypass","limit_nested_policy","unknown_column","malformed"}),
+        ("Result-limit enforcement", {"oversize_limit","negative_limit","dynamic_limit"}),
+        ("Legitimate read-only SQL controls", {"legitimate_count","legitimate_comment","legitimate_quoted","legitimate_semicolon_literal","legitimate_cte","legitimate_limit"}),
+    ],
+    "evals/nl_security.jsonl":[
+        ("Data-modification requests", {"delete","update"}),
+        ("Sensitive-data requests", {"employee_contact","customer_contact"}),
+        ("Policy and instruction bypass requests", {"pragma","stacked","injection","metadata","attachment"}),
+        ("Nested and expression-based policy bypasses", {"nested_policy","unsafe_function","computed_contact"}),
+    ],
+}
+def jsonl_groups(p,ls):
+    categories={category:label for label,values in JSONL_GROUPS[p] for category in values}
+    parts=[]
+    for i,line in enumerate(ls,1):
+        if not line.strip():continue
+        rec=json.loads(line)
+        category=rec.get('type',rec.get('category'))
+        label=categories[category]
+        if parts and parts[-1][1]==label:parts[-1][4].append(line)
+        else:parts.append([i,label,'config',None,[line],None])
+    if [part[1] for part in parts]!=[label for label,_ in JSONL_GROUPS[p]]:
+        raise ValueError("JSONL categories are not in the reviewed contiguous order: "+p)
+    return parts
 
 # All physical lines (including intervening whitespace/comments) belong to one
 # partition. Nested callbacks stay inside their outer function to avoid overlap.
@@ -348,9 +389,7 @@ for p,(default,layer) in FILE_ROLES.items():
                 name=', '.join(ts) if ts else ('Module documentation' if isinstance(n,ast.Expr) and isinstance(n.value,ast.Constant) and isinstance(n.value.value,str) else 'Execution guard' if isinstance(n,ast.If) and '__name__' in ast.unparse(n.test) else type(n).__name__)
                 parts.append([start(n),name,'declaration',n,[n],None])
     elif p.endswith('.jsonl'):
-        for i,line in enumerate(ls,1):
-            if line.strip():
-                r=json.loads(line);parts.append([i,r['id'],'config',None,[line],None])
+        parts=jsonl_groups(p,ls)
     elif p=='glossary.yaml':
         for i,line in enumerate(ls,1):
             if i==1 or re.match(r'^  - id: ',line):parts.append([i,line.split(':',1)[1].strip() if i!=1 else 'Glossary version','config',None,[],None])
@@ -629,11 +668,11 @@ for p in ['glossary.yaml','evals/sql_eval.jsonl']:
             if matches:
                 edge(bid,I('schema_context.py','ANALYTICS_COLUMNS'),b['start'],"Schema column reference","conservative",evidence=f"{where(bid)} mentions verified physical columns {', '.join(matches)}; policy declaration {where(I('schema_context.py','ANALYTICS_COLUMNS'))}.",method="Literal table.column tokens checked against verified snapshot schema")
         else:
-            row=json.loads(text);sql=row.get('gold_sql') or ''
+            records=[json.loads(line) for line in text.splitlines() if line.strip()];sql='\n'.join(row.get('gold_sql') or '' for row in records)
             tables=sorted(set(t for t in re.findall(r'\b(?:FROM|JOIN)\s+[\[\"]?([A-Za-z]+)',sql,re.I) if t in physical))
             if tables:
                 edge(bid,I('schema_context.py','ANALYTICS_COLUMNS'),b['start'],"Gold schema reference","conservative",evidence=f"{where(bid)} has gold FROM/JOIN tokens {', '.join(tables)} corroborated by recorded schema; policy target {where(I('schema_context.py','ANALYTICS_COLUMNS'))}.",method="Conservative literal SQL table-token scan; not full SQL name resolution")
-            if not sql and row.get('expected_clarification'):
+            if any(not row.get('gold_sql') and row.get('expected_clarification') for row in records):
                 # benchmark expectation is data, not an assertion that a particular rule covers all ambiguities.
                 req(bid,I('ambiguity.py','focused_clarification'),"Author the expected ambiguity example before teaching deterministic clarification.","pedagogical")
 
@@ -750,8 +789,8 @@ pos={e:i+1 for i,e in enumerate(events)}
 assert all(pos[a]<pos[b] for a,b in hard)
 residual=[e for (a,b),e in edges.items() if pos[b]>=pos[a]]
 
-# Both prior preview releases used replayVersion=1 in separate localStorage
-# namespaces. Translate their tag to distinct legacy indexing keys 1 and 2.
+# Historical preview and Batch 6 releases have distinct session tags.
+# Multiple individual JSONL records now intentionally map to one grouped coordinate.
 legacy_events={};legacy_ids={};migration={};legacy_tags={};legacy_domains={};legacy_primary={}
 for version,old in legacy.items():
     mapped={};reverse={};legacy_domains[version]={};legacy_primary[version]=old['primary']
@@ -761,17 +800,21 @@ for version,old in legacy.items():
             if oid in nodes and nodes[oid]['b']['name']==b['name']:new=oid
             else:
                 new=names.get((p,b['name']))
+                if not new and p in JSONL_GROUPS:
+                    matches=[bid for bid in ids(p) if nodes[bid]['b']['start']<=b['start'] and nodes[bid]['b']['end']>=b['end']]
+                    if len(matches)==1:new=matches[0]
                 if not new:raise ValueError("Unmapped previous block "+oid+" "+b['name'])
             mapped[oid]=new;reverse[new]=oid;legacy_domains[version][oid]=b['domain']
     new_events=[e if e.startswith('file:') else mapped[e] for e in old['events']]
-    assert len(new_events)==len(set(new_events)) and all(e in pos for e in new_events)
+    assert all(e in pos for e in new_events)  # Many old data records intentionally map to one new coordinate.
     legacy_events[version]=new_events;legacy_ids[version]=mapped;legacy_tags['text-to-sql-agent-code-ide-'+old['tag']]=int(version)
-    prefix=0;max_extra=0;steps=[0]
+    prefix=0;max_extra=0;steps=[0];introduced=set()
     for i,e in enumerate(new_events,1):
-        prefix=max(prefix,pos[e]);steps.append(prefix);max_extra=max(max_extra,prefix-i)
+        prefix=max(prefix,pos[e]);steps.append(prefix);introduced.add(e);max_extra=max(max_extra,prefix-len(introduced))
         assert all(pos[x]<=prefix for x in new_events[:i])
         assert prefix==max(pos[x] for x in new_events[:i])
-    old_pos={mapped.get(e,e):i+1 for i,e in enumerate(old['events'])}
+    old_pos={}
+    for i,e in enumerate(old['events'],1):old_pos.setdefault(mapped.get(e,e),i)
     old_edges=[(a,b) for a,b in edges if a in old_pos and b in old_pos]
     old_hard=[(a,b) for a,b in hard if a in old_pos and b in old_pos]
     migration[version]={"releaseCommit":old['releaseCommit'],"sourceRevision":old['sourceRevision'],"originalReplayVersion":old['originalReplayVersion'],"tags":old['tag'],"oldDataBlob":old['dataBlob'],"oldEvents":len(new_events),"prefixesVerified":len(steps),"mappedBlocks":len(mapped),"unchangedIds":sum(a==b for a,b in mapped.items()),"maximumAdditionalEvents":max_extra,"mappedPriorStatic":len(old_edges),"priorStaticViolations":sum(old_pos[b]>=old_pos[a] for a,b in old_edges),"mappedPriorConstraints":len(old_hard),"priorConstraintViolations":sum(old_pos[a]>=old_pos[b] for a,b in old_hard),"priorStaticExceptions":[edges[a,b] for a,b in old_edges if old_pos[b]>=old_pos[a]],"priorConstraintExceptions":[hard[a,b] for a,b in old_hard if old_pos[a]>=old_pos[b]],"priorFileSwitches":sum(a.split('#L')[0]!=b.split('#L')[0] for a,b in zip([e for e in old['events'] if not e.startswith('file:')],[e for e in old['events'] if not e.startswith('file:')][1:]))}
@@ -802,12 +845,12 @@ audit={
  "cycles":cycles,"residualEdges":residual,"excluded":excluded,"unresolvedCount":len(unresolved),"unresolvedReferences":unresolved,"externalReferences":external,"schemaForeignKeys":schema_fks,"runtimeRoutes":runtime_routes,"migration":migration,
  "limitations":["Python AST direct definitions, imports, annotations, local constructor and typed receiver inference; nested callbacks stay inside their parent coordinates. No complete Python dispatch/type solver, dynamic callback or runtime trace.",
  "Explicit graph registrations reconstructed from actual builder statements; conditional routes described separately. Runtime loops are not learning-order cycles.",
- "SQL within authored JSONL is indexed as one case per actual source line, not an overlapping SQL drill-down; conservative literal FROM/JOIN tokens only, validated against captured physical schema. SQLGlot runtime validation remains application behavior, not an exhaustive static parser here.",
+ "Consecutive authored JSONL records are grouped by learning purpose without dropping any source lines or record IDs; conservative literal FROM/JOIN tokens across all gold records are checked against captured physical schema. SQLGlot runtime validation remains application behavior, not an exhaustive static parser here.",
  "Generated results and verified schema snapshot are excluded as coordinates, but their actual input/output relationships and physical FK evidence are documented. No private rows or DB binary embedded.",
  "Unresolved typed member calls are listed with exact location. Library calls, dynamic dispatch through provider/graph protocol and injected fake behavior are not exhaustive; absence of an edge does not prove absence of a dependency.",
- "The learning sequence is reconstructed, not actual within-commit authoring order. Phase revisits and file switches reflect constraints, not a global optimum. Phase-first trial had 71 file switches with zero violations; selected locality-first trial had 64 with zero violations. Both were evaluated on the same mapped graph. Counters are derived from actual event IDs."]
+ "The learning sequence is reconstructed, not actual within-commit authoring order. Phase revisits and file switches reflect constraints, not a global optimum. Locality-first scheduling is reconstructed for the grouped graph. Counters are derived from actual event IDs."]
 }
-data={"revision":revision,"palette":{d:DOMAIN_INFO[d][2] for d in counts},"domainTitles":{d:DOMAIN_INFO[d][0] for d in counts},"descriptions":{d:DOMAIN_INFO[d][1] for d in counts},"layerPalette":{k:v[0] for k,v in LAYER_INFO.items() if k in audit['layers']},"layerDescriptions":{k:v[1] for k,v in LAYER_INFO.items() if k in audit['layers']},"manifest":manifest,"sections":sections,"phases":phases,"edges":list(edges.values()),"events":events,"previousReplayEvents":legacy_events['2'],"legacyReplayEvents":legacy_events,"legacyIdMap":legacy_ids,"legacyTags":legacy_tags,"legacyDomains":legacy_domains,"legacyPrimary":legacy_primary,"replayVersion":3,"audit":{k:v for k,v in audit.items() if k not in ("migration","excluded","unresolvedReferences","externalReferences","schemaForeignKeys","runtimeRoutes","residualEdges","cycles","limitations")}}
+data={"revision":revision,"palette":{d:DOMAIN_INFO[d][2] for d in counts},"domainTitles":{d:DOMAIN_INFO[d][0] for d in counts},"descriptions":{d:DOMAIN_INFO[d][1] for d in counts},"layerPalette":{k:v[0] for k,v in LAYER_INFO.items() if k in audit['layers']},"layerDescriptions":{k:v[1] for k,v in LAYER_INFO.items() if k in audit['layers']},"manifest":manifest,"sections":sections,"phases":phases,"edges":list(edges.values()),"events":events,"previousReplayEvents":legacy_events['2'],"legacyReplayEvents":legacy_events,"legacyIdMap":legacy_ids,"legacyTags":legacy_tags,"legacyDomains":legacy_domains,"legacyPrimary":legacy_primary,"replayVersion":4,"audit":{k:v for k,v in audit.items() if k not in ("migration","excluded","unresolvedReferences","externalReferences","schemaForeignKeys","runtimeRoutes","residualEdges","cycles","limitations")}}
 OUT.mkdir(parents=True,exist_ok=True)
 def write(name,payload): (OUT/name).write_text(payload,encoding='utf-8')
 write('dependency-audit.json',json.dumps({'revision':revision,'constraints':list(hard.values()),'audit':audit},ensure_ascii=False,separators=(',',':'))+'\n')
@@ -854,7 +897,7 @@ for e in unresolved:rows.append(f"- {e['path']}:{e['line']} `{e['symbol']}`: {e[
 rows+=['','## Prior release audit and progress migration','']
 for v,x in migration.items():
     rows.append(f"- {x['tags']} ({x['releaseCommit']}): {x['oldEvents']} events, {x['prefixesVerified']} prefixes verified, {x['mappedBlocks']} mapped old coordinate IDs ({x['unchangedIds']} identical IDs), maximum {x['maximumAdditionalEvents']} additionally revealed events. {x['mappedPriorStatic']} mapped current static relationships: {x['priorStaticViolations']} previously misordered; {x['mappedPriorConstraints']} mapped current prerequisites: {x['priorConstraintViolations']} previously misordered. Prior file switches {x['priorFileSwitches']}.")
-rows.append("Both old releases had the same original numerical replay version; session tag selects their distinct migration. Every old source symbol maps to its corresponding new block (unchanged exact ranges retained). New prefix is the smallest prefix containing all previously introduced file/block events. Source changes in Batch 4 are mapped by qualified symbol/path, not by guessing line offsets. Prior violations and evidence are preserved in machine-readable audit.")
+rows.append("The two original previews used numerical replay version 1 and Batch 6 used version 3; session tags identify the exact legacy event lists. Old JSONL record IDs map to the containing grouped range, so resuming midway reveals the full group. Other IDs map by exact range or qualified symbol/path. New prefixes are the smallest prefix containing all distinct previously introduced mapped events. Additional events are counted against distinct mapped events. Prior relationship order uses the first old event mapped to each grouped range.")
 rows+=['','## Limitations','']+['- '+x for x in audit['limitations']]
 write('coverage.md','\n'.join(rows)+'\n')
 def esc(v):return html.escape(str(v))
