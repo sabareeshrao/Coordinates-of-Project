@@ -76,3 +76,20 @@ Observed deterministic end-to-end trace, from a scripted model and actual SQLite
 | 2 | execute | completed |
 
 Returned actual count: 3503; one row; sql_validated true. The first SQL was deliberately misspelled by the fake, not produced by a real model. The regression suite and gold query compatibility checks are not AI execution accuracy or a red-team pass rate.
+
+# Batch 4 — Presentation, API and UI
+
+| Check | Actual result |
+|---|---|
+| Previous source integrity | 49 prior tracked project-subtree blobs matched before edits |
+| Regression suite | 240 passed (199 prior + 41 new) |
+| Ambiguous Q28–Q30 | 3/3 focused clarifications through guarded graph and authenticated API; 0 model calls, 0 SQL executions |
+| Demo Q23 | HTTP 200; completed; 5 rows matched Q23 saved columns and rows; 1 scripted generation attempt |
+| Presenter and chart | Actual returned values; grouped bar chart data matches both year columns; PNG generated and figures closed |
+| API auth | Missing/invalid keys rejected; valid key accepts; blank configuration fails closed |
+| API response paths | Success, clarification, refusal, validation failure, sanitized exception, empty and capped results; request shape/size and chart consistency tested |
+| UI test | Real loopback Uvicorn HTTP + Streamlit AppTest runtime; table, chart image element, validated SQL, clarification and invalid-key states verified |
+| Visual browser verification | Blocked: Chromium launcher exists but browser executable missing |
+| Real OpenAI model | Blocked by absent key; 0 live generation requests in Batch 4 |
+
+Demo answer and actual row values are documented in docs/application.md. The test double provided authored Q23 SQL and actual verified SQLite execution produced 174.24 Rock revenue (2013) versus 162.36 (2012); the remaining four rows and both years' chart values are checked against saved expected results. No AI accuracy, security pass rate, latency or cost benchmark is claimed; latency_ms is measured per request. No hosted API, UI or GitHub Pages simulation deployed.

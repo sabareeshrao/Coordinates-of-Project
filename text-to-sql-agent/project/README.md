@@ -1,6 +1,6 @@
 # Text-to-SQL Analytics Agent with Guardrails — Project 4 / 20
 
-**Batch 3 of 7 (guardrails and self-correction).** The foundation, draft-only graph and guarded execution/correction graph are implemented. Live scoring, API, UI and Code Coordinate IDE remain pending.
+**Batch 4 of 7 (presentation, API and UI).** The foundation, guarded graph, grounded presenter, authenticated FastAPI service and Streamlit application are implemented. Live scoring, Code Coordinate IDE and publication remain pending.
 
 This project will answer music-store analytics questions using the official Chinook SQLite database, an explicit semantic layer, deterministic validation, read-only execution, bounded correction and grounded results. The original LangChain SQL agent is preserved in baseline/ for a separate comparative benchmark.
 
@@ -16,13 +16,14 @@ uv run --locked python run_gold.py --check
 uv run --locked pytest -q
 ```
 
-Copy .env.example to .env only when configuring live provider calls; keep real credentials private. No external credentials are needed for setup or offline tests. API-related configuration is reserved for later batches.
+Copy .env.example to .env locally to configure the API and optional live provider calls; keep real credentials private. No external credentials are needed for setup or deterministic tests.
 
 - [Data provenance and setup](data/SOURCES.md) and [verified schema snapshot](data/verified_snapshot.json).
 - [30-case benchmark](evals/sql_eval.jsonl) and [executed gold rows](evals/gold_results.json).
 - [References and upstream history](docs/references.md).
 - [Measured foundation results and pending live evaluations](results.md).
-- [Batch 1 handoff](../BATCH-01-HANDOFF.md) and [Batch 2 handoff](../BATCH-02-HANDOFF.md), and [Batch 3 handoff](../BATCH-03-HANDOFF.md).
+- [Batch 1 handoff](../BATCH-01-HANDOFF.md), [Batch 2 handoff](../BATCH-02-HANDOFF.md), [Batch 3 handoff](../BATCH-03-HANDOFF.md), [Batch 4 handoff](../BATCH-04-HANDOFF.md).
+- [API, UI and presentation usage](docs/application.md).
 - [Schema and privacy policy](docs/schema-policy.md), [SQL execution policy](docs/guardrails.md) and [business glossary](glossary.yaml).
 
 ### Benchmark semantics
@@ -60,6 +61,33 @@ uv run --locked python correction_probe.py --run
 
 The guarded CLI returns structured status, a redacted diagnostic SQL attempt, safe trace codes and bounded results; it does not expose rejected SQL, samples or raw model reasoning. Internally the completed state contains the validated SQL. A redacted diagnostic is not an executable query. The correction probe is currently blocked by absent credentials. Deterministic regression tests use fakes for generation and the real verified database for execution.
 
+### Run the application (Batch 4)
+
+From `text-to-sql-agent/project/`, after the verified database setup:
+
+1. Copy `.env.example` to `.env` and set a private, randomly generated `ANALYTICS_API_KEY`. Set `OPENAI_API_KEY` privately to enable real SQL generation. Leave unconfigured to run only tests or deterministic clarification.
+2. Start the authenticated API:
+
+```sh
+uv run --locked uvicorn api:app --host 127.0.0.1 --port 8000
+```
+
+3. In a separate terminal, start the Streamlit UI:
+
+```sh
+uv run --locked streamlit run streamlit_app.py --server.address 127.0.0.1 --server.port 8501
+```
+
+Open http://127.0.0.1:8501 in your local browser. Enter the configured analytics API key in its password field, then submit a natural-language question. API documentation is at http://127.0.0.1:8000/docs; GET /health is public and POST /query requires the X-API-Key header. See [application.md](docs/application.md) for the typed response, limits, usage and verification details.
+
+**Offline demonstration:** the exact requested time-comparison question uses a scripted model double (authored gold SQL), actual validator/executor, actual result table/chart and authenticated API. To reproduce without OpenAI:
+
+```sh
+uv run --locked pytest -q tests/test_presentation_api.py
+```
+
+The prior year's comparison is against recorded data, not current wall-clock time or an extrapolated full year. The local application is **not** the Code Coordinate IDE/GitHub Pages simulation, which remains scheduled for Batch 6.
+
 ### Original baseline (opt-in, isolated from LangChain v1)
 
 The baseline uses its own LangChain 0.3 pins. Verify the preserved source before execution. Pin and run against the same Chinook database, never the baseline's built-in demo database. No write mode.
@@ -78,4 +106,4 @@ The original CLI prints an answer, not the actual executed SQL/result sets. A se
 
 ### Security boundary in this batch
 
-The official database is byte-verified and opened using SQLite URI mode=ro; the helper adds query_only. The Batch 3 executor also installs a deny-by-default SQLite authorizer, checks actual table/column identities and functions, caps result rows and size, and installs a monotonic progress-handler deadline. SQLGlot inspects all AST nodes, resolves scopes and validates the rewritten SQL; SQLite compiles both original and rewritten statements before execution. Read-only connection permissions are the primary write guardrail. Prompt instructions and JSON schemas do not confer execution authorization. No public API or UI is implemented yet.
+The official database is byte-verified and opened using SQLite URI mode=ro; the helper adds query_only. The Batch 3 executor also installs a deny-by-default SQLite authorizer, checks actual table/column identities and functions, caps result rows and size, and installs a monotonic progress-handler deadline. SQLGlot inspects all AST nodes, resolves scopes and validates the rewritten SQL; SQLite compiles both original and rewritten statements before execution. Read-only connection permissions are the primary write guardrail. Prompt instructions and JSON schemas do not confer execution authorization. The local API and UI now use this exact guarded graph; access requires an operator-configured key. No publicly hosted API, UI or Code Coordinate IDE has been deployed.

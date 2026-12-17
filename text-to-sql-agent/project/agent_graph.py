@@ -4,6 +4,7 @@ from pathlib import Path
 
 from langgraph.graph import END, START, StateGraph
 
+from ambiguity import focused_clarification
 from contracts import AgentState, DraftRequest
 from db import DEFAULT_DB
 from draft_graph import DraftNodes, proceed
@@ -44,6 +45,16 @@ def failed(state: AgentState, exc: SQLRejected | ExecutionRejected, stage: str) 
 
 
 class GuardedNodes(DraftNodes):
+    def prepare(self, state: AgentState) -> AgentState:
+        prepared = super().prepare(state)
+        if prepared["status"] != "in_progress":
+            return prepared
+        question = focused_clarification(prepared["question"])
+        if question:
+            return {**prepared, "status": "clarification_required", "needs_clarification": True,
+                    "clarifying_question": question, "sql": None, "result": None}
+        return prepared
+
     def generate(self, state: AgentState) -> AgentState:
         if state["attempts"] >= MAX_ATTEMPTS:
             return {"status": "generation_error", "error": "Correction attempt limit reached.",
