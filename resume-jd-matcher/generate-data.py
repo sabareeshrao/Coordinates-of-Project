@@ -20,7 +20,9 @@ HERE=pathlib.Path(__file__).resolve().parent
 REPO=HERE.parent
 OUT=pathlib.Path(sys.argv[1]).resolve() if len(sys.argv)>1 else HERE
 OUT.mkdir(parents=True,exist_ok=True)
-PIN="2e2845e5e8ee7a1501c55d9598a6f1d63e478e0a"
+PIN="93bb2051a8179c88b2d9225b48d53bf87d6bafc5"
+V1_PIN="2e2845e5e8ee7a1501c55d9598a6f1d63e478e0a"
+V1_IDE="24e9bf01626293d4e87039ab693974eacea878a8"
 PREFIX="resume-jd-matcher/project/"
 spec=importlib.util.spec_from_file_location("domain_spec",HERE/"domain-spec.py")
 ds=importlib.util.module_from_spec(spec);spec.loader.exec_module(ds)
@@ -387,7 +389,7 @@ art("skill_matching.py","SkillMap.__init__","skills_map.yaml","skills_map.yaml")
 art("verify_baseline.py","verify","baseline-provenance.json","baseline-provenance.json")
 art("baseline_run.py","main","evals/fixture_manifest.json","fixture_manifest.json")
 art("identity_probe.py","variant_registry","fixtures/identity_variants.json","identity_variants.json")
-art("test_summary.py","entrypoint","evals/batch5_test_summary.json","batch5_test_summary.json",True)
+art("test_summary.py","entrypoint","evals/batch7_test_summary.json","args.output.open",True)
 art("gold_build.py","build","fixtures/corpus.json","corpus")
 art("gold_build.py","build","evals/fixture_manifest.json","manifest")
 art("gold_build.py","main","evals/gold_v1.json","write_text",True)
@@ -552,10 +554,47 @@ for p,f in manifest.items():
 assert all(x["blocks"] for x in counts.values())
 audit={"tracked":len(inventory),"files":len(manifest),"excluded":excluded,"unreadable":unreadable,"blocks":len(byid),"steps":len(events),"counts":counts,"layers":dict(layers),"blockKinds":dict(kinds),"mixedFiles":len(mixed),"sourceLines":lines,"sourceNonblank":nonblank,"coveredNonblank":nonblank,"edges":len(edges),"hardConstraints":len(constraints),"hardViolations":0,"beforeStaticViolations":sum(violated(e,before) for e in edges.values()),"beforeHardViolations":sum(before[c["before"]]>=before[c["after"]] for c in constraints.values()),"residualEdges":residual,"combinedSCCs":len(cycles),"deferredEdges":len(deferred),"fileSwitches":sum(byid[a]["path"]!=byid[b]["path"] for a,b in zip(plan,plan[1:])),"groupedRecords":sum(len(x["records"]) for x in grouped),"recordGroups":len(grouped),"unresolved":len(uncertain),"externalImportSites":len(external),"phaseRuns":len(phases)}
 jwrite("dependency-audit.json",{"revision":PIN,"audit":audit,"constraints":list(constraints.values()),"cycles":cycles,"cycleDeferred":deferred,"unresolved":uncertain,"externalImports":external,"groups":grouped,"mixedRanges":mixed})
+# Map the actual V1 replay, not a synthetic predecessor. Unchanged ranges
+# keep IDs; edited files use same qualified source symbol / heading, with a
+# reviewed mapping of replaced README sections. No removed code invented.
+def old_file(name):
+ return git("show",f"{V1_IDE}:resume-jd-matcher/{name}").decode()
+old_meta=json.loads(old_file("project-data.js").splitlines()[0].removeprefix("window.RESUME_JD_DATA=").removesuffix(";"))
+old_manifest={}
+for fn in json.loads(old_file("assets.json"))["scripts"]:
+ if fn.startswith("manifest-"):
+  old_manifest.update(json.loads(old_file(fn).removeprefix("Object.assign(window.RESUME_JD_DATA.manifest,").removesuffix(");\n")))
+renamed_readme={"Reproduce the foundation":"Local run","Batch 2 document extraction":"Evidence and methodology","Batch 3 matching and scoring":"Evidence and methodology","Batch 4 local application and batch exports":"Local run","Batch 5 evaluation and robustness":"Evidence and methodology","Original baseline (only on authorized synthetic fixtures)":"Preserved baseline and authorized live comparison","Structure":"Architecture"}
+migrated={};replaced=[]
+for p,f in old_manifest.items():
+ assert p in manifest
+ migrated["file:"+p]="file:"+p
+ for old in f["blocks"]:
+  oid=sid(p,old["start"],old["end"])
+  name=renamed_readme.get(old["name"],old["name"]) if p=="README.md" else old["name"]
+  choices=[b for b in manifest[p]["blocks"] if b["name"]==name and b["kind"]==old["kind"]]
+  # Same path/range in unchanged bytes is authoritative even on repetitive data.
+  if f["sha"]==manifest[p]["sha"]: assert oid in byid; target=oid
+  else:
+   if len(choices)>1:
+    src=git("show",f"{V1_PIN}:{PREFIX}{p}").decode().splitlines()
+    text="\n".join(src[old["start"]-1:old["end"]])
+    choices=[b for b in choices if "\n".join(physical(p)[b["start"]-1:b["end"]])==text]
+   assert len(choices)==1,(p,old["name"],choices)
+   target=sid(p,choices[0]["start"],choices[0]["end"])
+   replaced.append({"old":oid,"oldSymbol":old["name"],"new":target,"newSymbol":name})
+  migrated[oid]=target
+assert set(migrated)==set(old_meta["events"])
+prefix=[0];seen=set();extra=[]
+for oid in old_meta["events"]:
+ target=migrated[oid];seen.add(target);prefix.append(max(prefix[-1],pos[target]));extra.append(prefix[-1]-len(seen))
+migration={"oldRevision":V1_PIN,"oldIDECommit":V1_IDE,"oldTag":"resume-jd-matcher-code-ide-v1-"+V1_PIN[:12],"oldResumeKey":"resume-jd-matcher.code-ide.resume.v1."+V1_PIN[:12],"oldEvents":old_meta["events"],"map":migrated,"prefix":prefix,"maxExtraEvents":max(extra),"changedFileMappings":replaced}
+jwrite("migration-audit.json",migration)
 # Versioned scripts are bounded-size deterministic chunks, not fetched mutable source.
-meta={"id":"resume-jd-matcher","name":"Resume ↔ Job Description Matcher","revision":PIN,"replayVersion":1,"orderKind":"Reconstructed dependency-informed learning replay; not runtime or commit chronology","palette":{d:v[2] for d,v in ds.DOMAINS.items()},"domainTitles":{d:v[0] for d,v in ds.DOMAINS.items()},"descriptions":{d:v[1] for d,v in ds.DOMAINS.items()},"layerPalette":{d:v[0] for d,v in ds.LAYERS.items()},"layerDescriptions":{d:v[1] for d,v in ds.LAYERS.items()},"sections":ds.SECTIONS,"manifest":{},"edges":[],"phases":phases,"events":events,"audit":{k:v for k,v in audit.items() if k not in ("residualEdges","excluded","unreadable")}}
+meta={"id":"resume-jd-matcher","name":"Resume ↔ Job Description Matcher","revision":PIN,"replayVersion":2,"orderKind":"Reconstructed dependency-informed learning replay; not runtime or commit chronology","palette":{d:v[2] for d,v in ds.DOMAINS.items()},"domainTitles":{d:v[0] for d,v in ds.DOMAINS.items()},"descriptions":{d:v[1] for d,v in ds.DOMAINS.items()},"layerPalette":{d:v[0] for d,v in ds.LAYERS.items()},"layerDescriptions":{d:v[1] for d,v in ds.LAYERS.items()},"sections":ds.SECTIONS,"manifest":{},"edges":[],"phases":phases,"events":events,"audit":{k:v for k,v in audit.items() if k not in ("residualEdges","excluded","unreadable")}}
 write("project-data.js","window.RESUME_JD_DATA="+compact(meta)+";\nwindow.RESUME_JD_SOURCE_PARTS={};\n")
 assets=["project-data.js"]
+write("migration.js","window.RESUME_JD_DATA.migration="+compact(migration)+";\n");assets.append("migration.js")
 def chunks(values,limit=90000):
  group=[];size=0
  for x in values:
@@ -568,7 +607,7 @@ for stem,obj,target in [("source",source,"window.RESUME_JD_SOURCE_PARTS"),("mani
   n=f"{stem}-{i:02d}.js";write(n,"Object.assign("+target+","+compact(dict(group))+");\n");assets.append(n)
 for i,group in enumerate(chunks(list(edges.values())),1):
  n=f"edges-{i:02d}.js";write(n,"window.RESUME_JD_DATA.edges.push(..."+compact(group)+");\n");assets.append(n)
-jwrite("assets.json",{"revision":PIN,"version":"v1-"+PIN[:12],"scripts":assets+["code-ide.js"]})
+jwrite("assets.json",{"revision":PIN,"version":"v2-"+PIN[:12],"scripts":assets+["code-ide.js"]})
 # A separate factual history, no source-block chronology inferred.
 history=[]
 log=git("log","--reverse","--format=%H%x00%aI%x00%cI%x00%an%x00%s",PIN,"--","resume-jd-matcher/").decode().splitlines()
@@ -593,7 +632,7 @@ for p,f in manifest.items():
  linesout.append("")
 linesout+=["## Residual static ordering exceptions","", "Hard constraints have priority; original evidence is retained even when a static reference cannot be taught before its consumer. See SCCs and deferred pairs in dependency-audit.json.",""]
 for e in residual:linesout.append(f"- `{e['from']}` (step {pos[e['from']]}) → `{e['to']}` (step {pos[e['to']]}); {e['kind']}; {e['evidence']}; {e['learningDirection']}.")
-linesout+=["","## Learning phase runs","", "See exact ordered block IDs and creation events in project-data.js. File revisits are permitted. No previous Day 05 replay existed at pin; no invented migration.",""]
+linesout+=["","## Learning phase runs","", "See exact ordered block IDs and creation events in project-data.js. File revisits are permitted. Actual V1 saved progress maps by stable range or reviewed changed symbol/heading; see migration-audit.json. Every prior prefix maps to the minimum new prefix containing its mapped events. Maximum extra events: "+str(migration["maxExtraEvents"])+".",""]
 for phase in phases:linesout.append(f"- {pos[phase['ids'][0]]}–{pos[phase['ids'][-1]]}: {phase['name']} ({len(phase['ids'])} blocks)")
 write("coverage.md","\n".join(linesout)+"\n")
 # Readable audit view, separate from full Markdown and machine-readable evidence.
@@ -614,7 +653,7 @@ h.append("<h2>Exclusions and limitations</h2><ul>")
 for p,r in excluded.items():h.append(f"<li><a href='https://github.com/sabareeshrao/Coordinates-of-Project/blob/{PIN}/{PREFIX}{esc(p)}'>{esc(p)}</a> — {esc(r)}</li>")
 h.append("</ul><p>All generated documents and private local results are out of scope. Static links are not runtime traces. See the full audit for grouping rules, exact constraints and uncertainty.</p></html>")
 write("coverage.html","".join(h))
-h=[head,"<title>Day 05 · Git history</title>",style,"<h1>Actual authored history</h1><p><a href='index.html'>Open coordinate IDE</a> · <a href='history-audit.md'>History audit</a> · <a href='authored-history.json'>Commit metadata</a></p><p>Actual commit dates and changed paths, not the authoring chronology of individual blocks. The pinned application has five implementation milestones and one prompt commit.</p><table><tr><th>Commit</th><th>Authored date</th><th>Message</th><th>Day 05 paths</th></tr>"]
+h=[head,"<title>Day 05 · Git history</title>",style,"<h1>Actual authored history</h1><p><a href='index.html'>Open coordinate IDE</a> · <a href='history-audit.md'>History audit</a> · <a href='authored-history.json'>Commit metadata</a></p><p>Actual commit dates and changed paths, not the authoring chronology of individual blocks. History includes application milestones, the two V1 IDE/evidence commits and the final application update. The learning replay is independently reconstructed.</p><table><tr><th>Commit</th><th>Authored date</th><th>Message</th><th>Day 05 paths</th></tr>"]
 for c in history:h.append(f"<tr><td><a href='https://github.com/sabareeshrao/Coordinates-of-Project/commit/{c['commit']}'>{c['commit'][:12]}</a></td><td>{esc(c['authored'])}</td><td>{esc(c['message'])}</td><td>{len(c['paths'])}</td></tr>")
 h.append("</table><p>Original upstream: <a href='https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/e48f78ccf182746d4f01e2093fe2ccd884269656/agents/09-resume-parser-agent'>archived MIT parser</a>. The archive is not the enhanced application and is not part of its replay.</p></html>")
 write("history.html","".join(h))

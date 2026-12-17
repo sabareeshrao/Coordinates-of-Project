@@ -109,7 +109,7 @@ function highlight(s,path=''){
 let connectionEnabled=false,connectionOrigin=null,connectionReturn=null;let trace=null,step=0,inspecting=false,selected=null,activePath=null,tabs=[],scope=null,yaw=0,pitch=0,zoom=1,panX=0,panY=0,drag=null,hits=[],dirty=true,explorerOpen=true;const cv=$('map'),ctx=cv.getContext('2d');
 const fileList=$('fileList'),editor=$('editor'),tabbar=$('tabs'),mapPane=$('mapPane');const expandedFolders=new Set();let editorLines=[],lastRendered=null;const lastBlockByFile=new Map();
 
-const historyTag='resume-jd-matcher-code-ide-v1-'+ref.slice(0,12),resumeKey='resume-jd-matcher.code-ide.resume.v1.'+ref.slice(0,12);
+const historyTag='resume-jd-matcher-code-ide-v'+replayVersion+'-'+ref.slice(0,12),resumeKey='resume-jd-matcher.code-ide.resume.v'+replayVersion+'.'+ref.slice(0,12);
 let historyReady=false,restoringHistory=false,historyTimer=null,historyKey=null;
 function navKey(){return JSON.stringify([step,selected?.id||null,activePath,scope,inspecting,connectionEnabled,connectionOrigin?.id||null])}
 function viewSnapshot(){return {tag:historyTag,replayVersion,step,inspecting,selected:selected?.id||null,activePath,tabs:[...tabs],scope,trace:trace?.id||null,connectionEnabled,connectionOrigin:connectionOrigin?.id||null,connectionReturn:null,connectionOverlay:connectionEnabled,camera:{yaw,pitch,zoom,panX,panY},editorTop:editor.scrollTop||0,editorLeft:editor.scrollLeft||0,filesTop:fileList.scrollTop||0,filesLeft:fileList.scrollLeft||0,explorerOpen,folders:[...expandedFolders],key:navKey()}}
@@ -119,12 +119,24 @@ function saveCurrentView(){if(!historyReady||restoringHistory||historyKey!==navK
 function scheduleViewSave(){if(!historyReady||restoringHistory)return;clearTimeout(historyTimer);historyTimer=setTimeout(()=>{historyTimer=null;saveCurrentView()},200)}
 function navigateHistory(){if(!historyReady||restoringHistory)return;clearTimeout(historyTimer);historyTimer=null;writeHistory(historyKey!==navKey())}
 
-function acceptedHistoryTag(tag){return tag===historyTag}
-function migrateReplaySnapshot(s){return s&&typeof s==='object'&&s.tag===historyTag&&s.replayVersion===replayVersion?s:null}
+function acceptedHistoryTag(tag){return tag===historyTag||tag===data.migration.oldTag}
+function migrateReplaySnapshot(s){
+ if(!s||typeof s!=='object')return null;
+ if(s.tag===historyTag&&s.replayVersion===replayVersion)return s;
+ const old=data.migration;if(s.tag!==old.oldTag||s.replayVersion!==1)return null;
+ const prior=Math.max(0,Math.min(old.oldEvents.length,Math.trunc(Number(s.step)||0)));
+ const mapped=id=>typeof id==='string'&&Object.hasOwn(old.map,id)?old.map[id]:null;
+ const selected=mapped(s.selected);
+ const result={...s,tag:historyTag,replayVersion,step:old.prefix[prior],selected,trace:mapped(s.trace),connectionOrigin:mapped(s.connectionOrigin),connectionReturn:null};
+ if(s.connectionReturn&&typeof s.connectionReturn==='object'){
+  const ret=s.connectionReturn;result.connectionReturn={...ret,selected:mapped(ret.selected),trace:mapped(ret.trace),connectionOrigin:mapped(ret.connectionOrigin),step:old.prefix[Math.max(0,Math.min(old.oldEvents.length,Math.trunc(Number(ret.step)||0)))]};
+ }
+ return result;
+}
 function restoreView(s){if(!s||!acceptedHistoryTag(s.tag))return false;s=migrateReplaySnapshot(s);if(!s)return false;clearTimeout(historyTimer);historyTimer=null;restoringHistory=true;try{
  step=Math.max(0,Math.min(replay.length,Math.trunc(Number(s.step)||0)));selected=byId.get(s.selected)||null;activePath=paths.includes(s.activePath)?s.activePath:selected?.path||null;tabs=Array.isArray(s.tabs)?[...new Set(s.tabs.filter(p=>paths.includes(p)&&(firstFileStep.get(p)<=step||p===selected?.path)))]:[];if(activePath&&firstFileStep.get(activePath)>step&&selected?.path!==activePath)activePath=null;if(activePath&&!tabs.includes(activePath))tabs.push(activePath);if(selected&&selected.path!==activePath)selected=null;
  scope=groupNames.includes(s.scope)?s.scope:null;if(activePath&&!selected&&!isEmptyIntroducedFile(activePath))selected=preferredBlock(activePath);
- const legacyReturn=null; // No pre-v1 Day 05 snapshots exist.
+ const legacyReturn=null; // V1 used the same persistent-overlay model, never a locked return snapshot.
  connectionEnabled=typeof s.connectionEnabled==='boolean'?s.connectionEnabled:!!s.connectionOrigin;
  connectionOrigin=connectionEnabled?byId.get(s.connectionOrigin)||null:null;connectionReturn=null;
  if(connectionOrigin&&legacyReturn)scope=groupNames.includes(legacyReturn.scope)?legacyReturn.scope:null;
@@ -137,7 +149,7 @@ function restoreView(s){if(!s||!acceptedHistoryTag(s.tag))return false;s=migrate
  explorerOpen=s.explorerOpen!==false;$('explorer').hidden=!explorerOpen;$('explorerSplitter').hidden=!explorerOpen;$('toggleFiles').setAttribute('aria-pressed',String(explorerOpen));expandedFolders.clear();if(Array.isArray(s.folders))for(const f of s.folders)if(typeof f==='string')expandedFolders.add(f);
  renderTabs();renderEditor();renderConnections();renderFiles(true,true);if(s.selected===selected?.id)editor.scrollTop=finite(s.editorTop,0);editor.scrollLeft=finite(s.editorLeft,0);fileList.scrollTop=finite(s.filesTop,0);fileList.scrollLeft=finite(s.filesLeft,0);refresh(false);invalidate();draw();revealSelectedNode();historyKey=navKey();remember(viewSnapshot());return true
  }finally{restoringHistory=false}}
-function initializeHistory(){let saved=null;try{if(acceptedHistoryTag(window.history.state?.tag))saved=window.history.state;else{for(const key of [resumeKey]){try{const raw=localStorage.getItem(key),candidate=raw?JSON.parse(raw):null;if(candidate&&acceptedHistoryTag(candidate.tag)){saved=candidate;break}}catch{}}}}catch{}if(!restoreView(saved))setStep(0);historyReady=true;historyKey=navKey();try{window.history.scrollRestoration='manual'}catch{}writeHistory(false);
+function initializeHistory(){let saved=null;try{if(acceptedHistoryTag(window.history.state?.tag))saved=window.history.state;else{for(const key of [resumeKey,data.migration.oldResumeKey]){try{const raw=localStorage.getItem(key),candidate=raw?JSON.parse(raw):null;if(candidate&&acceptedHistoryTag(candidate.tag)){saved=candidate;break}}catch{}}}}catch{}if(!restoreView(saved))setStep(0);historyReady=true;historyKey=navKey();try{window.history.scrollRestoration='manual'}catch{}writeHistory(false);
  window.addEventListener('popstate',e=>{if(acceptedHistoryTag(e.state?.tag))restoreView(e.state)});
  window.addEventListener('pagehide',saveCurrentView);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveCurrentView()});
  editor.addEventListener('scroll',scheduleViewSave,{passive:true});fileList.addEventListener('scroll',scheduleViewSave,{passive:true})}

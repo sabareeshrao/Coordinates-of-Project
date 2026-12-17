@@ -128,7 +128,7 @@ new vm.Script(ui);const page=fs.readFileSync(path.join(dir,'index.html'),'utf8')
 for(const file of assets.scripts)assert(page.includes(file+'?v='+assets.version));
 function section(start,end){const a=ui.indexOf(start),b=ui.indexOf(end,a+start.length);assert(a>=0&&b>a,start);return ui.slice(a,b)}
 const test=vm.createContext({data:d,sources:Object.fromEntries(Object.entries(s).map(([p,v])=>[p,v.text])),byPath,byId,eventNumbers:pos,replay,blocks:[...byId.values()],paths:[...byPath.keys()],manifest:d.manifest,firstFileStep:fileSteps,groupNames:Object.keys(d.palette),domainTitles:d.domainTitles,overviewSections:d.sections,autoExpandDomain:true,step:0,
- ctx:{font:'',measureText:t=>({width:String(t).length*7})},historyTag:'resume-jd-matcher-code-ide-v1-'+d.revision.slice(0,12),replayVersion:d.replayVersion,
+ ctx:{font:'',measureText:t=>({width:String(t).length*7})},historyTag:'resume-jd-matcher-code-ide-v'+d.replayVersion+'-'+d.revision.slice(0,12),replayVersion:d.replayVersion,
  domain:p=>d.manifest[p].primary,domainTitle:k=>d.domainTitles[k]||k,base:p=>p.split('/').pop(),esc:text=>String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))});
 vm.runInContext(section('function excerpt(b){','const referenceIndex=')+
  section('function acceptedHistoryTag(tag){','function restoreView(s)')+
@@ -155,14 +155,27 @@ for(const [p,bs] of byPath){
  }
 }
 console.log('PASS actual UI line masks and exact excerpt helper for',byId.size,'blocks; full source and empty creation for',byPath.size,'files');
-// No prior Day 05 replay existed. Current snapshots are accepted and other
-// project/revision namespaces rejected, not fabricated legacy-prefix mappings.
+// All V1 prefixes and mapped IDs are independently verified against actual historical events.
 assert.equal(L.migrateReplaySnapshot({tag:'other-project',replayVersion:1,step:9}),null);
 for(let i=0;i<=replay.length;i++){
  const saved={tag:test.historyTag,replayVersion:d.replayVersion,step:i,selected:replay[i-1]?.block?.id||null};
  assert.equal(L.migrateReplaySnapshot(saved),saved);
 }
-console.log('PASS current revision session snapshot identity at every prefix; no legacy migrations');
+const old=d.migration,legacy=JSON.parse(fs.readFileSync(path.join(dir,'migration-audit.json'),'utf8'));
+assert.deepEqual(old,legacy);
+const v1raw=execFileSync('git',['-C',path.dirname(dir),'show',old.oldIDECommit+':resume-jd-matcher/project-data.js'],{encoding:'utf8'}).split('\n')[0];
+const oldData=JSON.parse(v1raw.replace(/^window.RESUME_JD_DATA=/,'').replace(/;$/,''));
+assert.deepEqual(old.oldEvents,oldData.events);assert.equal(old.oldRevision,oldData.revision);
+assert.equal(Object.keys(old.map).length,old.oldEvents.length);let max=0;const seen=new Set();let maxExtra=0;
+for(let i=0;i<=old.oldEvents.length;i++){
+ const event=old.oldEvents[i-1];if(event){const target=old.map[event];assert(pos.has(target));max=Math.max(max,pos.get(target));seen.add(target)}
+ const selected=event?.startsWith('file:')?null:event||null;
+ const migrated=L.migrateReplaySnapshot({tag:old.oldTag,replayVersion:1,step:i,selected,trace:selected,connectionOrigin:selected,connectionReturn:{step:i,selected}});
+ assert.equal(migrated.step,max);assert.equal(old.prefix[i],max);assert.equal(migrated.selected,selected?old.map[selected]:null);assert.equal(migrated.connectionReturn.step,max);
+ maxExtra=Math.max(maxExtra,max-seen.size);
+}
+assert.equal(old.maxExtraEvents,maxExtra);
+console.log('PASS current snapshots at every prefix; actual V1',old.oldEvents.length+1,'prefixes mapped minimally, max additional events',maxExtra);
 // Test stable reserved layout for adjacent same-domain block events and all
 // compact block events; allow required temporary creation/expansion transitions.
 const layouts=new Map();let stable=0,creationMarkers=0,narrow=0;
@@ -201,4 +214,4 @@ for(const [p,value] of Object.entries(s)){
 }
 const multiline=L.highlight('x = """hello\nworld"""\ny = 3\n# note','example.py');assert(multiline[1].includes('string'));assert(!multiline[2].includes('string'));assert(multiline[3].includes('comment'));
 console.log('PASS syntax lexer text preservation for all indexed files and Python multiline string ending');
-console.log('PASS offline verification:',audit.blocks,'coordinates;',audit.steps,'events;',Object.keys(audit.counts).length,'domains; no legacy prefixes. Real browser QA is separate.');
+console.log('PASS offline verification:',audit.blocks,'coordinates;',audit.steps,'events;',Object.keys(audit.counts).length,'domains; V1 migration verified. Real browser QA is separate.');

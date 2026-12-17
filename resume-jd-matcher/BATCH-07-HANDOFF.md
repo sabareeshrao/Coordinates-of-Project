@@ -1,0 +1,34 @@
+# Day 05 Batch 7 — Final acceptance
+
+Application pin: [93bb2051a8179c88b2d9225b48d53bf87d6bafc5](https://github.com/sabareeshrao/Coordinates-of-Project/tree/93bb2051a8179c88b2d9225b48d53bf87d6bafc5/resume-jd-matcher/project). V2 static educational replay candidate. Repository visibility verified public; unchanged. Not a hosted Streamlit runtime. Original archived baseline remains byte-identical. No private resumes, credentials or generated uploaded files published.
+
+## Requirements reconciliation
+
+| Task | Evidence |
+|---|---|
+| 53 | [Final application README](project/README.md) includes actual architecture, local commands, limitations, evidence and release links. |
+| 54 | [Contracts](project/docs/contracts.md), [extraction/privacy](project/docs/extraction.md), [scoring](project/docs/scoring.md), [local application](project/docs/application.md), [evaluation](project/docs/evaluation.md), [fixture provenance](project/fixtures/README.md) reviewed together with implementation, preserved baseline and actual tests. |
+| 55 | [Results](project/results.md), gold/source hashes, saved outputs and reports independently checked by release-audit.py. No live results fabricated. |
+| 56 | [Coverage](coverage.md), [dependency audit](dependency-audit.json), [history](history-audit.md), [migration](migration-audit.json), [pin inventory](pinned-inventory.json), independent AST/Node verifier. |
+| 57 | Application 242 passing local tests; V2 browser acceptance to be recorded from CI. |
+| 58 | Workflow includes locked application and isolated baseline setup, provider-disabled suite, all probes, live Pending preflight, real local Streamlit browser, independent replay regeneration and actual IDE Chromium tests. |
+| 59–60 | Candidate release, catalog and live Pages verification pending exact candidate CI and deployment confirmation. |
+
+## Final fixes and independent re-audit
+
+- README replaced stale batch-stage instructions and adds a source-grounded architecture diagram. Streamlit invalidates stale reviews on mode/source/upload/live authorization changes; added AppTest regression. Browser smoke supports Playwright-managed Chromium and tests upload, CSV/ZIP, viewport and invalidation. Historical test summary CLI had a hardcoded command and silently overwrote its historical artifact; fixed explicit new output path, exclusive write, actual JUnit basename and stdout-only default. Original Batch 5 summary restored unchanged; new Batch 7 aggregate recorded.
+- Source/privacy review: parser byte/page/ZIP/text/time caps, exact shipped registry approval plus independent provider verification, no raw contact or fallback private-view provider, Pydantic and grounding validation, bounded retry, evidence relevance, separate arithmetic and per-item gate, safe exports, session invalidation, no ranking/hiring. Real arbitrary-private redaction cannot be certified; it remains fail-closed for provider access. No real provider authorized.
+- Independent release-audit.py does not import the matcher, recomputes exact gold spans/item sets, anchored precision dates, TP/FP/FN, precision/recall/F1, required-score arithmetic and exact sample quotes, pair deltas, failure controls, workload counts and p50/p95 denominator, reference provenance. 100/0/8 across 108 known; 22/23 calendar dates; 13 extraction attempts including one retry; five paired scores 0 maximum delta; 14 adversarial pass; 50 workload, 47 attempts/5 retries/88 admitted document calls + shared JD 1; cost and live metrics null. These are scripted regression observations only. Baseline native common PDF 9/15. Actual protected-data/fairness review by independent experts not conducted.
+- Local actual `uv run --locked pytest -q --junitxml=results/batch7-pytest.xml`: 242 passed in 24.25 s; re-run after summary CLI fix 242 passed in 26.85 s. 76-package lock, 6 original blobs and 32 hashes verified. All ten existing probe commands reproduced; 50-document rerun 2.02119s, 24.7379 docs/s (simulated service, not live provider latency). Baseline/evaluation historical captures remain unchanged. Initial intermediate app-only CI failed because Python playwright==1.62.1 unavailable (corrected to 1.62.0); intermediate replay pin mismatch expected before regeneration, not a release pass.
+
+## Reconciled final source inventory
+
+93 tracked application files, 86 indexed, seven excluded (six preserved baseline files and generated uv.lock), zero unreadable. 805 exact nonoverlapping source ranges and 86 file creation events = 891 steps; 23 populated educational domains; 20 mixed files. 15,117 mapped physical lines, 14,480/14,480 nonblank; 255 record identities in 56 grouped blocks. 1,547 directed references and 1,719 hard constraints; naive path order 404 static / 672 hard violations, final 0/0. No combined SCC/deferred edges; 142 unresolved typed/dynamic and 273 external import sites, not inferred runtime traces. 92 file switches, 15 phase runs. Actual authored history through pin includes 9 Day 05 path milestones including V1 IDE/evidence and final app; not historical block chronology.
+
+Exact V1 migration: 888 old prefixes (0–887) map minimally by source range or reviewed changed symbol/heading, old completion maps to 890/891; at most six additionally revealed events. Current IDs for unchanged ranges stable, unrelated sessions rejected. No earlier projects or AGENTS changed. Narrow viewport explorer max width now leaves more editor space. Tooltip may transiently overlap labels, pan/scroll still required in dense/narrow views.
+
+Actual local generator rebuilt **29 byte-identical artifacts** with alternate hash seed; verify-ast.py 316 functions/methods/tests, 59 class headers, 215 class-field declarations; Node all 891 forward + reverse events, 805 excerpts and line masks, 86 empty creations/full files, 888 prior prefixes, 2,026 stable adjacent layouts, 172 compact creation checks, 891 narrow events. No actual local Chromium executable; runner browser remains required for visual and real clipboard checks. See [preview](PREVIEW.md) for commands. V1 actual real-browser record in BATCH-06. V2 evidence to be appended after CI.
+
+## Outstanding provider prerequisites
+
+Actual baseline and enhanced live extraction comparison, live rubric quality, model-dependent paired variance, reference agreement, real costs/token/latency require explicitly authorized server-side OPENAI_API_KEY, gpt-4o-mini access, provider network/quota and exact fictional benchmark; paired swaps require independently reviewed/pinned variant registry before live admission. No independent human gold annotation, private resume security review, general fairness or employment efficacy claim. No hosted Streamlit deployment requested or attempted. Future OCR, layout-aware parsing, multilingual handling and production security review remain future work.

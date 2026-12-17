@@ -159,6 +159,11 @@ const server=http.createServer((req,res)=>{
     await page.waitForFunction(z=>window.CODE_IDE.camera.zoom!==z,zoomBefore);
     assert.equal(await page.evaluate(()=>window.CODE_IDE.state.step),2);
     await page.locator('#resetMap').click();
+    const rotation=await page.evaluate(()=>window.CODE_IDE.camera.yaw);
+    await page.keyboard.down('Shift');await page.mouse.move(beforeCanvas.x+25,beforeCanvas.y+40);await page.mouse.down();
+    await page.mouse.move(beforeCanvas.x+85,beforeCanvas.y+70,{steps:4});await page.mouse.up();await page.keyboard.up('Shift');
+    assert.notEqual(await page.evaluate(()=>window.CODE_IDE.camera.yaw),rotation,'shift drag rotates map');
+    await page.locator('#resetMap').click();
     // Scoped canvas click and double click on actual rendered coordinate.
     await page.locator('#domainToggle').click();
     const coordinate=await page.evaluate(()=>{const ide=window.CODE_IDE;ide.draw();const p=ide.hits.find(x=>x.b?.id===ide.state.selected?.id&&!x.connectionBadge);return p?{x:p.x,y:p.y,id:p.b.id}:null});
@@ -223,10 +228,28 @@ const server=http.createServer((req,res)=>{
     await page.locator('#prev').click();await page.waitForFunction(n=>window.CODE_IDE.state.step===n-1,stats.events);
     await page.locator('#next').click();await page.waitForFunction(n=>window.CODE_IDE.state.step===n,stats.events);
     await page.screenshot({path:path.join(root,'qa','narrow.png')});
-    // There is no prior Day 05 replay. Explicitly reject an unrelated project snapshot.
+    // Actual V1 migration in browser plus unrelated-project rejection.
     const invalid=await page.evaluate(()=>window.CODE_IDE.migrateReplaySnapshot({tag:'other-project',replayVersion:1,step:999}));
     assert.equal(invalid,null);
+    const migrated=await page.evaluate(()=>{const ide=window.CODE_IDE,m=window.RESUME_JD_DATA.migration;
+      const oldId=m.oldEvents.find(x=>!x.startsWith('file:'));
+      return {actual:ide.migrateReplaySnapshot({tag:m.oldTag,replayVersion:1,step:2,selected:oldId}),expected:m.map[oldId],prefix:m.prefix[2]};
+    });
+    assert.equal(migrated.actual.selected,migrated.expected);assert.equal(migrated.actual.step,migrated.prefix);
+    // Actual stored V1 state on a fresh browser context, not just a helper call.
+    const legacyContext=await browser.newContext({viewport:{width:1440,height:900}});
+    const legacyPage=await legacyContext.newPage();await legacyPage.goto('http://127.0.0.1:'+server.address().port+'/');
+    const expectedLegacy=await legacyPage.evaluate(()=>{const ide=window.CODE_IDE,m=window.RESUME_JD_DATA.migration,old=m.oldEvents[1];
+      localStorage.removeItem(ide.resumeKey);
+      localStorage.setItem(m.oldResumeKey,JSON.stringify({tag:m.oldTag,replayVersion:1,step:2,selected:old,activePath:old.split('#L')[0],tabs:[old.split('#L')[0]],inspecting:true}));
+      return {step:m.prefix[2],id:m.map[old]};
+    });
+    // A new tab has no current history state to take priority over the V1 key.
+    const resumed=await legacyContext.newPage();await resumed.goto('http://127.0.0.1:'+server.address().port+'/');
+    await resumed.waitForFunction(x=>window.CODE_IDE?.state.step===x.step&&window.CODE_IDE.state.selected?.id===x.id,expectedLegacy);
+    await resumed.reload();await resumed.waitForFunction(x=>window.CODE_IDE?.state.step===x.step&&window.CODE_IDE.state.selected?.id===x.id,expectedLegacy);
+    await legacyContext.close();
     assert.deepEqual(errors,[]);
-    console.log('PASS real Chrome release acceptance',{...stats,clipboardChecks:copied,desktopAndNarrow:true,legacyReleases:0});
+    console.log('PASS real Chrome release acceptance',{...stats,clipboardChecks:copied,desktopAndNarrow:true,legacyReleases:1});
   }finally{if(browser)await browser.close();server.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

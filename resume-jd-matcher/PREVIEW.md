@@ -1,8 +1,8 @@
-# Resume ↔ Job Description Matcher — Day 05 V1 (Batch 6 QA candidate)
+# Resume ↔ Job Description Matcher — Day 05 V2 — final release candidate
 
-Static, source-only Code Coordinate IDE. The actual application stays in project/; this page does not upload or execute resumes, run Python or contact the model. [Open IDE](index.html) · [Coverage](coverage.html) · [Actual Git history](history.html) · [Batch 6 handoff](BATCH-06-HANDOFF.md).
+Static, source-only Code Coordinate IDE. The actual application stays in project/; this page does not upload or execute resumes, run Python or contact the model. [Open IDE](index.html) · [Coverage](coverage.html) · [Actual Git history](history.html) · [Final handoff](BATCH-07-HANDOFF.md).
 
-Pinned enhanced application: 2e2845e5e8ee7a1501c55d9598a6f1d63e478e0a. 802 source coordinates + 85 empty file events = 887 steps in 23 educational domains. Exact source is loaded from versioned local JS parts, never a mutable branch. The learning replay is reconstructed; links are direct source references and not runtime traces. No previous Day 05 replay exists.
+Pinned enhanced application: 93bb2051a8179c88b2d9225b48d53bf87d6bafc5. 805 source coordinates + 86 empty file events = 891 steps in 23 educational domains. Exact source is loaded from versioned local JS parts, never a mutable branch. The learning replay is reconstructed; links are direct source references and not runtime traces. Saved V1 progress migrates via migration-audit.json (888 prefixes; maximum six extra events).
 
 ## Reproduce from the repository checkout
 
@@ -21,6 +21,6 @@ For real browser QA from this directory, install Playwright Chromium:
     npx playwright-core install --with-deps chromium
     node browser-smoke.cjs
 
-The test starts its own loopback server; screenshots are ignored in qa/. Alternatively set CHROMIUM_PATH to a genuine executable. No provider key needed. Local launch failed because the Chromium wrapper's executable was missing. Subsequently [GitHub Actions run 49995525048](https://github.com/sabareeshrao/Coordinates-of-Project/actions/runs/49995525048) passed both replay and real Chromium browser checks on the exact IDE commit 24e9bf01626293d4e87039ab693974eacea878a8. All 802 clipboard checks passed, and both [viewport screenshots](https://github.com/sabareeshrao/Coordinates-of-Project/actions/runs/49995525048/artifacts/17089272291) were downloaded and reviewed. The narrow editor is tight with all panes open; hide/resize the explorer when needed. CI verifies the source-only candidate without publishing a release. Batch 7 must verify the deployed revision before catalog entry.
+The test starts its own loopback server; screenshots are ignored in qa/. Alternatively set CHROMIUM_PATH to a genuine executable. No provider key needed. Local launch failed because the Chromium wrapper's executable was missing. Subsequently [GitHub Actions run 49995525048](https://github.com/sabareeshrao/Coordinates-of-Project/actions/runs/49995525048) passed both replay and real Chromium browser checks on the exact IDE commit 24e9bf01626293d4e87039ab693974eacea878a8. On V1, all 802 clipboard checks passed, and both [viewport screenshots](https://github.com/sabareeshrao/Coordinates-of-Project/actions/runs/49995525048/artifacts/17089272291) were downloaded and reviewed. The narrow editor is tight with all panes open; hide/resize the explorer when needed. CI verifies the source-only candidate without publishing a release. V2 acceptance evidence is recorded in the final handoff; GitHub Pages serves only the static source/replay, not the app.
 
 Separate application demo: follow [project/README.md](project/README.md) and [safe local application instructions](project/docs/application.md). The recorded scripted and real-model-Pending measurements remain in [project/results.md](project/results.md); no runtime execution is simulated as actual provider activity.
