@@ -1,0 +1,98 @@
+{
+  "critic_scores": [
+    "6",
+    "6"
+  ],
+  "draft_digests": [
+    "30858fc2998669428eb37d01969cad9e7fad6b2cde48db2cb5a670c36e28e498",
+    "ec62646b1b32987e24249a9145345b7b3cf15defb855c0fd8bd6eb13b76bfc18"
+  ],
+  "drafts": 2,
+  "judge_scores": [
+    "6.4",
+    "7"
+  ],
+  "memory": {
+    "after_reset_active": 0,
+    "approved": 1,
+    "frozen_preserved": true,
+    "heldout_retrieved": 1,
+    "heldout_snapshot": "d85c4138bcf4766cfbbeb6b185044a8f822a7ead15a13d0e31e2590fe0467c55",
+    "heldout_updates": 0,
+    "pending": 2,
+    "snapshot": "d85c4138bcf4766cfbbeb6b185044a8f822a7ead15a13d0e31e2590fe0467c55"
+  },
+  "nodes": [
+    {
+      "attempts": [
+        1,
+        2,
+        3
+      ],
+      "detail": "",
+      "round": 0,
+      "stage": "initial_search",
+      "status": "ok"
+    },
+    {
+      "attempts": [
+        4
+      ],
+      "detail": "",
+      "round": 0,
+      "stage": "actor",
+      "status": "ok"
+    },
+    {
+      "attempts": [
+        5
+      ],
+      "detail": "",
+      "round": 0,
+      "stage": "critic",
+      "status": "ok"
+    },
+    {
+      "attempts": [
+        6
+      ],
+      "detail": "",
+      "round": 1,
+      "stage": "revision_search",
+      "status": "ok"
+    },
+    {
+      "attempts": [
+        7
+      ],
+      "detail": "",
+      "round": 1,
+      "stage": "revisor",
+      "status": "ok"
+    },
+    {
+      "attempts": [
+        8
+      ],
+      "detail": "",
+      "round": 1,
+      "stage": "critic",
+      "status": "ok"
+    },
+    {
+      "attempts": [],
+      "detail": "",
+      "round": 1,
+      "stage": "finalize",
+      "status": "ok"
+    }
+  ],
+  "provenance": "scripted_not_measured",
+  "provider_attempts": 0,
+  "schema_version": 1,
+  "selected_round": 0,
+  "stop": "diminishing_returns",
+  "task": "T01",
+  "writer_model_attempts": 4,
+  "writer_search_attempts": 4
+}

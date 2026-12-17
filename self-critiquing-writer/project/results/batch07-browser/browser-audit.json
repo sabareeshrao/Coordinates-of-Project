@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "browser": "158.0.8127.0",
+  "loopback": true,
+  "desktop": {
+    "width": 1440,
+    "height": 1000,
+    "checks": [
+      "actual writer",
+      "score rubric",
+      "adjacent unified diff",
+      "source link",
+      "revision log",
+      "memory freeze",
+      "evaluation report",
+      "live admission block",
+      "JSON and Markdown download"
+    ]
+  },
+  "mobile": {
+    "width": 390,
+    "height": 844,
+    "dimensions": {
+      "viewport": 390,
+      "document": 390,
+      "main": 390,
+      "mainScroll": 390
+    },
+    "checks": [
+      "actual writer",
+      "no horizontal page overflow",
+      "keyboard focus",
+      "JSON download"
+    ]
+  },
+  "external_origins": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "real_provider_attempts": 0,
+  "downloads": {
+    "desktop-run.json": "da640d6ca4ed63398d4e839d63b92113b4b314c426f4d2a1444702826b6c0795",
+    "desktop-selected.md": "51aae085446666e0a07ae87dc23c453d23e6813fe460f7ba8b45b686483ed7f3",
+    "desktop-frozen.json": "b91955d474d243a1173a939827d854abe8744f4cd4795ea0372a92490d96fd12",
+    "desktop-experiment.json": "a1ad64c71adac1c8688c3867f0a297e3111c40a6a84f853d2521e4e4195992a9",
+    "mobile-run.json": "5447f3f4c350056df09951fad9b36ed40c9f6570da73934a39d707b75e3b4c06"
+  }
+}

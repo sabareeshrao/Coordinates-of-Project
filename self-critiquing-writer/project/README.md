@@ -1,6 +1,6 @@
 # Self-Critiquing Technical Writer — Day 06
 
-**Batches 01–06 foundation, provider contracts, actual offline writer graph, durable lesson memory, independent judge/calibration pipeline and evaluation harness complete offline. Genuine human calibration, live benchmarks, Streamlit UI and Code Coordinate IDE remain Pending/later batches.**
+**Batches 01–07 foundation, provider contracts, actual offline writer graph, durable lesson memory, independent judge/calibration pipeline, evaluation harness and locally verified Streamlit UI complete offline. Genuine human calibration, live benchmarks and the Code Coordinate IDE remain Pending/later batches.**
 
 A LangGraph technical writer that drafts with evidence, receives rubric-based critique, searches to fix problems, revises, and retains deduplicated generalizable lessons across independent tasks. Evaluation uses a separate judge and held-out memory experiment. See [the nine-batch plan](../BATCH-PLAN.md).
 
@@ -138,3 +138,20 @@ The independent judge fixture does not establish real quality or human agreement
 the memory fixture does not manufacture a positive lift. Actual local latency is
 recorded; offline provider-reported tokens and live prices/costs are null. Full
 raw records are gzip JSONL; see the manifest for the exact source and task hashes.
+
+
+## Batch 07 — local Streamlit workspace
+
+Run `uv run --locked streamlit run app.py` from this directory and open the printed
+loopback URL (default http://127.0.0.1:8501). Offline is the default; no API keys are needed.
+The workspace invokes the real pinned writer graph and exposes its progress, drafts,
+rubric/issue quotes, search and evidence, revision diff, best draft, stop reason,
+separate writer/judge usage, local lesson review/freeze/reset and the Batch 06 report.
+Run exports include a canonical digest and safe selected Markdown. Only exact reviewed
+tasks/audiences/requirements are admitted; held-out memory is OFF or frozen read-only.
+Live writing requires an independently reviewed, exact, one-shot local grant and explicit
+confirmation; live memory/judge dispatch is deliberately not enabled in this UI.
+See [Batch 07 handoff](../BATCH-07-HANDOFF.md) for all tasks, live authorization,
+reproduction commands, evidence and limitations. [Real browser captures and exports](results/batch07-browser/)
+document desktop and narrow viewport interactions. The local app is not a static Pages
+deployment; the Code Coordinate IDE and publication are Batches 08 and 09.

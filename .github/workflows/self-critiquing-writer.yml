@@ -1,4 +1,4 @@
-name: Day 06 technical writer foundation, graph, memory, judge and evaluation
+name: Day 06 technical writer foundation, graph, memory, judge, evaluation and Streamlit
 on:
   push:
     paths:
@@ -38,11 +38,12 @@ jobs:
           out="${RUNNER_TEMP}/day06-foundation"
           mkdir -p "$out"
           uv run --locked pytest -q tests/test_registry.py tests/test_settings.py tests/test_rubric.py tests/test_stack.py --junitxml="$out/batch01-pytest.xml"
-          uv run --locked pytest -q --ignore=tests/test_batch03_graph.py --ignore=tests/test_batch04_memory.py --ignore=tests/test_batch05_judge.py --ignore=tests/test_batch06_experiment.py --junitxml="$out/batch02-pytest.xml"
-          uv run --locked pytest -q --ignore=tests/test_batch04_memory.py --ignore=tests/test_batch05_judge.py --ignore=tests/test_batch06_experiment.py --junitxml="$out/batch03-pytest.xml"
-          uv run --locked pytest -q --ignore=tests/test_batch05_judge.py --ignore=tests/test_batch06_experiment.py --junitxml="$out/batch04-pytest.xml"
-          uv run --locked pytest -q --ignore=tests/test_batch06_experiment.py --junitxml="$out/batch05-pytest.xml"
-          uv run --locked pytest -q --junitxml="$out/batch06-pytest.xml"
+          uv run --locked pytest -q --ignore=tests/test_batch03_graph.py --ignore=tests/test_batch04_memory.py --ignore=tests/test_batch05_judge.py --ignore=tests/test_batch06_experiment.py --ignore=tests/test_batch07_workspace.py --junitxml="$out/batch02-pytest.xml"
+          uv run --locked pytest -q --ignore=tests/test_batch04_memory.py --ignore=tests/test_batch05_judge.py --ignore=tests/test_batch06_experiment.py --ignore=tests/test_batch07_workspace.py --junitxml="$out/batch03-pytest.xml"
+          uv run --locked pytest -q --ignore=tests/test_batch05_judge.py --ignore=tests/test_batch06_experiment.py --ignore=tests/test_batch07_workspace.py --junitxml="$out/batch04-pytest.xml"
+          uv run --locked pytest -q --ignore=tests/test_batch06_experiment.py --ignore=tests/test_batch07_workspace.py --junitxml="$out/batch05-pytest.xml"
+          uv run --locked pytest -q --ignore=tests/test_batch07_workspace.py --junitxml="$out/batch06-pytest.xml"
+          uv run --locked pytest -q --junitxml="$out/batch07-pytest.xml"
           uv run --locked python tools/probe_batch02.py > "$out/batch02-probe.json"
           cmp "$out/batch02-probe.json" results/batch02-probe.json
           python tools/audit_batch02.py --results-dir "$out" > "$out/batch02-audit.json"
@@ -74,6 +75,10 @@ jobs:
           uv run --locked python tools/probe_batch06.py --live-preflight > "$out/batch06-live-preflight-cli.json" || rc=$?
           test "$rc" = 2
           cmp "$out/batch06-live-preflight-cli.json" "$out/batch06-live-preflight.json"
+          uv run --locked python tools/probe_batch07.py --results-dir "$out"
+          cmp "$out/batch07-probe.json" results/batch07-probe.json
+          cmp "$out/batch07-selected.md" results/batch07-selected.md
+          python tools/audit_batch07.py --results-dir "$out" > "$out/batch07-audit.json"
           rm "$out/batch06-index-reproduced.jsonl" "$out/batch06-index-committed.jsonl"
           (cd baseline && uv run --locked python preflight.py) > "$out/baseline-preflight.json"
           PYTHONPATH=src uv run --locked python -m technical_writer.preflight > "$out/offline-preflight.json"
@@ -86,4 +91,42 @@ jobs:
         with:
           name: day06-foundation-evidence
           path: ${{ runner.temp }}/day06-foundation/
+          if-no-files-found: warn
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: self-critiquing-writer/project
+    env:
+      OPENAI_API_KEY: ''
+      TAVILY_API_KEY: ''
+      LANGSMITH_TRACING: 'false'
+      LANGCHAIN_TRACING_V2: 'false'
+      LANGCHAIN_TRACING: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install locked app and real Chromium
+        run: |
+          python -m pip install uv==0.13.15
+          uv sync --locked
+          npm install --prefix "$RUNNER_TEMP/day06-browser-deps" --no-save --no-package-lock playwright-core@1.62.1
+          "$RUNNER_TEMP/day06-browser-deps/node_modules/.bin/playwright-core" install --with-deps chromium
+      - name: Exercise the loopback app and audit browser downloads
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/day06-browser-deps/node_modules"
+          node tools/browser_batch07.cjs "$RUNNER_TEMP/day06-browser"
+          python tools/audit_batch07.py --browser-only --browser-dir "$RUNNER_TEMP/day06-browser" > "$RUNNER_TEMP/day06-browser/independent-browser-audit.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: day06-streamlit-browser-evidence
+          path: ${{ runner.temp }}/day06-browser/
           if-no-files-found: warn

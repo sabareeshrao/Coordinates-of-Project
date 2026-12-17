@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "config": {
+    "namespace": "writer-local",
+    "embedding": {
+      "model": "scripted-hash-v1",
+      "dimensions": 128
+    },
+    "max_lessons": 64,
+    "dedupe_threshold": 0.9,
+    "retrieval_floor": 0.01
+  },
+  "revision": 0,
+  "lessons": []
+}

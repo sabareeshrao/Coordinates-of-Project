@@ -1,0 +1,1984 @@
+{
+  "schema_version": 1,
+  "sha256": "d73098e824882bd1d8b2f46cfa684d652586a2c8b3d630b10993c1b28c8cf05f",
+  "workspace": {
+    "spec": {
+      "task_id": "T01",
+      "audience": "Backend engineer familiar with SQL indexes but new to vector databases.",
+      "requirements": [
+        "How each index organizes vectors and searches candidates",
+        "Index construction and training requirements",
+        "Recall, query latency, memory and build-time trade-offs",
+        "Update behavior and operational tuning",
+        "How to benchmark both on the same dataset"
+      ],
+      "mode": "offline",
+      "memory_mode": "off",
+      "namespace": "writer-local",
+      "snapshot": null,
+      "budget": {
+        "max_revisions": 3,
+        "initial_searches": 3,
+        "searches_per_revision": 3,
+        "max_search_calls": 12,
+        "max_results_per_search": 5,
+        "max_model_attempts": 24,
+        "max_embedding_attempts": 12,
+        "max_retries_per_operation": 1,
+        "max_input_tokens": 120000,
+        "max_output_tokens": 20000,
+        "max_draft_words": 700,
+        "request_timeout_seconds": 30,
+        "task_timeout_seconds": 300,
+        "max_cost_cents": 200
+      },
+      "independent_judge": true,
+      "live_bundle_digest": null
+    },
+    "run": {
+      "graph": {
+        "report": {
+          "task_id": "T01",
+          "task_fingerprint": "6c72b2902db722719547efa3ca5cf0f3b3b1b4592e2424b3e62d33d8df28783b",
+          "mode": "offline",
+          "drafts": [
+            {
+              "task_id": "T01",
+              "round": 0,
+              "title": "Scripted technical writing example",
+              "claims": [
+                {
+                  "text": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; compare training needs, recall, memory and latency on the same workload.",
+                  "citations": [
+                    {
+                      "evidence_id": "E-f93d0309a970b211a44927e76f1f1fd0a7e9c2f44a6cd03458db865790773ba4",
+                      "quote": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; compare training needs, recall, memory and latency on the same workload."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "task_id": "T01",
+              "round": 1,
+              "title": "Scripted technical writing example",
+              "claims": [
+                {
+                  "text": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; compare training needs, recall, memory and latency on the same workload.",
+                  "citations": [
+                    {
+                      "evidence_id": "E-f93d0309a970b211a44927e76f1f1fd0a7e9c2f44a6cd03458db865790773ba4",
+                      "quote": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; compare training needs, recall, memory and latency on the same workload."
+                    }
+                  ]
+                },
+                {
+                  "text": "Compare HNSW search depth and IVF probe count against exact neighbors on a fixed query set; increase either setting only after measuring the recall and latency trade-off.",
+                  "citations": [
+                    {
+                      "evidence_id": "E-93a3bac899037e75dc5066e515791664bad5a62718cf6dfc3847ea80d5201042",
+                      "quote": "Compare HNSW search depth and IVF probe count against exact neighbors on a fixed query set; increase either setting only after measuring the recall and latency trade-off."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "critiques": [
+            {
+              "task_id": "T01",
+              "round": 0,
+              "draft_fingerprint": "30858fc2998669428eb37d01969cad9e7fad6b2cde48db2cb5a670c36e28e498",
+              "scores": {
+                "correctness": 6,
+                "completeness": 6,
+                "clarity": 6,
+                "evidence": 6,
+                "concision": 6
+              },
+              "issues": [
+                {
+                  "id": "I-01",
+                  "criterion": "completeness",
+                  "quote": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; comp",
+                  "explanation": "Scripted recurring writing-method gap, not a measured defect.",
+                  "proposed_fix": "Compare vector index trade-offs against exact search on representative queries and report recall, latency and memory together.",
+                  "missing_requirement": ""
+                },
+                {
+                  "id": "I-02",
+                  "criterion": "clarity",
+                  "quote": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; comp",
+                  "explanation": "Scripted recurring writing-method gap, not a measured defect.",
+                  "proposed_fix": "Include a concrete example for the stated audience and explain the expected behavior and failure case.",
+                  "missing_requirement": ""
+                }
+              ],
+              "search_queries": [
+                "How each index organizes vectors and searches candidates"
+              ]
+            },
+            {
+              "task_id": "T01",
+              "round": 1,
+              "draft_fingerprint": "ec62646b1b32987e24249a9145345b7b3cf15defb855c0fd8bd6eb13b76bfc18",
+              "scores": {
+                "correctness": 6,
+                "completeness": 6,
+                "clarity": 6,
+                "evidence": 6,
+                "concision": 6
+              },
+              "issues": [
+                {
+                  "id": "I-01",
+                  "criterion": "completeness",
+                  "quote": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; comp",
+                  "explanation": "Scripted recurring writing-method gap, not a measured defect.",
+                  "proposed_fix": "Compare vector index trade-offs against exact search on representative queries and report recall, latency and memory together.",
+                  "missing_requirement": ""
+                },
+                {
+                  "id": "I-02",
+                  "criterion": "clarity",
+                  "quote": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; comp",
+                  "explanation": "Scripted recurring writing-method gap, not a measured defect.",
+                  "proposed_fix": "Include a concrete example for the stated audience and explain the expected behavior and failure case.",
+                  "missing_requirement": ""
+                }
+              ],
+              "search_queries": [
+                "How each index organizes vectors and searches candidates"
+              ]
+            }
+          ],
+          "revisions": [
+            {
+              "previous_draft_fingerprint": "30858fc2998669428eb37d01969cad9e7fad6b2cde48db2cb5a670c36e28e498",
+              "draft": {
+                "task_id": "T01",
+                "round": 1,
+                "title": "Scripted technical writing example",
+                "claims": [
+                  {
+                    "text": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; compare training needs, recall, memory and latency on the same workload.",
+                    "citations": [
+                      {
+                        "evidence_id": "E-f93d0309a970b211a44927e76f1f1fd0a7e9c2f44a6cd03458db865790773ba4",
+                        "quote": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; compare training needs, recall, memory and latency on the same workload."
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Compare HNSW search depth and IVF probe count against exact neighbors on a fixed query set; increase either setting only after measuring the recall and latency trade-off.",
+                    "citations": [
+                      {
+                        "evidence_id": "E-93a3bac899037e75dc5066e515791664bad5a62718cf6dfc3847ea80d5201042",
+                        "quote": "Compare HNSW search depth and IVF probe count against exact neighbors on a fixed query set; increase either setting only after measuring the recall and latency trade-off."
+                      }
+                    ]
+                  }
+                ]
+              },
+              "changes": [
+                {
+                  "issue_id": "I-01",
+                  "description": "Scripted supplement added; resolution is not independently verified."
+                },
+                {
+                  "issue_id": "I-02",
+                  "description": "Scripted supplement added; resolution is not independently verified."
+                }
+              ]
+            }
+          ],
+          "selected_round": 0,
+          "stop_reason": "diminishing_returns",
+          "usage": {
+            "mode": "offline",
+            "entries": [
+              {
+                "attempt": 1,
+                "operation": "search",
+                "role": null,
+                "request_digest": "9de54ed872f2040d9891d3b332a58db150fb4cde5c690c17cc1f143ef039785b",
+                "mode": "offline",
+                "status": "ok",
+                "reserved": {
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "search_credits": 1,
+                  "embedding_tokens": 0
+                },
+                "reported": {
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "search_credits": 1,
+                  "embedding_tokens": 0
+                },
+                "measurement": "scripted",
+                "reserved_cost_microusd": 0,
+                "configured_cost_microusd": null,
+                "elapsed_ms": 3
+              },
+              {
+                "attempt": 2,
+                "operation": "search",
+                "role": null,
+                "request_digest": "7501419dd9d0038e3a0dad998beba529f8754bbdadd73dee23a4c5af86ea444e",
+                "mode": "offline",
+                "status": "ok",
+                "reserved": {
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "search_credits": 1,
+                  "embedding_tokens": 0
+                },
+                "reported": {
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "search_credits": 1,
+                  "embedding_tokens": 0
+                },
+                "measurement": "scripted",
+                "reserved_cost_microusd": 0,
+                "configured_cost_microusd": null,
+                "elapsed_ms": 3
+              },
+              {
+                "attempt": 3,
+                "operation": "search",
+                "role": null,
+                "request_digest": "34ef1dd847910c5d627a6e5fd0d87ee7d1442275731e223ec140246f1de809f5",
+                "mode": "offline",
+                "status": "ok",
+                "reserved": {
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "search_credits": 1,
+                  "embedding_tokens": 0
+                },
+                "reported": {
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "search_credits": 1,
+                  "embedding_tokens": 0
+                },
+                "measurement": "scripted",
+                "reserved_cost_microusd": 0,
+                "configured_cost_microusd": null,
+                "elapsed_ms": 4
+              },
+              {
+                "attempt": 4,
+                "operation": "model",
+                "role": "actor",
+                "request_digest": "3cc9ae863d6bfeab799a278ad5994e7fe75fdbd98210d0c67553fc0f88cdff58",
+                "mode": "offline",
+                "status": "ok",
+                "reserved": {
+                  "input_tokens": 3336,
+                  "output_tokens": 1500,
+                  "search_credits": 0,
+                  "embedding_tokens": 0
+                },
+                "reported": {
+                  "input_tokens": 100,
+                  "output_tokens": 40,
+                  "search_credits": 0,
+                  "embedding_tokens": 0
+                },
+                "measurement": "scripted",
+                "reserved_cost_microusd": 0,
+                "configured_cost_microusd": null,
+                "elapsed_ms": 0
+              },
+              {
+                "attempt": 5,
+                "operation": "model",
+                "role": "critic",
+                "request_digest": "12e44c20799e22c650aa79ba78d50510d038cf6d0beff5fbdb2d3e4b97b2ab56",
+                "mode": "offline",
+                "status": "ok",
+                "reserved": {
+                  "input_tokens": 5035,
+                  "output_tokens": 1500,
+                  "search_credits": 0,
+                  "embedding_tokens": 0
+                },
+                "reported": {
+                  "input_tokens": 100,
+                  "output_tokens": 40,
+                  "search_credits": 0,
+                  "embedding_tokens": 0
+                },
+                "measurement": "scripted",
+                "reserved_cost_microusd": 0,
+                "configured_cost_microusd": null,
+                "elapsed_ms": 0
+              },
+              {
+                "attempt": 6,
+                "operation": "search",
+                "role": null,
+                "request_digest": "2aa5004809a420f17a9c42dd2929ad97862d7f2756693dbab9e75efa0e509767",
+                "mode": "offline",
+                "status": "ok",
+                "reserved": {
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "search_credits": 1,
+                  "embedding_tokens": 0
+                },
+                "reported": {
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "search_credits": 1,
+                  "embedding_tokens": 0
+                },
+                "measurement": "scripted",
+                "reserved_cost_microusd": 0,
+                "configured_cost_microusd": null,
+                "elapsed_ms": 3
+              },
+              {
+                "attempt": 7,
+                "operation": "model",
+                "role": "revisor",
+                "request_digest": "e94ff07cc9b4f1efa0a433cc4ac668a0a22db793ecd9222506e99a8503b6bc05",
+                "mode": "offline",
+                "status": "ok",
+                "reserved": {
+                  "input_tokens": 6169,
+                  "output_tokens": 1500,
+                  "search_credits": 0,
+                  "embedding_tokens": 0
+                },
+                "reported": {
+                  "input_tokens": 100,
+                  "output_tokens": 40,
+                  "search_credits": 0,
+                  "embedding_tokens": 0
+                },
+                "measurement": "scripted",
+                "reserved_cost_microusd": 0,
+                "configured_cost_microusd": null,
+                "elapsed_ms": 0
+              },
+              {
+                "attempt": 8,
+                "operation": "model",
+                "role": "critic",
+                "request_digest": "d9289ec0cebb541120cacbb64785078a9cc19a448d6a559b2f32f2889eba10ae",
+                "mode": "offline",
+                "status": "ok",
+                "reserved": {
+                  "input_tokens": 5906,
+                  "output_tokens": 1500,
+                  "search_credits": 0,
+                  "embedding_tokens": 0
+                },
+                "reported": {
+                  "input_tokens": 100,
+                  "output_tokens": 40,
+                  "search_credits": 0,
+                  "embedding_tokens": 0
+                },
+                "measurement": "scripted",
+                "reserved_cost_microusd": 0,
+                "configured_cost_microusd": null,
+                "elapsed_ms": 0
+              }
+            ],
+            "attempts_model": 4,
+            "attempts_search": 4,
+            "attempts_embedding": 0,
+            "provider_attempts": 0,
+            "accounted": {
+              "input_tokens": 400,
+              "output_tokens": 160,
+              "search_credits": 4,
+              "embedding_tokens": 0
+            },
+            "reported_live": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "scripted": {
+              "input_tokens": 400,
+              "output_tokens": 160,
+              "search_credits": 4,
+              "embedding_tokens": 0
+            },
+            "unknown_attempts": 0,
+            "accounted_cost_microusd": 0,
+            "configured_live_cost_microusd": null,
+            "deadline_exceeded": false,
+            "blocked": false
+          }
+        },
+        "stop_detail": "diminishing_returns",
+        "rounds": [
+          {
+            "draft": {
+              "task_id": "T01",
+              "round": 0,
+              "title": "Scripted technical writing example",
+              "claims": [
+                {
+                  "text": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; compare training needs, recall, memory and latency on the same workload.",
+                  "citations": [
+                    {
+                      "evidence_id": "E-f93d0309a970b211a44927e76f1f1fd0a7e9c2f44a6cd03458db865790773ba4",
+                      "quote": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; compare training needs, recall, memory and latency on the same workload."
+                    }
+                  ]
+                }
+              ]
+            },
+            "critique": {
+              "task_id": "T01",
+              "round": 0,
+              "draft_fingerprint": "30858fc2998669428eb37d01969cad9e7fad6b2cde48db2cb5a670c36e28e498",
+              "scores": {
+                "correctness": 6,
+                "completeness": 6,
+                "clarity": 6,
+                "evidence": 6,
+                "concision": 6
+              },
+              "issues": [
+                {
+                  "id": "I-01",
+                  "criterion": "completeness",
+                  "quote": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; comp",
+                  "explanation": "Scripted recurring writing-method gap, not a measured defect.",
+                  "proposed_fix": "Compare vector index trade-offs against exact search on representative queries and report recall, latency and memory together.",
+                  "missing_requirement": ""
+                },
+                {
+                  "id": "I-02",
+                  "criterion": "clarity",
+                  "quote": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; comp",
+                  "explanation": "Scripted recurring writing-method gap, not a measured defect.",
+                  "proposed_fix": "Include a concrete example for the stated audience and explain the expected behavior and failure case.",
+                  "missing_requirement": ""
+                }
+              ],
+              "search_queries": [
+                "How each index organizes vectors and searches candidates"
+              ]
+            },
+            "revision": null,
+            "attributions": [
+              {
+                "claim": 1,
+                "reference": 1,
+                "source_id": "S-dc9560aca2f10bae4faecdff0bd8566295d25a543b1a78369aee7a7d280069a5",
+                "evidence_id": "E-f93d0309a970b211a44927e76f1f1fd0a7e9c2f44a6cd03458db865790773ba4",
+                "url": "https://github.com/facebookresearch/faiss/wiki/Faiss-indexes",
+                "title": "Scripted vector-index fixture",
+                "quote": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; compare training needs, recall, memory and latency on the same workload.",
+                "origin": "scripted_fixture",
+                "verification": "retrieved_excerpt_match_only"
+              }
+            ],
+            "searches": [
+              {
+                "round": 0,
+                "query": "Explain HNSW versus IVF vector indexes for choosing approximate nearest-neighbor search in a document application.",
+                "status": "retrieved",
+                "evidence_ids": [
+                  "E-f93d0309a970b211a44927e76f1f1fd0a7e9c2f44a6cd03458db865790773ba4"
+                ],
+                "new_evidence_ids": [
+                  "E-f93d0309a970b211a44927e76f1f1fd0a7e9c2f44a6cd03458db865790773ba4"
+                ],
+                "rejected": 0,
+                "duplicates": 0,
+                "attempts": [
+                  1
+                ],
+                "detail": ""
+              },
+              {
+                "round": 0,
+                "query": "How each index organizes vectors and searches candidates",
+                "status": "duplicate_only",
+                "evidence_ids": [
+                  "E-f93d0309a970b211a44927e76f1f1fd0a7e9c2f44a6cd03458db865790773ba4"
+                ],
+                "new_evidence_ids": [],
+                "rejected": 0,
+                "duplicates": 0,
+                "attempts": [
+                  2
+                ],
+                "detail": ""
+              },
+              {
+                "round": 0,
+                "query": "Index construction and training requirements",
+                "status": "duplicate_only",
+                "evidence_ids": [
+                  "E-f93d0309a970b211a44927e76f1f1fd0a7e9c2f44a6cd03458db865790773ba4"
+                ],
+                "new_evidence_ids": [],
+                "rejected": 0,
+                "duplicates": 0,
+                "attempts": [
+                  3
+                ],
+                "detail": ""
+              }
+            ]
+          },
+          {
+            "draft": {
+              "task_id": "T01",
+              "round": 1,
+              "title": "Scripted technical writing example",
+              "claims": [
+                {
+                  "text": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; compare training needs, recall, memory and latency on the same workload.",
+                  "citations": [
+                    {
+                      "evidence_id": "E-f93d0309a970b211a44927e76f1f1fd0a7e9c2f44a6cd03458db865790773ba4",
+                      "quote": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; compare training needs, recall, memory and latency on the same workload."
+                    }
+                  ]
+                },
+                {
+                  "text": "Compare HNSW search depth and IVF probe count against exact neighbors on a fixed query set; increase either setting only after measuring the recall and latency trade-off.",
+                  "citations": [
+                    {
+                      "evidence_id": "E-93a3bac899037e75dc5066e515791664bad5a62718cf6dfc3847ea80d5201042",
+                      "quote": "Compare HNSW search depth and IVF probe count against exact neighbors on a fixed query set; increase either setting only after measuring the recall and latency trade-off."
+                    }
+                  ]
+                }
+              ]
+            },
+            "critique": {
+              "task_id": "T01",
+              "round": 1,
+              "draft_fingerprint": "ec62646b1b32987e24249a9145345b7b3cf15defb855c0fd8bd6eb13b76bfc18",
+              "scores": {
+                "correctness": 6,
+                "completeness": 6,
+                "clarity": 6,
+                "evidence": 6,
+                "concision": 6
+              },
+              "issues": [
+                {
+                  "id": "I-01",
+                  "criterion": "completeness",
+                  "quote": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; comp",
+                  "explanation": "Scripted recurring writing-method gap, not a measured defect.",
+                  "proposed_fix": "Compare vector index trade-offs against exact search on representative queries and report recall, latency and memory together.",
+                  "missing_requirement": ""
+                },
+                {
+                  "id": "I-02",
+                  "criterion": "clarity",
+                  "quote": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; comp",
+                  "explanation": "Scripted recurring writing-method gap, not a measured defect.",
+                  "proposed_fix": "Include a concrete example for the stated audience and explain the expected behavior and failure case.",
+                  "missing_requirement": ""
+                }
+              ],
+              "search_queries": [
+                "How each index organizes vectors and searches candidates"
+              ]
+            },
+            "revision": {
+              "previous_draft_fingerprint": "30858fc2998669428eb37d01969cad9e7fad6b2cde48db2cb5a670c36e28e498",
+              "draft": {
+                "task_id": "T01",
+                "round": 1,
+                "title": "Scripted technical writing example",
+                "claims": [
+                  {
+                    "text": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; compare training needs, recall, memory and latency on the same workload.",
+                    "citations": [
+                      {
+                        "evidence_id": "E-f93d0309a970b211a44927e76f1f1fd0a7e9c2f44a6cd03458db865790773ba4",
+                        "quote": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; compare training needs, recall, memory and latency on the same workload."
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Compare HNSW search depth and IVF probe count against exact neighbors on a fixed query set; increase either setting only after measuring the recall and latency trade-off.",
+                    "citations": [
+                      {
+                        "evidence_id": "E-93a3bac899037e75dc5066e515791664bad5a62718cf6dfc3847ea80d5201042",
+                        "quote": "Compare HNSW search depth and IVF probe count against exact neighbors on a fixed query set; increase either setting only after measuring the recall and latency trade-off."
+                      }
+                    ]
+                  }
+                ]
+              },
+              "changes": [
+                {
+                  "issue_id": "I-01",
+                  "description": "Scripted supplement added; resolution is not independently verified."
+                },
+                {
+                  "issue_id": "I-02",
+                  "description": "Scripted supplement added; resolution is not independently verified."
+                }
+              ]
+            },
+            "attributions": [
+              {
+                "claim": 1,
+                "reference": 1,
+                "source_id": "S-dc9560aca2f10bae4faecdff0bd8566295d25a543b1a78369aee7a7d280069a5",
+                "evidence_id": "E-f93d0309a970b211a44927e76f1f1fd0a7e9c2f44a6cd03458db865790773ba4",
+                "url": "https://github.com/facebookresearch/faiss/wiki/Faiss-indexes",
+                "title": "Scripted vector-index fixture",
+                "quote": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; compare training needs, recall, memory and latency on the same workload.",
+                "origin": "scripted_fixture",
+                "verification": "retrieved_excerpt_match_only"
+              },
+              {
+                "claim": 2,
+                "reference": 1,
+                "source_id": "S-dc9560aca2f10bae4faecdff0bd8566295d25a543b1a78369aee7a7d280069a5",
+                "evidence_id": "E-93a3bac899037e75dc5066e515791664bad5a62718cf6dfc3847ea80d5201042",
+                "url": "https://github.com/facebookresearch/faiss/wiki/Faiss-indexes",
+                "title": "Scripted supplemental revision fixture",
+                "quote": "Compare HNSW search depth and IVF probe count against exact neighbors on a fixed query set; increase either setting only after measuring the recall and latency trade-off.",
+                "origin": "scripted_fixture",
+                "verification": "retrieved_excerpt_match_only"
+              }
+            ],
+            "searches": [
+              {
+                "round": 1,
+                "query": "How each index organizes vectors and searches candidates",
+                "status": "retrieved",
+                "evidence_ids": [
+                  "E-93a3bac899037e75dc5066e515791664bad5a62718cf6dfc3847ea80d5201042"
+                ],
+                "new_evidence_ids": [
+                  "E-93a3bac899037e75dc5066e515791664bad5a62718cf6dfc3847ea80d5201042"
+                ],
+                "rejected": 0,
+                "duplicates": 0,
+                "attempts": [
+                  6
+                ],
+                "detail": ""
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "source_id": "S-dc9560aca2f10bae4faecdff0bd8566295d25a543b1a78369aee7a7d280069a5",
+            "evidence_id": "E-f93d0309a970b211a44927e76f1f1fd0a7e9c2f44a6cd03458db865790773ba4",
+            "url": "https://github.com/facebookresearch/faiss/wiki/Faiss-indexes",
+            "title": "Scripted vector-index fixture",
+            "excerpt": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; compare training needs, recall, memory and latency on the same workload.",
+            "origin": "scripted_fixture",
+            "task_id": "T01",
+            "query_digest": "25cb3b92ed1ee0199520d53c43c4bda621ca295c80e516c831fdaf1422bbb89a"
+          },
+          {
+            "source_id": "S-dc9560aca2f10bae4faecdff0bd8566295d25a543b1a78369aee7a7d280069a5",
+            "evidence_id": "E-93a3bac899037e75dc5066e515791664bad5a62718cf6dfc3847ea80d5201042",
+            "url": "https://github.com/facebookresearch/faiss/wiki/Faiss-indexes",
+            "title": "Scripted supplemental revision fixture",
+            "excerpt": "Compare HNSW search depth and IVF probe count against exact neighbors on a fixed query set; increase either setting only after measuring the recall and latency trade-off.",
+            "origin": "scripted_fixture",
+            "task_id": "T01",
+            "query_digest": "5ff7b21c0781daa6551f15e8cf5fd2b54ea0a96bfa89567ac3eb59fae84b7f7b"
+          }
+        ],
+        "searches": [
+          {
+            "round": 0,
+            "query": "Explain HNSW versus IVF vector indexes for choosing approximate nearest-neighbor search in a document application.",
+            "status": "retrieved",
+            "evidence_ids": [
+              "E-f93d0309a970b211a44927e76f1f1fd0a7e9c2f44a6cd03458db865790773ba4"
+            ],
+            "new_evidence_ids": [
+              "E-f93d0309a970b211a44927e76f1f1fd0a7e9c2f44a6cd03458db865790773ba4"
+            ],
+            "rejected": 0,
+            "duplicates": 0,
+            "attempts": [
+              1
+            ],
+            "detail": ""
+          },
+          {
+            "round": 0,
+            "query": "How each index organizes vectors and searches candidates",
+            "status": "duplicate_only",
+            "evidence_ids": [
+              "E-f93d0309a970b211a44927e76f1f1fd0a7e9c2f44a6cd03458db865790773ba4"
+            ],
+            "new_evidence_ids": [],
+            "rejected": 0,
+            "duplicates": 0,
+            "attempts": [
+              2
+            ],
+            "detail": ""
+          },
+          {
+            "round": 0,
+            "query": "Index construction and training requirements",
+            "status": "duplicate_only",
+            "evidence_ids": [
+              "E-f93d0309a970b211a44927e76f1f1fd0a7e9c2f44a6cd03458db865790773ba4"
+            ],
+            "new_evidence_ids": [],
+            "rejected": 0,
+            "duplicates": 0,
+            "attempts": [
+              3
+            ],
+            "detail": ""
+          },
+          {
+            "round": 1,
+            "query": "How each index organizes vectors and searches candidates",
+            "status": "retrieved",
+            "evidence_ids": [
+              "E-93a3bac899037e75dc5066e515791664bad5a62718cf6dfc3847ea80d5201042"
+            ],
+            "new_evidence_ids": [
+              "E-93a3bac899037e75dc5066e515791664bad5a62718cf6dfc3847ea80d5201042"
+            ],
+            "rejected": 0,
+            "duplicates": 0,
+            "attempts": [
+              6
+            ],
+            "detail": ""
+          }
+        ],
+        "nodes": [
+          {
+            "stage": "initial_search",
+            "round": 0,
+            "status": "ok",
+            "detail": "",
+            "attempts": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "stage": "actor",
+            "round": 0,
+            "status": "ok",
+            "detail": "",
+            "attempts": [
+              4
+            ]
+          },
+          {
+            "stage": "critic",
+            "round": 0,
+            "status": "ok",
+            "detail": "",
+            "attempts": [
+              5
+            ]
+          },
+          {
+            "stage": "revision_search",
+            "round": 1,
+            "status": "ok",
+            "detail": "",
+            "attempts": [
+              6
+            ]
+          },
+          {
+            "stage": "revisor",
+            "round": 1,
+            "status": "ok",
+            "detail": "",
+            "attempts": [
+              7
+            ]
+          },
+          {
+            "stage": "critic",
+            "round": 1,
+            "status": "ok",
+            "detail": "",
+            "attempts": [
+              8
+            ]
+          },
+          {
+            "stage": "finalize",
+            "round": 1,
+            "status": "ok",
+            "detail": "",
+            "attempts": []
+          }
+        ],
+        "injected_lessons": [],
+        "score_provenance": "scripted_not_measured"
+      },
+      "enabled": false,
+      "snapshot_digest": null,
+      "after_digest": null,
+      "retrieved": [],
+      "extraction": null,
+      "updates": [],
+      "learning_status": "memory_off",
+      "usage": {
+        "mode": "offline",
+        "entries": [
+          {
+            "attempt": 1,
+            "operation": "search",
+            "role": null,
+            "request_digest": "9de54ed872f2040d9891d3b332a58db150fb4cde5c690c17cc1f143ef039785b",
+            "mode": "offline",
+            "status": "ok",
+            "reserved": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "search_credits": 1,
+              "embedding_tokens": 0
+            },
+            "reported": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "search_credits": 1,
+              "embedding_tokens": 0
+            },
+            "measurement": "scripted",
+            "reserved_cost_microusd": 0,
+            "configured_cost_microusd": null,
+            "elapsed_ms": 3
+          },
+          {
+            "attempt": 2,
+            "operation": "search",
+            "role": null,
+            "request_digest": "7501419dd9d0038e3a0dad998beba529f8754bbdadd73dee23a4c5af86ea444e",
+            "mode": "offline",
+            "status": "ok",
+            "reserved": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "search_credits": 1,
+              "embedding_tokens": 0
+            },
+            "reported": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "search_credits": 1,
+              "embedding_tokens": 0
+            },
+            "measurement": "scripted",
+            "reserved_cost_microusd": 0,
+            "configured_cost_microusd": null,
+            "elapsed_ms": 3
+          },
+          {
+            "attempt": 3,
+            "operation": "search",
+            "role": null,
+            "request_digest": "34ef1dd847910c5d627a6e5fd0d87ee7d1442275731e223ec140246f1de809f5",
+            "mode": "offline",
+            "status": "ok",
+            "reserved": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "search_credits": 1,
+              "embedding_tokens": 0
+            },
+            "reported": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "search_credits": 1,
+              "embedding_tokens": 0
+            },
+            "measurement": "scripted",
+            "reserved_cost_microusd": 0,
+            "configured_cost_microusd": null,
+            "elapsed_ms": 4
+          },
+          {
+            "attempt": 4,
+            "operation": "model",
+            "role": "actor",
+            "request_digest": "3cc9ae863d6bfeab799a278ad5994e7fe75fdbd98210d0c67553fc0f88cdff58",
+            "mode": "offline",
+            "status": "ok",
+            "reserved": {
+              "input_tokens": 3336,
+              "output_tokens": 1500,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "reported": {
+              "input_tokens": 100,
+              "output_tokens": 40,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "measurement": "scripted",
+            "reserved_cost_microusd": 0,
+            "configured_cost_microusd": null,
+            "elapsed_ms": 0
+          },
+          {
+            "attempt": 5,
+            "operation": "model",
+            "role": "critic",
+            "request_digest": "12e44c20799e22c650aa79ba78d50510d038cf6d0beff5fbdb2d3e4b97b2ab56",
+            "mode": "offline",
+            "status": "ok",
+            "reserved": {
+              "input_tokens": 5035,
+              "output_tokens": 1500,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "reported": {
+              "input_tokens": 100,
+              "output_tokens": 40,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "measurement": "scripted",
+            "reserved_cost_microusd": 0,
+            "configured_cost_microusd": null,
+            "elapsed_ms": 0
+          },
+          {
+            "attempt": 6,
+            "operation": "search",
+            "role": null,
+            "request_digest": "2aa5004809a420f17a9c42dd2929ad97862d7f2756693dbab9e75efa0e509767",
+            "mode": "offline",
+            "status": "ok",
+            "reserved": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "search_credits": 1,
+              "embedding_tokens": 0
+            },
+            "reported": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "search_credits": 1,
+              "embedding_tokens": 0
+            },
+            "measurement": "scripted",
+            "reserved_cost_microusd": 0,
+            "configured_cost_microusd": null,
+            "elapsed_ms": 3
+          },
+          {
+            "attempt": 7,
+            "operation": "model",
+            "role": "revisor",
+            "request_digest": "e94ff07cc9b4f1efa0a433cc4ac668a0a22db793ecd9222506e99a8503b6bc05",
+            "mode": "offline",
+            "status": "ok",
+            "reserved": {
+              "input_tokens": 6169,
+              "output_tokens": 1500,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "reported": {
+              "input_tokens": 100,
+              "output_tokens": 40,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "measurement": "scripted",
+            "reserved_cost_microusd": 0,
+            "configured_cost_microusd": null,
+            "elapsed_ms": 0
+          },
+          {
+            "attempt": 8,
+            "operation": "model",
+            "role": "critic",
+            "request_digest": "d9289ec0cebb541120cacbb64785078a9cc19a448d6a559b2f32f2889eba10ae",
+            "mode": "offline",
+            "status": "ok",
+            "reserved": {
+              "input_tokens": 5906,
+              "output_tokens": 1500,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "reported": {
+              "input_tokens": 100,
+              "output_tokens": 40,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "measurement": "scripted",
+            "reserved_cost_microusd": 0,
+            "configured_cost_microusd": null,
+            "elapsed_ms": 0
+          }
+        ],
+        "attempts_model": 4,
+        "attempts_search": 4,
+        "attempts_embedding": 0,
+        "provider_attempts": 0,
+        "accounted": {
+          "input_tokens": 400,
+          "output_tokens": 160,
+          "search_credits": 4,
+          "embedding_tokens": 0
+        },
+        "reported_live": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "search_credits": 0,
+          "embedding_tokens": 0
+        },
+        "scripted": {
+          "input_tokens": 400,
+          "output_tokens": 160,
+          "search_credits": 4,
+          "embedding_tokens": 0
+        },
+        "unknown_attempts": 0,
+        "accounted_cost_microusd": 0,
+        "configured_live_cost_microusd": null,
+        "deadline_exceeded": false,
+        "blocked": false
+      }
+    },
+    "judged": [
+      {
+        "public": {
+          "case_id": "B-1a3213a39be07f8968c3dab78012434b789c819789fe721cf4544c8314fd36dc",
+          "draft_fingerprint": "067ea794312eca6c175894db8f035ebd3788a4972d5c6f84dd4f3fd71ddce335",
+          "rubric_version": "day06-rubric-v1",
+          "rubric_sha256": "0a214e0bf7977f53f256027ac7c6417a213f206e270780ccecf84d7ba1f47056",
+          "payload_json": "{\"audience\":\"Backend engineer familiar with SQL indexes but new to vector databases.\",\"draft\":{\"claims\":[{\"citations\":[{\"evidence_id\":\"E-f93d0309a970b211a44927e76f1f1fd0a7e9c2f44a6cd03458db865790773ba4\",\"quote\":\"HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; compare training needs, recall, memory and latency on the same workload.\"}],\"text\":\"HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; compare training needs, recall, memory and latency on the same workload.\"}],\"title\":\"Scripted technical writing example\"},\"evidence\":[{\"excerpt\":\"HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; compare training needs, recall, memory and latency on the same workload.\",\"id\":\"E-f93d0309a970b211a44927e76f1f1fd0a7e9c2f44a6cd03458db865790773ba4\",\"provenance\":\"scripted_fixture\",\"title\":\"Scripted vector-index fixture\",\"url\":\"https://github.com/facebookresearch/faiss/wiki/Faiss-indexes\"}],\"must_cover\":[\"How each index organizes vectors and searches candidates\",\"Index construction and training requirements\",\"Recall, query latency, memory and build-time trade-offs\",\"Update behavior and operational tuning\",\"How to benchmark both on the same dataset\"],\"task\":\"Explain HNSW versus IVF vector indexes for choosing approximate nearest-neighbor search in a document application.\",\"word_budget\":700}"
+        },
+        "mapping": {
+          "case_id": "B-1a3213a39be07f8968c3dab78012434b789c819789fe721cf4544c8314fd36dc",
+          "task_id": "T01",
+          "task_fingerprint": "6c72b2902db722719547efa3ca5cf0f3b3b1b4592e2424b3e62d33d8df28783b",
+          "source_round": 0,
+          "source_draft_fingerprint": "30858fc2998669428eb37d01969cad9e7fad6b2cde48db2cb5a670c36e28e498",
+          "writer_run_id": "75959e1c022d25760d283e8328ea50c1fb5a86eb168df669728a161e985d5255",
+          "critic_scores": {
+            "correctness": 6,
+            "completeness": 6,
+            "clarity": 6,
+            "evidence": 6,
+            "concision": 6
+          },
+          "writer_usage": {
+            "mode": "offline",
+            "entries": [
+              {
+                "attempt": 1,
+                "operation": "search",
+                "role": null,
+                "request_digest": "9de54ed872f2040d9891d3b332a58db150fb4cde5c690c17cc1f143ef039785b",
+                "mode": "offline",
+                "status": "ok",
+                "reserved": {
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "search_credits": 1,
+                  "embedding_tokens": 0
+                },
+                "reported": {
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "search_credits": 1,
+                  "embedding_tokens": 0
+                },
+                "measurement": "scripted",
+                "reserved_cost_microusd": 0,
+                "configured_cost_microusd": null,
+                "elapsed_ms": 3
+              },
+              {
+                "attempt": 2,
+                "operation": "search",
+                "role": null,
+                "request_digest": "7501419dd9d0038e3a0dad998beba529f8754bbdadd73dee23a4c5af86ea444e",
+                "mode": "offline",
+                "status": "ok",
+                "reserved": {
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "search_credits": 1,
+                  "embedding_tokens": 0
+                },
+                "reported": {
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "search_credits": 1,
+                  "embedding_tokens": 0
+                },
+                "measurement": "scripted",
+                "reserved_cost_microusd": 0,
+                "configured_cost_microusd": null,
+                "elapsed_ms": 3
+              },
+              {
+                "attempt": 3,
+                "operation": "search",
+                "role": null,
+                "request_digest": "34ef1dd847910c5d627a6e5fd0d87ee7d1442275731e223ec140246f1de809f5",
+                "mode": "offline",
+                "status": "ok",
+                "reserved": {
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "search_credits": 1,
+                  "embedding_tokens": 0
+                },
+                "reported": {
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "search_credits": 1,
+                  "embedding_tokens": 0
+                },
+                "measurement": "scripted",
+                "reserved_cost_microusd": 0,
+                "configured_cost_microusd": null,
+                "elapsed_ms": 4
+              },
+              {
+                "attempt": 4,
+                "operation": "model",
+                "role": "actor",
+                "request_digest": "3cc9ae863d6bfeab799a278ad5994e7fe75fdbd98210d0c67553fc0f88cdff58",
+                "mode": "offline",
+                "status": "ok",
+                "reserved": {
+                  "input_tokens": 3336,
+                  "output_tokens": 1500,
+                  "search_credits": 0,
+                  "embedding_tokens": 0
+                },
+                "reported": {
+                  "input_tokens": 100,
+                  "output_tokens": 40,
+                  "search_credits": 0,
+                  "embedding_tokens": 0
+                },
+                "measurement": "scripted",
+                "reserved_cost_microusd": 0,
+                "configured_cost_microusd": null,
+                "elapsed_ms": 0
+              },
+              {
+                "attempt": 5,
+                "operation": "model",
+                "role": "critic",
+                "request_digest": "12e44c20799e22c650aa79ba78d50510d038cf6d0beff5fbdb2d3e4b97b2ab56",
+                "mode": "offline",
+                "status": "ok",
+                "reserved": {
+                  "input_tokens": 5035,
+                  "output_tokens": 1500,
+                  "search_credits": 0,
+                  "embedding_tokens": 0
+                },
+                "reported": {
+                  "input_tokens": 100,
+                  "output_tokens": 40,
+                  "search_credits": 0,
+                  "embedding_tokens": 0
+                },
+                "measurement": "scripted",
+                "reserved_cost_microusd": 0,
+                "configured_cost_microusd": null,
+                "elapsed_ms": 0
+              },
+              {
+                "attempt": 6,
+                "operation": "search",
+                "role": null,
+                "request_digest": "2aa5004809a420f17a9c42dd2929ad97862d7f2756693dbab9e75efa0e509767",
+                "mode": "offline",
+                "status": "ok",
+                "reserved": {
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "search_credits": 1,
+                  "embedding_tokens": 0
+                },
+                "reported": {
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "search_credits": 1,
+                  "embedding_tokens": 0
+                },
+                "measurement": "scripted",
+                "reserved_cost_microusd": 0,
+                "configured_cost_microusd": null,
+                "elapsed_ms": 3
+              },
+              {
+                "attempt": 7,
+                "operation": "model",
+                "role": "revisor",
+                "request_digest": "e94ff07cc9b4f1efa0a433cc4ac668a0a22db793ecd9222506e99a8503b6bc05",
+                "mode": "offline",
+                "status": "ok",
+                "reserved": {
+                  "input_tokens": 6169,
+                  "output_tokens": 1500,
+                  "search_credits": 0,
+                  "embedding_tokens": 0
+                },
+                "reported": {
+                  "input_tokens": 100,
+                  "output_tokens": 40,
+                  "search_credits": 0,
+                  "embedding_tokens": 0
+                },
+                "measurement": "scripted",
+                "reserved_cost_microusd": 0,
+                "configured_cost_microusd": null,
+                "elapsed_ms": 0
+              },
+              {
+                "attempt": 8,
+                "operation": "model",
+                "role": "critic",
+                "request_digest": "d9289ec0cebb541120cacbb64785078a9cc19a448d6a559b2f32f2889eba10ae",
+                "mode": "offline",
+                "status": "ok",
+                "reserved": {
+                  "input_tokens": 5906,
+                  "output_tokens": 1500,
+                  "search_credits": 0,
+                  "embedding_tokens": 0
+                },
+                "reported": {
+                  "input_tokens": 100,
+                  "output_tokens": 40,
+                  "search_credits": 0,
+                  "embedding_tokens": 0
+                },
+                "measurement": "scripted",
+                "reserved_cost_microusd": 0,
+                "configured_cost_microusd": null,
+                "elapsed_ms": 0
+              }
+            ],
+            "attempts_model": 4,
+            "attempts_search": 4,
+            "attempts_embedding": 0,
+            "provider_attempts": 0,
+            "accounted": {
+              "input_tokens": 400,
+              "output_tokens": 160,
+              "search_credits": 4,
+              "embedding_tokens": 0
+            },
+            "reported_live": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "scripted": {
+              "input_tokens": 400,
+              "output_tokens": 160,
+              "search_credits": 4,
+              "embedding_tokens": 0
+            },
+            "unknown_attempts": 0,
+            "accounted_cost_microusd": 0,
+            "configured_live_cost_microusd": null,
+            "deadline_exceeded": false,
+            "blocked": false
+          },
+          "writer_selected": true,
+          "writer_stop_reason": "diminishing_returns"
+        },
+        "record": {
+          "rating": {
+            "case_id": "B-1a3213a39be07f8968c3dab78012434b789c819789fe721cf4544c8314fd36dc",
+            "draft_fingerprint": "067ea794312eca6c175894db8f035ebd3788a4972d5c6f84dd4f3fd71ddce335",
+            "blinded_domain_fingerprint": "30858fc2998669428eb37d01969cad9e7fad6b2cde48db2cb5a670c36e28e498",
+            "rubric_version": "day06-rubric-v1",
+            "rubric_sha256": "0a214e0bf7977f53f256027ac7c6417a213f206e270780ccecf84d7ba1f47056",
+            "protocol": "day06-independent-judge-v1",
+            "model": "scripted-independent-judge-v1",
+            "request_digest": "ece44886135655f616c3dc87d0625117a5f3c5deee44fea6ecf43e889957bb55",
+            "configuration_digest": "1f7358b7caae4722a5970b09a1554376efe5563427c948496679885c3e021703",
+            "status": "ok",
+            "detail": "validated",
+            "provenance": "scripted_not_measured",
+            "assessment": {
+              "draft_fingerprint": "30858fc2998669428eb37d01969cad9e7fad6b2cde48db2cb5a670c36e28e498",
+              "scores": {
+                "correctness": 6,
+                "completeness": 5,
+                "clarity": 7,
+                "evidence": 6,
+                "concision": 8
+              },
+              "rationale": "Independent scripted judge fixture; scores exercise the evaluation plumbing and are not measured grades.",
+              "notes": [
+                {
+                  "criterion": "correctness",
+                  "rationale": "Scripted criterion rationale for regression only; factual quality is not independently measured.",
+                  "quote": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; compare training needs, recall, memory and l",
+                  "missing_requirement": "",
+                  "evidence_ids": [
+                    "E-f93d0309a970b211a44927e76f1f1fd0a7e9c2f44a6cd03458db865790773ba4"
+                  ],
+                  "evidence_status": "candidate_support"
+                },
+                {
+                  "criterion": "completeness",
+                  "rationale": "Scripted criterion rationale for regression only; factual quality is not independently measured.",
+                  "quote": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; compare training needs, recall, memory and l",
+                  "missing_requirement": "How to benchmark both on the same dataset",
+                  "evidence_ids": [],
+                  "evidence_status": "unassessable"
+                },
+                {
+                  "criterion": "clarity",
+                  "rationale": "Scripted criterion rationale for regression only; factual quality is not independently measured.",
+                  "quote": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; compare training needs, recall, memory and l",
+                  "missing_requirement": "",
+                  "evidence_ids": [],
+                  "evidence_status": "unassessable"
+                },
+                {
+                  "criterion": "evidence",
+                  "rationale": "Scripted criterion rationale for regression only; factual quality is not independently measured.",
+                  "quote": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; compare training needs, recall, memory and l",
+                  "missing_requirement": "",
+                  "evidence_ids": [
+                    "E-f93d0309a970b211a44927e76f1f1fd0a7e9c2f44a6cd03458db865790773ba4"
+                  ],
+                  "evidence_status": "candidate_support"
+                },
+                {
+                  "criterion": "concision",
+                  "rationale": "Scripted criterion rationale for regression only; factual quality is not independently measured.",
+                  "quote": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; compare training needs, recall, memory and l",
+                  "missing_requirement": "",
+                  "evidence_ids": [],
+                  "evidence_status": "unassessable"
+                }
+              ]
+            }
+          },
+          "usage": {
+            "mode": "offline",
+            "entries": [
+              {
+                "attempt": 1,
+                "operation": "model",
+                "role": "judge",
+                "request_digest": "ece44886135655f616c3dc87d0625117a5f3c5deee44fea6ecf43e889957bb55",
+                "mode": "offline",
+                "status": "ok",
+                "reserved": {
+                  "input_tokens": 5583,
+                  "output_tokens": 3000,
+                  "search_credits": 0,
+                  "embedding_tokens": 0
+                },
+                "reported": {
+                  "input_tokens": 110,
+                  "output_tokens": 90,
+                  "search_credits": 0,
+                  "embedding_tokens": 0
+                },
+                "measurement": "scripted",
+                "reserved_cost_microusd": 0,
+                "configured_cost_microusd": null,
+                "elapsed_ms": 0
+              }
+            ],
+            "attempts_model": 1,
+            "attempts_search": 0,
+            "attempts_embedding": 0,
+            "provider_attempts": 0,
+            "accounted": {
+              "input_tokens": 110,
+              "output_tokens": 90,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "reported_live": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "scripted": {
+              "input_tokens": 110,
+              "output_tokens": 90,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "unknown_attempts": 0,
+            "accounted_cost_microusd": 0,
+            "configured_live_cost_microusd": null,
+            "deadline_exceeded": false,
+            "blocked": false
+          },
+          "model_spec": {
+            "role": "judge",
+            "model": "scripted-independent-judge-v1",
+            "max_input_tokens": 24000,
+            "max_output_tokens": 3000
+          }
+        }
+      },
+      {
+        "public": {
+          "case_id": "B-2bafcb097bd53256cf1fcbacd06ed6e64dab5fe8b6c515ef994d99193bd260f4",
+          "draft_fingerprint": "a70e01700f6a4fd344089aea0be1709d248a6ddc59a95c90199722aa74a0b314",
+          "rubric_version": "day06-rubric-v1",
+          "rubric_sha256": "0a214e0bf7977f53f256027ac7c6417a213f206e270780ccecf84d7ba1f47056",
+          "payload_json": "{\"audience\":\"Backend engineer familiar with SQL indexes but new to vector databases.\",\"draft\":{\"claims\":[{\"citations\":[{\"evidence_id\":\"E-f93d0309a970b211a44927e76f1f1fd0a7e9c2f44a6cd03458db865790773ba4\",\"quote\":\"HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; compare training needs, recall, memory and latency on the same workload.\"}],\"text\":\"HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; compare training needs, recall, memory and latency on the same workload.\"},{\"citations\":[{\"evidence_id\":\"E-93a3bac899037e75dc5066e515791664bad5a62718cf6dfc3847ea80d5201042\",\"quote\":\"Compare HNSW search depth and IVF probe count against exact neighbors on a fixed query set; increase either setting only after measuring the recall and latency trade-off.\"}],\"text\":\"Compare HNSW search depth and IVF probe count against exact neighbors on a fixed query set; increase either setting only after measuring the recall and latency trade-off.\"}],\"title\":\"Scripted technical writing example\"},\"evidence\":[{\"excerpt\":\"Compare HNSW search depth and IVF probe count against exact neighbors on a fixed query set; increase either setting only after measuring the recall and latency trade-off.\",\"id\":\"E-93a3bac899037e75dc5066e515791664bad5a62718cf6dfc3847ea80d5201042\",\"provenance\":\"scripted_fixture\",\"title\":\"Scripted supplemental revision fixture\",\"url\":\"https://github.com/facebookresearch/faiss/wiki/Faiss-indexes\"},{\"excerpt\":\"HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; compare training needs, recall, memory and latency on the same workload.\",\"id\":\"E-f93d0309a970b211a44927e76f1f1fd0a7e9c2f44a6cd03458db865790773ba4\",\"provenance\":\"scripted_fixture\",\"title\":\"Scripted vector-index fixture\",\"url\":\"https://github.com/facebookresearch/faiss/wiki/Faiss-indexes\"}],\"must_cover\":[\"How each index organizes vectors and searches candidates\",\"Index construction and training requirements\",\"Recall, query latency, memory and build-time trade-offs\",\"Update behavior and operational tuning\",\"How to benchmark both on the same dataset\"],\"task\":\"Explain HNSW versus IVF vector indexes for choosing approximate nearest-neighbor search in a document application.\",\"word_budget\":700}"
+        },
+        "mapping": {
+          "case_id": "B-2bafcb097bd53256cf1fcbacd06ed6e64dab5fe8b6c515ef994d99193bd260f4",
+          "task_id": "T01",
+          "task_fingerprint": "6c72b2902db722719547efa3ca5cf0f3b3b1b4592e2424b3e62d33d8df28783b",
+          "source_round": 1,
+          "source_draft_fingerprint": "ec62646b1b32987e24249a9145345b7b3cf15defb855c0fd8bd6eb13b76bfc18",
+          "writer_run_id": "75959e1c022d25760d283e8328ea50c1fb5a86eb168df669728a161e985d5255",
+          "critic_scores": {
+            "correctness": 6,
+            "completeness": 6,
+            "clarity": 6,
+            "evidence": 6,
+            "concision": 6
+          },
+          "writer_usage": {
+            "mode": "offline",
+            "entries": [
+              {
+                "attempt": 1,
+                "operation": "search",
+                "role": null,
+                "request_digest": "9de54ed872f2040d9891d3b332a58db150fb4cde5c690c17cc1f143ef039785b",
+                "mode": "offline",
+                "status": "ok",
+                "reserved": {
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "search_credits": 1,
+                  "embedding_tokens": 0
+                },
+                "reported": {
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "search_credits": 1,
+                  "embedding_tokens": 0
+                },
+                "measurement": "scripted",
+                "reserved_cost_microusd": 0,
+                "configured_cost_microusd": null,
+                "elapsed_ms": 3
+              },
+              {
+                "attempt": 2,
+                "operation": "search",
+                "role": null,
+                "request_digest": "7501419dd9d0038e3a0dad998beba529f8754bbdadd73dee23a4c5af86ea444e",
+                "mode": "offline",
+                "status": "ok",
+                "reserved": {
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "search_credits": 1,
+                  "embedding_tokens": 0
+                },
+                "reported": {
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "search_credits": 1,
+                  "embedding_tokens": 0
+                },
+                "measurement": "scripted",
+                "reserved_cost_microusd": 0,
+                "configured_cost_microusd": null,
+                "elapsed_ms": 3
+              },
+              {
+                "attempt": 3,
+                "operation": "search",
+                "role": null,
+                "request_digest": "34ef1dd847910c5d627a6e5fd0d87ee7d1442275731e223ec140246f1de809f5",
+                "mode": "offline",
+                "status": "ok",
+                "reserved": {
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "search_credits": 1,
+                  "embedding_tokens": 0
+                },
+                "reported": {
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "search_credits": 1,
+                  "embedding_tokens": 0
+                },
+                "measurement": "scripted",
+                "reserved_cost_microusd": 0,
+                "configured_cost_microusd": null,
+                "elapsed_ms": 4
+              },
+              {
+                "attempt": 4,
+                "operation": "model",
+                "role": "actor",
+                "request_digest": "3cc9ae863d6bfeab799a278ad5994e7fe75fdbd98210d0c67553fc0f88cdff58",
+                "mode": "offline",
+                "status": "ok",
+                "reserved": {
+                  "input_tokens": 3336,
+                  "output_tokens": 1500,
+                  "search_credits": 0,
+                  "embedding_tokens": 0
+                },
+                "reported": {
+                  "input_tokens": 100,
+                  "output_tokens": 40,
+                  "search_credits": 0,
+                  "embedding_tokens": 0
+                },
+                "measurement": "scripted",
+                "reserved_cost_microusd": 0,
+                "configured_cost_microusd": null,
+                "elapsed_ms": 0
+              },
+              {
+                "attempt": 5,
+                "operation": "model",
+                "role": "critic",
+                "request_digest": "12e44c20799e22c650aa79ba78d50510d038cf6d0beff5fbdb2d3e4b97b2ab56",
+                "mode": "offline",
+                "status": "ok",
+                "reserved": {
+                  "input_tokens": 5035,
+                  "output_tokens": 1500,
+                  "search_credits": 0,
+                  "embedding_tokens": 0
+                },
+                "reported": {
+                  "input_tokens": 100,
+                  "output_tokens": 40,
+                  "search_credits": 0,
+                  "embedding_tokens": 0
+                },
+                "measurement": "scripted",
+                "reserved_cost_microusd": 0,
+                "configured_cost_microusd": null,
+                "elapsed_ms": 0
+              },
+              {
+                "attempt": 6,
+                "operation": "search",
+                "role": null,
+                "request_digest": "2aa5004809a420f17a9c42dd2929ad97862d7f2756693dbab9e75efa0e509767",
+                "mode": "offline",
+                "status": "ok",
+                "reserved": {
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "search_credits": 1,
+                  "embedding_tokens": 0
+                },
+                "reported": {
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "search_credits": 1,
+                  "embedding_tokens": 0
+                },
+                "measurement": "scripted",
+                "reserved_cost_microusd": 0,
+                "configured_cost_microusd": null,
+                "elapsed_ms": 3
+              },
+              {
+                "attempt": 7,
+                "operation": "model",
+                "role": "revisor",
+                "request_digest": "e94ff07cc9b4f1efa0a433cc4ac668a0a22db793ecd9222506e99a8503b6bc05",
+                "mode": "offline",
+                "status": "ok",
+                "reserved": {
+                  "input_tokens": 6169,
+                  "output_tokens": 1500,
+                  "search_credits": 0,
+                  "embedding_tokens": 0
+                },
+                "reported": {
+                  "input_tokens": 100,
+                  "output_tokens": 40,
+                  "search_credits": 0,
+                  "embedding_tokens": 0
+                },
+                "measurement": "scripted",
+                "reserved_cost_microusd": 0,
+                "configured_cost_microusd": null,
+                "elapsed_ms": 0
+              },
+              {
+                "attempt": 8,
+                "operation": "model",
+                "role": "critic",
+                "request_digest": "d9289ec0cebb541120cacbb64785078a9cc19a448d6a559b2f32f2889eba10ae",
+                "mode": "offline",
+                "status": "ok",
+                "reserved": {
+                  "input_tokens": 5906,
+                  "output_tokens": 1500,
+                  "search_credits": 0,
+                  "embedding_tokens": 0
+                },
+                "reported": {
+                  "input_tokens": 100,
+                  "output_tokens": 40,
+                  "search_credits": 0,
+                  "embedding_tokens": 0
+                },
+                "measurement": "scripted",
+                "reserved_cost_microusd": 0,
+                "configured_cost_microusd": null,
+                "elapsed_ms": 0
+              }
+            ],
+            "attempts_model": 4,
+            "attempts_search": 4,
+            "attempts_embedding": 0,
+            "provider_attempts": 0,
+            "accounted": {
+              "input_tokens": 400,
+              "output_tokens": 160,
+              "search_credits": 4,
+              "embedding_tokens": 0
+            },
+            "reported_live": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "scripted": {
+              "input_tokens": 400,
+              "output_tokens": 160,
+              "search_credits": 4,
+              "embedding_tokens": 0
+            },
+            "unknown_attempts": 0,
+            "accounted_cost_microusd": 0,
+            "configured_live_cost_microusd": null,
+            "deadline_exceeded": false,
+            "blocked": false
+          },
+          "writer_selected": false,
+          "writer_stop_reason": "diminishing_returns"
+        },
+        "record": {
+          "rating": {
+            "case_id": "B-2bafcb097bd53256cf1fcbacd06ed6e64dab5fe8b6c515ef994d99193bd260f4",
+            "draft_fingerprint": "a70e01700f6a4fd344089aea0be1709d248a6ddc59a95c90199722aa74a0b314",
+            "blinded_domain_fingerprint": "b5e0681fde96158aa328b2f73bbcca673510c584ebd7c42dd70e61cd3306a7bf",
+            "rubric_version": "day06-rubric-v1",
+            "rubric_sha256": "0a214e0bf7977f53f256027ac7c6417a213f206e270780ccecf84d7ba1f47056",
+            "protocol": "day06-independent-judge-v1",
+            "model": "scripted-independent-judge-v1",
+            "request_digest": "0c8472db428d0cb03076b8a0e5732fc37dacced452910a6e186611f283256637",
+            "configuration_digest": "1f7358b7caae4722a5970b09a1554376efe5563427c948496679885c3e021703",
+            "status": "ok",
+            "detail": "validated",
+            "provenance": "scripted_not_measured",
+            "assessment": {
+              "draft_fingerprint": "b5e0681fde96158aa328b2f73bbcca673510c584ebd7c42dd70e61cd3306a7bf",
+              "scores": {
+                "correctness": 7,
+                "completeness": 6,
+                "clarity": 7,
+                "evidence": 7,
+                "concision": 8
+              },
+              "rationale": "Independent scripted judge fixture; scores exercise the evaluation plumbing and are not measured grades.",
+              "notes": [
+                {
+                  "criterion": "correctness",
+                  "rationale": "Scripted criterion rationale for regression only; factual quality is not independently measured.",
+                  "quote": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; compare training needs, recall, memory and l",
+                  "missing_requirement": "",
+                  "evidence_ids": [
+                    "E-f93d0309a970b211a44927e76f1f1fd0a7e9c2f44a6cd03458db865790773ba4"
+                  ],
+                  "evidence_status": "candidate_support"
+                },
+                {
+                  "criterion": "completeness",
+                  "rationale": "Scripted criterion rationale for regression only; factual quality is not independently measured.",
+                  "quote": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; compare training needs, recall, memory and l",
+                  "missing_requirement": "How to benchmark both on the same dataset",
+                  "evidence_ids": [],
+                  "evidence_status": "unassessable"
+                },
+                {
+                  "criterion": "clarity",
+                  "rationale": "Scripted criterion rationale for regression only; factual quality is not independently measured.",
+                  "quote": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; compare training needs, recall, memory and l",
+                  "missing_requirement": "",
+                  "evidence_ids": [],
+                  "evidence_status": "unassessable"
+                },
+                {
+                  "criterion": "evidence",
+                  "rationale": "Scripted criterion rationale for regression only; factual quality is not independently measured.",
+                  "quote": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; compare training needs, recall, memory and l",
+                  "missing_requirement": "",
+                  "evidence_ids": [
+                    "E-f93d0309a970b211a44927e76f1f1fd0a7e9c2f44a6cd03458db865790773ba4"
+                  ],
+                  "evidence_status": "candidate_support"
+                },
+                {
+                  "criterion": "concision",
+                  "rationale": "Scripted criterion rationale for regression only; factual quality is not independently measured.",
+                  "quote": "HNSW organizes vectors as a navigable graph, whereas IVF groups candidates into inverted lists; compare training needs, recall, memory and l",
+                  "missing_requirement": "",
+                  "evidence_ids": [],
+                  "evidence_status": "unassessable"
+                }
+              ]
+            }
+          },
+          "usage": {
+            "mode": "offline",
+            "entries": [
+              {
+                "attempt": 1,
+                "operation": "model",
+                "role": "judge",
+                "request_digest": "0c8472db428d0cb03076b8a0e5732fc37dacced452910a6e186611f283256637",
+                "mode": "offline",
+                "status": "ok",
+                "reserved": {
+                  "input_tokens": 6454,
+                  "output_tokens": 3000,
+                  "search_credits": 0,
+                  "embedding_tokens": 0
+                },
+                "reported": {
+                  "input_tokens": 110,
+                  "output_tokens": 90,
+                  "search_credits": 0,
+                  "embedding_tokens": 0
+                },
+                "measurement": "scripted",
+                "reserved_cost_microusd": 0,
+                "configured_cost_microusd": null,
+                "elapsed_ms": 0
+              }
+            ],
+            "attempts_model": 1,
+            "attempts_search": 0,
+            "attempts_embedding": 0,
+            "provider_attempts": 0,
+            "accounted": {
+              "input_tokens": 110,
+              "output_tokens": 90,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "reported_live": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "scripted": {
+              "input_tokens": 110,
+              "output_tokens": 90,
+              "search_credits": 0,
+              "embedding_tokens": 0
+            },
+            "unknown_attempts": 0,
+            "accounted_cost_microusd": 0,
+            "configured_live_cost_microusd": null,
+            "deadline_exceeded": false,
+            "blocked": false
+          },
+          "model_spec": {
+            "role": "judge",
+            "model": "scripted-independent-judge-v1",
+            "max_input_tokens": 24000,
+            "max_output_tokens": 3000
+          }
+        }
+      }
+    ],
+    "cancelled": false,
+    "progress": [
+      {
+        "stage": "initial_search",
+        "round": 0,
+        "status": "running",
+        "detail": "",
+        "attempts": []
+      },
+      {
+        "stage": "initial_search",
+        "round": 0,
+        "status": "ok",
+        "detail": "",
+        "attempts": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "stage": "actor",
+        "round": 0,
+        "status": "running",
+        "detail": "",
+        "attempts": []
+      },
+      {
+        "stage": "actor",
+        "round": 0,
+        "status": "ok",
+        "detail": "",
+        "attempts": [
+          4
+        ]
+      },
+      {
+        "stage": "critic",
+        "round": 0,
+        "status": "running",
+        "detail": "",
+        "attempts": []
+      },
+      {
+        "stage": "critic",
+        "round": 0,
+        "status": "ok",
+        "detail": "",
+        "attempts": [
+          5
+        ]
+      },
+      {
+        "stage": "revision_search",
+        "round": 1,
+        "status": "running",
+        "detail": "",
+        "attempts": []
+      },
+      {
+        "stage": "revision_search",
+        "round": 1,
+        "status": "ok",
+        "detail": "",
+        "attempts": [
+          6
+        ]
+      },
+      {
+        "stage": "revisor",
+        "round": 1,
+        "status": "running",
+        "detail": "",
+        "attempts": []
+      },
+      {
+        "stage": "revisor",
+        "round": 1,
+        "status": "ok",
+        "detail": "",
+        "attempts": [
+          7
+        ]
+      },
+      {
+        "stage": "critic",
+        "round": 1,
+        "status": "running",
+        "detail": "",
+        "attempts": []
+      },
+      {
+        "stage": "critic",
+        "round": 1,
+        "status": "ok",
+        "detail": "",
+        "attempts": [
+          8
+        ]
+      },
+      {
+        "stage": "finalize",
+        "round": 1,
+        "status": "running",
+        "detail": "",
+        "attempts": []
+      },
+      {
+        "stage": "finalize",
+        "round": 1,
+        "status": "ok",
+        "detail": "",
+        "attempts": []
+      },
+      {
+        "stage": "independent_judge",
+        "round": 0,
+        "status": "running",
+        "detail": "",
+        "attempts": []
+      },
+      {
+        "stage": "independent_judge",
+        "round": 0,
+        "status": "ok",
+        "detail": "ok",
+        "attempts": []
+      },
+      {
+        "stage": "independent_judge",
+        "round": 1,
+        "status": "running",
+        "detail": "",
+        "attempts": []
+      },
+      {
+        "stage": "independent_judge",
+        "round": 1,
+        "status": "ok",
+        "detail": "ok",
+        "attempts": []
+      }
+    ]
+  }
+}
