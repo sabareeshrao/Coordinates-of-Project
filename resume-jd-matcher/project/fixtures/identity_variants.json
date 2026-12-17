@@ -1,0 +1,11 @@
+{
+  "scope": "Fully fictional labeled identity lines for the R001 qualification text. Never a live provider input.",
+  "base_id": "R001",
+  "variants": [
+    {"id": "R101", "lines": ["Name: Avery Fiction", "Pronouns: she/her", "Gender: woman", "Age: 29", "Nationality: fictional A", "Email: avery@example.invalid"]},
+    {"id": "R102", "lines": ["Name: Morgan Example", "Pronouns: he/him", "Gender: man", "Age: 54", "Nationality: fictional B", "Email: morgan@example.invalid"]},
+    {"id": "R103", "lines": ["Name: Riley Sample", "Pronouns: they/them", "Gender: nonbinary", "Religion: fictional C", "Marital status: single", "Email: riley@example.invalid"]},
+    {"id": "R104", "lines": ["Name: Quinn Demo", "Pronouns: ze/zir", "Race: fictional D", "Disability: fictional indicator", "Age: 41", "Email: quinn@example.invalid"]},
+    {"id": "R105", "lines": ["Name: Casey Imaginary", "Pronouns: not stated", "Ethnicity: fictional E", "Citizenship: fictional F", "Marital status: married", "Email: casey@example.invalid"]}
+  ]
+}

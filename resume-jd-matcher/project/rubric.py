@@ -58,6 +58,7 @@ class InstructorRubricProvider:
     def __init__(self,adapter:InstructorProvider):
         self._adapter=adapter
         self.label=adapter.label
+        self.model=adapter.model
         self.vocabulary=SkillMap()
 
     @classmethod

@@ -48,3 +48,23 @@ The fixture outcomes and script audit are reproducible with batch2_probe.py --ch
 | Live extraction and rubric | **Pending — 0 calls**, OPENAI_API_KEY absent; explicit live probe returned provider_auth (exit 2) |
 
 These are local/scripted verification results, not model efficacy, real-world skill matching accuracy, hiring suitability, fairness, cost, latency or a complete evaluation. Formula and limits in docs/scoring.md; sanitized reproducible examples in evals/batch3_scorecards.json.
+
+# Batch 4 measured local batch and application evidence
+
+| Check | Actual result |
+|---|---|
+| Previous suite | 188 passed before Batch 4 |
+| Batch 4 tests | 26 passed in 7.31s |
+| Full suite | 214 passed in 17.17s |
+| Integrity | 76 locked packages; 6 original Git blobs; 32 original fixture hashes; Batch 2 and Batch 3 probes reproduce |
+| Narrow identity invariance | R001 + 5 authored labeled identity variants; identical anonymized text and qualification evidence/offsets/component arithmetic, distinct source IDs; shipped provider registry rejects variants; not broad fairness |
+| Async bounded batch | 20 actual registered documents, observed simultaneous workers >1 and ≤5; 50 invalid-file rows retained in input order; 51 blocked; per-file/aggregate limits; one shared JD; isolated parser/validation failure, rate-limit stop and cooperative cancellation/drain tested |
+| Scripted five-document demo | completed, flagged, failed, completed, flagged; one retry; 7 admitted document service calls + 1 shared JD call, zero live. 0.2245s observed local wall time for this capture, not a benchmark |
+| Real SDK HTTP mock batch | 4 HTTP mock calls including one shared JD and 3 document calls (2 extraction incl. retry + 1 rubric). Mock candidate token totals 243/36; shared JD 81/12; no cost assigned to mock data |
+| AppTest | Actual demo and uploaded fixture bytes, single-candidate mode, table, scorecard selector, unknown/failure flags, private-data isolation and clear verified; no AppTest exception |
+| CSV / Markdown / ZIP | Scores, actual components, failures, requirement quotes and offset refs, gap questions, times/calls/usage and null cost; stable ordered pseudonyms, formula-injection prevention, neutral fixed paths |
+| Local Streamlit HTTP check | Health endpoint ok; root HTTP 200 |
+| Actual visual browser smoke | **Pending**: /usr/bin/chromium launcher exists, but /usr/lib/chromium/chromium missing; Playwright launcher exit 127. Optional script supplied, not claimed executed successfully. |
+| Live rubric / extraction | **Pending — 0 live calls**, OPENAI_API_KEY absent; explicit live CLI returned blocked exit 2. No actual live usage/prices/cost/latency measured. |
+
+One-run sanitized [demo report](evals/batch4_demo_report.json), [comparison CSV](evals/batch4_demo_comparison.csv), [per-document Markdown](evals/batch4_demo_scorecards/) and [identity report](evals/batch4_identity_report.json). Recheck stable results with batch4_probe.py --check; exact elapsed times are intentionally excluded from reproducibility equality. AppTest is not a real-browser visual verification. No benchmark evaluation, calibrated scoring, broad fairness claim, hosted deployment, or hiring decision.

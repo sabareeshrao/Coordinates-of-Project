@@ -30,7 +30,7 @@ SAFE_EXTRACTION_FLAGS={"possible_multi_column","image_only_or_empty_text","spars
     "invalid_text_encoding","parser_resource_or_process_failure","parser_failure","text_limit_exceeded",
     "docx_expansion_limit","docx_expansion_or_encryption","docx_invalid_package","docx_active_content",
     "docx_layout_limit","parser_resource_limit","name","email","phone","address","link",
-    "contact_or_identity_line","gendered_pronoun","graduation_year"}
+    "contact_or_identity_line","gendered_pronoun","graduation_year","document_kind_mismatch","cancelled","incomplete_job_requirements"}
 
 def safe_flags(result):
     return [f for f in result.flags if isinstance(f,str) and f in SAFE_EXTRACTION_FLAGS]

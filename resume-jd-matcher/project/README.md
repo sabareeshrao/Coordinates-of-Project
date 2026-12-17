@@ -1,6 +1,6 @@
 # Resume ↔ Job Description Matcher — Project 5 / 20
 
-**Batches 1–3 — foundations, extraction and evidence-based scoring.** The original upstream resume-parser is preserved unchanged. Bounded local document extraction, anonymized synthetic provider views, typed Candidate/JobSpec extraction and validation-driven re-asking are implemented. Deterministic skill matches, interval bounds, verified rubric and explainable scorecards are now available for approved synthetic fixtures. UI, benchmark evaluation and Code Coordinate IDE remain later batches.
+**Batches 1–4 — foundations, extraction, evidence-based scoring and local application.** The original upstream resume-parser is preserved unchanged. Bounded local document extraction, anonymized synthetic provider views, typed Candidate/JobSpec extraction and validation-driven re-asking are implemented. Deterministic skill matches, interval bounds, verified rubric and explainable scorecards are now available for approved synthetic fixtures. The local multi-document Streamlit interface and privacy-safe exports are available. Benchmark evaluation and Code Coordinate IDE remain later batches.
 
 ## Reproduce the foundation
 
@@ -33,6 +33,19 @@ The adapter refuses unregistered/private documents even if local heuristics remo
 
 Recreates two synthetic scorecards with real local parsing and scripted extraction/rubric: one fully supported requirements case with verified partial rubric credit, one withheld because required evidence is unknown. See [scoring policy and formula](docs/scoring.md), [sanitized scripted examples](evals/batch3_scorecards.json), [actual results](results.md) and [Batch 3 handoff](../BATCH-03-HANDOFF.md). For an explicitly authorized live synthetic R001/JD001 probe only: `uv run --locked python batch3_probe.py --live`. Actual provider rubric remains Pending.
 
+## Batch 4 local application and batch exports
+
+    uv run --locked python generate_fixtures.py --check
+    uv run --locked streamlit run app.py
+
+Open the printed localhost URL and choose the built-in offline synthetic demo or local uploads. Private/unregistered inputs remain review-only; real model calls require explicit opt-in and verified shipped synthetic artifacts.
+
+    uv run --locked python batch_run.py --demo --output results/demo
+    uv run --locked python identity_probe.py --check
+    uv run --locked python batch4_probe.py --check
+
+See [local application and safe use](docs/application.md), [sample demo report](evals/batch4_demo_report.json), [sample CSV](evals/batch4_demo_comparison.csv) and [Batch 4 handoff](../BATCH-04-HANDOFF.md). Live provider and visual browser verification remain Pending; Streamlit application tests and HTTP startup were exercised. No public Python deployment.
+
 ## Original baseline (only on authorized synthetic fixtures)
 
     uv venv --python 3.12 baseline/.venv
@@ -53,6 +66,9 @@ Do not commit keys or results. The probe checks generated fixture identity; it r
 - baseline/, baseline-provenance.json, verify_baseline.py, baseline-resolved.txt and baseline_run.py: archival integrity and isolated opt-in trial.
 - skill_matching.py, skills_map.yaml, experience.py: exact/alias/fuzzy suggestions, coverage and interval unions.
 - rubric.py, scorecard.py: typed proposals, exact source relevance and scorecard assembly; batch3_probe.py reproduces the examples.
+- batch_pipeline.py, batch_metrics.py, review.py, exports.py: bounded batch, per-call records, gap questions and safe exports.
+- app.py, batch_run.py, demo_services.py: same local pipeline via Streamlit/CLI, offline synthetic service.
+- identity_probe.py, batch4_probe.py: synthetic invariance and reproducible demo evidence.
 - tests/test_foundation.py: offline schema, dependency, artifact/known-text and baseline integrity verification.
 
-No autonomous hiring decisions, no private resume uploads to providers, no production API or hosted Python runtime. Only approved synthetic artifacts are eligible for this batch's provider adapter. Read [Batch 1 handoff](../BATCH-01-HANDOFF.md) and [Batch 2 handoff](../BATCH-02-HANDOFF.md) and [Batch 3 handoff](../BATCH-03-HANDOFF.md) before proceeding with Batch 4.
+No autonomous hiring decisions, no private resume uploads to providers, no production API or hosted Python runtime. Only approved synthetic artifacts are eligible for this batch's provider adapter. Read [Batch 1 handoff](../BATCH-01-HANDOFF.md) and [Batch 2 handoff](../BATCH-02-HANDOFF.md) and [Batch 3 handoff](../BATCH-03-HANDOFF.md) and [Batch 4 handoff](../BATCH-04-HANDOFF.md) before proceeding with Batch 5.

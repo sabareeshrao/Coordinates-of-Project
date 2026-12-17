@@ -224,6 +224,10 @@ def run_extraction(filename: str,data:bytes,provider:Provider,*,registry=None):
         prepared=prepare_document(filename,data,registry)
     except (ValueError, OSError, KeyError, TypeError):
         return ExtractionResult("LOCAL-REJECTED","flagged",("registry_integrity_failure",))
+    return extract_prepared(prepared,provider,registry=registry)
+
+def extract_prepared(prepared,provider:Provider,*,registry):
+    """Reuse the exact locally approved view, with independent registry verification."""
     if prepared.approved is None:
         return ExtractionResult(prepared.document_id,prepared.status,prepared.flags)
     view=prepared.approved

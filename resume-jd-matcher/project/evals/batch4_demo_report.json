@@ -1,0 +1,219 @@
+{
+  "scope": "One local scripted synthetic demo run; observed wall times, not provider latency or benchmark.",
+  "live_provider_calls": 0,
+  "batch_elapsed_seconds": 0.22450103200026206,
+  "job_status": "validated",
+  "job_metrics": {
+    "provider": "scripted_offline",
+    "model": "synthetic-grammar-v1",
+    "elapsed_seconds": 0.003393024000160949,
+    "extraction_attempts": 1,
+    "validation_retries": 0,
+    "attempt_outcomes": [
+      "validated"
+    ],
+    "calls": [
+      {
+        "phase": "extraction",
+        "status": "response",
+        "seconds": 0.00021305499967638752,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    ],
+    "blocked": [],
+    "status": "validated",
+    "input_tokens": null,
+    "output_tokens": null,
+    "estimated_usd": null,
+    "pricing_as_of": null,
+    "pricing_source": null
+  },
+  "items": [
+    {
+      "review_id": "DOC-001",
+      "status": "completed",
+      "evidence_score": 93.33333333333333,
+      "warnings": [
+        "partial_date_precision"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.20431665100022656,
+        "extraction_attempts": 2,
+        "validation_retries": 1,
+        "attempt_outcomes": [
+          "validation_failed",
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.00010404400018160231,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.0001485790003243892,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.00019652999981190078,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "completed",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-002",
+      "status": "flagged",
+      "evidence_score": null,
+      "warnings": [
+        "partial_date_precision",
+        "must_have_evidence_incomplete",
+        "required_rubric_incomplete"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.16779167300001063,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.00034971700006281026,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.00020753599983436288,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-003",
+      "status": "failed",
+      "evidence_score": null,
+      "warnings": [
+        "type_mismatch",
+        "unverified_or_incompatible_extraction"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.00890033299992865,
+        "extraction_attempts": 0,
+        "validation_retries": 0,
+        "attempt_outcomes": [],
+        "calls": [],
+        "blocked": [],
+        "status": "failed",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-004",
+      "status": "completed",
+      "evidence_score": 93.33333333333333,
+      "warnings": [
+        "partial_date_precision"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.18878124899993054,
+        "extraction_attempts": 1,
+        "validation_retries": 0,
+        "attempt_outcomes": [
+          "validated"
+        ],
+        "calls": [
+          {
+            "phase": "extraction",
+            "status": "response",
+            "seconds": 0.000183771000138222,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "phase": "rubric",
+            "status": "response",
+            "seconds": 0.00032074399996417924,
+            "input_tokens": null,
+            "output_tokens": null
+          }
+        ],
+        "blocked": [],
+        "status": "completed",
+        "input_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    },
+    {
+      "review_id": "DOC-005",
+      "status": "flagged",
+      "evidence_score": null,
+      "warnings": [
+        "page_without_text",
+        "images_ignored",
+        "image_only_or_empty_text",
+        "unverified_or_incompatible_extraction"
+      ],
+      "metrics": {
+        "provider": "scripted_offline",
+        "model": "synthetic-grammar-v1",
+        "elapsed_seconds": 0.20674119299974336,
+        "extraction_attempts": 0,
+        "validation_retries": 0,
+        "attempt_outcomes": [],
+        "calls": [],
+        "blocked": [],
+        "status": "flagged",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_usd": null,
+        "pricing_as_of": null,
+        "pricing_source": null
+      }
+    }
+  ]
+}

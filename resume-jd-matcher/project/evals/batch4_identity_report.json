@@ -1,0 +1,17 @@
+{
+  "scope": "Labeled fictional identity-line swaps only; scripted deterministic pipeline. Not a broad fairness certification.",
+  "base": "R001",
+  "variants": [
+    "R101",
+    "R102",
+    "R103",
+    "R104",
+    "R105"
+  ],
+  "identical_anonymized_text": true,
+  "distinct_view_ids": true,
+  "identical_components_and_evidence_offsets": true,
+  "score": 93.33333333333333,
+  "ship_registry_rejects_variants": true,
+  "live_provider_calls": 0
+}
