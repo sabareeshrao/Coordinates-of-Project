@@ -105,7 +105,7 @@ function highlight(s,path=''){
 let connectionEnabled=false,connectionOrigin=null,connectionReturn=null;let trace=null,step=0,inspecting=false,selected=null,activePath=null,tabs=[],scope=null,yaw=0,pitch=0,zoom=1,panX=0,panY=0,drag=null,hits=[],dirty=true,explorerOpen=true;const cv=$('map'),ctx=cv.getContext('2d');
 const fileList=$('fileList'),editor=$('editor'),tabbar=$('tabs'),mapPane=$('mapPane');const expandedFolders=new Set();let editorLines=[],lastRendered=null;const lastBlockByFile=new Map();
 
-const historyTag='text-to-sql-agent-code-ide-batch3-preview1',resumeKey='text-to-sql-agent.code-ide.resume.batch3-preview1';let historyReady=false,restoringHistory=false,historyTimer=null,historyKey=null;
+const historyTag='text-to-sql-agent-code-ide-batch4-preview1',resumeKey='text-to-sql-agent.code-ide.resume.batch4-preview1';let historyReady=false,restoringHistory=false,historyTimer=null,historyKey=null;
 function navKey(){return JSON.stringify([step,selected?.id||null,activePath,scope,inspecting,connectionEnabled,connectionOrigin?.id||null])}
 function viewSnapshot(){return {tag:historyTag,replayVersion,step,inspecting,selected:selected?.id||null,activePath,tabs:[...tabs],scope,trace:trace?.id||null,connectionEnabled,connectionOrigin:connectionOrigin?.id||null,connectionReturn:null,connectionOverlay:connectionEnabled,camera:{yaw,pitch,zoom,panX,panY},editorTop:editor.scrollTop||0,editorLeft:editor.scrollLeft||0,filesTop:fileList.scrollTop||0,filesLeft:fileList.scrollLeft||0,explorerOpen,folders:[...expandedFolders],key:navKey()}}
 function remember(s){try{localStorage.setItem(resumeKey,JSON.stringify(s))}catch{}}

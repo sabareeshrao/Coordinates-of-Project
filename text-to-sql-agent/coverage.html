@@ -1,14 +1,14 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Day 04 interim source coverage</title><style>body{font:15px system-ui;background:#222429;color:#e0e3e9;max-width:1050px;margin:32px auto;padding:0 16px}a{color:#a3d5ef}table{border-collapse:collapse;width:100%}th,td{padding:8px;border-bottom:1px solid #484b53;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere}code{overflow-wrap:anywhere}</style><h1>Text-to-SQL Agent — Batch 3 preview</h1><p>Source snapshot <code>a5a0798dcdfb708b260764d72e96a961816aebee</code>. Reconstructed learning replay; not actual authoring chronology or runtime trace. The final classification, static-reference audit and deployment acceptance remain planned for Batches 6–7.</p><p>28 indexed files · 346 coordinates · 374 replay steps · 16 domains · 638 conservative static references.</p><h2>Domain inventory</h2><table><tr><th>Domain</th><th>Coordinates</th><th>Primary files</th><th>Members</th></tr><tr><td>Project setup</td><td>7</td><td>4</td><td>4</td></tr><tr><td>Dataset setup</td><td>15</td><td>2</td><td>4</td></tr><tr><td>Read-only database</td><td>11</td><td>1</td><td>2</td></tr><tr><td>Benchmark questions</td><td>31</td><td>1</td><td>2</td></tr><tr><td>Baseline verification</td><td>14</td><td>3</td><td>4</td></tr><tr><td>Data contracts</td><td>19</td><td>1</td><td>1</td></tr><tr><td>Business glossary</td><td>35</td><td>2</td><td>3</td></tr><tr><td>Schema linking</td><td>25</td><td>1</td><td>3</td></tr><tr><td>Model integration</td><td>19</td><td>1</td><td>2</td></tr><tr><td>SQL drafting</td><td>17</td><td>1</td><td>2</td></tr><tr><td>SQL validation</td><td>36</td><td>1</td><td>3</td></tr><tr><td>Safe execution</td><td>25</td><td>1</td><td>2</td></tr><tr><td>Correction workflow</td><td>30</td><td>2</td><td>4</td></tr><tr><td>Runtime and diagnostics</td><td>11</td><td>2</td><td>3</td></tr><tr><td>Evaluation</td><td>26</td><td>2</td><td>5</td></tr><tr><td>Automated tests</td><td>25</td><td>3</td><td>3</td></tr></table><h2>Exclusions, constraints and limits</h2><p>Unmodified upstream baseline, generated lock and result artifacts, attribution and descriptive documentation are excluded from this interim enhanced-source map. Baseline wrappers and provenance remain included. Actual source text is embedded and verified.</p><pre>{
-  &quot;status&quot;: &quot;Interim snapshot after Batch 3; not final Batch 6 audit&quot;,
-  &quot;tracked&quot;: 45,
-  &quot;files&quot;: 28,
-  &quot;domains&quot;: 16,
-  &quot;blocks&quot;: 346,
-  &quot;steps&quot;: 374,
-  &quot;sourceNonblank&quot;: 2540,
-  &quot;coveredNonblank&quot;: 2540,
-  &quot;edges&quot;: 638,
-  &quot;hardConstraints&quot;: 307,
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Day 04 interim source coverage</title><style>body{font:15px system-ui;background:#222429;color:#e0e3e9;max-width:1050px;margin:32px auto;padding:0 16px}a{color:#a3d5ef}table{border-collapse:collapse;width:100%}th,td{padding:8px;border-bottom:1px solid #484b53;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere}code{overflow-wrap:anywhere}</style><h1>Text-to-SQL Agent — Batch 4 preview</h1><p>Source snapshot <code>92041740c85639a89d9af044093fcc843cc363a5</code>. Reconstructed learning replay; not actual authoring chronology or runtime trace. The final classification, static-reference audit and deployment acceptance remain planned for Batches 6–7.</p><p>38 indexed files · 469 coordinates · 507 replay steps · 22 domains · 864 conservative static references.</p><h2>Domain inventory</h2><table><tr><th>Domain</th><th>Coordinates</th><th>Primary files</th><th>Members</th></tr><tr><td>Project setup</td><td>7</td><td>4</td><td>4</td></tr><tr><td>Dataset setup</td><td>15</td><td>2</td><td>4</td></tr><tr><td>Read-only database</td><td>11</td><td>1</td><td>2</td></tr><tr><td>Benchmark questions</td><td>30</td><td>1</td><td>1</td></tr><tr><td>Baseline verification</td><td>13</td><td>3</td><td>4</td></tr><tr><td>Data contracts</td><td>32</td><td>2</td><td>2</td></tr><tr><td>Business glossary</td><td>35</td><td>2</td><td>3</td></tr><tr><td>Schema linking</td><td>25</td><td>1</td><td>3</td></tr><tr><td>Model integration</td><td>19</td><td>1</td><td>2</td></tr><tr><td>SQL drafting</td><td>17</td><td>1</td><td>2</td></tr><tr><td>SQL validation</td><td>36</td><td>1</td><td>3</td></tr><tr><td>Safe execution</td><td>23</td><td>1</td><td>2</td></tr><tr><td>Correction workflow</td><td>29</td><td>2</td><td>3</td></tr><tr><td>Runtime and diagnostics</td><td>11</td><td>2</td><td>3</td></tr><tr><td>Evaluation</td><td>24</td><td>2</td><td>5</td></tr><tr><td>Automated tests</td><td>43</td><td>4</td><td>4</td></tr><tr><td>Ambiguity handling</td><td>9</td><td>1</td><td>5</td></tr><tr><td>Result presentation</td><td>16</td><td>2</td><td>3</td></tr><tr><td>Charts</td><td>20</td><td>1</td><td>2</td></tr><tr><td>Query service</td><td>14</td><td>1</td><td>2</td></tr><tr><td>API and authentication</td><td>25</td><td>1</td><td>5</td></tr><tr><td>Streamlit interface</td><td>15</td><td>2</td><td>2</td></tr></table><h2>Exclusions, constraints and limits</h2><p>Unmodified upstream baseline, generated lock and result artifacts, attribution and descriptive documentation are excluded from this interim enhanced-source map. Baseline wrappers and provenance remain included. Actual source text is embedded and verified.</p><pre>{
+  &quot;status&quot;: &quot;Interim snapshot after Batch 4; not final Batch 6 audit&quot;,
+  &quot;tracked&quot;: 56,
+  &quot;files&quot;: 38,
+  &quot;domains&quot;: 22,
+  &quot;blocks&quot;: 469,
+  &quot;steps&quot;: 507,
+  &quot;sourceNonblank&quot;: 3472,
+  &quot;coveredNonblank&quot;: 3472,
+  &quot;edges&quot;: 864,
+  &quot;hardConstraints&quot;: 448,
   &quot;hardViolations&quot;: 0,
   &quot;residual&quot;: 0,
   &quot;counts&quot;: {
@@ -28,19 +28,19 @@
       &quot;members&quot;: 2
     },
     &quot;Benchmark questions&quot;: {
-      &quot;blocks&quot;: 31,
+      &quot;blocks&quot;: 30,
       &quot;primary&quot;: 1,
-      &quot;members&quot;: 2
+      &quot;members&quot;: 1
     },
     &quot;Baseline verification&quot;: {
-      &quot;blocks&quot;: 14,
+      &quot;blocks&quot;: 13,
       &quot;primary&quot;: 3,
       &quot;members&quot;: 4
     },
     &quot;Data contracts&quot;: {
-      &quot;blocks&quot;: 19,
-      &quot;primary&quot;: 1,
-      &quot;members&quot;: 1
+      &quot;blocks&quot;: 32,
+      &quot;primary&quot;: 2,
+      &quot;members&quot;: 2
     },
     &quot;Business glossary&quot;: {
       &quot;blocks&quot;: 35,
@@ -68,14 +68,14 @@
       &quot;members&quot;: 3
     },
     &quot;Safe execution&quot;: {
-      &quot;blocks&quot;: 25,
+      &quot;blocks&quot;: 23,
       &quot;primary&quot;: 1,
       &quot;members&quot;: 2
     },
     &quot;Correction workflow&quot;: {
-      &quot;blocks&quot;: 30,
+      &quot;blocks&quot;: 29,
       &quot;primary&quot;: 2,
-      &quot;members&quot;: 4
+      &quot;members&quot;: 3
     },
     &quot;Runtime and diagnostics&quot;: {
       &quot;blocks&quot;: 11,
@@ -83,17 +83,47 @@
       &quot;members&quot;: 3
     },
     &quot;Evaluation&quot;: {
-      &quot;blocks&quot;: 26,
+      &quot;blocks&quot;: 24,
       &quot;primary&quot;: 2,
       &quot;members&quot;: 5
     },
     &quot;Automated tests&quot;: {
-      &quot;blocks&quot;: 25,
-      &quot;primary&quot;: 3,
+      &quot;blocks&quot;: 43,
+      &quot;primary&quot;: 4,
+      &quot;members&quot;: 4
+    },
+    &quot;Ambiguity handling&quot;: {
+      &quot;blocks&quot;: 9,
+      &quot;primary&quot;: 1,
+      &quot;members&quot;: 5
+    },
+    &quot;Result presentation&quot;: {
+      &quot;blocks&quot;: 16,
+      &quot;primary&quot;: 2,
       &quot;members&quot;: 3
+    },
+    &quot;Charts&quot;: {
+      &quot;blocks&quot;: 20,
+      &quot;primary&quot;: 1,
+      &quot;members&quot;: 2
+    },
+    &quot;Query service&quot;: {
+      &quot;blocks&quot;: 14,
+      &quot;primary&quot;: 1,
+      &quot;members&quot;: 2
+    },
+    &quot;API and authentication&quot;: {
+      &quot;blocks&quot;: 25,
+      &quot;primary&quot;: 1,
+      &quot;members&quot;: 5
+    },
+    &quot;Streamlit interface&quot;: {
+      &quot;blocks&quot;: 15,
+      &quot;primary&quot;: 2,
+      &quot;members&quot;: 2
     }
   },
-  &quot;fileSwitches&quot;: 28,
+  &quot;fileSwitches&quot;: 38,
   &quot;excluded&quot;: [
     &quot;README.md&quot;,
     &quot;baseline/.env.example&quot;,
@@ -106,6 +136,7 @@
     &quot;data/CHINOOK-LICENSE.md&quot;,
     &quot;data/SOURCES.md&quot;,
     &quot;data/verified_snapshot.json&quot;,
+    &quot;docs/application.md&quot;,
     &quot;docs/guardrails.md&quot;,
     &quot;docs/references.md&quot;,
     &quot;docs/schema-policy.md&quot;,
