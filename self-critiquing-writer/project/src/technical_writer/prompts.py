@@ -153,9 +153,10 @@ class RoleRequest(Contract):
             registry.validate_draft(self.draft, self.max_words)
         if self.critique:
             validate_critique(self.critique, self.draft, self.task, 3)
-        for lesson in self.lessons:
-            if not safe_content(lesson.rule):
-                raise GroundingError("unsafe lesson")
+        if self.lessons:
+            from .lesson_schema import validate_injected_lesson
+            for lesson in self.lessons:
+                validate_injected_lesson(lesson,self.task)
         return self
 
     def messages(self) -> tuple[tuple[str, str], ...]:

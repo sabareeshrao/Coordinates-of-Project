@@ -293,12 +293,16 @@ def compile_writer(gateway: ProviderGateway):
 
 def run_writer(gateway: ProviderGateway, *, lessons: tuple[Lesson, ...] = ()) -> GraphResult:
     """Invoke one bounded run. No persisted lessons or provider authorization here."""
-    if gateway.ledger.entries or gateway.evidence_records or getattr(gateway, "_writer_started", False):
+    if any(e.operation != "embedding" for e in gateway.ledger.entries) or gateway.evidence_records or getattr(gateway, "_writer_started", False):
         raise AdmissionError("writer_requires_fresh_gateway")
     if len(lessons) > 5 or len({lesson.id for lesson in lessons}) != len(lessons):
         raise AdmissionError("invalid_injected_lesson_count_or_duplicates")
-    if any(not safe_content(lesson.rule) for lesson in lessons):
-        raise AdmissionError("unsafe_injected_lesson")
+    from .lesson_schema import validate_injected_lesson
+    try:
+        for lesson in lessons:
+            validate_injected_lesson(Lesson.model_validate(lesson),gateway.task)
+    except (ValueError,GroundingError):
+        raise AdmissionError("unsafe_injected_lesson") from None
     gateway._writer_started = True
     initial: GraphState = {"task": gateway.task, "lessons": tuple(lessons), "drafts": (),
         "critiques": (), "revisions": (), "searches": (), "nodes": (), "new_evidence_ids": (),
@@ -308,6 +312,7 @@ def run_writer(gateway: ProviderGateway, *, lessons: tuple[Lesson, ...] = ()) ->
         result = compile_writer(gateway).invoke(initial, config={"recursion_limit": 32})["result"]
     if result is None:
         raise RuntimeError("writer_graph_did_not_finalize")
+    gateway._writer_result = result
     return result
 
 

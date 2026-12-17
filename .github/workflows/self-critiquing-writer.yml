@@ -1,4 +1,4 @@
-name: Day 06 technical writer foundation, providers and writer graph
+name: Day 06 technical writer foundation, writer graph and lesson memory
 on:
   push:
     paths:
@@ -38,8 +38,9 @@ jobs:
           out="${RUNNER_TEMP}/day06-foundation"
           mkdir -p "$out"
           uv run --locked pytest -q tests/test_registry.py tests/test_settings.py tests/test_rubric.py tests/test_stack.py --junitxml="$out/batch01-pytest.xml"
-          uv run --locked pytest -q --ignore=tests/test_batch03_graph.py --junitxml="$out/batch02-pytest.xml"
-          uv run --locked pytest -q --junitxml="$out/batch03-pytest.xml"
+          uv run --locked pytest -q --ignore=tests/test_batch03_graph.py --ignore=tests/test_batch04_memory.py --junitxml="$out/batch02-pytest.xml"
+          uv run --locked pytest -q --ignore=tests/test_batch04_memory.py --junitxml="$out/batch03-pytest.xml"
+          uv run --locked pytest -q --junitxml="$out/batch04-pytest.xml"
           uv run --locked python tools/probe_batch02.py > "$out/batch02-probe.json"
           cmp "$out/batch02-probe.json" results/batch02-probe.json
           python tools/audit_batch02.py --results-dir "$out" > "$out/batch02-audit.json"
@@ -48,6 +49,11 @@ jobs:
             cmp "$out/$name" "results/$name"
           done
           python tools/audit_batch03.py --results-dir "$out" > "$out/batch03-audit.json"
+          uv run --locked python tools/probe_batch04.py --results-dir "$out"
+          for name in batch04-probe.json batch04-frozen.json batch04-learning.jsonl; do
+            cmp "$out/$name" "results/$name"
+          done
+          python tools/audit_batch04.py --results-dir "$out" > "$out/batch04-audit.json"
           (cd baseline && uv run --locked python preflight.py) > "$out/baseline-preflight.json"
           PYTHONPATH=src uv run --locked python -m technical_writer.preflight > "$out/offline-preflight.json"
           rc=0

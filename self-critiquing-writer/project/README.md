@@ -1,6 +1,6 @@
 # Self-Critiquing Technical Writer — Day 06
 
-**Batches 01–03 foundation, provider contracts and actual offline writer graph complete. Persistent memory, independent evaluation, live benchmarks, Streamlit UI and Code Coordinate IDE are not yet released.**
+**Batches 01–04 foundation, provider contracts, actual offline writer graph and durable lesson memory complete. Independent evaluation, live benchmarks, Streamlit UI and Code Coordinate IDE are not yet released.**
 
 A LangGraph technical writer that drafts with evidence, receives rubric-based critique, searches to fix problems, revises, and retains deduplicated generalizable lessons across independent tasks. Evaluation uses a separate judge and held-out memory experiment. See [the nine-batch plan](../BATCH-PLAN.md).
 
@@ -68,3 +68,26 @@ Select only evaluated, evidence-valid drafts. Unscored partial drafts remain vis
 history but cannot become the best draft. If a requested revision search yields no novel
 candidate evidence, stop with a visible failure and retain the best previous draft; a
 critic that requires no search may revise against existing evidence only.
+
+## Batch 04 — persistent Reflexion lesson memory
+
+Actual grounded recurring-issue extraction, reviewed generalizable rules, local atomic
+JSON storage, deterministic or explicitly admitted OpenAI embeddings, bounded
+deduplication, scored retrieval and immutable snapshot reads. Default memory mode is OFF.
+See [architecture and local commands](docs/batch04-memory.md) and
+[task-by-task handoff](../BATCH-04-HANDOFF.md).
+
+```bash
+uv run --locked pytest -q tests/test_batch04_memory.py
+uv run --locked python tools/probe_batch04.py --results-dir /tmp/day06-batch04
+python tools/audit_batch04.py
+```
+
+The offline proof acquires 20 recurring-issue candidates over T01–T10, consolidates
+seven exact duplicates, and retains 13 authored fixture-policy-reviewed rules (10
+family + 3 cross-family). It reopens the namespace for each task and executes ten
+held-out read-only graph runs from the frozen snapshot; memory OFF reads nothing.
+These are scripted learning-path results, not measured improvements, semantic model
+quality, or human labels. Real extracted content stays pending operator review; real
+provider usage remains unauthorized. Memory runtime paths are ignored in Git; only
+explicit public synthetic evidence is committed.

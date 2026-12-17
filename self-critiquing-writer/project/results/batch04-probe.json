@@ -1,0 +1,1387 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "provenance": "scripted_not_measured",
+  "scope": "actual graph acquisition (10 tasks), frozen held-out retrieval (10 tasks), memory-off isolation (one task)",
+  "frozen_digest": "313bb0745c522c17da6a252a2be549d77bee694e16c2dc1fa431a755d7c79be2",
+  "review_policy": "authored_fixture_policy_not_human_evaluation",
+  "stored_lessons": 13,
+  "family_lessons": 10,
+  "global_lessons": 3,
+  "acquisition": [
+    {
+      "task_id": "T01",
+      "split": "acquisition",
+      "before": "6e23b51416c8de858c921ca7d560f6d955357f65196a6e364b9f5d4533816f2b",
+      "after": "a14a2132ed29bb8d76bc0c2644caf70f65c736f76c1a7b773e7374e016a162d0",
+      "status": "stored_or_review_pending",
+      "retrieved": [],
+      "injected_lesson_ids": [],
+      "extracted_candidates": 2,
+      "rejected_candidates": 0,
+      "updates": [
+        {
+          "action": "added",
+          "lesson_id": "L-217fe0726248c126e9b347aab6d8e00133fec1f9e1cb09cfa220917742e4981f",
+          "similarity": null,
+          "snapshot_digest": "fe0c9406a6e84b828cfc10fd005a4cf4526a6c3f993b8315caf6eab27edcd3f0"
+        },
+        {
+          "action": "added",
+          "lesson_id": "L-cfea237cfe038bff34948addcf0d55a4a597aa179f0a18fd1bfaaabcfb60e2b3",
+          "similarity": null,
+          "snapshot_digest": "a14a2132ed29bb8d76bc0c2644caf70f65c736f76c1a7b773e7374e016a162d0"
+        }
+      ],
+      "draft_fingerprints": [
+        "30858fc2998669428eb37d01969cad9e7fad6b2cde48db2cb5a670c36e28e498",
+        "ec62646b1b32987e24249a9145345b7b3cf15defb855c0fd8bd6eb13b76bfc18"
+      ],
+      "critic_scores_scripted": [
+        "6",
+        "6"
+      ],
+      "model_attempts": 5,
+      "search_attempts": 4,
+      "embedding_attempts": 1,
+      "provider_attempts": 0,
+      "units": {
+        "input_tokens": 500,
+        "output_tokens": 200,
+        "search_credits": 4,
+        "embedding_tokens": 33
+      },
+      "configured_live_cost_microusd": null,
+      "stored_lessons": 2
+    },
+    {
+      "task_id": "T02",
+      "split": "acquisition",
+      "before": "a14a2132ed29bb8d76bc0c2644caf70f65c736f76c1a7b773e7374e016a162d0",
+      "after": "1c01d9d6e086ad3830a98ea916eb58bfea60d6a7254004c07a3de3c8983de276",
+      "status": "stored_or_review_pending",
+      "retrieved": [
+        {
+          "memory_id": "L-cfea237cfe038bff34948addcf0d55a4a597aa179f0a18fd1bfaaabcfb60e2b3",
+          "lesson_id": "L-95269a8ac292d47e472fab99d474e95f9c09e7ef5d3ff4be1fecf70f2ee09786",
+          "family": "general",
+          "scope": "global",
+          "score": 0.08980265,
+          "support": 1,
+          "source_task_ids": [
+            "T01"
+          ]
+        }
+      ],
+      "injected_lesson_ids": [
+        "L-95269a8ac292d47e472fab99d474e95f9c09e7ef5d3ff4be1fecf70f2ee09786"
+      ],
+      "extracted_candidates": 2,
+      "rejected_candidates": 0,
+      "updates": [
+        {
+          "action": "added",
+          "lesson_id": "L-6b9b4571d956bc0ac47c543ef9fbb08406314aca5157be716d9dd7f9c0672389",
+          "similarity": null,
+          "snapshot_digest": "72d19f9b74d99a13f723be4cb0c756b899ce405bff75b54fb644dc0204136307"
+        },
+        {
+          "action": "added",
+          "lesson_id": "L-b7543d9baa2c14cc910907227ef1ef47b023235448fa089ff02a277109f78f1f",
+          "similarity": null,
+          "snapshot_digest": "1c01d9d6e086ad3830a98ea916eb58bfea60d6a7254004c07a3de3c8983de276"
+        }
+      ],
+      "draft_fingerprints": [
+        "ad4ee41a1ae03598c8a32d9721fcaa68893fa6cd322ed1a7a3b8b6ce13dfc172",
+        "8ba35e13c318fa1a761b9c5e070e516ff466576a07ab26897a81c0a849a09158"
+      ],
+      "critic_scores_scripted": [
+        "6",
+        "6"
+      ],
+      "model_attempts": 5,
+      "search_attempts": 4,
+      "embedding_attempts": 2,
+      "provider_attempts": 0,
+      "units": {
+        "input_tokens": 500,
+        "output_tokens": 200,
+        "search_credits": 4,
+        "embedding_tokens": 88
+      },
+      "configured_live_cost_microusd": null,
+      "stored_lessons": 4
+    },
+    {
+      "task_id": "T03",
+      "split": "acquisition",
+      "before": "1c01d9d6e086ad3830a98ea916eb58bfea60d6a7254004c07a3de3c8983de276",
+      "after": "3c445f2e1073d91ddb38092304e0a314f405a887330ef0a83f0055db89466b4d",
+      "status": "stored_or_review_pending",
+      "retrieved": [
+        {
+          "memory_id": "L-cfea237cfe038bff34948addcf0d55a4a597aa179f0a18fd1bfaaabcfb60e2b3",
+          "lesson_id": "L-95269a8ac292d47e472fab99d474e95f9c09e7ef5d3ff4be1fecf70f2ee09786",
+          "family": "general",
+          "scope": "global",
+          "score": 0.30697031,
+          "support": 1,
+          "source_task_ids": [
+            "T01"
+          ]
+        }
+      ],
+      "injected_lesson_ids": [
+        "L-95269a8ac292d47e472fab99d474e95f9c09e7ef5d3ff4be1fecf70f2ee09786"
+      ],
+      "extracted_candidates": 2,
+      "rejected_candidates": 0,
+      "updates": [
+        {
+          "action": "added",
+          "lesson_id": "L-d5b2e52de863f06c6844df3021bbdaa33e954a19cc041a0582e4845eb5e0dda2",
+          "similarity": null,
+          "snapshot_digest": "38d74806ac1867cb9eff865e803ee31e061488f85fcf9a064735a6e501c3b3ee"
+        },
+        {
+          "action": "added",
+          "lesson_id": "L-cdc059ae8fd37f8d05df2af5d7f0435dfd8dfbe4085dff3da4bb446459489d94",
+          "similarity": null,
+          "snapshot_digest": "3c445f2e1073d91ddb38092304e0a314f405a887330ef0a83f0055db89466b4d"
+        }
+      ],
+      "draft_fingerprints": [
+        "741ddb18235470c229315656cfc26cc9beb9ce39c7cee6c9f5fc230f04568bae",
+        "fd0f8000d0dd5c6fe96bacd3c6accfa6319228eb5627ad9c14732f3ee7682a6b"
+      ],
+      "critic_scores_scripted": [
+        "6",
+        "6"
+      ],
+      "model_attempts": 5,
+      "search_attempts": 4,
+      "embedding_attempts": 2,
+      "provider_attempts": 0,
+      "units": {
+        "input_tokens": 500,
+        "output_tokens": 200,
+        "search_credits": 4,
+        "embedding_tokens": 80
+      },
+      "configured_live_cost_microusd": null,
+      "stored_lessons": 6
+    },
+    {
+      "task_id": "T04",
+      "split": "acquisition",
+      "before": "3c445f2e1073d91ddb38092304e0a314f405a887330ef0a83f0055db89466b4d",
+      "after": "7dd85428dd2553f3ab7a200324e27649dc8b9e4ebc40d9366b709d257e523343",
+      "status": "stored_or_review_pending",
+      "retrieved": [
+        {
+          "memory_id": "L-cfea237cfe038bff34948addcf0d55a4a597aa179f0a18fd1bfaaabcfb60e2b3",
+          "lesson_id": "L-95269a8ac292d47e472fab99d474e95f9c09e7ef5d3ff4be1fecf70f2ee09786",
+          "family": "general",
+          "scope": "global",
+          "score": 0.21081851,
+          "support": 1,
+          "source_task_ids": [
+            "T01"
+          ]
+        },
+        {
+          "memory_id": "L-cdc059ae8fd37f8d05df2af5d7f0435dfd8dfbe4085dff3da4bb446459489d94",
+          "lesson_id": "L-82e4f5980960e8c42ceb82534f75487920f1ed2dd0a0671bd2c196aa892c0c62",
+          "family": "general",
+          "scope": "global",
+          "score": 0.08989331,
+          "support": 1,
+          "source_task_ids": [
+            "T03"
+          ]
+        }
+      ],
+      "injected_lesson_ids": [
+        "L-95269a8ac292d47e472fab99d474e95f9c09e7ef5d3ff4be1fecf70f2ee09786",
+        "L-82e4f5980960e8c42ceb82534f75487920f1ed2dd0a0671bd2c196aa892c0c62"
+      ],
+      "extracted_candidates": 2,
+      "rejected_candidates": 0,
+      "updates": [
+        {
+          "action": "added",
+          "lesson_id": "L-6dc8737a7af75c25d28b386dc05999539d3a84bb88f9f190b1833c39207e18a0",
+          "similarity": null,
+          "snapshot_digest": "a20268b8230a22ad927f6cc58b12659b7b9458dfae5227f9a66d19d7eb735b0b"
+        },
+        {
+          "action": "exact_merge",
+          "lesson_id": "L-cfea237cfe038bff34948addcf0d55a4a597aa179f0a18fd1bfaaabcfb60e2b3",
+          "similarity": 1.0,
+          "snapshot_digest": "7dd85428dd2553f3ab7a200324e27649dc8b9e4ebc40d9366b709d257e523343"
+        }
+      ],
+      "draft_fingerprints": [
+        "f8c18bb1a08bf0980afdd4298f80c3ef94dc8109184b73ee54bb22bda3e9ed10",
+        "ae0c2d9c4d0fdf9076533cee848817c70c4e04ac1d56bec787e2b57420678917"
+      ],
+      "critic_scores_scripted": [
+        "6",
+        "6"
+      ],
+      "model_attempts": 5,
+      "search_attempts": 4,
+      "embedding_attempts": 2,
+      "provider_attempts": 0,
+      "units": {
+        "input_tokens": 500,
+        "output_tokens": 200,
+        "search_credits": 4,
+        "embedding_tokens": 76
+      },
+      "configured_live_cost_microusd": null,
+      "stored_lessons": 7
+    },
+    {
+      "task_id": "T05",
+      "split": "acquisition",
+      "before": "7dd85428dd2553f3ab7a200324e27649dc8b9e4ebc40d9366b709d257e523343",
+      "after": "4a244cec740ac0357e4e387cf1f86563adafaf3af3a8ec7f6c98a2dfe9926c8b",
+      "status": "stored_or_review_pending",
+      "retrieved": [
+        {
+          "memory_id": "L-cfea237cfe038bff34948addcf0d55a4a597aa179f0a18fd1bfaaabcfb60e2b3",
+          "lesson_id": "L-95269a8ac292d47e472fab99d474e95f9c09e7ef5d3ff4be1fecf70f2ee09786",
+          "family": "general",
+          "scope": "global",
+          "score": 0.05157106,
+          "support": 2,
+          "source_task_ids": [
+            "T01",
+            "T04"
+          ]
+        }
+      ],
+      "injected_lesson_ids": [
+        "L-95269a8ac292d47e472fab99d474e95f9c09e7ef5d3ff4be1fecf70f2ee09786"
+      ],
+      "extracted_candidates": 2,
+      "rejected_candidates": 0,
+      "updates": [
+        {
+          "action": "added",
+          "lesson_id": "L-92794754cb5caa3f95098b158ac9d8f3ad19d35c6b263d6547c814619cd4067c",
+          "similarity": null,
+          "snapshot_digest": "a1886899fed9230e665bc6daf35231dc862b07ce540c074edac3414a121c4caa"
+        },
+        {
+          "action": "exact_merge",
+          "lesson_id": "L-b7543d9baa2c14cc910907227ef1ef47b023235448fa089ff02a277109f78f1f",
+          "similarity": 1.0,
+          "snapshot_digest": "4a244cec740ac0357e4e387cf1f86563adafaf3af3a8ec7f6c98a2dfe9926c8b"
+        }
+      ],
+      "draft_fingerprints": [
+        "a04dc69d991f44644c55e23a29ba44bf045e6b6e208477f9d54c1e70336389b9",
+        "881231c405a0c0d9b9e967ae7e29f03828f2e255d5c265d400730beff21d03df"
+      ],
+      "critic_scores_scripted": [
+        "6",
+        "6"
+      ],
+      "model_attempts": 5,
+      "search_attempts": 4,
+      "embedding_attempts": 2,
+      "provider_attempts": 0,
+      "units": {
+        "input_tokens": 500,
+        "output_tokens": 200,
+        "search_credits": 4,
+        "embedding_tokens": 78
+      },
+      "configured_live_cost_microusd": null,
+      "stored_lessons": 8
+    },
+    {
+      "task_id": "T06",
+      "split": "acquisition",
+      "before": "4a244cec740ac0357e4e387cf1f86563adafaf3af3a8ec7f6c98a2dfe9926c8b",
+      "after": "5b042260c622e14638650ddf7db99bee07dd020adda101e212b78f0f491e5345",
+      "status": "stored_or_review_pending",
+      "retrieved": [
+        {
+          "memory_id": "L-cfea237cfe038bff34948addcf0d55a4a597aa179f0a18fd1bfaaabcfb60e2b3",
+          "lesson_id": "L-95269a8ac292d47e472fab99d474e95f9c09e7ef5d3ff4be1fecf70f2ee09786",
+          "family": "general",
+          "scope": "global",
+          "score": 0.09901475,
+          "support": 2,
+          "source_task_ids": [
+            "T01",
+            "T04"
+          ]
+        }
+      ],
+      "injected_lesson_ids": [
+        "L-95269a8ac292d47e472fab99d474e95f9c09e7ef5d3ff4be1fecf70f2ee09786"
+      ],
+      "extracted_candidates": 2,
+      "rejected_candidates": 0,
+      "updates": [
+        {
+          "action": "added",
+          "lesson_id": "L-1db0800e5ca5fb45be66d6fa4a49310c1a42fe1908b8ab1e417cb04e11c9842b",
+          "similarity": null,
+          "snapshot_digest": "1dfcc248b2017875daf963eff68c32074271ff943619cb0c4019bffffa2272d9"
+        },
+        {
+          "action": "exact_merge",
+          "lesson_id": "L-cdc059ae8fd37f8d05df2af5d7f0435dfd8dfbe4085dff3da4bb446459489d94",
+          "similarity": 1.0,
+          "snapshot_digest": "5b042260c622e14638650ddf7db99bee07dd020adda101e212b78f0f491e5345"
+        }
+      ],
+      "draft_fingerprints": [
+        "c23a5af947dd5c0385dd7e8bde5b6fbd837b366a103a0825e755d0d8eb1fd84b",
+        "17ccd41765554206afecff55b5b609a17170f4321a31d4f0a4076a524e3946ec"
+      ],
+      "critic_scores_scripted": [
+        "6",
+        "6"
+      ],
+      "model_attempts": 5,
+      "search_attempts": 4,
+      "embedding_attempts": 2,
+      "provider_attempts": 0,
+      "units": {
+        "input_tokens": 500,
+        "output_tokens": 200,
+        "search_credits": 4,
+        "embedding_tokens": 77
+      },
+      "configured_live_cost_microusd": null,
+      "stored_lessons": 9
+    },
+    {
+      "task_id": "T07",
+      "split": "acquisition",
+      "before": "5b042260c622e14638650ddf7db99bee07dd020adda101e212b78f0f491e5345",
+      "after": "47c4f39089803cdcc0fae284effb3f77aaddaa40fbb9a042d9d54bc632449d91",
+      "status": "stored_or_review_pending",
+      "retrieved": [
+        {
+          "memory_id": "L-cdc059ae8fd37f8d05df2af5d7f0435dfd8dfbe4085dff3da4bb446459489d94",
+          "lesson_id": "L-82e4f5980960e8c42ceb82534f75487920f1ed2dd0a0671bd2c196aa892c0c62",
+          "family": "general",
+          "scope": "global",
+          "score": 0.04445542,
+          "support": 2,
+          "source_task_ids": [
+            "T03",
+            "T06"
+          ]
+        }
+      ],
+      "injected_lesson_ids": [
+        "L-82e4f5980960e8c42ceb82534f75487920f1ed2dd0a0671bd2c196aa892c0c62"
+      ],
+      "extracted_candidates": 2,
+      "rejected_candidates": 0,
+      "updates": [
+        {
+          "action": "added",
+          "lesson_id": "L-fc44e4d6f5a8482ca8b8fdd1b9072a5083ff48f639b9d4871aafbb81d31d2dcc",
+          "similarity": null,
+          "snapshot_digest": "f81e132a64cee143d5223d79cc887bf08cd4876f50f193637acfc9a87f9946c1"
+        },
+        {
+          "action": "exact_merge",
+          "lesson_id": "L-cfea237cfe038bff34948addcf0d55a4a597aa179f0a18fd1bfaaabcfb60e2b3",
+          "similarity": 1.0,
+          "snapshot_digest": "47c4f39089803cdcc0fae284effb3f77aaddaa40fbb9a042d9d54bc632449d91"
+        }
+      ],
+      "draft_fingerprints": [
+        "8d1c3873ff0771d670b8184dcc16ce98a30892ada3fcdffa79239e8011775379",
+        "827d56dcc74b030f7ee7d10b2cb16e4b3569a2844baf2d807f41907e0a8c00b9"
+      ],
+      "critic_scores_scripted": [
+        "6",
+        "6"
+      ],
+      "model_attempts": 5,
+      "search_attempts": 4,
+      "embedding_attempts": 2,
+      "provider_attempts": 0,
+      "units": {
+        "input_tokens": 500,
+        "output_tokens": 200,
+        "search_credits": 4,
+        "embedding_tokens": 86
+      },
+      "configured_live_cost_microusd": null,
+      "stored_lessons": 10
+    },
+    {
+      "task_id": "T08",
+      "split": "acquisition",
+      "before": "47c4f39089803cdcc0fae284effb3f77aaddaa40fbb9a042d9d54bc632449d91",
+      "after": "2a806f04a6f8e77e11b48465a133c7428524e29de6ff1a9f0b3276dc2eeccef1",
+      "status": "stored_or_review_pending",
+      "retrieved": [
+        {
+          "memory_id": "L-cdc059ae8fd37f8d05df2af5d7f0435dfd8dfbe4085dff3da4bb446459489d94",
+          "lesson_id": "L-82e4f5980960e8c42ceb82534f75487920f1ed2dd0a0671bd2c196aa892c0c62",
+          "family": "general",
+          "scope": "global",
+          "score": 0.09534626,
+          "support": 2,
+          "source_task_ids": [
+            "T03",
+            "T06"
+          ]
+        },
+        {
+          "memory_id": "L-cfea237cfe038bff34948addcf0d55a4a597aa179f0a18fd1bfaaabcfb60e2b3",
+          "lesson_id": "L-95269a8ac292d47e472fab99d474e95f9c09e7ef5d3ff4be1fecf70f2ee09786",
+          "family": "general",
+          "scope": "global",
+          "score": 0.0559017,
+          "support": 3,
+          "source_task_ids": [
+            "T01",
+            "T04",
+            "T07"
+          ]
+        }
+      ],
+      "injected_lesson_ids": [
+        "L-82e4f5980960e8c42ceb82534f75487920f1ed2dd0a0671bd2c196aa892c0c62",
+        "L-95269a8ac292d47e472fab99d474e95f9c09e7ef5d3ff4be1fecf70f2ee09786"
+      ],
+      "extracted_candidates": 2,
+      "rejected_candidates": 0,
+      "updates": [
+        {
+          "action": "added",
+          "lesson_id": "L-15c1a54dac269eeb770b720edac6ac65a9d61cbd0f79641d1b3b697661cc2f60",
+          "similarity": null,
+          "snapshot_digest": "836c5c4c128eeed8eb2e266feb4d55584457311ad627a8004f1cec03fd8f7814"
+        },
+        {
+          "action": "exact_merge",
+          "lesson_id": "L-b7543d9baa2c14cc910907227ef1ef47b023235448fa089ff02a277109f78f1f",
+          "similarity": 1.0,
+          "snapshot_digest": "2a806f04a6f8e77e11b48465a133c7428524e29de6ff1a9f0b3276dc2eeccef1"
+        }
+      ],
+      "draft_fingerprints": [
+        "31803731193ee4a4783995d94482e59d9e5935594c3f8b21658f659d80bd4991",
+        "d546d3f74e80a93eb48d60bd7609027ef89bb75000e47d5f10e464ffb9cd162a"
+      ],
+      "critic_scores_scripted": [
+        "6",
+        "6"
+      ],
+      "model_attempts": 5,
+      "search_attempts": 4,
+      "embedding_attempts": 2,
+      "provider_attempts": 0,
+      "units": {
+        "input_tokens": 500,
+        "output_tokens": 200,
+        "search_credits": 4,
+        "embedding_tokens": 79
+      },
+      "configured_live_cost_microusd": null,
+      "stored_lessons": 11
+    },
+    {
+      "task_id": "T09",
+      "split": "acquisition",
+      "before": "2a806f04a6f8e77e11b48465a133c7428524e29de6ff1a9f0b3276dc2eeccef1",
+      "after": "0990420b436994d5751c4501ae7c5270c0dda08cfe562f9d8b261987686f34b4",
+      "status": "stored_or_review_pending",
+      "retrieved": [
+        {
+          "memory_id": "L-cfea237cfe038bff34948addcf0d55a4a597aa179f0a18fd1bfaaabcfb60e2b3",
+          "lesson_id": "L-95269a8ac292d47e472fab99d474e95f9c09e7ef5d3ff4be1fecf70f2ee09786",
+          "family": "general",
+          "scope": "global",
+          "score": 0.08908708,
+          "support": 3,
+          "source_task_ids": [
+            "T01",
+            "T04",
+            "T07"
+          ]
+        },
+        {
+          "memory_id": "L-b7543d9baa2c14cc910907227ef1ef47b023235448fa089ff02a277109f78f1f",
+          "lesson_id": "L-12a414cf91dc89fde306ce53fe9d7dcfb90f41d0a18ba30aab539180d621ba97",
+          "family": "general",
+          "scope": "global",
+          "score": 0.07597372,
+          "support": 3,
+          "source_task_ids": [
+            "T02",
+            "T05",
+            "T08"
+          ]
+        },
+        {
+          "memory_id": "L-cdc059ae8fd37f8d05df2af5d7f0435dfd8dfbe4085dff3da4bb446459489d94",
+          "lesson_id": "L-82e4f5980960e8c42ceb82534f75487920f1ed2dd0a0671bd2c196aa892c0c62",
+          "family": "general",
+          "scope": "global",
+          "score": 0.03798686,
+          "support": 2,
+          "source_task_ids": [
+            "T03",
+            "T06"
+          ]
+        }
+      ],
+      "injected_lesson_ids": [
+        "L-95269a8ac292d47e472fab99d474e95f9c09e7ef5d3ff4be1fecf70f2ee09786",
+        "L-12a414cf91dc89fde306ce53fe9d7dcfb90f41d0a18ba30aab539180d621ba97",
+        "L-82e4f5980960e8c42ceb82534f75487920f1ed2dd0a0671bd2c196aa892c0c62"
+      ],
+      "extracted_candidates": 2,
+      "rejected_candidates": 0,
+      "updates": [
+        {
+          "action": "added",
+          "lesson_id": "L-622cc99a3e9cf7bdbc0fab9ed4b1cf1f768631fca7eb93ffbbefb48ef4ce9dbf",
+          "similarity": null,
+          "snapshot_digest": "a68cb44fda88fbf6fd8f533e52f3d7f516cc93f86732c611cd828058cb705773"
+        },
+        {
+          "action": "exact_merge",
+          "lesson_id": "L-cdc059ae8fd37f8d05df2af5d7f0435dfd8dfbe4085dff3da4bb446459489d94",
+          "similarity": 1.0,
+          "snapshot_digest": "0990420b436994d5751c4501ae7c5270c0dda08cfe562f9d8b261987686f34b4"
+        }
+      ],
+      "draft_fingerprints": [
+        "bdf41c67d45670ed528e4455e29bb9cce7c905f9f4b89eff83d59113f157bc3f",
+        "dd7e609a9bf68281c375dc0445ea150c8a5188f68dd853a6d85cbcc966cd0031"
+      ],
+      "critic_scores_scripted": [
+        "6",
+        "6"
+      ],
+      "model_attempts": 5,
+      "search_attempts": 4,
+      "embedding_attempts": 2,
+      "provider_attempts": 0,
+      "units": {
+        "input_tokens": 500,
+        "output_tokens": 200,
+        "search_credits": 4,
+        "embedding_tokens": 84
+      },
+      "configured_live_cost_microusd": null,
+      "stored_lessons": 12
+    },
+    {
+      "task_id": "T10",
+      "split": "acquisition",
+      "before": "0990420b436994d5751c4501ae7c5270c0dda08cfe562f9d8b261987686f34b4",
+      "after": "313bb0745c522c17da6a252a2be549d77bee694e16c2dc1fa431a755d7c79be2",
+      "status": "stored_or_review_pending",
+      "retrieved": [
+        {
+          "memory_id": "L-cfea237cfe038bff34948addcf0d55a4a597aa179f0a18fd1bfaaabcfb60e2b3",
+          "lesson_id": "L-95269a8ac292d47e472fab99d474e95f9c09e7ef5d3ff4be1fecf70f2ee09786",
+          "family": "general",
+          "scope": "global",
+          "score": 0.1118034,
+          "support": 3,
+          "source_task_ids": [
+            "T01",
+            "T04",
+            "T07"
+          ]
+        },
+        {
+          "memory_id": "L-b7543d9baa2c14cc910907227ef1ef47b023235448fa089ff02a277109f78f1f",
+          "lesson_id": "L-12a414cf91dc89fde306ce53fe9d7dcfb90f41d0a18ba30aab539180d621ba97",
+          "family": "general",
+          "scope": "global",
+          "score": 0.04767313,
+          "support": 3,
+          "source_task_ids": [
+            "T02",
+            "T05",
+            "T08"
+          ]
+        }
+      ],
+      "injected_lesson_ids": [
+        "L-95269a8ac292d47e472fab99d474e95f9c09e7ef5d3ff4be1fecf70f2ee09786",
+        "L-12a414cf91dc89fde306ce53fe9d7dcfb90f41d0a18ba30aab539180d621ba97"
+      ],
+      "extracted_candidates": 2,
+      "rejected_candidates": 0,
+      "updates": [
+        {
+          "action": "added",
+          "lesson_id": "L-934da5aeac42e00efad6d1a8671334722c019ca2173c15d55402e7abd5eaea03",
+          "similarity": null,
+          "snapshot_digest": "712cefe6ea40332cc9f33ac6b6c840959a04a95d42fed82da7e4d30dfa7640e1"
+        },
+        {
+          "action": "exact_merge",
+          "lesson_id": "L-cfea237cfe038bff34948addcf0d55a4a597aa179f0a18fd1bfaaabcfb60e2b3",
+          "similarity": 1.0,
+          "snapshot_digest": "313bb0745c522c17da6a252a2be549d77bee694e16c2dc1fa431a755d7c79be2"
+        }
+      ],
+      "draft_fingerprints": [
+        "520e8b771e3660539e14b9bcc31f8c59b43fd40797b17afe937de99f379bb460",
+        "05725cb8f816ccca1eb62f5ba7ffa44631a56ba560fd1ce02cb0e083cfff4bef"
+      ],
+      "critic_scores_scripted": [
+        "6",
+        "6"
+      ],
+      "model_attempts": 5,
+      "search_attempts": 4,
+      "embedding_attempts": 2,
+      "provider_attempts": 0,
+      "units": {
+        "input_tokens": 500,
+        "output_tokens": 200,
+        "search_credits": 4,
+        "embedding_tokens": 82
+      },
+      "configured_live_cost_microusd": null,
+      "stored_lessons": 13
+    }
+  ],
+  "held_out": [
+    {
+      "task_id": "T11",
+      "split": "held_out",
+      "before": "313bb0745c522c17da6a252a2be549d77bee694e16c2dc1fa431a755d7c79be2",
+      "after": "313bb0745c522c17da6a252a2be549d77bee694e16c2dc1fa431a755d7c79be2",
+      "status": "read_only",
+      "retrieved": [
+        {
+          "memory_id": "L-217fe0726248c126e9b347aab6d8e00133fec1f9e1cb09cfa220917742e4981f",
+          "lesson_id": "L-6bea3b82911096d2e972bf179c4f6e354d262d09264ec3a019215650f1c1f6cc",
+          "family": "vector-indexes",
+          "scope": "family",
+          "score": 0.45902025,
+          "support": 1,
+          "source_task_ids": [
+            "T01"
+          ]
+        },
+        {
+          "memory_id": "L-b7543d9baa2c14cc910907227ef1ef47b023235448fa089ff02a277109f78f1f",
+          "lesson_id": "L-12a414cf91dc89fde306ce53fe9d7dcfb90f41d0a18ba30aab539180d621ba97",
+          "family": "general",
+          "scope": "global",
+          "score": 0.33501261,
+          "support": 3,
+          "source_task_ids": [
+            "T02",
+            "T05",
+            "T08"
+          ]
+        },
+        {
+          "memory_id": "L-cfea237cfe038bff34948addcf0d55a4a597aa179f0a18fd1bfaaabcfb60e2b3",
+          "lesson_id": "L-95269a8ac292d47e472fab99d474e95f9c09e7ef5d3ff4be1fecf70f2ee09786",
+          "family": "general",
+          "scope": "global",
+          "score": 0.03928371,
+          "support": 4,
+          "source_task_ids": [
+            "T01",
+            "T04",
+            "T07",
+            "T10"
+          ]
+        }
+      ],
+      "injected_lesson_ids": [
+        "L-6bea3b82911096d2e972bf179c4f6e354d262d09264ec3a019215650f1c1f6cc",
+        "L-12a414cf91dc89fde306ce53fe9d7dcfb90f41d0a18ba30aab539180d621ba97",
+        "L-95269a8ac292d47e472fab99d474e95f9c09e7ef5d3ff4be1fecf70f2ee09786"
+      ],
+      "extracted_candidates": 0,
+      "rejected_candidates": 0,
+      "updates": [],
+      "draft_fingerprints": [
+        "f388a05901ca06daf755e0624c488bf0817d97fc2331db14df30e6fe89008c2a",
+        "f0fba594e789cf11d0c105d337c99006272a149e28ce69118bc958ee26ce32df"
+      ],
+      "critic_scores_scripted": [
+        "6",
+        "6"
+      ],
+      "model_attempts": 4,
+      "search_attempts": 4,
+      "embedding_attempts": 1,
+      "provider_attempts": 0,
+      "units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 4,
+        "embedding_tokens": 68
+      },
+      "configured_live_cost_microusd": null
+    },
+    {
+      "task_id": "T12",
+      "split": "held_out",
+      "before": "313bb0745c522c17da6a252a2be549d77bee694e16c2dc1fa431a755d7c79be2",
+      "after": "313bb0745c522c17da6a252a2be549d77bee694e16c2dc1fa431a755d7c79be2",
+      "status": "read_only",
+      "retrieved": [
+        {
+          "memory_id": "L-6b9b4571d956bc0ac47c543ef9fbb08406314aca5157be716d9dd7f9c0672389",
+          "lesson_id": "L-a03ddac302379b0155091a7cdc8f6ec7137018088695e4deca178d52f4978750",
+          "family": "sql-indexes",
+          "scope": "family",
+          "score": 0.3354102,
+          "support": 1,
+          "source_task_ids": [
+            "T02"
+          ]
+        },
+        {
+          "memory_id": "L-b7543d9baa2c14cc910907227ef1ef47b023235448fa089ff02a277109f78f1f",
+          "lesson_id": "L-12a414cf91dc89fde306ce53fe9d7dcfb90f41d0a18ba30aab539180d621ba97",
+          "family": "general",
+          "scope": "global",
+          "score": 0.15569979,
+          "support": 3,
+          "source_task_ids": [
+            "T02",
+            "T05",
+            "T08"
+          ]
+        },
+        {
+          "memory_id": "L-cdc059ae8fd37f8d05df2af5d7f0435dfd8dfbe4085dff3da4bb446459489d94",
+          "lesson_id": "L-82e4f5980960e8c42ceb82534f75487920f1ed2dd0a0671bd2c196aa892c0c62",
+          "family": "general",
+          "scope": "global",
+          "score": 0.03892495,
+          "support": 3,
+          "source_task_ids": [
+            "T03",
+            "T06",
+            "T09"
+          ]
+        }
+      ],
+      "injected_lesson_ids": [
+        "L-a03ddac302379b0155091a7cdc8f6ec7137018088695e4deca178d52f4978750",
+        "L-12a414cf91dc89fde306ce53fe9d7dcfb90f41d0a18ba30aab539180d621ba97",
+        "L-82e4f5980960e8c42ceb82534f75487920f1ed2dd0a0671bd2c196aa892c0c62"
+      ],
+      "extracted_candidates": 0,
+      "rejected_candidates": 0,
+      "updates": [],
+      "draft_fingerprints": [
+        "4bd9670e7acdd2b28b7dfeb638981002fca1f7863a32627debd7e8f6f2eaba8e",
+        "d16c809c3b6bc5bd3cdd03f5ef8b6bd831e4a28a8eb54ccc7199469aa1a62e66"
+      ],
+      "critic_scores_scripted": [
+        "6",
+        "6"
+      ],
+      "model_attempts": 4,
+      "search_attempts": 4,
+      "embedding_attempts": 1,
+      "provider_attempts": 0,
+      "units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 4,
+        "embedding_tokens": 53
+      },
+      "configured_live_cost_microusd": null
+    },
+    {
+      "task_id": "T13",
+      "split": "held_out",
+      "before": "313bb0745c522c17da6a252a2be549d77bee694e16c2dc1fa431a755d7c79be2",
+      "after": "313bb0745c522c17da6a252a2be549d77bee694e16c2dc1fa431a755d7c79be2",
+      "status": "read_only",
+      "retrieved": [
+        {
+          "memory_id": "L-d5b2e52de863f06c6844df3021bbdaa33e954a19cc041a0582e4845eb5e0dda2",
+          "lesson_id": "L-040c19106fc1aa209af8b6d254814555d63b710f957e64c645d100e2d6cb8e36",
+          "family": "transactions",
+          "scope": "family",
+          "score": 0.41602515,
+          "support": 1,
+          "source_task_ids": [
+            "T03"
+          ]
+        },
+        {
+          "memory_id": "L-cfea237cfe038bff34948addcf0d55a4a597aa179f0a18fd1bfaaabcfb60e2b3",
+          "lesson_id": "L-95269a8ac292d47e472fab99d474e95f9c09e7ef5d3ff4be1fecf70f2ee09786",
+          "family": "general",
+          "scope": "global",
+          "score": 0.19611614,
+          "support": 4,
+          "source_task_ids": [
+            "T01",
+            "T04",
+            "T07",
+            "T10"
+          ]
+        },
+        {
+          "memory_id": "L-b7543d9baa2c14cc910907227ef1ef47b023235448fa089ff02a277109f78f1f",
+          "lesson_id": "L-12a414cf91dc89fde306ce53fe9d7dcfb90f41d0a18ba30aab539180d621ba97",
+          "family": "general",
+          "scope": "global",
+          "score": 0.0418121,
+          "support": 3,
+          "source_task_ids": [
+            "T02",
+            "T05",
+            "T08"
+          ]
+        }
+      ],
+      "injected_lesson_ids": [
+        "L-040c19106fc1aa209af8b6d254814555d63b710f957e64c645d100e2d6cb8e36",
+        "L-95269a8ac292d47e472fab99d474e95f9c09e7ef5d3ff4be1fecf70f2ee09786",
+        "L-12a414cf91dc89fde306ce53fe9d7dcfb90f41d0a18ba30aab539180d621ba97"
+      ],
+      "extracted_candidates": 0,
+      "rejected_candidates": 0,
+      "updates": [],
+      "draft_fingerprints": [
+        "dc3f3e2bca782f3fac2861488b71b82275cc528f66bad0e295aa8da8524d1676",
+        "c1b9db417a8c84ebab72afcd593fc49f3eea2e6bc844047ba53c048e34df7fc7"
+      ],
+      "critic_scores_scripted": [
+        "6",
+        "6"
+      ],
+      "model_attempts": 4,
+      "search_attempts": 4,
+      "embedding_attempts": 1,
+      "provider_attempts": 0,
+      "units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 4,
+        "embedding_tokens": 50
+      },
+      "configured_live_cost_microusd": null
+    },
+    {
+      "task_id": "T14",
+      "split": "held_out",
+      "before": "313bb0745c522c17da6a252a2be549d77bee694e16c2dc1fa431a755d7c79be2",
+      "after": "313bb0745c522c17da6a252a2be549d77bee694e16c2dc1fa431a755d7c79be2",
+      "status": "read_only",
+      "retrieved": [
+        {
+          "memory_id": "L-6dc8737a7af75c25d28b386dc05999539d3a84bb88f9f190b1833c39207e18a0",
+          "lesson_id": "L-90716ecce8f0ced65db8a43cbaf0a2b2a0e806ffada354a2c5a0dbe4ccad65bc",
+          "family": "caching",
+          "scope": "family",
+          "score": 0.28022427,
+          "support": 1,
+          "source_task_ids": [
+            "T04"
+          ]
+        },
+        {
+          "memory_id": "L-cfea237cfe038bff34948addcf0d55a4a597aa179f0a18fd1bfaaabcfb60e2b3",
+          "lesson_id": "L-95269a8ac292d47e472fab99d474e95f9c09e7ef5d3ff4be1fecf70f2ee09786",
+          "family": "general",
+          "scope": "global",
+          "score": 0.15309311,
+          "support": 4,
+          "source_task_ids": [
+            "T01",
+            "T04",
+            "T07",
+            "T10"
+          ]
+        }
+      ],
+      "injected_lesson_ids": [
+        "L-90716ecce8f0ced65db8a43cbaf0a2b2a0e806ffada354a2c5a0dbe4ccad65bc",
+        "L-95269a8ac292d47e472fab99d474e95f9c09e7ef5d3ff4be1fecf70f2ee09786"
+      ],
+      "extracted_candidates": 0,
+      "rejected_candidates": 0,
+      "updates": [],
+      "draft_fingerprints": [
+        "d04f211fe32acda59612239c39241508219846589c7171eb7e819dd1f80a0b42",
+        "45ee06f862d36af5a047674cd8a61d0c61b9ca92f9429737649e5f934178c474"
+      ],
+      "critic_scores_scripted": [
+        "6",
+        "6"
+      ],
+      "model_attempts": 4,
+      "search_attempts": 4,
+      "embedding_attempts": 1,
+      "provider_attempts": 0,
+      "units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 4,
+        "embedding_tokens": 51
+      },
+      "configured_live_cost_microusd": null
+    },
+    {
+      "task_id": "T15",
+      "split": "held_out",
+      "before": "313bb0745c522c17da6a252a2be549d77bee694e16c2dc1fa431a755d7c79be2",
+      "after": "313bb0745c522c17da6a252a2be549d77bee694e16c2dc1fa431a755d7c79be2",
+      "status": "read_only",
+      "retrieved": [
+        {
+          "memory_id": "L-92794754cb5caa3f95098b158ac9d8f3ad19d35c6b263d6547c814619cd4067c",
+          "lesson_id": "L-11d0ca92e763672ff8581de64e29ecad80719c9a00f573e6d79a99bc4f1d78a4",
+          "family": "messaging",
+          "scope": "family",
+          "score": 0.1770844,
+          "support": 1,
+          "source_task_ids": [
+            "T05"
+          ]
+        }
+      ],
+      "injected_lesson_ids": [
+        "L-11d0ca92e763672ff8581de64e29ecad80719c9a00f573e6d79a99bc4f1d78a4"
+      ],
+      "extracted_candidates": 0,
+      "rejected_candidates": 0,
+      "updates": [],
+      "draft_fingerprints": [
+        "4d9f6c7689eb2bb5eb385ee2f438c3f5d3e66c627edd017b1500dd033f0fb4a2",
+        "421efa5ae95d42a893a593cd194210801138a43f3fb2cb3261a269011638c26b"
+      ],
+      "critic_scores_scripted": [
+        "6",
+        "6"
+      ],
+      "model_attempts": 4,
+      "search_attempts": 4,
+      "embedding_attempts": 1,
+      "provider_attempts": 0,
+      "units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 4,
+        "embedding_tokens": 46
+      },
+      "configured_live_cost_microusd": null
+    },
+    {
+      "task_id": "T16",
+      "split": "held_out",
+      "before": "313bb0745c522c17da6a252a2be549d77bee694e16c2dc1fa431a755d7c79be2",
+      "after": "313bb0745c522c17da6a252a2be549d77bee694e16c2dc1fa431a755d7c79be2",
+      "status": "read_only",
+      "retrieved": [
+        {
+          "memory_id": "L-1db0800e5ca5fb45be66d6fa4a49310c1a42fe1908b8ab1e417cb04e11c9842b",
+          "lesson_id": "L-a6f40f653d7836616fd38a742b8a8951c2648ed89e97fecb849b6bc4f3ff57de",
+          "family": "resilience",
+          "scope": "family",
+          "score": 0.35399616,
+          "support": 1,
+          "source_task_ids": [
+            "T06"
+          ]
+        },
+        {
+          "memory_id": "L-cfea237cfe038bff34948addcf0d55a4a597aa179f0a18fd1bfaaabcfb60e2b3",
+          "lesson_id": "L-95269a8ac292d47e472fab99d474e95f9c09e7ef5d3ff4be1fecf70f2ee09786",
+          "family": "general",
+          "scope": "global",
+          "score": 0.23414645,
+          "support": 4,
+          "source_task_ids": [
+            "T01",
+            "T04",
+            "T07",
+            "T10"
+          ]
+        },
+        {
+          "memory_id": "L-b7543d9baa2c14cc910907227ef1ef47b023235448fa089ff02a277109f78f1f",
+          "lesson_id": "L-12a414cf91dc89fde306ce53fe9d7dcfb90f41d0a18ba30aab539180d621ba97",
+          "family": "general",
+          "scope": "global",
+          "score": 0.07987231,
+          "support": 3,
+          "source_task_ids": [
+            "T02",
+            "T05",
+            "T08"
+          ]
+        },
+        {
+          "memory_id": "L-cdc059ae8fd37f8d05df2af5d7f0435dfd8dfbe4085dff3da4bb446459489d94",
+          "lesson_id": "L-82e4f5980960e8c42ceb82534f75487920f1ed2dd0a0671bd2c196aa892c0c62",
+          "family": "general",
+          "scope": "global",
+          "score": 0.03993615,
+          "support": 3,
+          "source_task_ids": [
+            "T03",
+            "T06",
+            "T09"
+          ]
+        }
+      ],
+      "injected_lesson_ids": [
+        "L-a6f40f653d7836616fd38a742b8a8951c2648ed89e97fecb849b6bc4f3ff57de",
+        "L-95269a8ac292d47e472fab99d474e95f9c09e7ef5d3ff4be1fecf70f2ee09786",
+        "L-12a414cf91dc89fde306ce53fe9d7dcfb90f41d0a18ba30aab539180d621ba97",
+        "L-82e4f5980960e8c42ceb82534f75487920f1ed2dd0a0671bd2c196aa892c0c62"
+      ],
+      "extracted_candidates": 0,
+      "rejected_candidates": 0,
+      "updates": [],
+      "draft_fingerprints": [
+        "9d4f7dd2b479bcf59501de82f1b243ee8688c0e33f5ac0e30256ad160bfd90c9",
+        "74ab17990f51b2cd47420e4b1045de832e12331e7f9fbe48401612e171591da2"
+      ],
+      "critic_scores_scripted": [
+        "6",
+        "6"
+      ],
+      "model_attempts": 4,
+      "search_attempts": 4,
+      "embedding_attempts": 1,
+      "provider_attempts": 0,
+      "units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 4,
+        "embedding_tokens": 46
+      },
+      "configured_live_cost_microusd": null
+    },
+    {
+      "task_id": "T17",
+      "split": "held_out",
+      "before": "313bb0745c522c17da6a252a2be549d77bee694e16c2dc1fa431a755d7c79be2",
+      "after": "313bb0745c522c17da6a252a2be549d77bee694e16c2dc1fa431a755d7c79be2",
+      "status": "read_only",
+      "retrieved": [
+        {
+          "memory_id": "L-fc44e4d6f5a8482ca8b8fdd1b9072a5083ff48f639b9d4871aafbb81d31d2dcc",
+          "lesson_id": "L-d6a6f9a972c87915034b13343236dbce3dc55cb63f4c324972f50ba22b1f9a8b",
+          "family": "containers",
+          "scope": "family",
+          "score": 0.32071349,
+          "support": 1,
+          "source_task_ids": [
+            "T07"
+          ]
+        },
+        {
+          "memory_id": "L-cfea237cfe038bff34948addcf0d55a4a597aa179f0a18fd1bfaaabcfb60e2b3",
+          "lesson_id": "L-95269a8ac292d47e472fab99d474e95f9c09e7ef5d3ff4be1fecf70f2ee09786",
+          "family": "general",
+          "scope": "global",
+          "score": 0.17928429,
+          "support": 4,
+          "source_task_ids": [
+            "T01",
+            "T04",
+            "T07",
+            "T10"
+          ]
+        },
+        {
+          "memory_id": "L-b7543d9baa2c14cc910907227ef1ef47b023235448fa089ff02a277109f78f1f",
+          "lesson_id": "L-12a414cf91dc89fde306ce53fe9d7dcfb90f41d0a18ba30aab539180d621ba97",
+          "family": "general",
+          "scope": "global",
+          "score": 0.15289416,
+          "support": 3,
+          "source_task_ids": [
+            "T02",
+            "T05",
+            "T08"
+          ]
+        }
+      ],
+      "injected_lesson_ids": [
+        "L-d6a6f9a972c87915034b13343236dbce3dc55cb63f4c324972f50ba22b1f9a8b",
+        "L-95269a8ac292d47e472fab99d474e95f9c09e7ef5d3ff4be1fecf70f2ee09786",
+        "L-12a414cf91dc89fde306ce53fe9d7dcfb90f41d0a18ba30aab539180d621ba97"
+      ],
+      "extracted_candidates": 0,
+      "rejected_candidates": 0,
+      "updates": [],
+      "draft_fingerprints": [
+        "2ec8f9e32adce7089a02b1f648dc1de5e35a1f22b171cb6acbe6199a5d56b7c6",
+        "d72a0fb1be37cb71029dc891184f7dc16bca05d5cf838c974bcacc1658c58d9b"
+      ],
+      "critic_scores_scripted": [
+        "6",
+        "6"
+      ],
+      "model_attempts": 4,
+      "search_attempts": 4,
+      "embedding_attempts": 1,
+      "provider_attempts": 0,
+      "units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 4,
+        "embedding_tokens": 47
+      },
+      "configured_live_cost_microusd": null
+    },
+    {
+      "task_id": "T18",
+      "split": "held_out",
+      "before": "313bb0745c522c17da6a252a2be549d77bee694e16c2dc1fa431a755d7c79be2",
+      "after": "313bb0745c522c17da6a252a2be549d77bee694e16c2dc1fa431a755d7c79be2",
+      "status": "read_only",
+      "retrieved": [
+        {
+          "memory_id": "L-15c1a54dac269eeb770b720edac6ac65a9d61cbd0f79641d1b3b697661cc2f60",
+          "lesson_id": "L-f786b26e5bc82d0e3c7f07595dd951ea9b41c968c89df9d354e19ced505d35cf",
+          "family": "model-eval",
+          "scope": "family",
+          "score": 0.12688648,
+          "support": 1,
+          "source_task_ids": [
+            "T08"
+          ]
+        },
+        {
+          "memory_id": "L-cfea237cfe038bff34948addcf0d55a4a597aa179f0a18fd1bfaaabcfb60e2b3",
+          "lesson_id": "L-95269a8ac292d47e472fab99d474e95f9c09e7ef5d3ff4be1fecf70f2ee09786",
+          "family": "general",
+          "scope": "global",
+          "score": 0.10783277,
+          "support": 4,
+          "source_task_ids": [
+            "T01",
+            "T04",
+            "T07",
+            "T10"
+          ]
+        },
+        {
+          "memory_id": "L-cdc059ae8fd37f8d05df2af5d7f0435dfd8dfbe4085dff3da4bb446459489d94",
+          "lesson_id": "L-82e4f5980960e8c42ceb82534f75487920f1ed2dd0a0671bd2c196aa892c0c62",
+          "family": "general",
+          "scope": "global",
+          "score": 0.04598005,
+          "support": 3,
+          "source_task_ids": [
+            "T03",
+            "T06",
+            "T09"
+          ]
+        }
+      ],
+      "injected_lesson_ids": [
+        "L-f786b26e5bc82d0e3c7f07595dd951ea9b41c968c89df9d354e19ced505d35cf",
+        "L-95269a8ac292d47e472fab99d474e95f9c09e7ef5d3ff4be1fecf70f2ee09786",
+        "L-82e4f5980960e8c42ceb82534f75487920f1ed2dd0a0671bd2c196aa892c0c62"
+      ],
+      "extracted_candidates": 0,
+      "rejected_candidates": 0,
+      "updates": [],
+      "draft_fingerprints": [
+        "ffb4f9824dcf96e1a34f49760baa5b035ff327b140a592dc0c56499ff07b98cf",
+        "5c90f7f8494d5481988aefd5cfbfb865b1c6081b8224c9234911c6f8400f1d14"
+      ],
+      "critic_scores_scripted": [
+        "6",
+        "6"
+      ],
+      "model_attempts": 4,
+      "search_attempts": 4,
+      "embedding_attempts": 1,
+      "provider_attempts": 0,
+      "units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 4,
+        "embedding_tokens": 50
+      },
+      "configured_live_cost_microusd": null
+    },
+    {
+      "task_id": "T19",
+      "split": "held_out",
+      "before": "313bb0745c522c17da6a252a2be549d77bee694e16c2dc1fa431a755d7c79be2",
+      "after": "313bb0745c522c17da6a252a2be549d77bee694e16c2dc1fa431a755d7c79be2",
+      "status": "read_only",
+      "retrieved": [
+        {
+          "memory_id": "L-622cc99a3e9cf7bdbc0fab9ed4b1cf1f768631fca7eb93ffbbefb48ef4ce9dbf",
+          "lesson_id": "L-117073d8fbf0f7c535c013cdd9d26b572aed3cc1cdf294ca1a64e6075d30f43f",
+          "family": "rag-retrieval",
+          "scope": "family",
+          "score": 0.34199278,
+          "support": 1,
+          "source_task_ids": [
+            "T09"
+          ]
+        },
+        {
+          "memory_id": "L-cfea237cfe038bff34948addcf0d55a4a597aa179f0a18fd1bfaaabcfb60e2b3",
+          "lesson_id": "L-95269a8ac292d47e472fab99d474e95f9c09e7ef5d3ff4be1fecf70f2ee09786",
+          "family": "general",
+          "scope": "global",
+          "score": 0.04682929,
+          "support": 4,
+          "source_task_ids": [
+            "T01",
+            "T04",
+            "T07",
+            "T10"
+          ]
+        }
+      ],
+      "injected_lesson_ids": [
+        "L-117073d8fbf0f7c535c013cdd9d26b572aed3cc1cdf294ca1a64e6075d30f43f",
+        "L-95269a8ac292d47e472fab99d474e95f9c09e7ef5d3ff4be1fecf70f2ee09786"
+      ],
+      "extracted_candidates": 0,
+      "rejected_candidates": 0,
+      "updates": [],
+      "draft_fingerprints": [
+        "86137a0897e477c1104d93fa7210df3281f5cc8d32e8d073db7ce763e979c11d",
+        "a5e30b1b32ddb4b18a530565fc83a0e18b9035a2934aa9bc11f4e2a3c55c0965"
+      ],
+      "critic_scores_scripted": [
+        "6",
+        "6"
+      ],
+      "model_attempts": 4,
+      "search_attempts": 4,
+      "embedding_attempts": 1,
+      "provider_attempts": 0,
+      "units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 4,
+        "embedding_tokens": 56
+      },
+      "configured_live_cost_microusd": null
+    },
+    {
+      "task_id": "T20",
+      "split": "held_out",
+      "before": "313bb0745c522c17da6a252a2be549d77bee694e16c2dc1fa431a755d7c79be2",
+      "after": "313bb0745c522c17da6a252a2be549d77bee694e16c2dc1fa431a755d7c79be2",
+      "status": "read_only",
+      "retrieved": [
+        {
+          "memory_id": "L-934da5aeac42e00efad6d1a8671334722c019ca2173c15d55402e7abd5eaea03",
+          "lesson_id": "L-00f9fd7b1e19af4a36179ae74c99e6332878ed2c146d98a6bc3e8817881437af",
+          "family": "observability",
+          "scope": "family",
+          "score": 0.11145564,
+          "support": 1,
+          "source_task_ids": [
+            "T10"
+          ]
+        },
+        {
+          "memory_id": "L-b7543d9baa2c14cc910907227ef1ef47b023235448fa089ff02a277109f78f1f",
+          "lesson_id": "L-12a414cf91dc89fde306ce53fe9d7dcfb90f41d0a18ba30aab539180d621ba97",
+          "family": "general",
+          "scope": "global",
+          "score": 0.04445542,
+          "support": 3,
+          "source_task_ids": [
+            "T02",
+            "T05",
+            "T08"
+          ]
+        }
+      ],
+      "injected_lesson_ids": [
+        "L-00f9fd7b1e19af4a36179ae74c99e6332878ed2c146d98a6bc3e8817881437af",
+        "L-12a414cf91dc89fde306ce53fe9d7dcfb90f41d0a18ba30aab539180d621ba97"
+      ],
+      "extracted_candidates": 0,
+      "rejected_candidates": 0,
+      "updates": [],
+      "draft_fingerprints": [
+        "4153d2a87b35c37ebd6d78d312fcf1175ce60060c66ccc024a8490d1f9b9311d",
+        "82420b549ea52c648d0e5a9b1bd76ab0211d10ac4f20f8877a1e64c7945d50b4"
+      ],
+      "critic_scores_scripted": [
+        "6",
+        "6"
+      ],
+      "model_attempts": 4,
+      "search_attempts": 4,
+      "embedding_attempts": 1,
+      "provider_attempts": 0,
+      "units": {
+        "input_tokens": 400,
+        "output_tokens": 160,
+        "search_credits": 4,
+        "embedding_tokens": 50
+      },
+      "configured_live_cost_microusd": null
+    }
+  ],
+  "memory_off": {
+    "task_id": "T11",
+    "split": "held_out",
+    "before": null,
+    "after": null,
+    "status": "memory_off",
+    "retrieved": [],
+    "injected_lesson_ids": [],
+    "extracted_candidates": 0,
+    "rejected_candidates": 0,
+    "updates": [],
+    "draft_fingerprints": [
+      "f388a05901ca06daf755e0624c488bf0817d97fc2331db14df30e6fe89008c2a",
+      "f0fba594e789cf11d0c105d337c99006272a149e28ce69118bc958ee26ce32df"
+    ],
+    "critic_scores_scripted": [
+      "6",
+      "6"
+    ],
+    "model_attempts": 4,
+    "search_attempts": 4,
+    "embedding_attempts": 0,
+    "provider_attempts": 0,
+    "units": {
+      "input_tokens": 400,
+      "output_tokens": 160,
+      "search_credits": 4,
+      "embedding_tokens": 0
+    },
+    "configured_live_cost_microusd": null
+  },
+  "totals": {
+    "model_attempts": 90,
+    "search_attempts": 80,
+    "embedding_attempts": 29,
+    "provider_attempts": 0
+  },
+  "actual_provider_cost": null,
+  "human_calibration": "Pending",
+  "elapsed_ms_omitted_from_deterministic_learning_trace": true
+}

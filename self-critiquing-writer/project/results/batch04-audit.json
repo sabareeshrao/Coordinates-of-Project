@@ -1,0 +1,26 @@
+{
+  "status": "pass",
+  "acquisition_tasks": 10,
+  "held_out_read_only_tasks": 10,
+  "memory_off_tasks": 1,
+  "candidates": 20,
+  "stored_reviewed_rules": 13,
+  "family_rules": 10,
+  "global_rules": 3,
+  "exact_merges": 7,
+  "global_support_counts": [
+    3,
+    3,
+    4
+  ],
+  "frozen_digest": "313bb0745c522c17da6a252a2be549d77bee694e16c2dc1fa431a755d7c79be2",
+  "totals": {
+    "model_attempts": 90,
+    "search_attempts": 80,
+    "embedding_attempts": 29,
+    "provider_attempts": 0
+  },
+  "pytest_passed": 336,
+  "new_batch04_tests": 77,
+  "live_provider_attempts": 0
+}

@@ -29,7 +29,7 @@ class SearchRequest(Contract):
     max_results: int = Field(default=5, ge=1, le=5)
 
 class OperationApproval(Contract):
-    kind: Literal["model","search"]
+    kind: Literal["model","search","embedding"]
     request_digest: Digest
 
 class LiveApproval(Contract):
@@ -38,7 +38,7 @@ class LiveApproval(Contract):
     price_book_digest: Digest
     budget_digest: Digest
     approved_cost_cents: int = Field(ge=1, le=200)
-    operations: Seq[OperationApproval] = Field(min_length=1, max_length=36)
+    operations: Seq[OperationApproval] = Field(min_length=1, max_length=48)
 
     @model_validator(mode="after")
     def unique_operations(self):
@@ -243,7 +243,7 @@ _GATEWAY_FACTORY=object()
 class ProviderGateway:
     """One gateway per exact task/run, reusable in the future graph."""
 
-    def __init__(self, task, settings, roles, ledger, model_transport, search_transport, approval=None, *, _factory=None):
+    def __init__(self, task, settings, roles, ledger, model_transport, search_transport, approval=None, *, embedding_transport=None, _factory=None):
         if _factory is not _GATEWAY_FACTORY:
             raise AdmissionError("use_offline_or_live_factory")
         self.task=task
@@ -252,21 +252,28 @@ class ProviderGateway:
         self.ledger=ledger
         self._models=model_transport
         self._search=search_transport
+        self._embeddings=embedding_transport
         self.approval=approval
         self._evidence_registry=EvidenceRegistry(task,"scripted_fixture" if settings.mode=="offline" else "tavily_retrieval")
 
     @classmethod
-    def offline(cls, task: Task, settings: RunSettings | None=None, *, graph_fixtures: bool=False):
+    def offline(cls, task: Task, settings: RunSettings | None=None, *, graph_fixtures: bool=False, memory_fixtures: bool=False):
         settings=settings or RunSettings()
         if settings.mode!="offline":
             raise AdmissionError("offline_factory_rejects_live_mode")
         _verify_task(task)
-        if graph_fixtures:
+        if memory_fixtures:
+            from .memory_fixtures import MemoryOfflineModels
+            from .graph_fixtures import GraphOfflineSearch
+            models, search = MemoryOfflineModels(), GraphOfflineSearch()
+        elif graph_fixtures:
             from .graph_fixtures import GraphOfflineModels, GraphOfflineSearch
             models, search = GraphOfflineModels(), GraphOfflineSearch()
         else:
             models, search = OfflineModels(), OfflineSearch()
-        return cls(task,settings,RolePlan.offline(),UsageLedger("offline",settings.budget),models,search,_factory=_GATEWAY_FACTORY)
+        from .embeddings import OfflineEmbeddings
+        return cls(task,settings,RolePlan.offline(),UsageLedger("offline",settings.budget),models,search,
+                   embedding_transport=OfflineEmbeddings(),_factory=_GATEWAY_FACTORY)
 
     @classmethod
     def live(cls,task,settings,roles,pricing,approval,environment):
@@ -286,8 +293,9 @@ class ProviderGateway:
             raise AdmissionError("live_configuration_pending")
         _assert_safe_provider_environment(environment)
         _assert_safe_provider_environment()
+        from .embeddings import _OpenAIEmbeddings
         return cls(task,settings,roles,UsageLedger("live",settings.budget,cap_cents=settings.approved_cost_cents,pricing=pricing),
-                   _OpenAIModels(environment["OPENAI_API_KEY"]),_TavilySearch(environment["TAVILY_API_KEY"]),approval,_factory=_GATEWAY_FACTORY)
+                   _OpenAIModels(environment["OPENAI_API_KEY"]),_TavilySearch(environment["TAVILY_API_KEY"]),approval,embedding_transport=_OpenAIEmbeddings(environment["OPENAI_API_KEY"]),_factory=_GATEWAY_FACTORY)
 
     @property
     def evidence_records(self):
@@ -322,7 +330,7 @@ class ProviderGateway:
             except Exception:
                 self.ledger.finish(reservation,"permanent_error",None)
                 raise ProviderFailure("provider_failure") from None
-            if not isinstance(response,TransportResponse) or not isinstance(response.usage,Units) or (kind=="search" and (response.usage.input_tokens or response.usage.output_tokens or response.usage.embedding_tokens or response.usage.search_credits<1)) or (kind=="model" and (response.usage.search_credits or response.usage.embedding_tokens)):
+            if not isinstance(response,TransportResponse) or not isinstance(response.usage,Units) or (kind=="search" and (response.usage.input_tokens or response.usage.output_tokens or response.usage.embedding_tokens or response.usage.search_credits<1)) or (kind=="model" and (response.usage.search_credits or response.usage.embedding_tokens)) or (kind=="embedding" and (not response.usage.embedding_tokens or response.usage.input_tokens or response.usage.output_tokens or response.usage.search_credits)):
                 self.ledger.finish(reservation,"unknown_usage",None)
                 raise ProviderFailure("usage_missing_or_unpriced")
             try:
@@ -361,6 +369,20 @@ class ProviderGateway:
         units=Units(input_tokens=size,output_tokens=spec.max_output_tokens)
         return self._attempt("model",request.role,spec.model,fingerprint,units,
             lambda timeout:self._models.complete(request,spec,timeout),lambda payload:convert_output(request,payload))
+
+    def embed(self, request):
+        from .embeddings import EmbeddingRequest, embedding_fingerprint, validate_batch
+        request = EmbeddingRequest.model_validate(request)
+        if request.spec.mode != self.settings.mode or self._embeddings is None:
+            raise AdmissionError("embedding_mode_mismatch")
+        if request.purpose == "lesson_rules" and self.task.split != "acquisition":
+            raise AdmissionError("held_out_embedding_write_not_allowed")
+        fingerprint = embedding_fingerprint(request)
+        self._admit("embedding", fingerprint, request.task)
+        # Byte upper-bound reservation; scripted or actual provider tokens metered.
+        units = Units(embedding_tokens=sum(len(t.encode("utf-8")) for t in request.texts))
+        return self._attempt("embedding", None, request.spec.model, fingerprint, units,
+            lambda timeout: self._embeddings.embed(request, timeout), lambda raw: validate_batch(raw, request))
 
     def search(self,request:SearchRequest):
         validate_query(request.query)

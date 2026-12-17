@@ -2,7 +2,7 @@
 
 **Batch 02 update:** The live gateway, exact operation approval, metering ledger, real SDK adapters and deterministic offline fixtures are now implemented. The local preflight remains zero-network; see [Batch 02 contract and operational details](batch02-contracts.md). This retained Batch 01 section specifies the original admission policy; statements about 'future' adapters refer to the Batch 01 design, now implemented to the extent documented in Batch 02. Actual authorized provider connectivity is still Pending.
 
-The application defaults to explicit **offline** mode; all foundational tests operate with network blocked inside test processes. No actual model, embedding or search adapter is present in this batch. A real network call must not be inferred from available environment variables, a public repository, or permission to build/commit the project. Package registry downloads for dependency installation are distinct from model/search service calls.
+The application defaults to explicit **offline** mode; all foundational tests operate with network blocked inside test processes. The initial Batch 01 foundation had no provider adapters. Batches 02–04 now implement explicitly admitted model, search and embedding dispatch (offline and actual SDK mock verification only); see [contract policy](batch02-contracts.md) and [memory embedding policy](batch04-memory.md). A real network call must not be inferred from available environment variables, a public repository, or permission to build/commit the project. Package registry downloads for dependency installation are distinct from model/search service calls.
 
 ## Admission contract
 

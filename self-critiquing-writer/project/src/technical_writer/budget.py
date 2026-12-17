@@ -50,12 +50,17 @@ class ModelRate(Contract):
     input_microusd_per_million: int = Field(gt=0, le=100_000_000_000)
     output_microusd_per_million: int = Field(gt=0, le=100_000_000_000)
 
+class EmbeddingRate(Contract):
+    model: Literal["text-embedding-3-small","text-embedding-3-large"]
+    input_microusd_per_million: int = Field(gt=0, le=100_000_000_000)
+
 class PriceBook(Contract):
     """Operator-reviewed dated price basis; calculation, not invoice verification."""
     checked_date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
     openai_source: str
     tavily_source: str
     model_rates: Seq[ModelRate] = Field(min_length=1, max_length=5)
+    embedding_rates: Seq[EmbeddingRate] = Field(default=(), max_length=2)
     basic_search_credit_microusd: int = Field(gt=0, le=10_000_000)
 
     @model_validator(mode="after")
@@ -68,6 +73,8 @@ class PriceBook(Contract):
                 raise ValueError("price basis must name an official HTTPS source")
         if len({r.model for r in self.model_rates}) != len(self.model_rates):
             raise ValueError("duplicate model price")
+        if len({r.model for r in self.embedding_rates}) != len(self.embedding_rates):
+            raise ValueError("duplicate embedding price")
         return self
 
     def validate_current(self, roles: RolePlan, today: date):
@@ -80,8 +87,13 @@ class PriceBook(Contract):
     def cost(self, operation: str, model: str | None, units: Units) -> int:
         if operation == "search":
             return units.search_credits * self.basic_search_credit_microusd
+        if operation == "embedding":
+            rate = next((r for r in self.embedding_rates if r.model == model), None)
+            if rate is None:
+                raise BudgetError("missing_embedding_rate")
+            return (units.embedding_tokens * rate.input_microusd_per_million + 999_999) // 1_000_000
         if operation != "model":
-            raise BudgetError("embedding price and adapter not implemented in Batch 02")
+            raise BudgetError("unknown_operation")
         rate = next((r for r in self.model_rates if r.model == model), None)
         if rate is None:
             raise BudgetError("missing_model_rate")
@@ -160,7 +172,8 @@ class UsageLedger:
             if role is None or model is None or not units.input_tokens or not units.output_tokens or units.search_credits or units.embedding_tokens:
                 raise BudgetError("invalid_model_reservation")
         else:
-            raise BudgetError("embedding_dispatch_deferred")
+            if role is not None or model is None or search_round is not None or not units.embedding_tokens or units.input_tokens or units.output_tokens or units.search_credits:
+                raise BudgetError("invalid_embedding_reservation")
         proposed = add_units(self.accounted,units)
         if (proposed.input_tokens + proposed.embedding_tokens > self.budget.max_input_tokens or
             proposed.output_tokens > self.budget.max_output_tokens or proposed.search_credits > self.budget.max_search_calls):
