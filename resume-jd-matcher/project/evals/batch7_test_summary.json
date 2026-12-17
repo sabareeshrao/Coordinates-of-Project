@@ -1,0 +1,27 @@
+{
+  "scope": "Actual local pytest run, no provider efficacy claims; aggregate only.",
+  "junit_report": "batch7-pytest.xml",
+  "total": 242,
+  "passed": 242,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "junit_elapsed_seconds": 24.255,
+  "modules": {
+    "test_batch2": {
+      "passed": 57
+    },
+    "test_batch3": {
+      "passed": 108
+    },
+    "test_batch4": {
+      "passed": 27
+    },
+    "test_batch5": {
+      "passed": 27
+    },
+    "test_foundation": {
+      "passed": 23
+    }
+  }
+}

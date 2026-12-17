@@ -16,7 +16,7 @@ def summarize(path):
         modules.setdefault(module, Counter())[outcome] += 1
     suites = [root] if root.tag == "testsuite" else list(root.findall("testsuite"))
     return {"scope": "Actual local pytest run, no provider efficacy claims; aggregate only.",
-            "command": "uv run --locked pytest -q --junitxml=results/batch5-pytest.xml",
+            "junit_report": Path(path).name,
             "total": sum(counts.values()), "passed": counts["passed"], "failed": counts["failure"],
             "errors": counts["error"], "skipped": counts["skipped"],
             "junit_elapsed_seconds": sum(float(s.get("time", "0")) for s in suites),
@@ -25,10 +25,12 @@ def summarize(path):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("junit", type=Path)
+    p.add_argument("--output", type=Path, help="Explicit destination for a new aggregate (default: stdout only)")
     args = p.parse_args()
     result = summarize(args.junit)
-    target = Path(__file__).resolve().parent / "evals/batch5_test_summary.json"
     if result["failed"] or result["errors"] or result["total"] == 0:
         raise SystemExit("Refusing to overwrite final passing summary with failed/empty run")
-    target.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    if args.output:
+        with args.output.open("x", encoding="utf-8") as stream:
+            stream.write(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result, indent=2))

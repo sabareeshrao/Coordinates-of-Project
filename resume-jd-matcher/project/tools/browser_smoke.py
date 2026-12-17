@@ -16,7 +16,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--url",default="http://127.0.0.1:8754")
-    p.add_argument("--chromium",default="/usr/bin/chromium")
+    p.add_argument("--chromium",default=None,help="Explicit Chromium binary; omit for Playwright-managed Chromium")
     p.add_argument("--screenshots",type=Path,default=ROOT/"results/browser")
     a=p.parse_args()
     a.screenshots.mkdir(parents=True,exist_ok=True)
@@ -63,10 +63,14 @@ def main():
         assert [r["Status"] for r in uploaded]==["completed","flagged","failed","completed"]
         assert uploaded[0]["Evidence score"]==rows[0]["Evidence score"]
         page.set_viewport_size({"width":390,"height":844})
+        page.get_by_role("combobox").scroll_into_view_if_needed()
         page.screenshot(path=str(a.screenshots/"narrow.png"))
         expect(page.get_by_role("combobox")).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), "narrow document overflow"
+        page.get_by_text("Single-candidate self-assessment",exact=True).click()
+        expect(page.get_by_text("Completed evidence reviews",exact=True)).to_have_count(0)
         assert not errors,errors
-        print("Chromium: demo, row selection, CSV/ZIP downloads, clear, actual JD/multiple PDF-DOCX uploads, malformed file, score consistency, 1440px/390px screenshots; no page errors; 0 live calls.")
+        print("Chromium: demo, row selection, CSV/ZIP downloads, clear, actual JD/multiple PDF-DOCX uploads, malformed file, score consistency, changed-setup invalidation, 1440px/390px screenshots; no page errors; 0 live calls.")
         browser.close()
 
 if __name__=="__main__": main()

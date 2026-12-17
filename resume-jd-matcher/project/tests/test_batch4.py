@@ -283,3 +283,14 @@ def test_per_item_extraction_exhaustion_does_not_block_other_item():
     assert first.metrics.attempt_outcomes==("validation_failed",)*4
     assert first.metrics.input_tokens==8 and first.metrics.output_tokens==4
     assert second.scorecard.processing.status=="completed"
+
+def test_streamlit_changed_setup_invalidates_previous_review():
+    app=AppTest.from_file(str(ROOT/"app.py"),default_timeout=30).run()
+    app.button[0].click().run()
+    assert app.metric[0].value=="5"
+    app.radio[0].set_value("Single-candidate self-assessment").run()
+    assert not app.exception and not app.metric and not app.dataframe
+    app.button[0].click().run()
+    assert app.metric[0].value=="1"
+    app.radio[1].set_value("Local uploads").run()
+    assert not app.exception and not app.metric and not app.dataframe

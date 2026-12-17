@@ -19,8 +19,13 @@ def uploaded_inputs(job,resumes):
         return bounded_input(upload.name,upload.getvalue())
     return read(job),[read(f) for f in resumes]
 
-def clear():
+def invalidate_review():
+    """Never display results for inputs or authorization that have changed."""
     st.session_state.pop("review_batch",None)
+    st.session_state.pop("inspect_review",None)
+
+def clear():
+    invalidate_review()
     st.session_state["upload_generation"]=st.session_state.get("upload_generation",0)+1
 
 def render(batch):
@@ -58,18 +63,18 @@ st.title("Resume ↔ Job Description Matcher")
 st.write("Review documented technical evidence against a job description. For individual self-assessment and synthetic development review—not employment decisions.")
 with st.container(border=True):
     st.subheader("Review setup")
-    mode=st.radio("Review mode",["Single-candidate self-assessment","Synthetic comparison"],horizontal=True,index=1)
-    source=st.radio("Source",["Built-in synthetic demo","Local uploads"],horizontal=True)
+    mode=st.radio("Review mode",["Single-candidate self-assessment","Synthetic comparison"],horizontal=True,index=1,on_change=invalidate_review)
+    source=st.radio("Source",["Built-in synthetic demo","Local uploads"],horizontal=True,on_change=invalidate_review)
     single=mode.startswith("Single")
     generation=st.session_state.get("upload_generation",0)
     live=False
     if source=="Local uploads":
         st.info("Only exact registered synthetic fixtures can reach extraction or scoring services. Private, altered or unsupported documents remain local and review-required. File picker names are local to this session and never exported.")
-        job_upload=st.file_uploader("Job description",type=["pdf","docx","txt"],key=f"jd_{generation}")
-        resume_upload=st.file_uploader("Resume(s)",type=["pdf","docx","txt"],accept_multiple_files=not single,key=f"resumes_{generation}_{single}")
+        job_upload=st.file_uploader("Job description",type=["pdf","docx","txt"],key=f"jd_{generation}",on_change=invalidate_review)
+        resume_upload=st.file_uploader("Resume(s)",type=["pdf","docx","txt"],accept_multiple_files=not single,key=f"resumes_{generation}_{single}",on_change=invalidate_review)
         st.caption("PDF, DOCX, TXT · 8 MB per file · 50 resumes / 64 MB aggregate; safe local inspection only for unregistered files.")
         if os.environ.get("OPENAI_API_KEY"):
-            live=st.checkbox("Authorize live provider calls on exact shipped synthetic fixtures",value=False)
+            live=st.checkbox("Authorize live provider calls on exact shipped synthetic fixtures",value=False,on_change=invalidate_review)
             st.caption("Provider key stays in the server process. Live costs are unknown unless actual usage and pricing are available.")
         else: st.caption("Offline synthetic service; live provider not configured.")
     else:
