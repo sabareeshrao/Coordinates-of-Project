@@ -1,0 +1,60 @@
+$ PYTHONHASHSEED=471 python generate-data.py TEMP_DIR; cmp each artifact
+{
+  "tracked": 92,
+  "files": 85,
+  "blocks": 802,
+  "steps": 887,
+  "blockKinds": {
+    "config": 18,
+    "markup": 90,
+    "import": 41,
+    "declaration": 160,
+    "method": 314,
+    "type": 59,
+    "data": 120
+  },
+  "mixedFiles": 20,
+  "sourceLines": 15071,
+  "sourceNonblank": 14430,
+  "coveredNonblank": 14430,
+  "edges": 1546,
+  "hardConstraints": 1717,
+  "hardViolations": 0,
+  "beforeStaticViolations": 407,
+  "beforeHardViolations": 672,
+  "combinedSCCs": 0,
+  "deferredEdges": 0,
+  "fileSwitches": 91,
+  "groupedRecords": 255,
+  "recordGroups": 56,
+  "unresolved": 142,
+  "externalImportSites": 273,
+  "phaseRuns": 15
+}
+PASS: 27 regenerated artifacts byte-identical
+$ python verify-ast.py
+PASS independent AST coverage: 314 functions/methods/tests, 59 class headers, 215 class field declarations; feature tests classified independently of Testing layer
+$ node verify.cjs project
+PASS pinned tracked blobs: 92 embedded files: 85 exclusions: 7 ranges: 802 nonblank lines: 14430 domains: 23 mixed files: 20
+PASS 255 record identities preserved within 56 grouped coordinates; primary corpus, manifest, gold, saved output and workload order independently checked.
+PASS naive source-path order violations re-counted: 407 static, 672 hard
+PASS directed pairs: 1546 static violations: 0 hard constraints: 1717 hard violations: 0
+PASS 887 forward and 887 reverse transitions; file creations: 85
+PASS actual UI line masks and exact excerpt helper for 802 blocks; full source and empty creation for 85 files
+PASS current revision session snapshot identity at every prefix; no legacy migrations
+PASS pure geometry with deterministic text measurement: 2021 stable adjacent layouts, 170 compact creation checks, 887 narrow layout events
+PASS syntax lexer text preservation for all indexed files and Python multiline string ending
+PASS offline verification: 802 coordinates; 887 events; 23 domains; no legacy prefixes. Real browser QA is separate.
+$ node --check code-ide.js; node --check browser-smoke.cjs
+PASS JavaScript syntax
+$ local static HTTP verification of index, audits and versioned script assets
+PASS: 24 loopback HTTP requests, exact static bytes (not browser DOM QA)
+$ cd project && env -u OPENAI_API_KEY uv run --locked pytest -q
+........................................................................ [ 29%]
+........................................................................ [ 59%]
+........................................................................ [ 89%]
+.........................                                                [100%]
+241 passed in 23.62s
+$ node browser-smoke.cjs (previous local attempt; verbatim error)
+[pid=70][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found
+Browser test process exited 1 (Chromium wrapper exit 127); real browser smoke Pending.

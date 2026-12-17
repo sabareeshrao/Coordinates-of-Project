@@ -1,0 +1,53 @@
+name: Resume JD Matcher IDE acceptance
+on:
+  push:
+    paths:
+      - 'resume-jd-matcher/**'
+      - '.github/workflows/resume-jd-matcher-ide.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: resume-jd-matcher
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python verify-ast.py
+      - run: node verify.cjs project
+      - name: Rebuild deterministic pinned artifacts
+        run: |
+          out="$(mktemp -d)"
+          python generate-data.py "$out"
+          for f in "$out"/*; do cmp "$f" "$(basename "$f")"; done
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: resume-jd-matcher
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright-core@1.62.1
+      - run: npx playwright-core install --with-deps chromium
+      - run: node browser-smoke.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: day05-coordinate-browser-evidence
+          path: resume-jd-matcher/qa/
+          if-no-files-found: warn
