@@ -1,7 +1,22 @@
-# Versioned baseline policy; later batches will implement and validate it.
+# Versioned offline defaults; Batch 3 enforces provider transport policy.
 config_version = 1
 mode = "offline"
 live_authorized = false
 public_data = "fictional_only"
 provider_trace = false
 publish_raw_provider_payloads = false
+
+[transport]
+request_timeout_seconds = 15.0
+total_deadline_seconds = 45.0
+max_attempts = 3
+max_sdk_requests = 12
+backoff_seconds = 0.5
+max_backoff_seconds = 5.0
+retry_classes = ["timeout", "rate_limit", "transient"]
+max_payload_bytes = 500000
+cache_max_bytes = 8000000
+cache_max_entries = 128
+market_ttl_seconds = 3600
+news_ttl_seconds = 900
+fixture_ttl_seconds = 86400

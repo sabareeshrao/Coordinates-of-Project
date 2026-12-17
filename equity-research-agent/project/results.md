@@ -71,3 +71,21 @@ Final staged-candidate recheck (same environment): uv lock --check --offline and
 - Live original runs **Pending (0/2)**: authorization, rights and credentials
   not established. Enhanced and comparator provider metrics and economic
   accuracy likewise Pending, not claimed from fictional fixtures.
+
+## Batch 3 — provider authorization, transport and cache (2026-12-17)
+
+- Full offline suite: **171 passed in 8.85s** (95 prior + 76 new), zero
+  failures/errors/skips. [Machine-readable evidence](evals/batch3-test-summary.json).
+- [Actual offline smoke](evals/batch3-offline-audit.json): 6 invocations,
+  4 fixture attempts (3 successful, 1 unsupported), 1 cache hit preserving
+  original retrieval/capture identity, 1 live-disabled denial, 0 SDK HTTP
+  request starts, 0 actual live provider attempts. No financial output.
+- [No-fetch live preflight](evals/batch3-live-preflight.json): offline,
+  explicit live flag false, zero loaded grants, no Tavily credential;
+  installed yfinance 1.8.0 and tavily-python 0.8.5 match verified API
+  shapes. Live smoke **Pending**; no explicit provider-session authorization
+  or source-specific rights. No actual stock/news response or API latency,
+  token/cost, investment-performance metric, or model result.
+- [Provider boundary](docs/provider-boundary.md) describes supported
+  scope, actual deadlines and cache policy, SDK limitations, local authorization
+  instructions, source/vintage uncertainty and no silent live-to-fixture fallback.

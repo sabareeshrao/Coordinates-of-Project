@@ -7,3 +7,9 @@ and [Batch 2 test evidence](batch2-test-summary.json). These are not provider/mo
 accuracy, production performance, financial advice or architecture comparison.
 The original two-ticker trial, enhanced agent and plain ReAct evaluation remain
 Pending until the appropriate implementation, permissions and credentials exist.
+
+Batch 3 adds [offline invocation audits](batch3-offline-audit.json),
+[no-fetch live preflight](batch3-live-preflight.json), and
+[actual test output](batch3-test-summary.json). SDK behavior tests are
+controlled fakes plus actual local subprocess/SQLite tests, not provider
+measurements. The offline smoke makes zero SDK HTTP requests.

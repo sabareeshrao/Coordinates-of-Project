@@ -1,0 +1,13 @@
+{
+  "mode": "offline",
+  "explicit_live_flag": false,
+  "tavily_credential_present": false,
+  "local_attestation_state": "no_loaded_grants",
+  "active_attestations": 0,
+  "installed_versions": {
+    "yfinance": "1.8.0",
+    "tavily": "0.8.5"
+  },
+  "sdk_versions_match": true,
+  "live_smoke": "Pending; no provider request made. Independent actual source rights and explicit authorization required."
+}
