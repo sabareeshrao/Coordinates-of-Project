@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+private/
+uploads/
+results/
+fixtures/generated/
+baseline/.venv/
+baseline/.env

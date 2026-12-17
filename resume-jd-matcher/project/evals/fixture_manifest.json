@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "source_sha256": "2e19006275787c79942e41c9abfa4af96a7db148c7648acdb660190e920094a3",
+  "files": [
+    {
+      "id": "R001",
+      "file": "R001.pdf",
+      "format": "pdf",
+      "layout": "plain",
+      "bytes": 1761,
+      "sha256": "cf1b8a3950a621a76a27554748d391331c08ff144372d6a77175fe0ea9e63f85",
+      "expected_outcome": "text_present"
+    },
+    {
+      "id": "R002",
+      "file": "R002.docx",
+      "format": "docx",
+      "layout": "plain",
+      "bytes": 36808,
+      "sha256": "4efa1fef594f7dd0cc7447205bb85af0c32d98aca386a5bf24cd743ac09c095a",
+      "expected_outcome": "text_present"
+    },
+    {
+      "id": "R003",
+      "file": "R003.pdf",
+      "format": "pdf",
+      "layout": "plain",
+      "bytes": 1770,
+      "sha256": "f87f33d35e7e88eefec647c7fa497b1923767827af7cad82d213bf3b2e2487a1",
+      "expected_outcome": "text_present"
+    },
+    {
+      "id": "R004",
+      "file": "R004.docx",
+      "format": "docx",
+      "layout": "plain",
+      "bytes": 36844,
+      "sha256": "a20aa9dd966bdfe1e54f1834b9416f453c76bce73e4fca2816405938d4ebec00",
+      "expected_outcome": "text_present"
+    },
+    {
+      "id": "R005",
+      "file": "R005.pdf",
+      "format": "pdf",
+      "layout": "plain",
+      "bytes": 1814,
+      "sha256": "8d82dcb873cec22dc5546afc2b09d8ed90708f828466f674e33a2c89f631f229",
+      "expected_outcome": "text_present"
+    },
+    {
+      "id": "R006",
+      "file": "R006.docx",
+      "format": "docx",
+      "layout": "plain",
+      "bytes": 36813,
+      "sha256": "405df922bb762eb6762a248123e0758bcf4e054b0364256ebf5486a8c183fc07",
+      "expected_outcome": "text_present"
+    },
+    {
+      "id": "R007",
+      "file": "R007.pdf",
+      "format": "pdf",
+      "layout": "plain",
+      "bytes": 1753,
+      "sha256": "e145abedec313e1f1281e33df324838e0e6c1fd49da30c9e51c85fb766a08e3f",
+      "expected_outcome": "text_present"
+    },
+    {
+      "id": "R008",
+      "file": "R008.docx",
+      "format": "docx",
+      "layout": "plain",
+      "bytes": 36895,
+      "sha256": "3a5818860eced2dfc47890a140be0bc3e48977069d606023854e34775128e1d1",
+      "expected_outcome": "text_present"
+    },
+    {
+      "id": "R009",
+      "file": "R009.pdf",
+      "format": "pdf",
+      "layout": "two-column",
+      "bytes": 1788,
+      "sha256": "e13496ba4fff2a0d477371e485d328d47b6ced2736de26834733dd29a8072d54",
+      "expected_outcome": "text_present"
+    },
+    {
+      "id": "R010",
+      "file": "R010.docx",
+      "format": "docx",
+      "layout": "table",
+      "bytes": 36973,
+      "sha256": "dcbad7b83d7b6c6cf89a2bf30a8f7699e4a2a45e252b714d0c39a37ac4afcc48",
+      "expected_outcome": "text_present"
+    },
+    {
+      "id": "R011",
+      "file": "R011.pdf",
+      "format": "pdf",
+      "layout": "plain",
+      "bytes": 1736,
+      "sha256": "d6e2f70e3957109d6dca5e7584dc80908836e8628445c44d1935b4666fa83d64",
+      "expected_outcome": "text_present"
+    },
+    {
+      "id": "R012",
+      "file": "R012.docx",
+      "format": "docx",
+      "layout": "plain",
+      "bytes": 36840,
+      "sha256": "33eba98dc0273eea9c12490c0a6624b3ef7d26ea709d4e3fac5a3141018d47ad",
+      "expected_outcome": "text_present"
+    },
+    {
+      "id": "R013",
+      "file": "R013.pdf",
+      "format": "pdf",
+      "layout": "plain",
+      "bytes": 1765,
+      "sha256": "a5b625591a857301d9eddc32471b9bf27f42920b8aba54701a47e241a55c10c9",
+      "expected_outcome": "text_present"
+    },
+    {
+      "id": "R014",
+      "file": "R014.docx",
+      "format": "docx",
+      "layout": "plain",
+      "bytes": 36867,
+      "sha256": "33763132ed4e9e0412c71e04f10d8794d3dafbbcbe918f277857ea240be91ce6",
+      "expected_outcome": "text_present"
+    },
+    {
+      "id": "R015",
+      "file": "R015.pdf",
+      "format": "pdf",
+      "layout": "two-column",
+      "bytes": 1864,
+      "sha256": "54175dc11547d069df41320e761011033f11d12c5d00994d44322b676b0f83bf",
+      "expected_outcome": "text_present"
+    },
+    {
+      "id": "R016",
+      "file": "R016.docx",
+      "format": "docx",
+      "layout": "table",
+      "bytes": 36972,
+      "sha256": "171acb43504e56e3ba5a484be7e86aa566ccc78f0cc65048d0b6ea53b18e7463",
+      "expected_outcome": "text_present"
+    },
+    {
+      "id": "R017",
+      "file": "R017.pdf",
+      "format": "pdf",
+      "layout": "plain",
+      "bytes": 1735,
+      "sha256": "f8705d1c258cb46fbffd8dd3d3b40a453baaeb713d7a389c3111f6c2ba149f78",
+      "expected_outcome": "text_present"
+    },
+    {
+      "id": "R018",
+      "file": "R018.docx",
+      "format": "docx",
+      "layout": "plain",
+      "bytes": 36808,
+      "sha256": "3a75a4f45c21fa2975e12562440c9a6dd91f1f0a6d3c3642dc1b7a50b83a10c8",
+      "expected_outcome": "text_present"
+    },
+    {
+      "id": "R019",
+      "file": "R019.pdf",
+      "format": "pdf",
+      "layout": "plain",
+      "bytes": 1763,
+      "sha256": "fcf7b5c58a8bd5c8062d6713510b5713d10749a85b24e5b339a27a342bf0f8b5",
+      "expected_outcome": "text_present"
+    },
+    {
+      "id": "R020",
+      "file": "R020.docx",
+      "format": "docx",
+      "layout": "plain",
+      "bytes": 36914,
+      "sha256": "623e8f4f3d4d0c726821e02ec248e31c99aaaa8893d3fd1fb2f157fc08229685",
+      "expected_outcome": "text_present"
+    },
+    {
+      "id": "R021",
+      "file": "R021.pdf",
+      "format": "pdf",
+      "layout": "two-column",
+      "bytes": 1791,
+      "sha256": "9470e1c83579b0df54ff1f928aa72ba65b448b23b4f4d918e9c6a9501afebc8d",
+      "expected_outcome": "text_present"
+    },
+    {
+      "id": "R022",
+      "file": "R022.docx",
+      "format": "docx",
+      "layout": "table",
+      "bytes": 36943,
+      "sha256": "cfa475ecc1383f235be749d328421626debaff6ffd5be0271de9b5d67eb13033",
+      "expected_outcome": "text_present"
+    },
+    {
+      "id": "R023",
+      "file": "R023.pdf",
+      "format": "pdf",
+      "layout": "plain",
+      "bytes": 1732,
+      "sha256": "a0a9fcebcf1352f65c3c12fe801f69f42f01045b71d79aeef1677280c3513670",
+      "expected_outcome": "text_present"
+    },
+    {
+      "id": "R024",
+      "file": "R024.docx",
+      "format": "docx",
+      "layout": "plain",
+      "bytes": 36846,
+      "sha256": "b78eb958dff24470d0c97a8cac9983cfda48f36a44932bdd4ae7afaa4bd25239",
+      "expected_outcome": "text_present"
+    },
+    {
+      "id": "R025",
+      "file": "R025.pdf",
+      "format": "pdf",
+      "layout": "plain",
+      "bytes": 1839,
+      "sha256": "085210d082e46171f89be9254a87a6d3d7eee7c8d6dd3024d056016223e17dac",
+      "expected_outcome": "text_present"
+    },
+    {
+      "id": "R026",
+      "file": "R026.docx",
+      "format": "docx",
+      "layout": "plain",
+      "bytes": 36861,
+      "sha256": "e65bb7cf75317e04af7bfdc2626fb650b2ecb6ef4991cf3d50efd0023ce4a51a",
+      "expected_outcome": "text_present"
+    },
+    {
+      "id": "R027",
+      "file": "R027.pdf",
+      "format": "pdf",
+      "layout": "image-only",
+      "bytes": 5060,
+      "sha256": "3f2de8c597522bf8f4d76937e954dd6fed976582ed49322f61452a5c4f449c45",
+      "expected_outcome": "flag_image_only"
+    },
+    {
+      "id": "R028",
+      "file": "R028.docx",
+      "format": "docx",
+      "layout": "plain",
+      "bytes": 36891,
+      "sha256": "39baf0303615ef4c0fb759c059f7ed58215be2656992daf66257087b7c903697",
+      "expected_outcome": "text_present"
+    },
+    {
+      "id": "R029",
+      "file": "R029.pdf",
+      "format": "pdf",
+      "layout": "sparse",
+      "bytes": 1399,
+      "sha256": "03707a86f86cc34162ebe3f76058e744e51bbc7786f9963975539faf3f6fcd80",
+      "expected_outcome": "flag_sparse"
+    },
+    {
+      "id": "R030",
+      "file": "R030.docx",
+      "format": "docx",
+      "layout": "sparse",
+      "bytes": 36677,
+      "sha256": "e61a406d74dd750e9a58e266a0a6ddd5ccc06737d8cef531628eddf307cf0064",
+      "expected_outcome": "flag_sparse"
+    },
+    {
+      "id": "JD001",
+      "file": "JD001.txt",
+      "format": "txt",
+      "layout": "text",
+      "bytes": 178,
+      "sha256": "6ced7e5ce693126e1336cbde442c71854abf01195358780ce4243014d3a6cd81",
+      "expected_outcome": "text_present"
+    },
+    {
+      "id": "JD002",
+      "file": "JD002.txt",
+      "format": "txt",
+      "layout": "text",
+      "bytes": 180,
+      "sha256": "adbf4fd898b483b7265131e7a1203ca1bd5d447fb9a7d5102d0aa3d0b137a69c",
+      "expected_outcome": "text_present"
+    }
+  ]
+}

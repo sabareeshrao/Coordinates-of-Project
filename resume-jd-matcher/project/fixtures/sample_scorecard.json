@@ -1,0 +1,13 @@
+{
+  "candidate_document_id": "R001",
+  "job_document_id": "JD001",
+  "purpose": "human_review_self_assessment",
+  "processing": {"status": "pending", "attempts": 0, "warnings": ["Contract sample only; no extraction, scoring or model call has run."]},
+  "must_have_coverage": null,
+  "nice_to_have_coverage": null,
+  "experience": {"as_of": "2026-12-16", "total_years": null, "relevant_years": null, "uncertainty": ["Experience computation belongs to Batch 3."]},
+  "rubric": [],
+  "components": [],
+  "score": null,
+  "gaps": []
+}

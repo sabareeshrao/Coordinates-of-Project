@@ -1,0 +1,28 @@
+[
+  {
+    "document_id": "JD001",
+    "title": "Backend Developer",
+    "must_have": [
+      {"requirement_id": "REQ-JD001-PY", "text": "Python"},
+      {"requirement_id": "REQ-JD001-SQL", "text": "SQL"},
+      {"requirement_id": "REQ-JD001-API", "text": "FastAPI"}
+    ],
+    "nice_to_have": [
+      {"requirement_id": "REQ-JD001-DOCKER", "text": "Docker"},
+      {"requirement_id": "REQ-JD001-GIT", "text": "Git"}
+    ],
+    "min_relevant_years": 2,
+    "responsibilities": ["Build APIs", "write tests"]
+  },
+  {
+    "document_id": "JD002",
+    "title": "Data Analyst",
+    "must_have": [
+      {"requirement_id": "REQ-JD002-SQL", "text": "SQL"},
+      {"requirement_id": "REQ-JD002-PANDAS", "text": "pandas"}
+    ],
+    "nice_to_have": [{"requirement_id": "REQ-JD002-TABLEAU", "text": "Tableau"}],
+    "min_relevant_years": null,
+    "responsibilities": ["Analyze fictional data", "explain findings"]
+  }
+]

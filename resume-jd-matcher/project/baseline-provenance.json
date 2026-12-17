@@ -1,0 +1,38 @@
+{
+  "repository": "https://github.com/ashishpatel26/500-AI-Agents-Projects",
+  "commit": "e48f78ccf182746d4f01e2093fe2ccd884269656",
+  "subdirectory": "agents/09-resume-parser-agent",
+  "license": "MIT",
+  "files": [
+    {
+      "path": "baseline/agent.py",
+      "upstream_url": "https://github.com/ashishpatel26/500-AI-Agents-Projects/blob/e48f78ccf182746d4f01e2093fe2ccd884269656/agents/09-resume-parser-agent/agent.py",
+      "git_blob": "b6a775923b5e20f9bb8aa45e4096cdec45af54e1"
+    },
+    {
+      "path": "baseline/README.md",
+      "upstream_url": "https://github.com/ashishpatel26/500-AI-Agents-Projects/blob/e48f78ccf182746d4f01e2093fe2ccd884269656/agents/09-resume-parser-agent/README.md",
+      "git_blob": "a12c753b8354900e07ed104268ef5997a41b861e"
+    },
+    {
+      "path": "baseline/requirements.txt",
+      "upstream_url": "https://github.com/ashishpatel26/500-AI-Agents-Projects/blob/e48f78ccf182746d4f01e2093fe2ccd884269656/agents/09-resume-parser-agent/requirements.txt",
+      "git_blob": "edd3bf4a279f0b8549a468ffa4eccb4b069a6ff3"
+    },
+    {
+      "path": "baseline/.env.example",
+      "upstream_url": "https://github.com/ashishpatel26/500-AI-Agents-Projects/blob/e48f78ccf182746d4f01e2093fe2ccd884269656/agents/09-resume-parser-agent/.env.example",
+      "git_blob": "3cac181dfed1f43a34eb222146d112008d1b6a6e"
+    },
+    {
+      "path": "baseline/metadata.yaml",
+      "upstream_url": "https://github.com/ashishpatel26/500-AI-Agents-Projects/blob/e48f78ccf182746d4f01e2093fe2ccd884269656/agents/09-resume-parser-agent/metadata.yaml",
+      "git_blob": "90e639931e7e8836a302e3fd896fdddb94007a97"
+    },
+    {
+      "path": "baseline/LICENSE",
+      "upstream_url": "https://github.com/ashishpatel26/500-AI-Agents-Projects/blob/e48f78ccf182746d4f01e2093fe2ccd884269656/LICENSE",
+      "git_blob": "ba0a9475612544a9e47f814358725a54ab355e9f"
+    }
+  ]
+}

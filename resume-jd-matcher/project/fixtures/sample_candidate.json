@@ -1,0 +1,17 @@
+{
+  "document_id": "R001",
+  "summary": "Entry Backend Developer",
+  "skills": ["Python", "FastAPI", "SQL", "Git"],
+  "experience": [
+    {
+      "title": "Backend Developer",
+      "company": "Fictional Studio 01",
+      "start": {"year": 2021, "month": 3, "precision": "month"},
+      "end": {"year": 2025, "month": 11, "precision": "month"},
+      "end_status": "ended",
+      "bullets": ["Built a synthetic task API and wrote unit tests.", "Used Python in a fictional training project."]
+    }
+  ],
+  "education": null,
+  "certifications": null
+}

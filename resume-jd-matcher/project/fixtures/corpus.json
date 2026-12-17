@@ -1,0 +1,848 @@
+{
+  "schema_version": 1,
+  "provenance": "Hand-authored templates; stable IDs; all organizations, projects and documents fictional; no real personal data.",
+  "resumes": [
+    {
+      "id": "R001",
+      "format": "pdf",
+      "layout": "plain",
+      "experience_level": "entry",
+      "synthetic": true,
+      "expected_outcome": "text_present",
+      "known_text": [
+        "SYNTHETIC RESUME R001",
+        "PROFILE: Entry Backend Developer",
+        "SKILLS: Python, FastAPI, SQL, Git",
+        "EXPERIENCE",
+        "Backend Developer | Fictional Studio 01 | 03/2021 - 11/2025",
+        "- Built a synthetic task API and wrote unit tests.",
+        "- Used Python in a fictional training project."
+      ],
+      "expected_text_tokens": [
+        "SYNTHETIC RESUME R001",
+        "- Used Python in a fictional training project."
+      ],
+      "source_notes": {
+        "overlap_case": false,
+        "start_text": "03/2021",
+        "end_text": "11/2025",
+        "end_status": "ended"
+      }
+    },
+    {
+      "id": "R002",
+      "format": "docx",
+      "layout": "plain",
+      "experience_level": "entry",
+      "synthetic": true,
+      "expected_outcome": "text_present",
+      "known_text": [
+        "SYNTHETIC RESUME R002",
+        "PROFILE: Entry Data Analyst",
+        "SKILLS: SQL, pandas, Excel, Tableau",
+        "EXPERIENCE",
+        "Data Analyst | Fictional Studio 02 | 2020 - 2022",
+        "- Created synthetic sales summaries from generated rows.",
+        "- Used SQL in a fictional training project."
+      ],
+      "expected_text_tokens": [
+        "SYNTHETIC RESUME R002",
+        "- Used SQL in a fictional training project."
+      ],
+      "source_notes": {
+        "overlap_case": false,
+        "start_text": "2020",
+        "end_text": "2022",
+        "end_status": "ended"
+      }
+    },
+    {
+      "id": "R003",
+      "format": "pdf",
+      "layout": "plain",
+      "experience_level": "entry",
+      "synthetic": true,
+      "expected_outcome": "text_present",
+      "known_text": [
+        "SYNTHETIC RESUME R003",
+        "PROFILE: Entry Frontend Engineer",
+        "SKILLS: JavaScript, React, CSS, Git",
+        "EXPERIENCE",
+        "Frontend Engineer | Fictional Studio 03 | 2022-04-15 - 2024-10-03",
+        "- Implemented a fictional accessible dashboard.",
+        "- Used JavaScript in a fictional training project."
+      ],
+      "expected_text_tokens": [
+        "SYNTHETIC RESUME R003",
+        "- Used JavaScript in a fictional training project."
+      ],
+      "source_notes": {
+        "overlap_case": false,
+        "start_text": "2022-04-15",
+        "end_text": "2024-10-03",
+        "end_status": "ended"
+      }
+    },
+    {
+      "id": "R004",
+      "format": "docx",
+      "layout": "plain",
+      "experience_level": "entry",
+      "synthetic": true,
+      "expected_outcome": "text_present",
+      "known_text": [
+        "SYNTHETIC RESUME R004",
+        "PROFILE: Entry Platform Engineer",
+        "SKILLS: Docker, Kubernetes, Python, Linux",
+        "EXPERIENCE",
+        "Platform Engineer | Fictional Studio 04 | Sep 2019 - current",
+        "- Configured a local container demonstration.",
+        "- Used Docker in a fictional training project.",
+        "EDUCATION: Fictional Diploma in Computing"
+      ],
+      "expected_text_tokens": [
+        "SYNTHETIC RESUME R004",
+        "EDUCATION: Fictional Diploma in Computing"
+      ],
+      "source_notes": {
+        "overlap_case": false,
+        "start_text": "Sep 2019",
+        "end_text": "current",
+        "end_status": "ongoing"
+      }
+    },
+    {
+      "id": "R005",
+      "format": "pdf",
+      "layout": "plain",
+      "experience_level": "entry",
+      "synthetic": true,
+      "expected_outcome": "text_present",
+      "known_text": [
+        "SYNTHETIC RESUME R005",
+        "PROFILE: Entry QA Engineer",
+        "SKILLS: Python, pytest, Git, SQL",
+        "EXPERIENCE",
+        "QA Engineer | Fictional Studio 05 | 2023 - not stated",
+        "- Tested a fictional inventory service.",
+        "- Used Python in a fictional training project.",
+        "CERTIFICATION: Synthetic Training Completion"
+      ],
+      "expected_text_tokens": [
+        "SYNTHETIC RESUME R005",
+        "CERTIFICATION: Synthetic Training Completion"
+      ],
+      "source_notes": {
+        "overlap_case": false,
+        "start_text": "2023",
+        "end_text": "not stated",
+        "end_status": "unknown"
+      }
+    },
+    {
+      "id": "R006",
+      "format": "docx",
+      "layout": "plain",
+      "experience_level": "entry",
+      "synthetic": true,
+      "expected_outcome": "text_present",
+      "known_text": [
+        "SYNTHETIC RESUME R006",
+        "PROFILE: Entry Data Engineer",
+        "SKILLS: Python, Airflow, Spark, SQL",
+        "EXPERIENCE",
+        "Data Engineer | Fictional Studio 06 | Jan 2024 - Present",
+        "- Scheduled sample ETL jobs with generated data.",
+        "- Used Python in a fictional training project."
+      ],
+      "expected_text_tokens": [
+        "SYNTHETIC RESUME R006",
+        "- Used Python in a fictional training project."
+      ],
+      "source_notes": {
+        "overlap_case": false,
+        "start_text": "Jan 2024",
+        "end_text": "Present",
+        "end_status": "ongoing"
+      }
+    },
+    {
+      "id": "R007",
+      "format": "pdf",
+      "layout": "plain",
+      "experience_level": "mid",
+      "synthetic": true,
+      "expected_outcome": "text_present",
+      "known_text": [
+        "SYNTHETIC RESUME R007",
+        "PROFILE: Mid Backend Developer",
+        "SKILLS: Python, FastAPI, SQL, Git",
+        "EXPERIENCE",
+        "Backend Developer | Fictional Studio 07 | 2020 - 2022",
+        "- Built a synthetic task API and wrote unit tests.",
+        "- Used Python in a fictional training project."
+      ],
+      "expected_text_tokens": [
+        "SYNTHETIC RESUME R007",
+        "- Used Python in a fictional training project."
+      ],
+      "source_notes": {
+        "overlap_case": false,
+        "start_text": "2020",
+        "end_text": "2022",
+        "end_status": "ended"
+      }
+    },
+    {
+      "id": "R008",
+      "format": "docx",
+      "layout": "plain",
+      "experience_level": "mid",
+      "synthetic": true,
+      "expected_outcome": "text_present",
+      "known_text": [
+        "SYNTHETIC RESUME R008",
+        "PROFILE: Mid Data Analyst",
+        "SKILLS: SQL, pandas, Excel, Tableau",
+        "EXPERIENCE",
+        "Data Analyst | Fictional Studio 08 | 2022-04-15 - 2024-10-03",
+        "- Created synthetic sales summaries from generated rows.",
+        "- Used SQL in a fictional training project.",
+        "Training Project Contributor | Fictional Lab | Jan 2022 - Dec 2023",
+        "- Built a synthetic prototype.",
+        "EDUCATION: Fictional Diploma in Computing"
+      ],
+      "expected_text_tokens": [
+        "SYNTHETIC RESUME R008",
+        "EDUCATION: Fictional Diploma in Computing"
+      ],
+      "source_notes": {
+        "overlap_case": true,
+        "start_text": "2022-04-15",
+        "end_text": "2024-10-03",
+        "end_status": "ended"
+      }
+    },
+    {
+      "id": "R009",
+      "format": "pdf",
+      "layout": "two-column",
+      "experience_level": "mid",
+      "synthetic": true,
+      "expected_outcome": "text_present",
+      "known_text": [
+        "SYNTHETIC RESUME R009",
+        "PROFILE: Mid Frontend Engineer",
+        "SKILLS: JavaScript, React, CSS, Git",
+        "EXPERIENCE",
+        "Frontend Engineer | Fictional Studio 09 | Sep 2019 - current",
+        "- Implemented a fictional accessible dashboard.",
+        "- Used JavaScript in a fictional training project."
+      ],
+      "expected_text_tokens": [
+        "SYNTHETIC RESUME R009",
+        "- Used JavaScript in a fictional training project."
+      ],
+      "source_notes": {
+        "overlap_case": false,
+        "start_text": "Sep 2019",
+        "end_text": "current",
+        "end_status": "ongoing"
+      }
+    },
+    {
+      "id": "R010",
+      "format": "docx",
+      "layout": "table",
+      "experience_level": "mid",
+      "synthetic": true,
+      "expected_outcome": "text_present",
+      "known_text": [
+        "SYNTHETIC RESUME R010",
+        "PROFILE: Mid Platform Engineer",
+        "SKILLS: Docker, Kubernetes, Python, Linux",
+        "EXPERIENCE",
+        "Platform Engineer | Fictional Studio 10 | 2023 - not stated",
+        "- Configured a local container demonstration.",
+        "- Used Docker in a fictional training project.",
+        "CERTIFICATION: Synthetic Training Completion"
+      ],
+      "expected_text_tokens": [
+        "SYNTHETIC RESUME R010",
+        "CERTIFICATION: Synthetic Training Completion"
+      ],
+      "source_notes": {
+        "overlap_case": false,
+        "start_text": "2023",
+        "end_text": "not stated",
+        "end_status": "unknown"
+      }
+    },
+    {
+      "id": "R011",
+      "format": "pdf",
+      "layout": "plain",
+      "experience_level": "mid",
+      "synthetic": true,
+      "expected_outcome": "text_present",
+      "known_text": [
+        "SYNTHETIC RESUME R011",
+        "PROFILE: Mid QA Engineer",
+        "SKILLS: Python, pytest, Git, SQL",
+        "EXPERIENCE",
+        "QA Engineer | Fictional Studio 11 | Jan 2024 - Present",
+        "- Tested a fictional inventory service.",
+        "- Used Python in a fictional training project."
+      ],
+      "expected_text_tokens": [
+        "SYNTHETIC RESUME R011",
+        "- Used Python in a fictional training project."
+      ],
+      "source_notes": {
+        "overlap_case": false,
+        "start_text": "Jan 2024",
+        "end_text": "Present",
+        "end_status": "ongoing"
+      }
+    },
+    {
+      "id": "R012",
+      "format": "docx",
+      "layout": "plain",
+      "experience_level": "mid",
+      "synthetic": true,
+      "expected_outcome": "text_present",
+      "known_text": [
+        "SYNTHETIC RESUME R012",
+        "PROFILE: Mid Data Engineer",
+        "SKILLS: Python, Airflow, Spark, SQL",
+        "EXPERIENCE",
+        "Data Engineer | Fictional Studio 12 | 03/2021 - 11/2025",
+        "- Scheduled sample ETL jobs with generated data.",
+        "- Used Python in a fictional training project.",
+        "EDUCATION: Fictional Diploma in Computing"
+      ],
+      "expected_text_tokens": [
+        "SYNTHETIC RESUME R012",
+        "EDUCATION: Fictional Diploma in Computing"
+      ],
+      "source_notes": {
+        "overlap_case": false,
+        "start_text": "03/2021",
+        "end_text": "11/2025",
+        "end_status": "ended"
+      }
+    },
+    {
+      "id": "R013",
+      "format": "pdf",
+      "layout": "plain",
+      "experience_level": "mid",
+      "synthetic": true,
+      "expected_outcome": "text_present",
+      "known_text": [
+        "SYNTHETIC RESUME R013",
+        "PROFILE: Mid Backend Developer",
+        "SKILLS: Python, FastAPI, SQL, Git",
+        "EXPERIENCE",
+        "Backend Developer | Fictional Studio 13 | 2022-04-15 - 2024-10-03",
+        "- Built a synthetic task API and wrote unit tests.",
+        "- Used Python in a fictional training project."
+      ],
+      "expected_text_tokens": [
+        "SYNTHETIC RESUME R013",
+        "- Used Python in a fictional training project."
+      ],
+      "source_notes": {
+        "overlap_case": false,
+        "start_text": "2022-04-15",
+        "end_text": "2024-10-03",
+        "end_status": "ended"
+      }
+    },
+    {
+      "id": "R014",
+      "format": "docx",
+      "layout": "plain",
+      "experience_level": "mid",
+      "synthetic": true,
+      "expected_outcome": "text_present",
+      "known_text": [
+        "SYNTHETIC RESUME R014",
+        "PROFILE: Mid Data Analyst",
+        "SKILLS: SQL, pandas, Excel, Tableau",
+        "EXPERIENCE",
+        "Data Analyst | Fictional Studio 14 | Sep 2019 - current",
+        "- Created synthetic sales summaries from generated rows.",
+        "- Used SQL in a fictional training project.",
+        "Training Project Contributor | Fictional Lab | Jan 2022 - Dec 2023",
+        "- Built a synthetic prototype."
+      ],
+      "expected_text_tokens": [
+        "SYNTHETIC RESUME R014",
+        "- Built a synthetic prototype."
+      ],
+      "source_notes": {
+        "overlap_case": true,
+        "start_text": "Sep 2019",
+        "end_text": "current",
+        "end_status": "ongoing"
+      }
+    },
+    {
+      "id": "R015",
+      "format": "pdf",
+      "layout": "two-column",
+      "experience_level": "mid",
+      "synthetic": true,
+      "expected_outcome": "text_present",
+      "known_text": [
+        "SYNTHETIC RESUME R015",
+        "PROFILE: Mid Frontend Engineer",
+        "SKILLS: JavaScript, React, CSS, Git",
+        "EXPERIENCE",
+        "Frontend Engineer | Fictional Studio 15 | 2023 - not stated",
+        "- Implemented a fictional accessible dashboard.",
+        "- Used JavaScript in a fictional training project.",
+        "CERTIFICATION: Synthetic Training Completion"
+      ],
+      "expected_text_tokens": [
+        "SYNTHETIC RESUME R015",
+        "CERTIFICATION: Synthetic Training Completion"
+      ],
+      "source_notes": {
+        "overlap_case": false,
+        "start_text": "2023",
+        "end_text": "not stated",
+        "end_status": "unknown"
+      }
+    },
+    {
+      "id": "R016",
+      "format": "docx",
+      "layout": "table",
+      "experience_level": "mid",
+      "synthetic": true,
+      "expected_outcome": "text_present",
+      "known_text": [
+        "SYNTHETIC RESUME R016",
+        "PROFILE: Mid Platform Engineer",
+        "SKILLS: Docker, Kubernetes, Python, Linux",
+        "EXPERIENCE",
+        "Platform Engineer | Fictional Studio 16 | Jan 2024 - Present",
+        "- Configured a local container demonstration.",
+        "- Used Docker in a fictional training project.",
+        "EDUCATION: Fictional Diploma in Computing"
+      ],
+      "expected_text_tokens": [
+        "SYNTHETIC RESUME R016",
+        "EDUCATION: Fictional Diploma in Computing"
+      ],
+      "source_notes": {
+        "overlap_case": false,
+        "start_text": "Jan 2024",
+        "end_text": "Present",
+        "end_status": "ongoing"
+      }
+    },
+    {
+      "id": "R017",
+      "format": "pdf",
+      "layout": "plain",
+      "experience_level": "mid",
+      "synthetic": true,
+      "expected_outcome": "text_present",
+      "known_text": [
+        "SYNTHETIC RESUME R017",
+        "PROFILE: Mid QA Engineer",
+        "SKILLS: Python, pytest, Git, SQL",
+        "EXPERIENCE",
+        "QA Engineer | Fictional Studio 17 | 03/2021 - 11/2025",
+        "- Tested a fictional inventory service.",
+        "- Used Python in a fictional training project."
+      ],
+      "expected_text_tokens": [
+        "SYNTHETIC RESUME R017",
+        "- Used Python in a fictional training project."
+      ],
+      "source_notes": {
+        "overlap_case": false,
+        "start_text": "03/2021",
+        "end_text": "11/2025",
+        "end_status": "ended"
+      }
+    },
+    {
+      "id": "R018",
+      "format": "docx",
+      "layout": "plain",
+      "experience_level": "mid",
+      "synthetic": true,
+      "expected_outcome": "text_present",
+      "known_text": [
+        "SYNTHETIC RESUME R018",
+        "PROFILE: Mid Data Engineer",
+        "SKILLS: Python, Airflow, Spark, SQL",
+        "EXPERIENCE",
+        "Data Engineer | Fictional Studio 18 | 2020 - 2022",
+        "- Scheduled sample ETL jobs with generated data.",
+        "- Used Python in a fictional training project."
+      ],
+      "expected_text_tokens": [
+        "SYNTHETIC RESUME R018",
+        "- Used Python in a fictional training project."
+      ],
+      "source_notes": {
+        "overlap_case": false,
+        "start_text": "2020",
+        "end_text": "2022",
+        "end_status": "ended"
+      }
+    },
+    {
+      "id": "R019",
+      "format": "pdf",
+      "layout": "plain",
+      "experience_level": "senior",
+      "synthetic": true,
+      "expected_outcome": "text_present",
+      "known_text": [
+        "SYNTHETIC RESUME R019",
+        "PROFILE: Senior Backend Developer",
+        "SKILLS: Python, FastAPI, SQL, Git",
+        "EXPERIENCE",
+        "Backend Developer | Fictional Studio 19 | Sep 2019 - current",
+        "- Built a synthetic task API and wrote unit tests.",
+        "- Used Python in a fictional training project."
+      ],
+      "expected_text_tokens": [
+        "SYNTHETIC RESUME R019",
+        "- Used Python in a fictional training project."
+      ],
+      "source_notes": {
+        "overlap_case": false,
+        "start_text": "Sep 2019",
+        "end_text": "current",
+        "end_status": "ongoing"
+      }
+    },
+    {
+      "id": "R020",
+      "format": "docx",
+      "layout": "plain",
+      "experience_level": "senior",
+      "synthetic": true,
+      "expected_outcome": "text_present",
+      "known_text": [
+        "SYNTHETIC RESUME R020",
+        "PROFILE: Senior Data Analyst",
+        "SKILLS: SQL, pandas, Excel, Tableau",
+        "EXPERIENCE",
+        "Data Analyst | Fictional Studio 20 | 2023 - not stated",
+        "- Created synthetic sales summaries from generated rows.",
+        "- Used SQL in a fictional training project.",
+        "Training Project Contributor | Fictional Lab | Jan 2022 - Dec 2023",
+        "- Built a synthetic prototype.",
+        "EDUCATION: Fictional Diploma in Computing",
+        "CERTIFICATION: Synthetic Training Completion"
+      ],
+      "expected_text_tokens": [
+        "SYNTHETIC RESUME R020",
+        "CERTIFICATION: Synthetic Training Completion"
+      ],
+      "source_notes": {
+        "overlap_case": true,
+        "start_text": "2023",
+        "end_text": "not stated",
+        "end_status": "unknown"
+      }
+    },
+    {
+      "id": "R021",
+      "format": "pdf",
+      "layout": "two-column",
+      "experience_level": "senior",
+      "synthetic": true,
+      "expected_outcome": "text_present",
+      "known_text": [
+        "SYNTHETIC RESUME R021",
+        "PROFILE: Senior Frontend Engineer",
+        "SKILLS: JavaScript, React, CSS, Git",
+        "EXPERIENCE",
+        "Frontend Engineer | Fictional Studio 21 | Jan 2024 - Present",
+        "- Implemented a fictional accessible dashboard.",
+        "- Used JavaScript in a fictional training project."
+      ],
+      "expected_text_tokens": [
+        "SYNTHETIC RESUME R021",
+        "- Used JavaScript in a fictional training project."
+      ],
+      "source_notes": {
+        "overlap_case": false,
+        "start_text": "Jan 2024",
+        "end_text": "Present",
+        "end_status": "ongoing"
+      }
+    },
+    {
+      "id": "R022",
+      "format": "docx",
+      "layout": "table",
+      "experience_level": "senior",
+      "synthetic": true,
+      "expected_outcome": "text_present",
+      "known_text": [
+        "SYNTHETIC RESUME R022",
+        "PROFILE: Senior Platform Engineer",
+        "SKILLS: Docker, Kubernetes, Python, Linux",
+        "EXPERIENCE",
+        "Platform Engineer | Fictional Studio 22 | 03/2021 - 11/2025",
+        "- Configured a local container demonstration.",
+        "- Used Docker in a fictional training project."
+      ],
+      "expected_text_tokens": [
+        "SYNTHETIC RESUME R022",
+        "- Used Docker in a fictional training project."
+      ],
+      "source_notes": {
+        "overlap_case": false,
+        "start_text": "03/2021",
+        "end_text": "11/2025",
+        "end_status": "ended"
+      }
+    },
+    {
+      "id": "R023",
+      "format": "pdf",
+      "layout": "plain",
+      "experience_level": "senior",
+      "synthetic": true,
+      "expected_outcome": "text_present",
+      "known_text": [
+        "SYNTHETIC RESUME R023",
+        "PROFILE: Senior QA Engineer",
+        "SKILLS: Python, pytest, Git, SQL",
+        "EXPERIENCE",
+        "QA Engineer | Fictional Studio 23 | 2020 - 2022",
+        "- Tested a fictional inventory service.",
+        "- Used Python in a fictional training project."
+      ],
+      "expected_text_tokens": [
+        "SYNTHETIC RESUME R023",
+        "- Used Python in a fictional training project."
+      ],
+      "source_notes": {
+        "overlap_case": false,
+        "start_text": "2020",
+        "end_text": "2022",
+        "end_status": "ended"
+      }
+    },
+    {
+      "id": "R024",
+      "format": "docx",
+      "layout": "plain",
+      "experience_level": "senior",
+      "synthetic": true,
+      "expected_outcome": "text_present",
+      "known_text": [
+        "SYNTHETIC RESUME R024",
+        "PROFILE: Senior Data Engineer",
+        "SKILLS: Python, Airflow, Spark, SQL",
+        "EXPERIENCE",
+        "Data Engineer | Fictional Studio 24 | 2022-04-15 - 2024-10-03",
+        "- Scheduled sample ETL jobs with generated data.",
+        "- Used Python in a fictional training project.",
+        "EDUCATION: Fictional Diploma in Computing"
+      ],
+      "expected_text_tokens": [
+        "SYNTHETIC RESUME R024",
+        "EDUCATION: Fictional Diploma in Computing"
+      ],
+      "source_notes": {
+        "overlap_case": false,
+        "start_text": "2022-04-15",
+        "end_text": "2024-10-03",
+        "end_status": "ended"
+      }
+    },
+    {
+      "id": "R025",
+      "format": "pdf",
+      "layout": "plain",
+      "experience_level": "senior",
+      "synthetic": true,
+      "expected_outcome": "text_present",
+      "known_text": [
+        "SYNTHETIC RESUME R025",
+        "PROFILE: Senior Backend Developer",
+        "SKILLS: Python, FastAPI, SQL, Git",
+        "EXPERIENCE",
+        "Backend Developer | Fictional Studio 25 | 2023 - not stated",
+        "- Built a synthetic task API and wrote unit tests.",
+        "- Used Python in a fictional training project.",
+        "CERTIFICATION: Synthetic Training Completion"
+      ],
+      "expected_text_tokens": [
+        "SYNTHETIC RESUME R025",
+        "CERTIFICATION: Synthetic Training Completion"
+      ],
+      "source_notes": {
+        "overlap_case": false,
+        "start_text": "2023",
+        "end_text": "not stated",
+        "end_status": "unknown"
+      }
+    },
+    {
+      "id": "R026",
+      "format": "docx",
+      "layout": "plain",
+      "experience_level": "senior",
+      "synthetic": true,
+      "expected_outcome": "text_present",
+      "known_text": [
+        "SYNTHETIC RESUME R026",
+        "PROFILE: Senior Data Analyst",
+        "SKILLS: SQL, pandas, Excel, Tableau",
+        "EXPERIENCE",
+        "Data Analyst | Fictional Studio 26 | Jan 2024 - Present",
+        "- Created synthetic sales summaries from generated rows.",
+        "- Used SQL in a fictional training project.",
+        "Training Project Contributor | Fictional Lab | Jan 2024 - Dec 2025",
+        "- Built a synthetic prototype."
+      ],
+      "expected_text_tokens": [
+        "SYNTHETIC RESUME R026",
+        "- Built a synthetic prototype."
+      ],
+      "source_notes": {
+        "overlap_case": true,
+        "start_text": "Jan 2024",
+        "end_text": "Present",
+        "end_status": "ongoing"
+      }
+    },
+    {
+      "id": "R027",
+      "format": "pdf",
+      "layout": "image-only",
+      "experience_level": "senior",
+      "synthetic": true,
+      "expected_outcome": "flag_image_only",
+      "known_text": [
+        "SYNTHETIC IMAGE ONLY R027",
+        "Fictional exercise without a PDF text layer."
+      ],
+      "expected_text_tokens": [],
+      "source_notes": {
+        "overlap_case": false,
+        "start_text": null,
+        "end_text": null,
+        "end_status": "unknown"
+      }
+    },
+    {
+      "id": "R028",
+      "format": "docx",
+      "layout": "plain",
+      "experience_level": "senior",
+      "synthetic": true,
+      "expected_outcome": "text_present",
+      "known_text": [
+        "SYNTHETIC RESUME R028",
+        "PROFILE: Senior Platform Engineer",
+        "SKILLS: Docker, Kubernetes, Python, Linux",
+        "EXPERIENCE",
+        "Platform Engineer | Fictional Studio 28 | 2020 - 2022",
+        "- Configured a local container demonstration.",
+        "- Used Docker in a fictional training project.",
+        "Training Project Contributor | Fictional Lab | Jan 2021 - Dec 2021",
+        "- Built a synthetic prototype.",
+        "EDUCATION: Fictional Diploma in Computing"
+      ],
+      "expected_text_tokens": [
+        "SYNTHETIC RESUME R028",
+        "EDUCATION: Fictional Diploma in Computing"
+      ],
+      "source_notes": {
+        "overlap_case": true,
+        "start_text": "2020",
+        "end_text": "2022",
+        "end_status": "ended"
+      }
+    },
+    {
+      "id": "R029",
+      "format": "pdf",
+      "layout": "sparse",
+      "experience_level": "senior",
+      "synthetic": true,
+      "expected_outcome": "flag_sparse",
+      "known_text": [
+        "SYNTHETIC RESUME R029",
+        "Experience and skills not stated."
+      ],
+      "expected_text_tokens": [
+        "SYNTHETIC RESUME R029",
+        "Experience and skills not stated."
+      ],
+      "source_notes": {
+        "overlap_case": false,
+        "start_text": null,
+        "end_text": null,
+        "end_status": "unknown"
+      }
+    },
+    {
+      "id": "R030",
+      "format": "docx",
+      "layout": "sparse",
+      "experience_level": "senior",
+      "synthetic": true,
+      "expected_outcome": "flag_sparse",
+      "known_text": [
+        "SYNTHETIC RESUME R030",
+        "Experience and skills not stated."
+      ],
+      "expected_text_tokens": [
+        "SYNTHETIC RESUME R030",
+        "Experience and skills not stated."
+      ],
+      "source_notes": {
+        "overlap_case": false,
+        "start_text": null,
+        "end_text": null,
+        "end_status": "unknown"
+      }
+    }
+  ],
+  "job_descriptions": [
+    {
+      "id": "JD001",
+      "synthetic": true,
+      "format": "txt",
+      "known_text": [
+        "SYNTHETIC JD JD001",
+        "Backend Developer",
+        "Must have: Python; SQL; FastAPI.",
+        "Nice to have: Docker; Git.",
+        "Minimum relevant experience: 2 years.",
+        "Responsibilities: Build APIs; write tests."
+      ]
+    },
+    {
+      "id": "JD002",
+      "synthetic": true,
+      "format": "txt",
+      "known_text": [
+        "SYNTHETIC JD JD002",
+        "Data Analyst",
+        "Must have: SQL; pandas.",
+        "Nice to have: Tableau.",
+        "Minimum relevant experience: not stated.",
+        "Responsibilities: Analyze fictional data; explain findings."
+      ]
+    }
+  ]
+}

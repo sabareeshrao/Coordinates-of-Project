@@ -1,0 +1,28 @@
+# Upstream provenance and reference APIs
+
+## Original baseline — executable archive
+
+- Repository: [500-AI-Agents-Projects](https://github.com/ashishpatel26/500-AI-Agents-Projects).
+- Verified tip: [e48f78ccf182746d4f01e2093fe2ccd884269656](https://github.com/ashishpatel26/500-AI-Agents-Projects/commit/e48f78ccf182746d4f01e2093fe2ccd884269656), 2026-11-06 12:51:50 UTC. [Pinned agent directory](https://github.com/ashishpatel26/500-AI-Agents-Projects/tree/e48f78ccf182746d4f01e2093fe2ccd884269656/agents/09-resume-parser-agent).
+- The root MIT license (copyright 2025 ashishpatel26), copied unchanged at baseline/LICENSE, permits redistribution with notice. The five application files are exactly the initial agent inventory, all independently fetched at the tip and blob-verified; see baseline-provenance.json. No upstream source modification.
+- [14c8fed0fe69f1851a6ac6b8d7c362d7943b5c36](https://github.com/ashishpatel26/500-AI-Agents-Projects/commit/14c8fed0fe69f1851a6ac6b8d7c362d7943b5c36), 2026-06-06 09:15:45 UTC: initial creation diff adds all five agent files. Initial agent.py blob 9bfda878bf6e0c01a2d701fcfab48e6839de1090.
+- [7de56703e59528ae076a0d2ce73a4beb9d654792](https://github.com/ashishpatel26/500-AI-Agents-Projects/commit/7de56703e59528ae076a0d2ce73a4beb9d654792), 2026-06-06 10:36:50 UTC: review fixes add parse_json_response (fence/JSON parsing) and pin langchain-core==0.3.0. Agent blob b6a775923b5e20f9bb8aa45e4096cdec45af54e1 matches current pin. Latest tip is CI change, not a resume feature change. Scope: initial and review commit diffs, tip metadata and pinned source comparison; not every reachable diff.
+- Original behavior: reads TXT/PDF, invites free-form JSON extraction with ChatOpenAI (gpt-4o-mini), optionally requests a fit recommendation. No strict Pydantic contract/bounded validation retries, DOCX handling or evidence verification. Its optional hiring recommendation is not part of the enhanced application's scope or baseline probe. Archive only; do not use it to make employment decisions.
+- Use original requirements in a separate baseline/.venv. baseline-resolved.txt records actual installed versions, not a universal lock. The separate opt-in probe runs only original parse_resume on three integrity-verified synthetic PDFs. Existing built-in demo in original source is upstream-authored; no actual person's resume was added.
+
+## Historical extraction with retries example — consulted, not copied
+
+[Archived pointer](https://github.com/langchain-ai/langgraph/blob/7e673f6171dc7550f0b357f24ac5dcb645ed4c62/examples/extraction/retries.ipynb) blob 7d70839c5886f9c1b0339ce4bb104e6e379be565 explicitly redirects to the [historical notebook](https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/docs/docs/tutorials/extraction/retries.ipynb), blob de081052cb2b5c040fd759415906d1a9bb30eff2. The historical pin is dated 2026-01-09 19:45:09 UTC; its root [MIT license](https://github.com/langchain-ai/langgraph/blob/23961cff61a42b52525f3b20b4094d8d2fba1744/LICENSE) was verified (blob fc0602feecdd6748623c852ab534e1ca612673c7). Its graph validates tool outputs and feeds validation errors back into generation; it is an illustration, not an executable resume baseline or a measured result. The current migrated guidance is [LangGraph documentation](https://docs.langchain.com/oss/python/langgraph/overview). Older code/API and example output are not transplanted.
+
+## Current dependency API checks
+
+Official references inspected for the intended interfaces; installed versions are pinned by uv.lock, and test_dependency_api_imports checks actual local imports/entry points. No live-provider compatibility claim is made:
+
+- [Pydantic models](https://docs.pydantic.dev/latest/concepts/models/) and [validators](https://docs.pydantic.dev/latest/concepts/validators/): BaseModel, ConfigDict, Field, model_validator, JSON validation.
+- [Instructor model selection](https://python.useinstructor.com/integrations/model-selection/) and [patching](https://python.useinstructor.com/concepts/patching/): from_provider, response_model, bounded retry parameter; [OpenAI Python](https://github.com/openai/openai-python). Batch 2 will integrate and test actual runtime retry semantics, not just assume the documentation.
+- [pypdf extract text](https://pypdf.readthedocs.io/en/stable/user/extract-text.html), including image-only limitations; [python-docx Document](https://python-docx.readthedocs.io/en/latest/api/document.html) paragraphs/tables.
+- [RapidFuzz functions](https://rapidfuzz.github.io/RapidFuzz/Usage/fuzz.html) (documentation may preview newer versions; installed-version smoke check passed); [PyYAML](https://pyyaml.org/wiki/PyYAMLDocumentation), [pandas DataFrame](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html), [SciPy spearmanr](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.spearmanr.html).
+- [Streamlit uploader](https://docs.streamlit.io/develop/api-reference/widgets/st.file_uploader); [python-dotenv](https://saurabh-kumar.com/python-dotenv/); [uv locked sync](https://docs.astral.sh/uv/concepts/projects/sync/).
+- Fixture generation dependencies ReportLab and Pillow are dev-only, as is pytest. Locally generated fixture bytes and actual PDF/DOCX reader behavior are tested under the lock.
+
+Repository references reviewed: current AGENTS.md (blob a3f2eb969d30289ec08f05b50c1aef59f067cc67), unchanged catalog, Day 01–03 application readmes, Day 04 Batch 1 handoff, pyproject, README and implementation audit. Follow the same isolated-baseline approach, ignored generated outputs, explicit pending provider measurements, and later exact-source coordinate verification.
