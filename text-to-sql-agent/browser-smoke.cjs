@@ -206,7 +206,10 @@ const server=http.createServer((req,res)=>{
     await page.setViewportSize({width:800,height:720});
     await page.waitForTimeout(150);
     const narrow=await page.evaluate(()=>({canvas:document.querySelector('#map').clientWidth,editor:document.querySelector('#editor').clientWidth,replay:window.CODE_IDE.state.step,body:document.body.scrollWidth,viewport:innerWidth}));
-    assert(narrow.canvas>80&&narrow.editor>80&&narrow.replay===stats.events&&narrow.body<=narrow.viewport+1,'narrow viewport usable without horizontal document overflow');
+    assert(narrow.canvas>80&&narrow.editor>80&&narrow.replay===stats.events&&narrow.body<=narrow.viewport+1,'narrow viewport usable without horizontal document overflow: '+JSON.stringify(narrow));
+    for(const sel of ['#copyBlock','#copyFile','#buildStepwiseToggle','#legendToggle','#domainToggle','#resetMap']){
+      const bounds=await page.locator(sel).boundingBox();assert(bounds&&bounds.x>=-1&&bounds.x+bounds.width<=narrow.viewport+1,'narrow reachable '+sel+' '+JSON.stringify(bounds));
+    }
     await page.locator('#legendToggle').click();assert(await page.locator('#colorLegendPanel').isVisible());
     await page.keyboard.press('Escape');
     await page.locator('#prev').click();await page.waitForFunction(n=>window.CODE_IDE.state.step===n-1,stats.events);
