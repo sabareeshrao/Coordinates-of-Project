@@ -47,6 +47,10 @@ jobs:
               assert (Path(name)).read_bytes()==(new/name).read_bytes(),name
           print('PASS byte-identical regeneration of',len(expected),'generated artifacts')
           PY
+      - name: Reconcile completed collection catalog from actual source inventories
+        run: |
+          set -o pipefail
+          node verify-catalog.cjs | tee "$RUNNER_TEMP/day06-ide/catalog-inventory.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

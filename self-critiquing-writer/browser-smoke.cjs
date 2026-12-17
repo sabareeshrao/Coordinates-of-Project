@@ -4,6 +4,12 @@ const {execFileSync}=require('node:child_process');
 const root=__dirname;
 const qa=path.resolve(process.env.IDE_QA_DIR||path.join(root,'qa'));
 const assets=JSON.parse(fs.readFileSync(path.join(root,'assets.json'),'utf8'));
+// Optional release acceptance against the identical, public GitHub Pages assets.
+// All other origins and paths stay blocked, and no application providers are invoked.
+const publicBase='https://sabareeshrao.github.io/Coordinates-of-Project/self-critiquing-writer/';
+const live=process.env.IDE_LIVE_URL;
+if(live&&live!==publicBase+'?v='+assets.version)throw Error('Expected the exact versioned Day 06 Pages URL');
+const publicPaths=new Set(['','index.html','coverage.html','history.html',...assets.scripts].map(n=>new URL(n,publicBase).pathname));
 const server=http.createServer((req,res)=>{
   const pathname=new URL(req.url,'http://127.0.0.1').pathname;
   const name=pathname==='/'?'index.html':pathname.slice(1);
@@ -18,15 +24,18 @@ const server=http.createServer((req,res)=>{
     // Prefer a real installed Playwright Chromium; allow an explicit system executable.
     let executablePath=process.env.CHROMIUM_PATH||process.env.CHROMIUM_EXECUTABLE||chromium.executablePath();
     if(!fs.existsSync(executablePath)){try{executablePath=execFileSync('which',['chromium'],{encoding:'utf8'}).trim()}catch{throw Error('Chromium binary missing. Run npx playwright-core install chromium or set CHROMIUM_PATH.');}}
-    browser=await chromium.launch({executablePath,headless:true,args:['--no-sandbox']});
+    const proxy=live&&process.env.IDE_BROWSER_PROXY?{server:process.env.IDE_BROWSER_PROXY}:undefined;
+    browser=await chromium.launch({executablePath,headless:true,args:['--no-sandbox'],...(proxy?{proxy}:{})});
+    const target=live||'http://127.0.0.1:'+server.address().port+'/';
     fs.mkdirSync(qa,{recursive:true});
-    let context=await browser.newContext({viewport:{width:1440,height:900},permissions:['clipboard-read','clipboard-write']});
+    let context=await browser.newContext({viewport:{width:1440,height:900},permissions:['clipboard-read','clipboard-write'],...(proxy?{ignoreHTTPSErrors:true}:{})});
     let page=await context.newPage();
     const errors=[],external=[];
-    const protect=async c=>{await c.route('**/*',r=>{const u=new URL(r.request().url());if(u.hostname==='127.0.0.1'||['data:','blob:','about:'].includes(u.protocol))return r.continue();external.push(u.origin);return r.abort()});};
+    const protect=async c=>{await c.route('**/*',r=>{const u=new URL(r.request().url());if((live?u.origin===new URL(publicBase).origin&&publicPaths.has(u.pathname):u.hostname==='127.0.0.1')||['data:','blob:','about:'].includes(u.protocol))return r.continue();external.push(u.origin);return r.abort()});};
     await protect(context);page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400&&/\.js(?:\?|$)/.test(r.url()))errors.push('asset '+r.url()+' '+r.status())});
-    await page.goto('http://127.0.0.1:'+server.address().port+'/');
+    await page.goto(target);
     await page.waitForFunction(()=>Boolean(window.CODE_IDE));
+    assert.equal(await page.evaluate(()=>window.WRITER_DATA.revision),assets.revision);
     const stats=await page.evaluate(()=>{
       const ide=window.CODE_IDE,d=window.WRITER_DATA,s=window.WRITER_SOURCE_PARTS;
       const check=(ok,label)=>{if(!ok)throw Error(label)};
@@ -140,9 +149,9 @@ const server=http.createServer((req,res)=>{
     // Use a fresh history stack for real browser navigation (the creation
     // stress loop deliberately exercises many programmatic step changes).
     await context.close();
-    context=await browser.newContext({viewport:{width:1440,height:900},permissions:['clipboard-read','clipboard-write']});
+    context=await browser.newContext({viewport:{width:1440,height:900},permissions:['clipboard-read','clipboard-write'],...(proxy?{ignoreHTTPSErrors:true}:{})});
     await protect(context);page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
-    await page.goto('http://127.0.0.1:'+server.address().port+'/');
+    await page.goto(target);
     await page.waitForFunction(()=>window.CODE_IDE?.state.step===0);
     await page.locator('#next').click();await page.locator('#next').click();
     await page.waitForFunction(()=>window.CODE_IDE?.state.step===2);
@@ -293,7 +302,7 @@ const server=http.createServer((req,res)=>{
     assert(mobile.canvas>=80&&mobile.editor>=100&&mobile.body<=mobile.viewport+1,JSON.stringify(mobile));
     await page.screenshot({path:path.join(qa,'mobile.png')});
     assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
-    const audit={status:'passed',browser:browser.version(),...stats,clipboardChecks:copied,desktopAndNarrow:true,mobile,external,errors,legacyReleases:0,
+    const audit={status:'passed',target,sourceRevision:assets.revision,version:assets.version,browser:browser.version(),...stats,clipboardChecks:copied,desktopAndNarrow:true,mobile,external,errors,legacyReleases:0,
       screenshots:['desktop.png','narrow.png','overview.png','writer-graph.png','mobile.png']};
     fs.writeFileSync(path.join(qa,'browser-audit.json'),JSON.stringify(audit,null,2)+'\n');
     console.log('PASS real Chromium acceptance',audit);

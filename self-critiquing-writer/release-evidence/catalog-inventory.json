@@ -1,0 +1,96 @@
+{
+  "status": "passed",
+  "inventory": [
+    {
+      "id": "deep-research-agent",
+      "domains": 14,
+      "blocks": 119,
+      "files": 18,
+      "steps": 137
+    },
+    {
+      "id": "document-qa",
+      "domains": 17,
+      "blocks": 103,
+      "files": 24,
+      "steps": 127
+    },
+    {
+      "id": "self-correcting-rag",
+      "domains": 21,
+      "blocks": 143,
+      "files": 23,
+      "steps": 166
+    },
+    {
+      "id": "text-to-sql-agent",
+      "domains": 24,
+      "blocks": 544,
+      "files": 48,
+      "steps": 592
+    },
+    {
+      "id": "resume-jd-matcher",
+      "domains": 23,
+      "blocks": 805,
+      "files": 86,
+      "steps": 891
+    },
+    {
+      "id": "self-critiquing-writer",
+      "domains": 23,
+      "blocks": 1097,
+      "files": 88,
+      "steps": 1185
+    },
+    {
+      "id": "gradstudio",
+      "domains": 22,
+      "blocks": 237,
+      "files": 39,
+      "steps": 276
+    },
+    {
+      "id": "nanochat",
+      "domains": 40,
+      "blocks": 762,
+      "files": 44,
+      "steps": 806
+    },
+    {
+      "id": "spring-petclinic",
+      "domains": 18,
+      "blocks": 641,
+      "files": 81,
+      "steps": 722
+    },
+    {
+      "id": "nanogpt",
+      "domains": 17,
+      "blocks": 140,
+      "files": 19,
+      "steps": 159
+    }
+  ],
+  "ai": {
+    "projects": 6,
+    "domains": 122,
+    "blocks": 2811,
+    "files": 287,
+    "steps": 3098
+  },
+  "standalone": {
+    "projects": 4,
+    "domains": 97,
+    "blocks": 1780,
+    "files": 183,
+    "steps": 1963
+  },
+  "collection": {
+    "projects": 10,
+    "domains": 219,
+    "blocks": 4591,
+    "files": 470,
+    "steps": 5061
+  }
+}

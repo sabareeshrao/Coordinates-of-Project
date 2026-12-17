@@ -1,0 +1,38 @@
+{
+  "actual_dom_transitions": 2370,
+  "browser": "158.0.8127.0",
+  "clipboard_checks": 1097,
+  "original_screenshots": {
+    "desktop.png": {
+      "bytes": 299109,
+      "height": 900,
+      "sha256": "940bf3b996188eadd87abbda9cd09231e841a6efd51570f0101d60e8d028b300",
+      "width": 1440
+    },
+    "mobile.png": {
+      "bytes": 75599,
+      "height": 844,
+      "sha256": "e6467fa36f96395d33afd4497dd3bd107827bf21b42d9f5794d63d9d8a7b76e9",
+      "width": 390
+    },
+    "narrow.png": {
+      "bytes": 109590,
+      "height": 720,
+      "sha256": "2e72c5158ddc1cc11fd9d4c7e8d85fbe5cd9772b70c37b609f52d07b26f3111a",
+      "width": 800
+    },
+    "overview.png": {
+      "bytes": 268832,
+      "height": 900,
+      "sha256": "ce0b1b9389a917ece180ff92d847c70f35db774ac166b158d035b091fb21f537",
+      "width": 1440
+    },
+    "writer-graph.png": {
+      "bytes": 237149,
+      "height": 900,
+      "sha256": "a0d3cf81f84d5f0a49b0185fe293ffed578e64dde53ee9d0194d81c46848b8e2",
+      "width": 1440
+    }
+  },
+  "status": "passed"
+}

@@ -1,0 +1,15 @@
+{
+  "status": "pass",
+  "runs": 70,
+  "normal_tasks": 20,
+  "forced_tasks": 20,
+  "forced_drafts": 80,
+  "acquisition_tasks": 10,
+  "paired_held_out_tasks": 10,
+  "frozen_lessons": 13,
+  "judged_drafts": 160,
+  "actual_provider_calls": 0,
+  "human_calibration": "Pending",
+  "pytest_passed": 491,
+  "new_batch06_tests": 77
+}

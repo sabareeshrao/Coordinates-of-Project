@@ -1,0 +1,98 @@
+{
+  "app-browser/desktop-comparison.png": {
+    "sha256": "bfd3268a586df5db344cdf30f149d0694424b6fa91e23d447a5643be717cf69d",
+    "width": 1440,
+    "height": 1000,
+    "bytes": 108330
+  },
+  "app-browser/desktop-evaluation.png": {
+    "sha256": "7dcd3039aca971c116e578c4c5979fb1ce3d2f1d06ee6c7d7244c41f25834f9c",
+    "width": 1440,
+    "height": 1000,
+    "bytes": 122198
+  },
+  "app-browser/desktop-input.png": {
+    "sha256": "b6c565d559f1b1a4b2843ff5bcffba45be4344d86c03761bdc791b50086f4568",
+    "width": 1440,
+    "height": 1000,
+    "bytes": 81377
+  },
+  "app-browser/desktop-memory.png": {
+    "sha256": "067b9762d3c7778a3c2e6435f225368c310088d2da09bfd218c46b6cde975e26",
+    "width": 1440,
+    "height": 1000,
+    "bytes": 91829
+  },
+  "app-browser/desktop-result.png": {
+    "sha256": "15e1657b7a1ad71938d73e622af5d9bc38583f0c8bf35f5b2fcbc64341869722",
+    "width": 1440,
+    "height": 1000,
+    "bytes": 101234
+  },
+  "app-browser/mobile-result.png": {
+    "sha256": "4aa2b076fb645b0502ae457dc214a4b9fe04e825e1ce4e803263dad9114e1451",
+    "width": 390,
+    "height": 844,
+    "bytes": 34087
+  },
+  "ide-browser/desktop.png": {
+    "sha256": "940bf3b996188eadd87abbda9cd09231e841a6efd51570f0101d60e8d028b300",
+    "width": 1440,
+    "height": 900,
+    "bytes": 299109
+  },
+  "ide-browser/mobile.png": {
+    "sha256": "e6467fa36f96395d33afd4497dd3bd107827bf21b42d9f5794d63d9d8a7b76e9",
+    "width": 390,
+    "height": 844,
+    "bytes": 75599
+  },
+  "ide-browser/narrow.png": {
+    "sha256": "2e72c5158ddc1cc11fd9d4c7e8d85fbe5cd9772b70c37b609f52d07b26f3111a",
+    "width": 800,
+    "height": 720,
+    "bytes": 109590
+  },
+  "ide-browser/overview.png": {
+    "sha256": "ce0b1b9389a917ece180ff92d847c70f35db774ac166b158d035b091fb21f537",
+    "width": 1440,
+    "height": 900,
+    "bytes": 268832
+  },
+  "ide-browser/writer-graph.png": {
+    "sha256": "a0d3cf81f84d5f0a49b0185fe293ffed578e64dde53ee9d0194d81c46848b8e2",
+    "width": 1440,
+    "height": 900,
+    "bytes": 237149
+  },
+  "pages-browser/desktop.png": {
+    "sha256": "940bf3b996188eadd87abbda9cd09231e841a6efd51570f0101d60e8d028b300",
+    "width": 1440,
+    "height": 900,
+    "bytes": 299109
+  },
+  "pages-browser/mobile.png": {
+    "sha256": "e6467fa36f96395d33afd4497dd3bd107827bf21b42d9f5794d63d9d8a7b76e9",
+    "width": 390,
+    "height": 844,
+    "bytes": 75599
+  },
+  "pages-browser/narrow.png": {
+    "sha256": "2e72c5158ddc1cc11fd9d4c7e8d85fbe5cd9772b70c37b609f52d07b26f3111a",
+    "width": 800,
+    "height": 720,
+    "bytes": 109590
+  },
+  "pages-browser/overview.png": {
+    "sha256": "ce0b1b9389a917ece180ff92d847c70f35db774ac166b158d035b091fb21f537",
+    "width": 1440,
+    "height": 900,
+    "bytes": 268832
+  },
+  "pages-browser/writer-graph.png": {
+    "sha256": "3e3ac6a91763190635eddfb544235dbac92d9f04d009944649e287e6153e9c69",
+    "width": 1440,
+    "height": 900,
+    "bytes": 237188
+  }
+}

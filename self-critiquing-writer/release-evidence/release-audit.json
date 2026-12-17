@@ -1,0 +1,152 @@
+{
+  "status": "passed",
+  "source_pin": "03298d98150c4eb1f4dd1ce911319819b236a1f8",
+  "verified_ide_commit": "b126aeb0aac4019ce9ce6bcc6623b4424e408da4",
+  "application_unchanged": true,
+  "preserved_baseline": [
+    {
+      "local_path": "upstream/reflection.ipynb",
+      "bytes": 480733,
+      "git_blob_sha": "26d6fe60dd3c1b27d55db292c0abd48b55d19f4b",
+      "sha256": "7b882ee58c3082f01f62bd0e410ca13484168c62ef0c80bed3891f20a96ec082"
+    },
+    {
+      "local_path": "upstream/reflexion.ipynb",
+      "bytes": 621548,
+      "git_blob_sha": "a9a1ea87d6048fc54ed91bda9330f6658c7c6a2b",
+      "sha256": "b5a5bf7b7e357f2791771ccc0d7e048c887717926854ff89a5363907b2ac3526"
+    },
+    {
+      "local_path": "upstream/LICENSE",
+      "bytes": 1072,
+      "git_blob_sha": "fc0602feecdd6748623c852ab534e1ca612673c7",
+      "sha256": "d9bb52f2e3540d60ff50d8f0f5b6ba649b7fd346948c4c3d086c8afb120763c7"
+    },
+    {
+      "local_path": "upstream/docs-pyproject.toml",
+      "bytes": 3315,
+      "git_blob_sha": "7650912dbe14df4c84516ecc0e19cf90596de094",
+      "sha256": "7348becba711e3b5201bb63d43bc03a10625e95efd2594c39e2c3559c53336b7"
+    }
+  ],
+  "baseline_revision": "23961cff61a42b52525f3b20b4094d8d2fba1744",
+  "pytest_exact_scope_counts": {
+    "batch01": 81,
+    "batch02": 169,
+    "batch03": 259,
+    "batch04": 336,
+    "batch05": 414,
+    "batch06": 491,
+    "batch07": 510
+  },
+  "independent_reports": {
+    "foundation-audit": {
+      "status": "pass",
+      "source_blobs": 4,
+      "task_rows": 20,
+      "requirements": 100,
+      "paired_families": 10,
+      "pytest_passed": 81,
+      "provider_calls": 0
+    },
+    "batch02-audit": {
+      "status": "pass",
+      "task_probes": 20,
+      "scripted_model_attempts": 90,
+      "scripted_search_attempts": 40,
+      "provider_attempts": 0,
+      "pytest_passed": 169,
+      "new_batch02_tests": 88
+    },
+    "batch03-audit": {
+      "status": "pass",
+      "task_graph_runs": 20,
+      "complete_traces": 3,
+      "stop_reasons": {
+        "quality_threshold": 7,
+        "diminishing_returns": 13
+      },
+      "totals": {
+        "drafts": 40,
+        "critiques": 40,
+        "revisions": 20,
+        "search_attempts": 80,
+        "model_attempts": 80,
+        "provider_attempts": 0
+      },
+      "pytest_passed": 259,
+      "new_batch03_tests": 90,
+      "real_provider_attempts": 0
+    },
+    "batch04-audit": {
+      "status": "pass",
+      "acquisition_tasks": 10,
+      "held_out_read_only_tasks": 10,
+      "memory_off_tasks": 1,
+      "candidates": 20,
+      "stored_reviewed_rules": 13,
+      "family_rules": 10,
+      "global_rules": 3,
+      "exact_merges": 7,
+      "global_support_counts": [
+        3,
+        3,
+        4
+      ],
+      "frozen_digest": "313bb0745c522c17da6a252a2be549d77bee694e16c2dc1fa431a755d7c79be2",
+      "totals": {
+        "model_attempts": 90,
+        "search_attempts": 80,
+        "embedding_attempts": 29,
+        "provider_attempts": 0
+      },
+      "pytest_passed": 336,
+      "new_batch04_tests": 77,
+      "live_provider_attempts": 0
+    },
+    "batch05-audit": {
+      "status": "pass",
+      "writer_tasks": 10,
+      "independently_judged_drafts": 20,
+      "worksheet_drafts": 10,
+      "judge_attempts": 40,
+      "repeat_pairs": 10,
+      "reverse_order_pairs": 10,
+      "actual_human_labels": 0,
+      "calibration_status": "Pending",
+      "live_provider_attempts": 0,
+      "pytest_passed": 414,
+      "new_batch05_tests": 78,
+      "scripted_critic_accepted": 3,
+      "scripted_judge_accepted": 0
+    },
+    "batch06-audit": {
+      "status": "pass",
+      "runs": 70,
+      "normal_tasks": 20,
+      "forced_tasks": 20,
+      "forced_drafts": 80,
+      "acquisition_tasks": 10,
+      "paired_held_out_tasks": 10,
+      "frozen_lessons": 13,
+      "judged_drafts": 160,
+      "actual_provider_calls": 0,
+      "human_calibration": "Pending",
+      "pytest_passed": 491,
+      "new_batch06_tests": 77
+    },
+    "batch07-audit": {
+      "actual_graph_nodes": 7,
+      "export_digest_verified": true,
+      "frozen_snapshot_preserved": true,
+      "provider_attempts": 0,
+      "status": "passed",
+      "tests": 510
+    }
+  },
+  "deterministic_generated_artifacts": 41,
+  "pages_assets": 36,
+  "local_and_pages_browser_passed": true,
+  "actual_provider_calls": 0,
+  "human_calibration": "Pending"
+}

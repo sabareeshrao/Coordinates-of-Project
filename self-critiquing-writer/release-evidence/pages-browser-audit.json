@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "target": "https://sabareeshrao.github.io/Coordinates-of-Project/self-critiquing-writer/?v=v1-03298d98150c",
+  "sourceRevision": "03298d98150c4eb1f4dd1ce911319819b236a1f8",
+  "version": "v1-03298d98150c",
+  "browser": "158.0.8127.0",
+  "scopes": 23,
+  "coordinates": 1097,
+  "events": 1185,
+  "files": 88,
+  "creationChecks": 88,
+  "actualDomTransitions": 2370,
+  "clipboardChecks": 1097,
+  "desktopAndNarrow": true,
+  "mobile": {
+    "canvas": 196,
+    "editor": 188,
+    "body": 390,
+    "viewport": 390,
+    "step": 1185
+  },
+  "external": [],
+  "errors": [],
+  "legacyReleases": 0,
+  "screenshots": [
+    "desktop.png",
+    "narrow.png",
+    "overview.png",
+    "writer-graph.png",
+    "mobile.png"
+  ]
+}

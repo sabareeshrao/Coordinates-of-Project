@@ -1,0 +1,58 @@
+{
+  "status": "passed",
+  "pinned_files": 168,
+  "indexed_files": 88,
+  "python_files": 62,
+  "ast_units_checked": 1780,
+  "coordinates": 1097,
+  "events": 1185,
+  "edges": 2975,
+  "hard_constraints": 3228,
+  "sccs": 1,
+  "workflow_targets": 24,
+  "artifact_pairs": 5,
+  "actual_commits": 8
+}
+PASS pinned tracked blobs: 168 embedded files: 88 exclusions: 80 ranges: 1097 nonblank lines: 9620 domains: 23 mixed files: 26
+PASS 60 original task/evidence JSONL records plus baseline provenance records grouped without changing order or bytes.
+PASS naive source-path order violations re-counted: 483 static, 817 hard
+PASS directed pairs: 2975 static violations: 1 hard constraints: 3228 hard violations: 0
+PASS 1185 forward and 1185 reverse transitions; file creations: 88
+PASS actual UI line masks and exact excerpt helper for 1097 blocks; full source and empty creation for 88 files
+PASS current snapshots at every prefix; no historical Day 06 replay exists.
+PASS pure geometry with deterministic text measurement: 2853 stable adjacent layouts, 176 compact creation checks, 1185 narrow layout events
+PASS syntax lexer text preservation for all indexed files and Python multiline string ending
+PASS offline verification: 1097 coordinates; 1185 events; 23 domains; current revision prefixes verified. Real browser QA is separate.
+{
+  "tracked": 168,
+  "files": 88,
+  "blocks": 1097,
+  "steps": 1185,
+  "blockKinds": {
+    "config": 38,
+    "markup": 56,
+    "import": 72,
+    "declaration": 236,
+    "method": 564,
+    "data": 12,
+    "type": 119
+  },
+  "mixedFiles": 26,
+  "sourceLines": 10994,
+  "sourceNonblank": 9620,
+  "coveredNonblank": 9620,
+  "edges": 2975,
+  "hardConstraints": 3228,
+  "hardViolations": 0,
+  "beforeStaticViolations": 483,
+  "beforeHardViolations": 817,
+  "combinedSCCs": 1,
+  "deferredEdges": 1,
+  "fileSwitches": 152,
+  "groupedRecords": 64,
+  "recordGroups": 13,
+  "unresolved": 489,
+  "externalImportSites": 377,
+  "phaseRuns": 67
+}
+PASS byte-identical assets 41
