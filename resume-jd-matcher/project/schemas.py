@@ -3,9 +3,9 @@
 from typing import Annotated, Literal
 from datetime import date
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator, model_validator
+from dates import AS_OF_DATE, ONGOING, UNKNOWN, marker, parse_date, normalized_phrase
 
-AS_OF_DATE = date(2026, 12, 16)
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 DocumentId = Annotated[str, StringConstraints(pattern=r"^[A-Z0-9][A-Z0-9_-]{1,63}$")]
 RequirementId = Annotated[str, StringConstraints(pattern=r"^REQ-[A-Z0-9-]{1,60}$")]
@@ -32,6 +32,10 @@ class PartialDate(Contract):
             if self.month is None or self.day is None:
                 raise ValueError("day precision requires month and day")
             date(self.year, self.month, self.day)  # Reject impossible calendar dates.
+        # Earliest supported date must not be later than the evaluation snapshot.
+        # The first day is used only for this comparison, never stored or inferred.
+        if date(self.year, self.month or 1, self.day or 1) > AS_OF_DATE:
+            raise ValueError("role date is after the fixed evaluation date")
         return self
 
 class Role(Contract):
@@ -42,8 +46,34 @@ class Role(Contract):
     end_status: Literal["ended", "ongoing", "unknown"] = Field(description="Ongoing only when source explicitly says so.")
     bullets: list[Text] | None = Field(description="Source-supported role statements, or null when unobserved.")
 
+    @model_validator(mode="before")
+    @classmethod
+    def resolve_explicit_end_marker(cls, value):
+        if isinstance(value, dict):
+            value = dict(value)
+            end_marker = marker(value.get("end"))
+            if end_marker in ONGOING:
+                if value.get("end_status") not in (None, "ongoing"):
+                    raise ValueError("ongoing marker contradicts end status")
+                value["end_status"] = "ongoing"
+            elif end_marker in UNKNOWN and value.get("end_status") not in (None, "unknown"):
+                raise ValueError("unknown end marker contradicts end status")
+        return value
+
+    @field_validator("start", mode="before")
+    @classmethod
+    def parse_start(cls, value):
+        return parse_date(value)
+
+    @field_validator("end", mode="before")
+    @classmethod
+    def parse_end(cls, value):
+        return parse_date(value, allow_ongoing=True)
+
     @model_validator(mode="after")
     def validate_end_status(self):
+        if self.title is None and self.company is None and not self.bullets:
+            raise ValueError("role needs an identifiable title, organization or evidence statement")
         if (self.end_status == "ended") != (self.end is not None):
             raise ValueError("ended requires a known end date; ongoing/unknown require null")
         # Compare only mutually known precision; no invented boundary dates.
@@ -71,14 +101,32 @@ class Candidate(Contract):
     education: list[Education] | None = Field(description="Observed professional education, excluding graduation dates.")
     certifications: list[Text] | None = Field(description="Source-stated certifications or null.")
 
+    @field_validator("skills", mode="before")
+    @classmethod
+    def clean_skills(cls, value):
+        if value is None or not isinstance(value, list):
+            return value
+        result, seen = [], set()
+        for skill in value:
+            if not isinstance(skill, str):
+                raise ValueError("skill must be a source-stated string")
+            clean = " ".join(skill.strip().lstrip("•●▪◦").split())
+            if not clean:
+                raise ValueError("skill cannot be blank")
+            key = normalized_phrase(clean)
+            if key not in seen:
+                result.append(clean)
+                seen.add(key)
+        return result
+
 class ContactInfo(Contract):
     """Local-only. Do not nest this model inside Candidate or provider payloads."""
     document_id: DocumentId
-    name: Text | None = None
-    email: Text | None = None
-    phone: Text | None = None
-    location: Text | None = None
-    links: list[Text] | None = None
+    name: Text | None = Field(default=None, repr=False)
+    email: Text | None = Field(default=None, repr=False)
+    phone: Text | None = Field(default=None, repr=False)
+    location: Text | None = Field(default=None, repr=False)
+    links: list[Text] | None = Field(default=None, repr=False)
 
 class Requirement(Contract):
     requirement_id: RequirementId = Field(description="Stable requirement identifier within the JD.")
@@ -97,6 +145,16 @@ class JobSpec(Contract):
         ids = [r.requirement_id for r in (self.must_have or []) + (self.nice_to_have or [])]
         if len(ids) != len(set(ids)):
             raise ValueError("requirement identifiers must be unique across both lists")
+        required = [normalized_phrase(r.text) for r in self.must_have or []]
+        optional = [normalized_phrase(r.text) for r in self.nice_to_have or []]
+        all_text = required + optional
+        if len(all_text) != len(set(all_text)):
+            raise ValueError("duplicate or contradictory requirement categories")
+        for criterion in all_text:
+            if criterion.startswith(("not ", "no ")) and criterion.split(" ", 1)[1] in all_text:
+                raise ValueError("explicitly contradictory requirements")
+        if any(t.startswith(("not required", "optional", "nice to have")) for t in required):
+            raise ValueError("optional requirement cannot be must-have")
         return self
 
 class Evidence(Contract):

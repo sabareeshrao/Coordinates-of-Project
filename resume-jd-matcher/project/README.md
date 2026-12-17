@@ -1,6 +1,6 @@
 # Resume ↔ Job Description Matcher — Project 5 / 20
 
-**Batch 1 only — foundation.** A planned evidence-oriented individual self-assessment and human evidence-review application. The original upstream resume-parser is preserved unchanged. Enhanced extraction, validation-driven retries, matching, UI, evaluation and the Code Coordinate IDE are explicitly later batches.
+**Batches 1–2 — foundations and document extraction.** The original upstream resume-parser is preserved unchanged. Bounded local document extraction, anonymized synthetic provider views, typed Candidate/JobSpec extraction and validation-driven re-asking are implemented. Matching, scoring, UI, evaluation and Code Coordinate IDE remain later batches.
 
 ## Reproduce the foundation
 
@@ -13,6 +13,19 @@ Python 3.12, uv. From this directory:
     uv run --locked pytest -q
 
 The tracked corpus contains 30 fictional resume records and two fictional JDs. The generator recreates byte-verified PDFs/DOCXs/TXTs locally in fixtures/generated/. There is no actual person's resume in the enhanced dataset. See [fixture provenance](fixtures/README.md), [data contracts](docs/contracts.md) and [upstream/API references](docs/references.md).
+
+## Batch 2 document extraction
+
+    uv run --locked python batch2_probe.py --check
+    uv run --locked python extract_run.py R001
+
+The second command only verifies the local registered synthetic document; it makes no model requests.
+For an explicitly authorized live probe on the same registered synthetic fixture only, privately set
+OPENAI_API_KEY and run:
+
+    uv run --locked python extract_run.py R001 --live
+
+The adapter refuses unregistered/private documents even if local heuristics remove visible contact information. The local parser can inspect them, but they remain review-required and cannot reach the provider in Batch 2. No model output is automatically scored. See [Batch 2 extraction and privacy design](docs/extraction.md), [measured local and scripted results](evals/batch2_validation_report.json) and [Batch 2 handoff](../BATCH-02-HANDOFF.md). No OpenAI credentials were configured during the recorded run; live extraction is Pending.
 
 ## Original baseline (only on authorized synthetic fixtures)
 
@@ -34,4 +47,4 @@ Do not commit keys or results. The probe checks generated fixture identity; it r
 - baseline/, baseline-provenance.json, verify_baseline.py, baseline-resolved.txt and baseline_run.py: archival integrity and isolated opt-in trial.
 - tests/test_foundation.py: offline schema, dependency, artifact/known-text and baseline integrity verification.
 
-No autonomous hiring decisions, no raw private resumes in provider requests, no production API or hosted Python runtime. In Batch 1 only synthetic input is permitted. Read [Batch 1 handoff](../BATCH-01-HANDOFF.md) before proceeding with Batch 2.
+No autonomous hiring decisions, no private resume uploads to providers, no production API or hosted Python runtime. Only approved synthetic artifacts are eligible for this batch's provider adapter. Read [Batch 1 handoff](../BATCH-01-HANDOFF.md) and [Batch 2 handoff](../BATCH-02-HANDOFF.md) before proceeding with Batch 3.

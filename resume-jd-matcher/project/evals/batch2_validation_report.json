@@ -1,0 +1,386 @@
+{
+  "scope": "synthetic fixtures; real local parsing; scripted provider; no live model",
+  "fixture_count": 32,
+  "approved": 26,
+  "local": [
+    {
+      "id": "R001",
+      "status": "ready",
+      "flags": [],
+      "approved": true
+    },
+    {
+      "id": "R002",
+      "status": "ready",
+      "flags": [],
+      "approved": true
+    },
+    {
+      "id": "R003",
+      "status": "ready",
+      "flags": [],
+      "approved": true
+    },
+    {
+      "id": "R004",
+      "status": "ready",
+      "flags": [],
+      "approved": true
+    },
+    {
+      "id": "R005",
+      "status": "ready",
+      "flags": [],
+      "approved": true
+    },
+    {
+      "id": "R006",
+      "status": "ready",
+      "flags": [],
+      "approved": true
+    },
+    {
+      "id": "R007",
+      "status": "ready",
+      "flags": [],
+      "approved": true
+    },
+    {
+      "id": "R008",
+      "status": "ready",
+      "flags": [],
+      "approved": true
+    },
+    {
+      "id": "R009",
+      "status": "flagged",
+      "flags": [
+        "possible_multi_column"
+      ],
+      "approved": false
+    },
+    {
+      "id": "R010",
+      "status": "ready",
+      "flags": [],
+      "approved": true
+    },
+    {
+      "id": "R011",
+      "status": "ready",
+      "flags": [],
+      "approved": true
+    },
+    {
+      "id": "R012",
+      "status": "ready",
+      "flags": [],
+      "approved": true
+    },
+    {
+      "id": "R013",
+      "status": "ready",
+      "flags": [],
+      "approved": true
+    },
+    {
+      "id": "R014",
+      "status": "ready",
+      "flags": [],
+      "approved": true
+    },
+    {
+      "id": "R015",
+      "status": "flagged",
+      "flags": [
+        "possible_multi_column"
+      ],
+      "approved": false
+    },
+    {
+      "id": "R016",
+      "status": "ready",
+      "flags": [],
+      "approved": true
+    },
+    {
+      "id": "R017",
+      "status": "ready",
+      "flags": [],
+      "approved": true
+    },
+    {
+      "id": "R018",
+      "status": "ready",
+      "flags": [],
+      "approved": true
+    },
+    {
+      "id": "R019",
+      "status": "ready",
+      "flags": [],
+      "approved": true
+    },
+    {
+      "id": "R020",
+      "status": "ready",
+      "flags": [],
+      "approved": true
+    },
+    {
+      "id": "R021",
+      "status": "flagged",
+      "flags": [
+        "possible_multi_column"
+      ],
+      "approved": false
+    },
+    {
+      "id": "R022",
+      "status": "ready",
+      "flags": [],
+      "approved": true
+    },
+    {
+      "id": "R023",
+      "status": "ready",
+      "flags": [],
+      "approved": true
+    },
+    {
+      "id": "R024",
+      "status": "ready",
+      "flags": [],
+      "approved": true
+    },
+    {
+      "id": "R025",
+      "status": "ready",
+      "flags": [],
+      "approved": true
+    },
+    {
+      "id": "R026",
+      "status": "ready",
+      "flags": [],
+      "approved": true
+    },
+    {
+      "id": "R027",
+      "status": "flagged",
+      "flags": [
+        "page_without_text",
+        "images_ignored",
+        "image_only_or_empty_text"
+      ],
+      "approved": false
+    },
+    {
+      "id": "R028",
+      "status": "ready",
+      "flags": [],
+      "approved": true
+    },
+    {
+      "id": "R029",
+      "status": "flagged",
+      "flags": [
+        "sparse_text"
+      ],
+      "approved": false
+    },
+    {
+      "id": "R030",
+      "status": "flagged",
+      "flags": [
+        "sparse_text"
+      ],
+      "approved": false
+    },
+    {
+      "id": "JD001",
+      "status": "ready",
+      "flags": [],
+      "approved": true
+    },
+    {
+      "id": "JD002",
+      "status": "ready",
+      "flags": [],
+      "approved": true
+    }
+  ],
+  "scripted_cases": [
+    {
+      "case": "retry_then_success",
+      "id": "R001",
+      "status": "validated",
+      "flags": [
+        "partial_date_precision"
+      ],
+      "calls": 2,
+      "retry_count": 1,
+      "attempts": [
+        {
+          "number": 1,
+          "status": "validation_failed",
+          "errors": [
+            "skills:value_error"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "provider": "scripted_offline"
+        },
+        {
+          "number": 2,
+          "status": "validated",
+          "errors": [],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "provider": "scripted_offline"
+        }
+      ]
+    },
+    {
+      "case": "typed_job",
+      "id": "JD001",
+      "status": "validated",
+      "flags": [],
+      "calls": 1,
+      "retry_count": 0,
+      "attempts": [
+        {
+          "number": 1,
+          "status": "validated",
+          "errors": [],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "provider": "scripted_offline"
+        }
+      ]
+    },
+    {
+      "case": "validation_exhaustion",
+      "id": "R001",
+      "status": "failed",
+      "flags": [
+        "validation_exhausted"
+      ],
+      "calls": 4,
+      "retry_count": 3,
+      "attempts": [
+        {
+          "number": 1,
+          "status": "validation_failed",
+          "errors": [
+            "document_id:missing",
+            "summary:missing",
+            "skills:missing",
+            "experience:missing",
+            "education:missing",
+            "certifications:missing"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "provider": "scripted_offline"
+        },
+        {
+          "number": 2,
+          "status": "validation_failed",
+          "errors": [
+            "document_id:missing",
+            "summary:missing",
+            "skills:missing",
+            "experience:missing",
+            "education:missing",
+            "certifications:missing"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "provider": "scripted_offline"
+        },
+        {
+          "number": 3,
+          "status": "validation_failed",
+          "errors": [
+            "document_id:missing",
+            "summary:missing",
+            "skills:missing",
+            "experience:missing",
+            "education:missing",
+            "certifications:missing"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "provider": "scripted_offline"
+        },
+        {
+          "number": 4,
+          "status": "validation_failed",
+          "errors": [
+            "document_id:missing",
+            "summary:missing",
+            "skills:missing",
+            "experience:missing",
+            "education:missing",
+            "certifications:missing"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "provider": "scripted_offline"
+        }
+      ]
+    },
+    {
+      "case": "terminal_rate_limit",
+      "id": "R001",
+      "status": "failed",
+      "flags": [
+        "rate_limit"
+      ],
+      "calls": 1,
+      "retry_count": 0,
+      "attempts": [
+        {
+          "number": 1,
+          "status": "terminal_provider_failure",
+          "errors": [
+            "rate_limit"
+          ],
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          "provider": "scripted_offline"
+        }
+      ]
+    },
+    {
+      "case": "layout_review_no_provider",
+      "id": "R009",
+      "status": "flagged",
+      "flags": [
+        "possible_multi_column"
+      ],
+      "calls": 0,
+      "retry_count": 0,
+      "attempts": []
+    }
+  ],
+  "live_provider_calls": 0,
+  "provider_token_usage": "unavailable"
+}
