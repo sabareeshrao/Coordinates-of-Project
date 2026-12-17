@@ -1,0 +1,82 @@
+name: Day 06 exact-source Coordinate IDE acceptance
+on:
+  push:
+    paths:
+      - 'self-critiquing-writer/**'
+      - '.github/workflows/self-critiquing-writer-ide.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: self-critiquing-writer
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Independent AST, Git metadata, dependency and artifact audit
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/day06-ide"
+          python verify-ast.py | tee "$RUNNER_TEMP/day06-ide/ast-audit.json"
+      - name: Verify all events, source masks, domains, layout and current session prefixes
+        run: |
+          set -o pipefail
+          node verify.cjs | tee "$RUNNER_TEMP/day06-ide/verification.log"
+      - name: Rebuild and compare every generated artifact
+        run: |
+          mkdir -p "$RUNNER_TEMP/day06-ide-rebuilt"
+          python generate-data.py "$RUNNER_TEMP/day06-ide-rebuilt"
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          new=Path(os.environ['RUNNER_TEMP'])/'day06-ide-rebuilt'
+          expected={p.name for p in new.iterdir()}
+          assert expected
+          for name in sorted(expected):
+              assert (Path(name)).read_bytes()==(new/name).read_bytes(),name
+          print('PASS byte-identical regeneration of',len(expected),'generated artifacts')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: day06-coordinate-replay-evidence
+          path: ${{ runner.temp }}/day06-ide/
+          if-no-files-found: error
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: self-critiquing-writer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install real Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/day06-ide-browser-deps" --no-save --no-package-lock playwright-core@1.62.1
+          "$RUNNER_TEMP/day06-ide-browser-deps/node_modules/.bin/playwright-core" install --with-deps chromium
+      - name: Actual browser source, replay, clipboard, scope, layout and history acceptance
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/day06-ide-browser-deps/node_modules"
+          export IDE_QA_DIR="$RUNNER_TEMP/day06-ide-browser"
+          node browser-smoke.cjs
+          python3 verify-browser.py "$IDE_QA_DIR" --output "$IDE_QA_DIR/browser-independent-audit.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: day06-coordinate-browser-evidence
+          path: ${{ runner.temp }}/day06-ide-browser/
+          if-no-files-found: error
