@@ -2,14 +2,15 @@
 
 Only the completed implementation builds are listed here. The AI Agents series links open the **enhanced applications**, not their original baseline examples.
 
-## AI Agents Projects — 3 / 20
+## AI Agents Projects — 4 / 20
 
 | # | Project | Latest enhanced IDE | Domains | Coordinates | Files | Steps |
 |---:|---|---|---:|---:|---:|---:|
 | 1 / 20 | Deep Research Agent with Verified Citations | [Launch V2 — 137 steps](https://sabareeshrao.github.io/Coordinates-of-Project/deep-research-agent/?v=2) | 14 | 119 | 18 | 137 |
 | 2 / 20 | Production-Grade Document Q&A | [Launch V4 — 127 steps](https://sabareeshrao.github.io/Coordinates-of-Project/document-qa/?v=4) | 17 | 103 | 24 | 127 |
 | 3 / 20 | Self-Correcting RAG Agent (Local) | [Launch V3 — 166 steps](https://sabareeshrao.github.io/Coordinates-of-Project/self-correcting-rag/?v=3) | 21 | 143 | 23 | 166 |
-| **Subtotal** | **3 / 20** | | **52** | **365** | **65** | **430** |
+| 4 / 20 | Text-to-SQL Analytics Agent with Guardrails | [Launch V7 — 592 steps](https://sabareeshrao.github.io/Coordinates-of-Project/text-to-sql-agent/?v=7) | 24 | 544 | 48 | 592 |
+| **Subtotal** | **4 / 20** | | **76** | **909** | **113** | **1,022** |
 
 ### AI Agents — application source and audits
 
@@ -18,8 +19,9 @@ Only the completed implementation builds are listed here. The AI Agents series l
 | 1 / 20 | [Source code](https://github.com/sabareeshrao/Coordinates-of-Project/tree/main/deep-research-agent/project) | [Dependency audit](deep-research-agent/coverage.md) | [Revision audit](deep-research-agent/history-audit.md) |
 | 2 / 20 | [Source code](https://github.com/sabareeshrao/Coordinates-of-Project/tree/main/document-qa/project) | [Dependency audit](document-qa/coverage.md) | [Revision audit](document-qa/history-audit.md) |
 | 3 / 20 | [Source code](https://github.com/sabareeshrao/Coordinates-of-Project/tree/main/self-correcting-rag/project) | [Dependency audit](self-correcting-rag/coverage.md) | [Implementation audit](self-correcting-rag/implementation-audit.md) · [Revision audit](self-correcting-rag/history-audit.md) |
+| 4 / 20 | [Source code](https://github.com/sabareeshrao/Coordinates-of-Project/tree/main/text-to-sql-agent/project) | [Dependency audit](text-to-sql-agent/coverage.md) | [Implementation audit](text-to-sql-agent/implementation-audit.md) · [Revision audit](text-to-sql-agent/history-audit.md) · [Results](text-to-sql-agent/project/results.md) |
 
-The three enhanced implementations have been built. Live model/API execution and measured benchmarks remain separate verification tasks; see each project's audit for its limitations.
+The four enhanced implementations have been built. Live model/API execution and measured benchmarks remain separate verification tasks; see each project's audit for its limitations.
 
 ## Standalone projects
 
@@ -44,7 +46,7 @@ The three enhanced implementations have been built. Live model/API execution and
 
 | Projects | Domains | Coordinates | Files | Replay steps |
 |---:|---:|---:|---:|---:|
-| 7 | 149 | 2,145 | 248 | 2,393 |
+| 8 | 173 | 2,689 | 296 | 2,985 |
 
 [Master specification — AGENTS.md](AGENTS.md)
 

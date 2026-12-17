@@ -25,3 +25,10 @@ PASS all four actual legacy data blobs verified and compact index regenerated
 PASS 27/27 gold queries executed; 3/3 expected clarifications; six archived baseline blobs verified
 PASS fresh deterministic benchmarks/security/baseline tool smoke; raw evidence in release-evidence/
 Local real Chromium unavailable (missing /usr/lib/chromium/chromium); real release browser verification requires new CI run.
+PASS CI run 49966162660 (fe224bb9c39be04b91269f7f68c37f64c060a926): three completed successful jobs
+PASS CI application 271 pytest tests in 29.17s; 27/27 gold; measured deterministic controls and actual Git checkout provenance
+PASS real Chromium IDE: 544 clipboard checks, 48 creations, normal and narrow UI, 4 legacy sessions
+PASS CI Streamlit real browser: authenticated loopback HTTP; exact gold Q23 rows/chart; ambiguity; invalid API key; no provider calls
+PASS CI independent source/replay and Git pin verification; deterministic rebuild
+PASS actual public GitHub Pages V7 after narrow fix: versioned assets, source/canvas rendered, 592 total steps
+Actual demo/screenshots: https://github.com/sabareeshrao/Coordinates-of-Project/actions/runs/49966162660
