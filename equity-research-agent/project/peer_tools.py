@@ -111,8 +111,8 @@ class PeerMeasure(Contract):
         return self
 
 
-def _calculate(metric, numerator, denominator, as_of, *, blocked=False):
-    """Exact source-record references; tiny scoped ratio operation before Batch 6."""
+def _calculate(metric, numerator, denominator, as_of, *, blocked=False, historical_margin=False):
+    """Shared exact ratio primitive; historical margins do not claim current coverage."""
     base=dict(metric=metric,numerator_id=numerator.observation_id if numerator else None,
               denominator_id=denominator.observation_id if denominator else None)
     def fail(status,reason):
@@ -140,7 +140,7 @@ def _calculate(metric, numerator, denominator, as_of, *, blocked=False):
         return fail("inapplicable","nonpositive_denominator")
     if valuation and a.quantity.amount<=0:
         return fail("inapplicable","nonpositive_valuation")
-    if (as_of.date()-y.basis.end).days>FISCAL_STALE_DAYS:
+    if (valuation or not historical_margin) and (as_of.date()-y.basis.end).days>FISCAL_STALE_DAYS:
         return fail("stale","stale_fiscal_period")
     with localcontext() as ctx:
         ctx.prec=80

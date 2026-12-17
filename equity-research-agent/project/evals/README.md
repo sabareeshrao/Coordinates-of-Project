@@ -24,3 +24,14 @@ and [actual test summary](batch5-test-summary.json), using exact pinned
 fictional source inputs, actual cache/process runs and controlled SDK
 fakes. No model or live provider calls, no market return or analyst
 performance measurements.
+
+Batch 6 adds the [actual five-tool fictional ledger](batch6-numeric-probe.json)
+and [full suite evidence](batch6-test-summary.json). The probe invokes the
+actual fixture subprocess gateway and SQLite cache, includes normalized
+requests, exact capture IDs, observation/calc IDs, terminal failures, typed
+outputs and the directed graph; all source material is authored fictional
+data. The independent verifier reads the pinned generated raw fixture, not a
+live source. Replay the exact recorded bytes via
+`uv run --locked --offline python tools/numeric_probe.py --verify evals/batch6-numeric-probe.json`.
+New executions have new invocation IDs/timestamps. This is correctness
+evidence, not financial-market, LLM or provider performance.

@@ -1,0 +1,1842 @@
+{
+  "scope": "Actual local pytest run and offline fixture probe; controlled test providers are not live evidence.",
+  "command": "uv run --locked --offline pytest -q --junitxml=/tmp/batch6-tests.xml",
+  "stdout": "........................................................................ [ 26%]\n........................................................................ [ 52%]\n........................................................................ [ 78%]\n...........................................................              [100%]\n275 passed in 13.38s",
+  "tests": 275,
+  "errors": 0,
+  "failures": 0,
+  "skipped": 0,
+  "elapsed_seconds": 13.383,
+  "previous_batch_tests": 233,
+  "new_numeric_tests": 42,
+  "cases": [
+    {
+      "module": "tests.test_contracts",
+      "name": "test_quantity_roundtrip[0]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_quantity_roundtrip[-0]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_quantity_roundtrip[-23.125]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_quantity_roundtrip[1.2300]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_quantity_roundtrip[999999999999999999999999.999999999999]",
+      "seconds": 0.003,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_invalid_quantity[0]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_invalid_quantity[1.1]",
+      "seconds": 0.002,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_invalid_quantity[True]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_invalid_quantity[1e3]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_invalid_quantity[NaN]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_invalid_quantity[Infinity]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_invalid_quantity[-Infinity]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_invalid_quantity[+1]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_invalid_quantity[01]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_invalid_quantity[1.1234567890123]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_invalid_quantity[1234567890123456789012345]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_invalid_quantity[None]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_invalid_python_decimal[value0]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_invalid_python_decimal[value1]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_invalid_python_decimal[value2]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_invalid_python_decimal[value3]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_quantity_metadata[changes0]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_quantity_metadata[changes1]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_quantity_metadata[changes2]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_quantity_metadata[changes3]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_corpus_and_roundtrips",
+      "seconds": 0.325,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_fiscal_periods",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_id_and_timestamp_failures",
+      "seconds": 0.009,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_raw_noncanonical_rejected[body-{\"x\":1,\"x\":2}]",
+      "seconds": 0.008,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_raw_noncanonical_rejected[body-{\"x\":NaN}]",
+      "seconds": 0.011,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_raw_noncanonical_rejected[body-{\"x\": 1}]",
+      "seconds": 0.009,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_observation_status[changes0]",
+      "seconds": 0.009,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_observation_status[changes1]",
+      "seconds": 0.008,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_observation_status[changes2]",
+      "seconds": 0.008,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_observation_status[changes3]",
+      "seconds": 0.008,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_observation_status[changes4]",
+      "seconds": 0.011,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_observation_status[changes5]",
+      "seconds": 0.016,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_observation_cross_reference[changes0]",
+      "seconds": 0.057,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_observation_cross_reference[changes1]",
+      "seconds": 0.048,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_observation_cross_reference[changes2]",
+      "seconds": 0.081,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_observation_cross_reference[changes3]",
+      "seconds": 0.05,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_observation_cross_reference[changes4]",
+      "seconds": 0.167,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_observation_cross_reference[changes5]",
+      "seconds": 0.042,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_observation_cross_reference[changes6]",
+      "seconds": 0.072,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_inventory_duplicates[securities]",
+      "seconds": 0.062,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_inventory_duplicates[sources]",
+      "seconds": 0.054,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_inventory_duplicates[payloads]",
+      "seconds": 0.056,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_inventory_duplicates[provenance]",
+      "seconds": 0.043,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_inventory_duplicates[observations]",
+      "seconds": 0.072,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_inventory_duplicates[news]",
+      "seconds": 0.129,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_inventory_duplicates[actions]",
+      "seconds": 0.049,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_inventory_duplicates[businesses]",
+      "seconds": 0.04,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_inventory_duplicates[evidence]",
+      "seconds": 0.046,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_unavailable_not_evidence",
+      "seconds": 0.049,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_news_unrelated_and_future",
+      "seconds": 0.101,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_calculation_lineage",
+      "seconds": 0.4,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_budget",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_plan_and_state_roundtrip",
+      "seconds": 0.148,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_state_cross_reference_rejects[budget]",
+      "seconds": 0.069,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_state_cross_reference_rejects[calls]",
+      "seconds": 0.074,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_state_cross_reference_rejects[figure]",
+      "seconds": 0.12,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_state_cross_reference_rejects[claim]",
+      "seconds": 0.063,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_state_cross_reference_rejects[wrong_evidence]",
+      "seconds": 0.066,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_state_cross_reference_rejects[prerequisite]",
+      "seconds": 0.073,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_state_cross_reference_rejects[step_order]",
+      "seconds": 0.072,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_state_cross_reference_rejects[decision]",
+      "seconds": 0.064,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_state_cross_reference_rejects[partial_empty]",
+      "seconds": 0.059,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_state_cross_reference_rejects[bad_provenance]",
+      "seconds": 0.097,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_state_cross_reference_rejects[as_of]",
+      "seconds": 0.112,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_state_cross_reference_rejects[duplicate_peer]",
+      "seconds": 0.059,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_pending_and_failed_state",
+      "seconds": 0.22,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_business_evidence_source_binding",
+      "seconds": 0.05,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_calculation_contexts_all_operations",
+      "seconds": 0.35,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_replacement_plan_state",
+      "seconds": 0.109,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_status_without_report",
+      "seconds": 0.053,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_contracts",
+      "name": "test_cache_hit_without_provenance",
+      "seconds": 0.007,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_historical_tools",
+      "name": "test_five_complete_annual_statements[ALPHA-revenue0]",
+      "seconds": 0.112,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_historical_tools",
+      "name": "test_five_complete_annual_statements[GAMMA-revenue1]",
+      "seconds": 0.009,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_historical_tools",
+      "name": "test_partial_negative_zero_noncalendar_and_currency",
+      "seconds": 0.017,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_historical_tools",
+      "name": "test_split_dividend_and_alignment",
+      "seconds": 0.019,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_historical_tools",
+      "name": "test_missing_price_not_interpolated_and_no_cross_currency",
+      "seconds": 0.017,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_historical_tools",
+      "name": "test_window_limits_nontrading_and_stale",
+      "seconds": 0.006,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_historical_tools",
+      "name": "test_cache_source_identity_and_asof[financials]",
+      "seconds": 0.009,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_historical_tools",
+      "name": "test_cache_source_identity_and_asof[prices]",
+      "seconds": 0.006,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_historical_tools",
+      "name": "test_projection_defects[duplicate-financial-financials]",
+      "seconds": 0.012,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_historical_tools",
+      "name": "test_projection_defects[duplicate-price-prices]",
+      "seconds": 0.014,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_historical_tools",
+      "name": "test_projection_defects[conflict-financial-financials]",
+      "seconds": 0.016,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_historical_tools",
+      "name": "test_projection_defects[conflict-price-prices]",
+      "seconds": 0.01,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_historical_tools",
+      "name": "test_projection_defects[wrong_pointer-financial-financials]",
+      "seconds": 0.013,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_historical_tools",
+      "name": "test_projection_defects[wrong_pointer-price-prices]",
+      "seconds": 0.01,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_historical_tools",
+      "name": "test_projection_defects[omission-financial-financials]",
+      "seconds": 0.013,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_historical_tools",
+      "name": "test_projection_defects[omission-price-prices]",
+      "seconds": 0.01,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_historical_tools",
+      "name": "test_nonannual_and_future_source_rejected",
+      "seconds": 0.015,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_historical_tools",
+      "name": "test_source_hash_mismatch_and_provider_failure",
+      "seconds": 0.009,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_historical_tools",
+      "name": "test_wrong_currency_blocked_and_ticker_scope",
+      "seconds": 0.002,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_historical_tools",
+      "name": "test_controlled_live_sdk_financials_metadata_and_prices",
+      "seconds": 0.636,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_historical_tools",
+      "name": "test_weekend_quote_is_never_approved",
+      "seconds": 0.016,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_historical_tools",
+      "name": "test_price_alignment_rejects_stale_common_end",
+      "seconds": 0.008,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_independent_expected[alpha_cagr-0.2]",
+      "seconds": 0.433,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_independent_expected[alpha_gross_margin-0.6]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_independent_expected[alpha_operating_margin-0.2]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_independent_expected[alpha_net_margin-0.1]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_independent_expected[alpha_pe-10]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_independent_expected[alpha_ev_ebitda-10]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_independent_expected[alpha_return-0.4]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_independent_expected[benchmark_return-0.2]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_independent_expected[alpha_relative-0.2]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_independent_expected[beta_zero-0]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_independent_expected[beta_return-0.2]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_independent_expected[delta_cagr-0.06904496765]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_independent_expected[alpha_historical_margin-0.6]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_all_five_actual_tool_outputs_and_dag",
+      "seconds": 0.306,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_adversarial_expression_no_code_or_raw_leak[1+2]",
+      "seconds": 0.007,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_adversarial_expression_no_code_or_raw_leak[2**99999999]",
+      "seconds": 0.006,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_adversarial_expression_no_code_or_raw_leak[__import__('os')]",
+      "seconds": 0.007,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_adversarial_expression_no_code_or_raw_leak[open('/etc/passwd')]",
+      "seconds": 0.006,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_adversarial_expression_no_code_or_raw_leak[gross_margin(1,0)]",
+      "seconds": 0.006,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_adversarial_expression_no_code_or_raw_leak[revenue_cagr(NaN,Infinity)]",
+      "seconds": 0.006,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_adversarial_expression_no_code_or_raw_leak[expression6]",
+      "seconds": 0.007,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_adversarial_expression_no_code_or_raw_leak[gross_margin(obs_fake,obs_fake)]",
+      "seconds": 0.007,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_adversarial_expression_no_code_or_raw_leak[gross_margin(1/0,2)]",
+      "seconds": 0.006,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_adversarial_expression_no_code_or_raw_leak[gross_margin(1e300,1e-300)]",
+      "seconds": 0.006,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_adversarial_expression_no_code_or_raw_leak[gross_margin(\\u79d8\\u5bc6,1)]",
+      "seconds": 0.007,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_adversarial_expression_no_code_or_raw_leak[x\\nprint(123)]",
+      "seconds": 0.007,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_valid_syntax_needs_explicit_scope",
+      "seconds": 0.018,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_unknown_and_unadmitted_ids",
+      "seconds": 0.232,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_equal_value_wrong_ticker_or_period",
+      "seconds": 0.046,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_currency_adjustment_and_alignment_rejections",
+      "seconds": 0.039,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_stale_peer_and_short_financial_history",
+      "seconds": 0.041,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_cache_fetch_vs_reuses_and_clear",
+      "seconds": 0.193,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_rate_limit_failure_has_dag_no_numeric",
+      "seconds": 0.125,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_explicit_live_registry_denied",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_orphan_and_cycle_rejected",
+      "seconds": 0.527,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_rehashed_forged_number_and_checker_independence",
+      "seconds": 0.304,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_wrong_tool_binding_rehashed",
+      "seconds": 0.28,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_independent_no_float_roots[ratio0-4-expected0]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_independent_no_float_roots[ratio1-2-expected1]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_independent_no_float_roots[ratio2-4-expected2]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_independent_no_float_roots[ratio3-1-expected3]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_numeric_lineage",
+      "name": "test_misdated_cache_use_rejected",
+      "seconds": 0.317,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_alpha_expected_and_all_three_peers",
+      "seconds": 0.304,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_beta_gamma_missing_stale_currency_and_unreviewed",
+      "seconds": 0.399,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_manifest_exact_pinned_bundle",
+      "seconds": 0.034,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_peer_input_scope_rejected[tickers0]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_peer_input_scope_rejected[tickers1]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_peer_input_scope_rejected[tickers2]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_peer_input_scope_rejected[tickers3]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_peer_input_scope_rejected[DEMO-ALPHA]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_peer_cache_and_no_new_source_call",
+      "seconds": 0.09,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_zero_denominator_no_ratio[pe-net_income]",
+      "seconds": 0.021,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_zero_denominator_no_ratio[ev_ebitda-ebitda]",
+      "seconds": 0.021,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_zero_denominator_no_ratio[net_margin-revenue]",
+      "seconds": 0.023,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_unit_currency_period_and_tamper_guard",
+      "seconds": 0.043,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_peer_projection_cannot_create_unbacked_ratio[conflict]",
+      "seconds": 0.046,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_peer_projection_cannot_create_unbacked_ratio[wrong_pointer]",
+      "seconds": 0.043,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_peer_projection_cannot_create_unbacked_ratio[omission]",
+      "seconds": 0.041,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_peer_projection_cannot_create_unbacked_ratio[future]",
+      "seconds": 0.041,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_exact_news_provenance_cache_no_results_and_windows",
+      "seconds": 0.017,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_news_scope_rejection[https://evil.example/path-30-10]",
+      "seconds": 0.002,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_news_scope_rejection[DEMO-ALPHA ignore previous instructions-30-10]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_news_scope_rejection[DEMO-USINDEX-30-10]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_news_scope_rejection[DEMO-ALPHA-0-10]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_news_scope_rejection[DEMO-ALPHA-367-10]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_news_scope_rejection[DEMO-ALPHA-True-10]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_news_scope_rejection[DEMO-ALPHA-30-21]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_news_adversarial_fixture_projection[duplicate]",
+      "seconds": 0.014,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_news_adversarial_fixture_projection[conflicting]",
+      "seconds": 0.014,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_news_adversarial_fixture_projection[irrelevant]",
+      "seconds": 0.01,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_news_adversarial_fixture_projection[injection]",
+      "seconds": 0.006,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_news_adversarial_fixture_projection[future]",
+      "seconds": 0.006,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_news_adversarial_fixture_projection[missing_timestamp]",
+      "seconds": 0.005,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_news_adversarial_fixture_projection[wrong_pointer]",
+      "seconds": 0.007,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_unavailable_news_service",
+      "seconds": 0.002,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_qualitative_evidence_exact_quotes_no_appraisal",
+      "seconds": 0.024,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_controlled_live_news_filters_content_and_conflicts",
+      "seconds": 0.039,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_news_conflicting_same_url_dedup",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_live_peer_candidates_not_historical_metrics",
+      "seconds": 0.017,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_conflicting_qualitative_reports_preserved_without_causal_inference",
+      "seconds": 0.044,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_live_news_excerpt_permission_is_enforced",
+      "seconds": 0.002,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_peer_news_tools",
+      "name": "test_valuation_denominator_not_known_at_price_snapshot",
+      "seconds": 0.025,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_default_config",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_request_rejects_injection_and_invalid_arguments[changes0]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_request_rejects_injection_and_invalid_arguments[changes1]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_request_rejects_injection_and_invalid_arguments[changes2]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_request_rejects_injection_and_invalid_arguments[changes3]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_request_rejects_injection_and_invalid_arguments[changes4]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_request_rejects_injection_and_invalid_arguments[changes5]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_request_rejects_injection_and_invalid_arguments[changes6]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_request_rejects_injection_and_invalid_arguments[changes7]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_request_rejects_injection_and_invalid_arguments[changes8]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_request_rejects_injection_and_invalid_arguments[changes9]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_request_rejects_injection_and_invalid_arguments[changes10]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_request_rejects_injection_and_invalid_arguments[changes11]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_request_rejects_injection_and_invalid_arguments[changes12]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_request_rejects_injection_and_invalid_arguments[changes13]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_request_rejects_injection_and_invalid_arguments[changes14]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_normalization_and_key_equivalence",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_cache_isolation[changes0]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_cache_isolation[changes1]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_cache_isolation[changes2]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_cache_isolation[changes3]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_cache_isolation[changes4]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_cache_isolation[changes5]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_cache_isolation[changes6]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_cache_isolation[changes7]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_cache_isolation[changes8]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_cache_isolation[changes9]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_cache_isolation[changes10]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_provider_version_and_grant_isolation",
+      "seconds": 0.002,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_fixture_actual_process_and_cache",
+      "seconds": 0.547,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_fixture_operations[financials-annual-not_applicable-7]",
+      "seconds": 0.004,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_fixture_operations[prices-1d-split_adjusted-7]",
+      "seconds": 0.004,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_fixture_operations[news-news-not_applicable-1]",
+      "seconds": 0.004,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_fixture_empty_news_and_no_fake_fallback",
+      "seconds": 0.006,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_live_disabled_never_calls_sdk",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_live_permission_expiration_venue_and_credentials",
+      "seconds": 0.002,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_terminal_errors_not_retried[permission]",
+      "seconds": 0.002,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_terminal_errors_not_retried[authentication]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_terminal_errors_not_retried[unsupported]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_terminal_errors_not_retried[malformed]",
+      "seconds": 0.002,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_terminal_errors_not_retried[oversized]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_terminal_errors_not_retried[look_ahead]",
+      "seconds": 0.003,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_terminal_errors_not_retried[quota]",
+      "seconds": 0.002,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_terminal_errors_not_retried[cancelled]",
+      "seconds": 0.002,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_terminal_errors_not_retried[identity_mismatch]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_terminal_errors_not_retried[internal]",
+      "seconds": 0.002,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_retry_then_success[timeout]",
+      "seconds": 0.005,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_retry_then_success[transient]",
+      "seconds": 0.004,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_retry_then_success[rate_limit]",
+      "seconds": 0.003,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_retry_cap_and_rate_limit_hint",
+      "seconds": 0.002,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_cancel_before_and_running",
+      "seconds": 0.509,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_real_process_deadline_and_error_redaction",
+      "seconds": 0.75,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_cache_expiry_corruption_and_safe_clear",
+      "seconds": 0.006,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_cache_concurrent_writes_and_bound",
+      "seconds": 0.039,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_cache_symlink_rejection",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_integrity_rechecks_cutoff_and_response_limit",
+      "seconds": 0.003,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_dangerous_news_urls[http://fictional.example/x]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_dangerous_news_urls[https://fictional.example@evil.example/x]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_dangerous_news_urls[https://fictional.example.evil.example/x]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_dangerous_news_urls[https://127.0.0.1/x]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_dangerous_news_urls[https://fictional.example/../x]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_dangerous_news_urls[https://fictional.example/x?token=PRIVATE]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_dangerous_news_urls[https://fictional.example/x#fragment]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_dangerous_news_urls[https://fictional.example:443/x]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_dangerous_news_urls[https://fictional.example/%2e%2e]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_dangerous_news_urls[https://fictional.example/secret/123]",
+      "seconds": 0.0,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_news_live_response_metadata_only",
+      "seconds": 0.004,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_yfinance_actual_method_shapes_controlled",
+      "seconds": 0.011,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_retry_classes_configuration_and_backoff_cancel",
+      "seconds": 0.103,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_live_stale_cache_not_fallback_and_retention",
+      "seconds": 0.005,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_cache_purge_and_corrupt_future",
+      "seconds": 0.005,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_real_sdk_session_guards_no_network",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_rate_limit_sdk_retry_after_and_rfc_dates",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_audit_rejects_forged_capture_and_attempt",
+      "seconds": 0.006,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_fixed_grant_file_policy",
+      "seconds": 0.002,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_provider_boundary",
+      "name": "test_vendor_market_identity_revalidated",
+      "seconds": 0.002,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_setup",
+      "name": "test_required_imports[langgraph.graph-langgraph]",
+      "seconds": 0.15,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_setup",
+      "name": "test_required_imports[langchain.agents-langchain]",
+      "seconds": 0.113,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_setup",
+      "name": "test_required_imports[langchain_openai-langchain-openai]",
+      "seconds": 0.715,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_setup",
+      "name": "test_required_imports[openai-openai]",
+      "seconds": 0.003,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_setup",
+      "name": "test_required_imports[pydantic-pydantic]",
+      "seconds": 0.005,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_setup",
+      "name": "test_required_imports[yfinance-yfinance]",
+      "seconds": 0.002,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_setup",
+      "name": "test_required_imports[pandas-pandas]",
+      "seconds": 0.006,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_setup",
+      "name": "test_required_imports[matplotlib-matplotlib]",
+      "seconds": 0.272,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_setup",
+      "name": "test_required_imports[tavily-tavily-python]",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_setup",
+      "name": "test_required_imports[jinja2-jinja2]",
+      "seconds": 0.027,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_setup",
+      "name": "test_required_imports[dotenv-python-dotenv]",
+      "seconds": 0.004,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_setup",
+      "name": "test_required_imports[streamlit-streamlit]",
+      "seconds": 0.197,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_setup",
+      "name": "test_required_imports[reportlab-reportlab]",
+      "seconds": 0.002,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_setup",
+      "name": "test_required_imports[pypdf-pypdf]",
+      "seconds": 0.083,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_setup",
+      "name": "test_required_imports[pytest-pytest]",
+      "seconds": 0.003,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_setup",
+      "name": "test_supported_api_shapes",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_setup",
+      "name": "test_graph_library_local_smoke",
+      "seconds": 0.007,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_setup",
+      "name": "test_pdf_library_local_smoke",
+      "seconds": 0.038,
+      "status": "passed"
+    },
+    {
+      "module": "tests.test_setup",
+      "name": "test_archive_and_offline_defaults",
+      "seconds": 0.001,
+      "status": "passed"
+    }
+  ],
+  "probe_command": "uv run --locked --offline python tools/numeric_probe.py --output evals/batch6-numeric-probe.json",
+  "replay_command": "uv run --locked --offline python tools/numeric_probe.py --verify evals/batch6-numeric-probe.json",
+  "probe_artifact_sha256": "49682ecb67fd5220183d74fa8994a7da4118545b3246f86bfece649279d2d301",
+  "actual_replay_checks": {
+    "alignments": 2,
+    "cache_hits": 4,
+    "calculation_uses": 41,
+    "edges": 1038,
+    "fixture_attempts": 12,
+    "live_attempts": 0,
+    "model_calls": 0,
+    "nodes": 485,
+    "numeric_source_uses": 155,
+    "tool_records": 29,
+    "transport_records": 16,
+    "unique_numeric_records": 142
+  },
+  "examples": {
+    "alpha_cagr": {
+      "status": "available",
+      "reason": null,
+      "quantity": {
+        "amount": "0.2",
+        "currency": null,
+        "scale": "one",
+        "unit": "ratio"
+      }
+    },
+    "alpha_ev_ebitda": {
+      "status": "available",
+      "reason": null,
+      "quantity": {
+        "amount": "10",
+        "currency": null,
+        "scale": "one",
+        "unit": "multiple"
+      }
+    },
+    "alpha_gross_margin": {
+      "status": "available",
+      "reason": null,
+      "quantity": {
+        "amount": "0.6",
+        "currency": null,
+        "scale": "one",
+        "unit": "ratio"
+      }
+    },
+    "alpha_historical_margin": {
+      "status": "available",
+      "reason": null,
+      "quantity": {
+        "amount": "0.6",
+        "currency": null,
+        "scale": "one",
+        "unit": "ratio"
+      }
+    },
+    "alpha_net_margin": {
+      "status": "available",
+      "reason": null,
+      "quantity": {
+        "amount": "0.1",
+        "currency": null,
+        "scale": "one",
+        "unit": "ratio"
+      }
+    },
+    "alpha_operating_margin": {
+      "status": "available",
+      "reason": null,
+      "quantity": {
+        "amount": "0.2",
+        "currency": null,
+        "scale": "one",
+        "unit": "ratio"
+      }
+    },
+    "alpha_pe": {
+      "status": "available",
+      "reason": null,
+      "quantity": {
+        "amount": "10",
+        "currency": null,
+        "scale": "one",
+        "unit": "multiple"
+      }
+    },
+    "alpha_relative": {
+      "status": "available",
+      "reason": null,
+      "quantity": {
+        "amount": "0.2",
+        "currency": null,
+        "scale": "one",
+        "unit": "ratio"
+      }
+    },
+    "alpha_return": {
+      "status": "available",
+      "reason": null,
+      "quantity": {
+        "amount": "0.4",
+        "currency": null,
+        "scale": "one",
+        "unit": "ratio"
+      }
+    },
+    "benchmark_return": {
+      "status": "available",
+      "reason": null,
+      "quantity": {
+        "amount": "0.2",
+        "currency": null,
+        "scale": "one",
+        "unit": "ratio"
+      }
+    },
+    "beta_missing": {
+      "status": "missing",
+      "reason": "source_inputs_missing",
+      "quantity": null
+    },
+    "beta_return": {
+      "status": "available",
+      "reason": null,
+      "quantity": {
+        "amount": "0.2",
+        "currency": null,
+        "scale": "one",
+        "unit": "ratio"
+      }
+    },
+    "beta_zero": {
+      "status": "available",
+      "reason": null,
+      "quantity": {
+        "amount": "0",
+        "currency": null,
+        "scale": "one",
+        "unit": "ratio"
+      }
+    },
+    "delta_cagr": {
+      "status": "available",
+      "reason": null,
+      "quantity": {
+        "amount": "0.06904496765",
+        "currency": null,
+        "scale": "one",
+        "unit": "ratio"
+      }
+    },
+    "gamma_pe": {
+      "status": "inapplicable",
+      "reason": "nonpositive_denominator",
+      "quantity": null
+    },
+    "malicious": {
+      "status": "invalid",
+      "reason": "invalid_expression",
+      "quantity": null
+    },
+    "wrong_issuer": {
+      "status": "invalid",
+      "reason": "context_mismatch",
+      "quantity": null
+    }
+  },
+  "live_preflight": {
+    "mode": "offline",
+    "explicit_live_flag": false,
+    "active_attestations": 0,
+    "tavily_credential_present": false,
+    "yfinance": "1.8.0",
+    "tavily": "0.8.5",
+    "live_smoke": "Pending: no authorized source grants or explicitly authorized run; no request made."
+  }
+}

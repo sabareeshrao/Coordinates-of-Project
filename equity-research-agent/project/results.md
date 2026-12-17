@@ -170,3 +170,51 @@ Final staged-candidate recheck (same environment): uv lock --check --offline and
   unverified, not approved historical facts. Actual original trial Pending
   (0/2). No live dataset, cost, token usage, provider latency or market
   performance. See [peer/news policy](docs/peer-news-tools.md).
+
+## Batch 6 — constrained calculator and verified numeric lineage (2026-12-17)
+
+- **275 passed in 13.38s** (233 prior + 42 new Batch 6 cases); zero
+  failures, errors or skips. [Exact test summary](evals/batch6-test-summary.json).
+  Six unchanged baseline source/license blobs; 96-package lock and installed
+  environment; 31 core model fingerprints/two module hashes; two reproducible
+  generations of fictional-v1; all 20 independent existing expected answers;
+  15 peer selection pairs verified.
+- [Actual five-tool ledger](evals/batch6-numeric-probe.json), executed using
+  the local fixture subprocess gateway and SQLite, then reloaded and
+  independently verified from pinned raw observations. 29 tool records
+  (12 source-tool invocations and 17 calculator invocations), 16 transport
+  invocations (peer tool can request several issuers), 12 fixture attempts,
+  4 cache hits, 2 alignments, 485 DAG nodes and 1,038 directed edges.
+  155 numeric source **uses**, 41 calculated-result **uses**, 142 unique
+  numeric source/derived records. Uses count appearances across tool outputs,
+  not fresh source facts; raw approved observations and corporate action
+  quantities are counted, not administrative numbers or news text.
+  Zero real SDK requests, live attempts or model calls. Artifact SHA-256:
+  `49682ecb67fd5220183d74fa8994a7da4118545b3246f86bfece649279d2d301`.
+- Actual fixture examples (ratios, not percentages unless converted): ALPHA
+  CAGR (207.36/100)^(1/4)-1 = 0.2; 2025 gross/operating/net margin
+  124.416/207.36 = 0.6, 41.472/207.36 = 0.2, 20.736/207.36 = 0.1;
+  2021 gross margin = 0.6, P/E 207.36/20.736 = 10x, EV/EBITDA
+  518.4/51.84 = 10x. ALPHA price (70/50)-1 = 0.4, USINDEX
+  (120/100)-1 = 0.2; relative difference 0.2 = 20 percentage points.
+  BETA 2025 operating margin 0/110 = 0, return 0.2. BETA 2023
+  missing income yields no margin; GAMMA negative earnings yields no P/E.
+  DELTA 70 -> 80 over two annual transitions gives 0.06904496765,
+  not a full five-year result. Wrong issuer and malicious expression have
+  no result. All source and derived values are fictional.
+- Independent Fraction/integer-root arithmetic, exact pinned record binding,
+  provenance DAG reconstruction and exact JSON replay reject equal-number
+  source substitution, rehashed tampered value/producer, incorrect
+  periods/currencies/adjustments, stale inputs, missing or cyclic edges,
+  misdated cache use, malicious input, retry exhaustion and rate-limit
+  failure. Controlled fakes test error paths; they are not real provider
+  metrics. The underlying historical normalization is reused for source
+  reconstruction rather than independently reimplemented. No live provider
+  observations admitted, no live model or agent trials.
+- Live smoke **Pending** (no explicit authorization, no active rights
+  grants, no Tavily credential, fixed fictional point-in-time policy; exact
+  market/news source and historical adjustment/filing rights and evidence
+  needed). No change to source access/redistribution policy; original
+  baseline two-ticker execution also Pending (0/2). No cost, token usage,
+  provider latency, market return, investment claim or agent-performance
+  metric reported. See [numeric policy and run commands](docs/numeric-lineage.md).
